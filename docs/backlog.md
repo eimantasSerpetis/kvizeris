@@ -49,6 +49,13 @@ slice, or when the user asks. Move an item to "Done" with the slice that fixed i
 - [ ] B011 | S05 review | `Taškai` is a new Lithuanian string not in the R5 list; add it to the string list or reuse an R5 term
 - [ ] B002 | S02 review | question schema does not enforce cross-field rules: `category` is a key of the pack's `categories`, `id` unique in a pack, `answers[0]` one of `choices` for choice types; enforce in the pack loader/validator once it exists | the schema can only do so much, cheap loader check
 
+
+## Next-session map (planned in S14-S23)
+
+- **S14** (game, server, tests): B002, B004, B005, B006, B007, B008, B009, B010, B011, B012, B016, B017, B018, B037, B038, B040, B041
+- **S15** (UI polish, CLI nits, data): B013, B014, B015, B019, B020-B030, B039
+- **S22** (image content + pack cleanup): B031, B032, B033, B034, B035, B036
+
 ## Done
 
 - [x] B001 | S03 | `/api/info` `lanUrl` now picks the RFC1918 default-route address and skips `169.254.*` (`src/server/lan.ts`)

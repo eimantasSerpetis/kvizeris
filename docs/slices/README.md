@@ -19,7 +19,17 @@ user can run and try. The order of S07 to S09 may change after the research in S
 | S11 | Question authoring tool | `npm run questions:ai` / `questions:check`: AI-written packs appended to `data/questions/`, cross-field validation |
 | S12 | Question packs | 10 categories x 600 Lithuanian questions (3600 multiple_choice, 1200 true_false, 1200 fibbage) via the S11 CLI + `question-author` review |
 | S13 | Image questions | Image URL loaded on demand on the TV; the timer starts once the image has loaded (D033) |
-| Later | Music mode | Audio questions |
+| S14 | Backlog fixes (game, server, tests) | B002, B004-B012, B016-B018, B037, B038, B040, B041 cleared |
+| S15 | Backlog fixes (UI polish, CLI nits, data) | B013-B015, B019-B030, B039 cleared |
+| S16 | Round options | Random question draw, difficulty selector and question-count selector in the lobby |
+| S17 | Recent-questions memory | Last 20 questions of a room are not shown in the next game |
+| S18 | Co-host on the phone | Host promotes a player; that phone gets the lobby controls and can start games |
+| S19 | Question text on phones | Phones show the prompt; image questions show a "look at the screen" hint |
+| S20 | Fibbage image questions | Fibbage questions can carry an image; the lie timer starts on imageReady |
+| S21 | Image question generator | `npm run questions:image` builds validated Commons image questions with a budget cap |
+| S22 | Image question content | ~80 classic image questions + ~30 fibbage image questions, reviewed, budget-capped; B031-B036 cleared |
+| S23 | Fibbage tone refresh | Funnier, trickier, mildly adult fibbage questions (after a few play sessions; user approves the tone) |
+| Later | Music mode / audio questions | Skipped for now |
 
 The first playable version is S02 to S09 (skeleton through fibbage). S02 already carries
 the question schema, the validation command and a placeholder seed pack (D016, D025).
