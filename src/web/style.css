@@ -442,6 +442,56 @@ body {
   font-weight: 800;
 }
 
+/* S13: the image of an image question. The picture sits inside a solid --panel frame,
+   never behind the question text, and keeps its aspect ratio on a 1080p TV. */
+.question-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(6, 13, 23, 0.55);
+}
+
+.question-screen.has-image .question-media {
+  min-height: 24vh;
+}
+
+.question-screen.has-image {
+  gap: 1rem;
+}
+
+.question-screen.has-image .answer-tile {
+  min-height: 5.5rem;
+  padding: 1rem 1.5rem;
+  font-size: 2.25rem;
+}
+
+.question-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(74vw, 1200px);
+  max-height: 30vh;
+  object-fit: contain;
+  border-radius: calc(var(--radius) - 8px);
+}
+
+.reveal-screen .question-image {
+  max-height: 24vh;
+}
+
+/* The fallback label of a picture that did not load, in the muted text tone. */
+.question-image-error {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--muted-text);
+  text-align: center;
+}
+
 .timer {
   position: relative;
   flex: none;
@@ -1249,6 +1299,11 @@ body {
   opacity: 0.45;
 }
 
+/* S13: buttons of an image question that waits for the picture are visibly not ready. */
+.answer-button.is-waiting {
+  opacity: 0.55;
+}
+
 .phone-answers {
   display: flex;
   flex-direction: column;
@@ -1355,6 +1410,11 @@ body {
 
   .question-prompt {
     animation: prompt-in 280ms ease backwards;
+  }
+
+  /* S13: the picture of an image question fades in once it is painted. */
+  .question-image {
+    animation: image-in 220ms ease backwards;
   }
 
   .answer-tile {
@@ -1675,5 +1735,14 @@ body {
   to {
     transform: scale(1.6);
     opacity: 0;
+  }
+}
+
+@keyframes image-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }

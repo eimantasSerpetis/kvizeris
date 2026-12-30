@@ -361,7 +361,7 @@ export function mountPhoneView(root: HTMLElement): void {
     }
   }
 
-  function renderAnswerButtons(): void {
+  function renderAnswerButtons(waiting: boolean): void {
     if (question === null) return;
     answerGrid.replaceChildren(
       ...question.choices.map((choice, index) => {
@@ -379,10 +379,7 @@ export function mountPhoneView(root: HTMLElement): void {
         text.textContent = choice;
 
         answerButton.append(letter, text);
-        if (answeredChoice === null) {
-          answerButton.addEventListener('pointerdown', (event) => markPressed(answerButton, event));
-          answerButton.addEventListener('click', () => submitAnswer(index));
-        } else {
+        if (answeredChoice !== null) {
           answerButton.disabled = true;
           if (index === answeredChoice) {
             answerButton.classList.add('chosen');
@@ -391,6 +388,13 @@ export function mountPhoneView(root: HTMLElement): void {
           } else {
             answerButton.hidden = true;
           }
+        } else if (waiting) {
+          // S13: an image question enables its buttons only on `questionReady`.
+          answerButton.disabled = true;
+          answerButton.classList.add('is-waiting');
+        } else {
+          answerButton.addEventListener('pointerdown', (event) => markPressed(answerButton, event));
+          answerButton.addEventListener('click', () => submitAnswer(index));
         }
         return answerButton;
       }),
@@ -426,9 +430,17 @@ export function mountPhoneView(root: HTMLElement): void {
     phoneTime.hidden = false;
     revealBox.hidden = true;
     answerGrid.hidden = false;
-    renderAnswerButtons();
+    // S13: an image question's `endsAt` stays null until the server's `questionReady`.
+    const endsAt = question.endsAt;
+    renderAnswerButtons(endsAt === null);
+    if (endsAt === null) {
+      phoneTime.hidden = true;
+      stopTimeDisplay();
+      statusText.textContent = 'Laukiama nuotraukos';
+      return;
+    }
     statusText.textContent = answeredChoice !== null ? 'Atsakymas priimtas' : '';
-    startTimeDisplay(question.endsAt);
+    startTimeDisplay(endsAt);
   }
 
   /** Renders the fibbage step the phone is in; a reload without a frame only waits. */
@@ -612,8 +624,11 @@ export function mountPhoneView(root: HTMLElement): void {
 
   function submitAnswer(choice: number): void {
     if (question === null || answeredChoice !== null || questionClosed) return;
+    // S13: no answer before the image question's timer started.
+    const endsAt = question.endsAt;
+    if (endsAt === null) return;
     // The server rejects anything after `endsAt`; do not show it as accepted.
-    if (Date.now() >= question.endsAt) return;
+    if (Date.now() >= endsAt) return;
     answeredChoice = choice;
     socket?.send({ type: 'answer', index: question.index, choice });
     renderGame();
@@ -724,6 +739,13 @@ export function mountPhoneView(root: HTMLElement): void {
         questionClosed = false;
         phoneReveal = null;
         renderGame();
+        return;
+      case 'questionReady':
+        // S13: an image question's timer starts here; the buttons unlock on this frame.
+        if (question === null || message.index !== question.index) return;
+        question = { ...question, endsAt: message.endsAt };
+        timeDurationMs = 0;
+        if (phase === 'question') renderGame();
         return;
       case 'reveal':
         // The phone's reveal carries only this player's own result, never the TV frame.

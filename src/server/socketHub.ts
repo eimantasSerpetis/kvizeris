@@ -64,6 +64,10 @@ export function handleSocket(socket: WebSocket, registry: RoomRegistry): void {
       case 'answer':
         registry.answer(socket, message.index, message.choice);
         break;
+      case 'imageReady':
+        // S13: the TV reports the image painted (or failed); only a host socket counts.
+        registry.imageReady(socket, message.index);
+        break;
       case 'lie':
         // S09: fibbage lie text; validated and scored in the room's game.
         registry.lie(socket, message.index, message.text);

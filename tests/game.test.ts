@@ -254,7 +254,7 @@ describe('classic round state machine', () => {
     const deadline = makeGame([QUESTION_A], ['p1']);
     deadline.game.start();
     const deadlineQuestion = deadline.questions[0]!;
-    deadline.clock.set(deadlineQuestion.endsAt);
+    deadline.clock.set(deadlineQuestion.endsAt!);
     expect(deadline.game.submitAnswer('p1', 0, correctChoice(QUESTION_A, deadlineQuestion))).toBe(true);
     expect(deadline.reveals[0]?.points.p1).toBe(500);
     expect(deadline.game.scoreOf('p1')).toBe(500);
@@ -335,7 +335,7 @@ describe('classic round state machine', () => {
       { type: 'progress', answered: 0, total: 2, answeredIds: [] },
     ]);
 
-    harness.clock.set(question.endsAt + 1);
+    harness.clock.set(question.endsAt! + 1);
     expect(harness.game.submitAnswer('p1', 0, correct)).toBe(false);
     harness.clock.advance(1);
     expect(harness.game.phase).toBe('reveal');
@@ -675,7 +675,7 @@ describe('startGame options (S07)', () => {
       const options = parseStartGameOptions({ durationMs })!;
       expect(harness.game.start(options)).toBe(true);
       const question = harness.questions[0]!;
-      expect(question.endsAt - harness.clock.now()).toBe(durationMs);
+      expect(question.endsAt! - harness.clock.now()).toBe(durationMs);
       // The scoring window scales with the chosen duration: 1000 at once, 500 at the end.
       expect(harness.game.submitAnswer('p1', 0, correctChoice(QUESTION_A, question))).toBe(true);
       expect(harness.reveals[0]?.points.p1).toBe(1000);

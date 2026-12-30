@@ -13,6 +13,7 @@ import {
   type PlayerShape,
   type PlayerView,
   type QuestionMessage,
+  type QuestionReadyMessage,
   type ScoreboardMessage,
   type TvRoomMessage,
   type VoteMessage,
@@ -42,6 +43,8 @@ export interface RoomRegistryOptions {
   revealDurationMs?: number;
   fibRevealDurationMs?: number;
   scoreboardDurationMs?: number;
+  /** How long an image question waits for the TV's `imageReady` (S13); tests shorten it. */
+  imageReadyTimeoutMs?: number;
 }
 
 interface Player {
@@ -89,8 +92,11 @@ function normalizeRoomCode(raw: unknown): string | null {
   return code;
 }
 
-/** Phones get the question without the prompt; the TV keeps the full frame. */
-type PhoneQuestionMessage = Omit<QuestionMessage, 'prompt'>;
+/**
+ * Phones get the question without the prompt and never the image URL or its alt text
+ * (S13): the picture lives on the TV only.
+ */
+type PhoneQuestionMessage = Omit<QuestionMessage, 'prompt' | 'imageUrl' | 'imageAlt'>;
 
 function phoneQuestion(message: QuestionMessage): PhoneQuestionMessage {
   return {
@@ -148,6 +154,7 @@ export class RoomRegistry {
   private readonly revealDurationMs: number | undefined;
   private readonly fibRevealDurationMs: number | undefined;
   private readonly scoreboardDurationMs: number | undefined;
+  private readonly imageReadyTimeoutMs: number | undefined;
 
   constructor(options: RoomRegistryOptions = {}) {
     this.questions = options.questions ?? [];
@@ -158,6 +165,7 @@ export class RoomRegistry {
     this.revealDurationMs = options.revealDurationMs;
     this.fibRevealDurationMs = options.fibRevealDurationMs;
     this.scoreboardDurationMs = options.scoreboardDurationMs;
+    this.imageReadyTimeoutMs = options.imageReadyTimeoutMs;
   }
 
   /** Code of the most recently created live room, or null when there is none. */
@@ -361,6 +369,17 @@ export class RoomRegistry {
     room.game.playAgain();
   }
 
+  /**
+   * TV -> server (S13, D033): the image of the open question is painted, so the round
+   * timer may start. Only a host socket of the room counts and only for the open index;
+   * every other frame is ignored silently, with no error back.
+   */
+  imageReady(socket: WebSocket, index: unknown): void {
+    const room = this.socketRoom.get(socket);
+    if (room === undefined || !room.hosts.has(socket)) return;
+    room.game.imageReady(index);
+  }
+
   /** Phone -> server: an answer is validated and scored in the game; bad ones are ignored. */
   answer(socket: WebSocket, index: unknown, choice: unknown): void {
     const binding = this.socketPlayer.get(socket);
@@ -397,6 +416,7 @@ export class RoomRegistry {
       revealDurationMs: this.revealDurationMs,
       fibRevealDurationMs: this.fibRevealDurationMs,
       scoreboardDurationMs: this.scoreboardDurationMs,
+      imageReadyTimeoutMs: this.imageReadyTimeoutMs,
       onEvent: (event) => {
         const room = this.rooms.get(code);
         if (room !== undefined) this.handleGameEvent(room, event);
@@ -526,6 +546,10 @@ export class RoomRegistry {
       case 'progress':
         for (const socket of room.hosts) sendJson(socket, event.message);
         break;
+      case 'questionReady':
+        // S13: the TV and the phones both learn when the image question's timer starts.
+        this.sendToParticipants(room, event.message);
+        break;
       case 'reveal': {
         for (const socket of room.hosts) sendJson(socket, event.message);
         // Each phone learns only its own result: never the correct index or the counts.
@@ -563,8 +587,11 @@ export class RoomRegistry {
     }
   }
 
-  /** Sends a fibbage frame to the TV and to every participant phone, not to spectators. */
-  private sendToParticipants(room: Room, message: LieMessage | VoteMessage): void {
+  /** Sends a frame to the TV and to every participant phone, not to spectators. */
+  private sendToParticipants(
+    room: Room,
+    message: LieMessage | VoteMessage | QuestionReadyMessage,
+  ): void {
     for (const socket of room.hosts) sendJson(socket, message);
     for (const player of room.players) {
       if (!room.game.isParticipant(player.playerId)) continue;

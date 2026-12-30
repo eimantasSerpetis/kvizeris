@@ -190,8 +190,8 @@ describe('startGame options over WebSocket (S07)', () => {
 
       expect(tvQuestion.index).toBe(0);
       expect(tvQuestion.total).toBe(2);
-      expect(tvQuestion.endsAt - Date.now()).toBeLessThanOrEqual(10_000);
-      expect(tvQuestion.endsAt - Date.now()).toBeGreaterThan(0);
+      expect(tvQuestion.endsAt! - Date.now()).toBeLessThanOrEqual(10_000);
+      expect(tvQuestion.endsAt! - Date.now()).toBeGreaterThan(0);
       expect(questionA.endsAt).toBe(tvQuestion.endsAt);
       expect(questionB.endsAt).toBe(tvQuestion.endsAt);
 
@@ -301,7 +301,7 @@ describe('startGame options over WebSocket (S07)', () => {
       tv.send({ type: 'startGame', durationMs: 45_000, categories: ['istorija', 'nezinoma'] });
       const question = (await tv.next('question')) as QuestionMessage;
       expect(question.total).toBe(2);
-      expect(question.endsAt - Date.now()).toBeLessThanOrEqual(45_000);
+      expect(question.endsAt! - Date.now()).toBeLessThanOrEqual(45_000);
     } finally {
       for (const client of clients) client.close();
       await server.close();

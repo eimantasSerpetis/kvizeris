@@ -5,6 +5,7 @@
 
 import {
   FIBREVEAL_DURATION_MS,
+  IMAGE_READY_TIMEOUT_MS,
   MAX_LIE_LENGTH,
   QUESTION_DURATIONS_MS,
   QUESTION_DURATION_MS,
@@ -19,6 +20,7 @@ import {
   type PhoneRevealMessage,
   type ProgressMessage,
   type QuestionMessage,
+  type QuestionReadyMessage,
   type QuestionType,
   type RevealMessage,
   type ScoreboardMessage,
@@ -62,6 +64,9 @@ export interface ClassicQuestion {
   prompt: string;
   answers: string[];
   choices: string[];
+  /** Image questions only (S13, D033): absolute https URL and Lithuanian alt text. */
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 /** The part of a question pack the classic selection reads. */
@@ -164,7 +169,8 @@ interface OpenQuestion {
   index: number;
   choices: string[];
   correctIndex: number;
-  endsAt: number;
+  /** Null while an image question waits for the TV to report the image painted (S13). */
+  endsAt: number | null;
   message: QuestionMessage;
   answers: Map<string, AcceptedAnswer>;
 }
@@ -226,6 +232,7 @@ interface RosterEntry {
 
 export type GameEvent =
   | { type: 'question'; message: QuestionMessage }
+  | { type: 'questionReady'; message: QuestionReadyMessage }
   | { type: 'progress'; message: ProgressMessage }
   | { type: 'reveal'; message: RevealMessage }
   | { type: 'lie'; message: LieMessage }
@@ -245,6 +252,8 @@ export interface GameOptions {
   revealDurationMs?: number;
   fibRevealDurationMs?: number;
   scoreboardDurationMs?: number;
+  /** How long an image question waits for the TV's `imageReady` before the fallback (S13). */
+  imageReadyTimeoutMs?: number;
   onEvent?: (event: GameEvent) => void;
 }
 
@@ -265,13 +274,32 @@ function readCategoryLabels(raw: unknown): Record<string, string> {
   return labels;
 }
 
+/**
+ * The `media` block of an image question (S13, D033): an absolute `https://` image URL
+ * and a Lithuanian alt text. Anything else skips the question, like a malformed classic one.
+ */
+function parseImageMedia(raw: unknown): { imageUrl: string; imageAlt: string } | null {
+  if (typeof raw !== 'object' || raw === null) return null;
+  const media = raw as Record<string, unknown>;
+  if (typeof media.image !== 'string' || !media.image.startsWith('https://')) return null;
+  if (/\s/.test(media.image)) return null;
+  if (typeof media.alt !== 'string' || media.alt.trim() === '') return null;
+  return { imageUrl: media.image, imageAlt: media.alt };
+}
+
 function parseClassicQuestion(
   raw: unknown,
   categoryLabels: Record<string, string>,
 ): ClassicQuestion | null {
   if (typeof raw !== 'object' || raw === null) return null;
   const question = raw as Record<string, unknown>;
-  if (question.type !== 'multiple_choice' && question.type !== 'true_false') return null;
+  if (
+    question.type !== 'multiple_choice' &&
+    question.type !== 'true_false' &&
+    question.type !== 'image'
+  ) {
+    return null;
+  }
   if (typeof question.id !== 'string' || question.id === '') return null;
   if (typeof question.category !== 'string' || question.category === '') return null;
   if (typeof question.prompt !== 'string' || question.prompt.trim() === '') return null;
@@ -285,6 +313,9 @@ function parseClassicQuestion(
   const answers = question.answers.filter((answer): answer is string => typeof answer === 'string');
   const correctText = answers[0];
   if (correctText === undefined || !question.choices.includes(correctText)) return null;
+  // Image questions carry a media block (S13); a missing or broken one skips the question.
+  const media = question.type === 'image' ? parseImageMedia(question.media) : null;
+  if (question.type === 'image' && media === null) return null;
   return {
     id: question.id,
     category: question.category,
@@ -294,12 +325,13 @@ function parseClassicQuestion(
     prompt: question.prompt,
     answers,
     choices: question.choices,
+    ...(media === null ? {} : { imageUrl: media.imageUrl, imageAlt: media.imageAlt }),
   };
 }
 
 /**
- * Classic question set: every `multiple_choice` and `true_false` question of every loaded
- * pack, in pack order. Fibbage questions and malformed classic entries are skipped.
+ * Classic question set: every `multiple_choice`, `true_false` and `image` question of every
+ * loaded pack, in pack order. Fibbage questions and malformed classic entries are skipped.
  */
 export function selectClassicQuestions(sources: readonly QuestionPackSource[]): ClassicQuestion[] {
   const selected: ClassicQuestion[] = [];
@@ -408,6 +440,7 @@ export class Game {
   private readonly revealDurationMs: number;
   private readonly fibRevealDurationMs: number;
   private readonly scoreboardDurationMs: number;
+  private readonly imageReadyTimeoutMs: number;
   private readonly onEvent: (event: GameEvent) => void;
 
   private phaseValue: GamePhase = 'lobby';
@@ -442,6 +475,7 @@ export class Game {
     this.revealDurationMs = options.revealDurationMs ?? REVEAL_DURATION_MS;
     this.fibRevealDurationMs = options.fibRevealDurationMs ?? FIBREVEAL_DURATION_MS;
     this.scoreboardDurationMs = options.scoreboardDurationMs ?? SCOREBOARD_DURATION_MS;
+    this.imageReadyTimeoutMs = options.imageReadyTimeoutMs ?? IMAGE_READY_TIMEOUT_MS;
     this.onEvent = options.onEvent ?? (() => {});
   }
 
@@ -654,12 +688,15 @@ export class Game {
     if (typeof choice !== 'number' || !Number.isInteger(choice)) return false;
     if (choice < 0 || choice >= open.choices.length) return false;
     if (open.answers.has(playerId)) return false;
+    // S13: an image question accepts no answer before its timer started.
+    const endsAt = open.endsAt;
+    if (endsAt === null) return false;
     const answeredAt = this.clock.now();
-    if (answeredAt > open.endsAt) return false;
+    if (answeredAt > endsAt) return false;
 
     const points =
       choice === open.correctIndex
-        ? scoreForAnswer(answeredAt, open.endsAt, this.questionDurationMs)
+        ? scoreForAnswer(answeredAt, endsAt, this.questionDurationMs)
         : 0;
     open.answers.set(playerId, { choice, answeredAt, points });
     if (!this.scores.has(playerId)) this.scores.set(playerId, 0);
@@ -667,6 +704,22 @@ export class Game {
 
     this.emit({ type: 'progress', message: this.buildProgress() });
     if (this.allConnectedAnswered()) this.endQuestion();
+    return true;
+  }
+
+  /**
+   * TV -> game (S13, D033): the image of the open question is painted. Starts the round
+   * timer and answers `true`; a wrong or non-integer index, a question that is not waiting
+   * for an image, a second frame and any other phase are ignored silently.
+   */
+  imageReady(index: unknown): boolean {
+    const open = this.openQuestion;
+    if (this.phaseValue !== 'question' || open === null) return false;
+    if (typeof index !== 'number' || !Number.isInteger(index) || index !== open.index) {
+      return false;
+    }
+    if (open.endsAt !== null) return false;
+    this.startQuestionTimer(open, true);
     return true;
   }
 
@@ -767,7 +820,9 @@ export class Game {
 
     this.clearTimer();
     const { choices, correctIndex } = shuffleChoices(source, this.random);
-    const endsAt = this.clock.now() + this.questionDurationMs;
+    // S13: an image question waits for the TV's `imageReady`; the timer is not running yet.
+    const imageUrl = source.type === 'image' ? source.imageUrl : undefined;
+    const awaitingImage = imageUrl !== undefined;
     const message: QuestionMessage = {
       type: 'question',
       index,
@@ -775,21 +830,63 @@ export class Game {
       questionType: source.type,
       prompt: source.prompt,
       choices,
-      endsAt,
+      endsAt: awaitingImage ? null : this.clock.now() + this.questionDurationMs,
+      ...(imageUrl === undefined
+        ? {}
+        : {
+            imageUrl,
+            ...(source.imageAlt === undefined ? {} : { imageAlt: source.imageAlt }),
+          }),
     };
     this.questionIndex = index;
-    this.openQuestion = { index, choices, correctIndex, endsAt, message, answers: new Map() };
+    this.openQuestion = {
+      index,
+      choices,
+      correctIndex,
+      endsAt: message.endsAt,
+      message,
+      answers: new Map(),
+    };
     this.reveal = null;
     this.phaseValue = 'question';
+    if (awaitingImage) {
+      // Fallback (S13): start the timer on the server when no `imageReady` arrives in time.
+      this.timer = this.clock.setTimer(() => {
+        this.timer = null;
+        if (this.disposed) return;
+        const open = this.openQuestion;
+        if (this.phaseValue !== 'question' || open === null) return;
+        if (open.index !== index || open.endsAt !== null) return;
+        this.startQuestionTimer(open, true);
+      }, this.imageReadyTimeoutMs);
+    } else {
+      this.startQuestionTimer(this.openQuestion, false);
+    }
+
+    this.emit({ type: 'question', message });
+    this.emit({ type: 'progress', message: this.buildProgress() });
+    this.emit({ type: 'phase' });
+  }
+
+  /**
+   * Starts the answer window of the open question: `endsAt = now + durationMs` and one
+   * deadline timer. `announce` adds the `questionReady` frame of image questions (S13).
+   */
+  private startQuestionTimer(open: OpenQuestion, announce: boolean): void {
+    this.clearTimer();
+    const index = open.index;
+    const endsAt = this.clock.now() + this.questionDurationMs;
+    open.endsAt = endsAt;
+    // A TV that reconnects mid-question reads the running deadline off the same frame.
+    open.message.endsAt = endsAt;
     this.timer = this.clock.setTimer(() => {
       this.timer = null;
       if (this.disposed) return;
       if (this.phaseValue === 'question' && this.openQuestion?.index === index) this.endQuestion();
     }, this.questionDurationMs);
-
-    this.emit({ type: 'question', message });
-    this.emit({ type: 'progress', message: this.buildProgress() });
-    this.emit({ type: 'phase' });
+    if (!announce) return;
+    const ready: QuestionReadyMessage = { type: 'questionReady', index, endsAt };
+    this.emit({ type: 'questionReady', message: ready });
   }
 
   private endQuestion(): void {
@@ -805,6 +902,8 @@ export class Game {
       points[playerId] = answer.points;
     }
 
+    const imageUrl = open.message.imageUrl;
+    const imageAlt = open.message.imageAlt;
     const reveal: RevealMessage = {
       type: 'reveal',
       index: open.index,
@@ -812,6 +911,9 @@ export class Game {
       choices: open.choices,
       counts,
       points,
+      // S13: the TV keeps showing the image beside the correct tile during the reveal.
+      ...(imageUrl === undefined ? {} : { imageUrl }),
+      ...(imageAlt === undefined ? {} : { imageAlt }),
     };
     this.reveal = reveal;
     this.phaseValue = 'reveal';

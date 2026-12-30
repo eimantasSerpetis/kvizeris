@@ -14,6 +14,9 @@ export const REVEAL_DURATION_MS = 5_000;
 export const SCOREBOARD_DURATION_MS = 6_000;
 // Fibbage reveal is fixed at 8 s, whatever the host's round duration (S09).
 export const FIBREVEAL_DURATION_MS = 8_000;
+// Image questions (S13, D033): the server starts the round timer on its own when the TV
+// has not reported the image loaded and painted within this long.
+export const IMAGE_READY_TIMEOUT_MS = 12_000;
 
 // Five hues in the R5 palette; colour is always paired with a shape and a number badge.
 export const PLAYER_HUES = ['#6C4CE0', '#35C6E8', '#2FBF71', '#E4572E', '#FFC145'] as const;
@@ -37,8 +40,11 @@ export type GamePhase =
 /** The two game modes; the lobby defaults to `classic` (S09). */
 export type GameMode = 'classic' | 'fibbage';
 
-/** Question types in a pack (D016). Classic plays the first two; fibbage plays the third. */
-export type QuestionType = 'multiple_choice' | 'true_false' | 'fibbage';
+/**
+ * Question types in a pack (D016). Classic plays multiple_choice, true_false and image
+ * (S13); fibbage plays the fibbage type only.
+ */
+export type QuestionType = 'multiple_choice' | 'true_false' | 'fibbage' | 'image';
 
 export type ErrorCode =
   | 'bad_code'
@@ -123,6 +129,17 @@ export interface PlayAgainRequest {
   type: 'playAgain';
 }
 
+/**
+ * TV -> server (S13, D033): the image of the open question `index` is loaded and painted,
+ * so the round timer may start. `failed: true` means the image could not be loaded; the
+ * server starts the timer anyway. Only a host socket counts, and only for the open index.
+ */
+export interface ImageReadyRequest {
+  type: 'imageReady';
+  index: number;
+  failed?: boolean;
+}
+
 export type ClientMessage =
   | JoinRequest
   | UpdateNicknameRequest
@@ -132,7 +149,8 @@ export type ClientMessage =
   | VoteRequest
   | HostRequest
   | StartGameRequest
-  | PlayAgainRequest;
+  | PlayAgainRequest
+  | ImageReadyRequest;
 
 // Server -> phone ---------------------------------------------------------
 
@@ -186,7 +204,12 @@ export interface TvRoomMessage {
   categories: CategoryOption[];
 }
 
-/** Sent to the TV and to every connected phone when a question opens. */
+/**
+ * Sent to the TV and to every connected phone when a question opens. For an image
+ * question (S13) `endsAt` is null until the TV reports the image painted; the server then
+ * starts the timer and sends `questionReady`. The image URL and its alt text are TV-only
+ * fields and never travel in a phone frame.
+ */
 export interface QuestionMessage {
   type: 'question';
   index: number;
@@ -195,6 +218,22 @@ export interface QuestionMessage {
   questionType: QuestionType;
   prompt: string;
   choices: string[];
+  /** Numeric once the round timer runs; null while an image question waits for the TV. */
+  endsAt: number | null;
+  /** TV only: the absolute https URL of the image; missing on every other question. */
+  imageUrl?: string;
+  /** TV only: Lithuanian alt text from the pack's `media.alt`. */
+  imageAlt?: string;
+}
+
+/**
+ * Sent to the TV and to every participant phone when the round timer of an image question
+ * starts (S13): the image arrived on the TV or the server's fallback fired. Phones enable
+ * their answer buttons on this frame; the TV starts its ring.
+ */
+export interface QuestionReadyMessage {
+  type: 'questionReady';
+  index: number;
   endsAt: number;
 }
 
@@ -215,6 +254,9 @@ export interface RevealMessage {
   choices: string[];
   counts: number[];
   points: Record<string, number>;
+  /** TV only: the image of an image question stays on screen during the reveal (S13). */
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 /** Sent to the TV and to every participant phone when a fibbage `lie` phase opens. */
@@ -297,6 +339,7 @@ export type ServerMessage =
   | TvRoomMessage
   | PhoneRevealMessage
   | QuestionMessage
+  | QuestionReadyMessage
   | ProgressMessage
   | RevealMessage
   | LieMessage

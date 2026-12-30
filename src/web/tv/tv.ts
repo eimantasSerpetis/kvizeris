@@ -12,6 +12,7 @@ import {
   type ProgressMessage,
   type QuestionDurationMs,
   type QuestionMessage,
+  type QuestionReadyMessage,
   type RevealMessage,
   type ScoreboardMessage,
   type ServerMessage,
@@ -239,6 +240,23 @@ export function mountTvView(root: HTMLElement): void {
   const promptText = document.createElement('h2');
   promptText.className = 'question-prompt';
 
+  // S13: the image of an image question sits in its own solid panel; the label shows
+  // when the picture could not be loaded and the round still runs.
+  const questionImage = document.createElement('img');
+  questionImage.className = 'question-image';
+  questionImage.alt = '';
+  questionImage.hidden = true;
+
+  const questionImageError = document.createElement('p');
+  questionImageError.className = 'question-image-error';
+  questionImageError.textContent = 'Nuotrauka neįkelta';
+  questionImageError.hidden = true;
+
+  const questionMedia = document.createElement('figure');
+  questionMedia.className = 'question-media';
+  questionMedia.hidden = true;
+  questionMedia.append(questionImage, questionImageError);
+
   const tilesGrid = document.createElement('div');
   tilesGrid.className = 'answer-grid tv-answers';
 
@@ -252,7 +270,15 @@ export function mountTvView(root: HTMLElement): void {
 
   const questionScreen = document.createElement('section');
   questionScreen.className = 'screen question-screen';
-  questionScreen.append(timerRow, questionBanner, promptText, tilesGrid, answeredCount, playerChips);
+  questionScreen.append(
+    timerRow,
+    questionBanner,
+    promptText,
+    questionMedia,
+    tilesGrid,
+    answeredCount,
+    playerChips,
+  );
 
   // Fibbage lie screen (S09): prompt with the blank and the countdown. --------
 
@@ -318,6 +344,17 @@ export function mountTvView(root: HTMLElement): void {
   revealHeading.className = 'reveal-heading';
   revealHeading.textContent = 'Teisingas atsakymas';
 
+  // S13: an image question keeps its picture beside the correct tile during the reveal.
+  const revealImage = document.createElement('img');
+  revealImage.className = 'question-image';
+  revealImage.alt = '';
+  revealImage.hidden = true;
+
+  const revealMedia = document.createElement('figure');
+  revealMedia.className = 'question-media';
+  revealMedia.hidden = true;
+  revealMedia.append(revealImage);
+
   const revealTiles = document.createElement('div');
   revealTiles.className = 'answer-grid tv-answers';
 
@@ -326,7 +363,7 @@ export function mountTvView(root: HTMLElement): void {
 
   const revealScreen = document.createElement('section');
   revealScreen.className = 'screen reveal-screen';
-  revealScreen.append(revealHeading, revealTiles, revealPoints);
+  revealScreen.append(revealHeading, revealMedia, revealTiles, revealPoints);
 
   // Scoreboard screen -----------------------------------------------------
 
@@ -427,6 +464,11 @@ export function mountTvView(root: HTMLElement): void {
   let countdownFrame = 0;
   let scoreboardFrame = 0;
   let scoreCountFrame = 0;
+  /** S13: bumps on every question, so a late image load of an old question is dropped. */
+  let imageToken = 0;
+  /** S13: the question index whose `imageReady` this TV still owes the server. */
+  let awaitingImageIndex: number | null = null;
+  let revealImageToken = 0;
   /** The score each player showed last, so the next scoreboard counts up from it (S10). */
   const shownScores = new Map<string, number>();
 
@@ -571,6 +613,7 @@ export function mountTvView(root: HTMLElement): void {
       fibLie = null;
       fibVote = null;
       fibReveal = null;
+      clearQuestionImage();
       showScreen('lobby');
       return;
     }
@@ -594,6 +637,7 @@ export function mountTvView(root: HTMLElement): void {
 
   function handleQuestion(message: QuestionMessage): void {
     stopScoreboardCountdown();
+    stopCountdown();
     question = message;
     reveal = null;
     progress = {
@@ -613,7 +657,98 @@ export function mountTvView(root: HTMLElement): void {
     );
     updateProgressCount();
     renderPlayerChips();
+    // S13: `endsAt: null` means an image question whose timer starts on `questionReady`.
+    resetTimerRing(message.endsAt === null);
+    loadQuestionImage(message);
+    if (message.endsAt !== null) {
+      startCountdown(message.endsAt, durationEstimateMs(message.endsAt));
+    }
+  }
+
+  /**
+   * S13: loads the image of an image question and reports it painted (D033). Without an
+   * image the frame is hidden. A failed load shows the label and reports `failed: true`.
+   */
+  function loadQuestionImage(message: QuestionMessage): void {
+    const token = ++imageToken;
+    awaitingImageIndex = null;
+    questionImage.hidden = true;
+    questionImageError.hidden = true;
+    questionImage.removeAttribute('src');
+    questionMedia.hidden = message.imageUrl === undefined;
+    questionScreen.classList.toggle('has-image', message.imageUrl !== undefined);
+    const url = message.imageUrl;
+    if (url === undefined) return;
+
+    const expectIndex = message.index;
+    // A TV that reconnected mid-question gets the running deadline in `endsAt`: no report.
+    const report = message.endsAt === null;
+    if (report) awaitingImageIndex = expectIndex;
+    questionImage.alt = message.imageAlt ?? message.prompt;
+    void waitForPaintedImage(questionImage, url).then((ok) => {
+      if (token !== imageToken) return;
+      questionImage.hidden = !ok;
+      if (!ok) questionImage.removeAttribute('src');
+      questionImageError.hidden = ok;
+      if (!report || awaitingImageIndex !== expectIndex) return;
+      awaitingImageIndex = null;
+      socket?.send(
+        ok
+          ? { type: 'imageReady', index: expectIndex }
+          : { type: 'imageReady', index: expectIndex, failed: true },
+      );
+    });
+  }
+
+  /** S13: the server started the timer of an image question; the ring starts now. */
+  function handleQuestionReady(message: QuestionReadyMessage): void {
+    if (question === null || question.index !== message.index) return;
+    if (awaitingImageIndex === message.index) awaitingImageIndex = null;
+    question = { ...question, endsAt: message.endsAt };
     startCountdown(message.endsAt, durationEstimateMs(message.endsAt));
+  }
+
+  /** Drops a pending image load (lobby) so its late result never touches the screen. */
+  function clearQuestionImage(): void {
+    imageToken += 1;
+    awaitingImageIndex = null;
+    questionImage.hidden = true;
+    questionImageError.hidden = true;
+    questionImage.removeAttribute('src');
+    questionMedia.hidden = true;
+    questionScreen.classList.remove('has-image');
+  }
+
+  /** Ring state before the timer runs: empty circle, a dash instead of a number. */
+  function resetTimerRing(waiting: boolean): void {
+    if (!waiting) return;
+    timer.progress.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+    timer.value.textContent = '–';
+    delete timer.box.dataset.level;
+    timer.box.classList.remove('timer-pulse');
+  }
+
+  /** S13: the reveal keeps the picture of an image question next to the correct tile. */
+  function renderRevealImage(url: string | undefined, alt: string): void {
+    const token = ++revealImageToken;
+    revealImage.hidden = true;
+    revealMedia.hidden = url === undefined;
+    if (url === undefined) {
+      revealImage.removeAttribute('src');
+      return;
+    }
+    revealImage.alt = alt;
+    const sameUrl = revealImage.getAttribute('src') === url;
+    if (sameUrl && revealImage.complete && revealImage.naturalWidth > 0) {
+      revealImage.hidden = false;
+      return;
+    }
+    void waitForPaintedImage(revealImage, url).then((ok) => {
+      if (token !== revealImageToken) return;
+      revealImage.hidden = !ok;
+      revealMedia.hidden = !ok;
+      if (!ok) revealImage.removeAttribute('src');
+    });
   }
 
   function handleProgress(message: ProgressMessage): void {
@@ -630,6 +765,7 @@ export function mountTvView(root: HTMLElement): void {
   function handleReveal(message: RevealMessage): void {
     stopCountdown();
     reveal = message;
+    renderRevealImage(message.imageUrl, message.imageAlt ?? question?.prompt ?? '');
     showScreen('reveal');
     renderReveal();
     const cue = revealCueFor(message.counts, message.correctIndex);
@@ -977,6 +1113,9 @@ export function mountTvView(root: HTMLElement): void {
       case 'question':
         handleQuestion(message);
         return;
+      case 'questionReady':
+        handleQuestionReady(message);
+        return;
       case 'progress':
         handleProgress(message);
         return;
@@ -1112,6 +1251,42 @@ export function mountTvView(root: HTMLElement): void {
   // screen change because showScreen calls particles.clear().
   particles.startAmbient();
   connect();
+}
+
+/**
+ * Loads `url` into `img` and resolves `true` once the picture is loaded, decoded and about
+ * to paint (two animation frames later), or `false` when it could not be loaded (S13).
+ * `decode()` is used where available; `onload` covers a browser without it.
+ */
+function waitForPaintedImage(img: HTMLImageElement, url: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (ok: boolean): void => {
+      if (settled) return;
+      settled = true;
+      img.onload = null;
+      img.onerror = null;
+      resolve(ok);
+    };
+    const afterPaint = (): void => {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => finish(true));
+      });
+    };
+    const onLoad = (): void => {
+      if (typeof img.decode !== 'function') {
+        afterPaint();
+        return;
+      }
+      img.decode().then(afterPaint, () => {
+        if (img.naturalWidth > 0) afterPaint();
+        else finish(false);
+      });
+    };
+    img.onload = onLoad;
+    img.onerror = () => finish(false);
+    img.src = url;
+  });
 }
 
 /**

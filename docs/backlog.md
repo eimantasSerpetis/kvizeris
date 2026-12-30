@@ -8,6 +8,12 @@ slice, or when the user asks. Move an item to "Done" with the slice that fixed i
 
 ## Open
 
+- [ ] B037 | S13 review | the WS image test does not cover `imageReady { failed: true }` or the real 12 s fallback, and `createKvizerisServer` does not forward `imageReadyTimeoutMs` to `RoomRegistry` | forward the option in `app.ts` (two lines) and add one short failed-image test
+- [ ] B038 | S13 review | `PhoneQuestionMessage` lives in `rooms.ts` while `phone.ts` types its frame as `QuestionMessage` (which now declares `prompt`, `imageUrl`, `imageAlt`) | move `PhoneQuestionMessage` to `protocol.ts` and use it in `phone.ts`
+- [ ] B039 | S13 review | geografija-602 points at the full-size Commons original (345 kB) while 601/603 use the 1280 px thumbnail form | switch 602 to the 1280 px thumb URL and re-check 200
+- [ ] B040 | S13 review | the TV `roundStart()` cue fires when the question screen opens, before `questionReady`, on an image question | play it in `handleQuestionReady` instead when the frame has an image and `endsAt === null`
+- [ ] B041 | S13 review | `imageReady.failed` is not type-checked and does not change server behaviour (timer starts either way) | validate the optional boolean in `socketHub.ts`/`rooms.ts` and keep the timer behaviour
+- [ ] B042 | S13 review | the image question layout (prompt + image + four tiles) was not checked on a real 1080p screen | check during the user's test and tune the CSS if it scrolls
 - [ ] B031 | S12 review | 122 prompt groups (~2% of 6000) repeat across two packs (e.g. geografija-001/lietuva-001, geografija-006/lietuva-005); harmless unless the host ticks both categories | when a pack is next touched, retire or reword one copy
 - [ ] B032 | S12 review | same fact asked twice inside one pack across classic types (lietuva-004 mc / lietuva-363 true_false; kinas-001 / kinas-361; geografija-008 / geografija-457) | replace one of the pair during the next content pass
 - [ ] B033 | S12 review | `source.text` style is inconsistent: kinas, lietuva, gamta prefix `Šaltinis: `, and every easy kinas item shares the blanket value `Šaltinis: IMDb` | drop the prefix and name the per-item source

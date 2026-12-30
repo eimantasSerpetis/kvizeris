@@ -10468,6 +10468,81 @@
       "source": {
         "text": "Encyclopaedia Britannica"
       }
+    },
+    {
+      "id": "geografija-601",
+      "category": "geografija",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kuris Lietuvos miestas matomas nuotraukoje?",
+      "answers": [
+        "Vilnius"
+      ],
+      "choices": [
+        "Vilnius",
+        "Kaunas",
+        "Klaipėda",
+        "Šiauliai"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/318_vilnius_Old_Town_%2821019708031%29.jpg/1280px-318_vilnius_Old_Town_%2821019708031%29.jpg",
+        "alt": "Vilniaus senamiesčio panorama su Gedimino pilimi"
+      },
+      "source": {
+        "text": "Brian Toward (Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/File:318_vilnius_Old_Town_(21019708031).jpg",
+        "license": "CC0"
+      }
+    },
+    {
+      "id": "geografija-602",
+      "category": "geografija",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kuris kraštovaizdis matomas nuotraukoje?",
+      "answers": [
+        "Kuršių nerija"
+      ],
+      "choices": [
+        "Kuršių nerija",
+        "Žemaitijos nacionalinis parkas",
+        "Aukštaitijos nacionalinis parkas",
+        "Dzūkijos nacionalinis parkas"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Curonian_Spit_%2854%29.jpg",
+        "alt": "Kuršių nerijos smėlio kopos"
+      },
+      "source": {
+        "text": "SofiRussia (Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/File:Curonian_Spit_(54).jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "geografija-603",
+      "category": "geografija",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kuri pilis matoma nuotraukoje?",
+      "answers": [
+        "Trakų salos pilis"
+      ],
+      "choices": [
+        "Trakų salos pilis",
+        "Kauno pilis",
+        "Gedimino pilis",
+        "Medininkų pilis"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Burgansicht_mit_Br%C3%BCckenzugang_Trakai.jpg/1280px-Burgansicht_mit_Br%C3%BCckenzugang_Trakai.jpg",
+        "alt": "Trakų salos pilis su tiltu per ežerą"
+      },
+      "source": {
+        "text": "Barnos (Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/File:Burgansicht_mit_Br%C3%BCckenzugang_Trakai.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     }
   ]
 }

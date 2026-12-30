@@ -20,6 +20,9 @@ been painted on the TV (D033).
 
 ## Constraints
 
+> **Scope note (delegator, after review):** `image` questions play in classic mode only in
+> this slice; fibbage questions with `media` stay out of scope (proposed decision D037).
+
 - Classic and fibbage question sets include questions of type `image` (they still carry
   `choices` or `answers` like their class), and a `media` block: `image` absolute
   `https://` URL, `alt` Lithuanian text, `source` attribution required.

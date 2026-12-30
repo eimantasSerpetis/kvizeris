@@ -40,6 +40,7 @@ Status is `accepted`, `proposed` or `open`. The user changes a status to `accept
 | D034 | Game options | Before starting, the TV lobby lets the host pick the round duration (10/20/30/45 s, default 20), the categories present in the pack (all ticked by default) and the mode (classic or fibbage), sent in `startGame`; the server validates all of it. | accepted |
 | D035 | Sounds | All game sounds are synthesized with the Web Audio API (no audio files), played on the TV only, unlocked by the first host click, with a persisted mute toggle. | accepted |
 | D033 | Images on demand | No image files are stored in the project. An image question carries the absolute https URL of its image in `media.image` plus `media.alt`; the TV view loads that URL when the question opens and the round timer starts only after the TV reports the image loaded and painted. The server still owns the timer and starts it on that ready signal. Image questions therefore need internet on the host when played, which amends D002 for image questions only. | accepted |
+| D037 | Image questions in fibbage | S13 supports `media` on classic `image` questions only: `type: image` questions carry `choices` and play in classic mode, with `endsAt: null` until the TV reports `imageReady`. The pack schema gives `fibbage` no `choices` and no media path in the S09 flow, so fibbage questions with images (including how the lie/vote timer would start) are a later slice. | proposed |
 
 ## Notes
 
