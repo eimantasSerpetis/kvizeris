@@ -380,11 +380,17 @@ export function mountPhoneView(root: HTMLElement): void {
 
         answerButton.append(letter, text);
         if (answeredChoice === null) {
+          answerButton.addEventListener('pointerdown', (event) => markPressed(answerButton, event));
           answerButton.addEventListener('click', () => submitAnswer(index));
         } else {
           answerButton.disabled = true;
-          if (index === answeredChoice) answerButton.classList.add('chosen');
-          else answerButton.hidden = true;
+          if (index === answeredChoice) {
+            answerButton.classList.add('chosen');
+            // S10: the chosen button replays the press bounce and ripple from its centre.
+            markPressed(answerButton, null);
+          } else {
+            answerButton.hidden = true;
+          }
         }
         return answerButton;
       }),
@@ -498,13 +504,18 @@ export function mountPhoneView(root: HTMLElement): void {
           option.trim().replace(/\s+/g, ' ').toLowerCase() === ownLieKey;
         if (votedOption !== null) {
           voteButton.disabled = true;
-          if (index === votedOption) voteButton.classList.add('chosen');
-          else voteButton.hidden = true;
+          if (index === votedOption) {
+            voteButton.classList.add('chosen');
+            markPressed(voteButton, null);
+          } else {
+            voteButton.hidden = true;
+          }
         } else if (ownLie) {
           // The server ignores a vote for the option holding the player's own lie.
           voteButton.disabled = true;
           voteButton.classList.add('is-own-lie');
         } else {
+          voteButton.addEventListener('pointerdown', (event) => markPressed(voteButton, event));
           voteButton.addEventListener('click', () => submitVote(index));
         }
         return voteButton;
@@ -533,7 +544,7 @@ export function mountPhoneView(root: HTMLElement): void {
       revealPoints.hidden = true;
     } else {
       revealHeading.className = 'phone-reveal-heading is-wrong';
-      revealHeading.textContent = 'Neteisingai';
+      revealHeading.textContent = 'Oi, nepataikei!';
       revealPoints.textContent = '';
       revealPoints.hidden = true;
     }
@@ -558,7 +569,8 @@ export function mountPhoneView(root: HTMLElement): void {
     revealHeading.className = current.correct
       ? 'phone-reveal-heading is-correct'
       : 'phone-reveal-heading is-wrong';
-    revealHeading.textContent = current.correct ? 'Teisingai' : 'Neteisingai';
+    // S10 copy: 'Teisingai! +N' on a hit, 'Oi, nepataikei!' on a miss.
+    revealHeading.textContent = current.correct ? 'Teisingai!' : 'Oi, nepataikei!';
     revealPoints.textContent = current.correct ? `+${current.points}` : '';
     revealPoints.hidden = !current.correct;
     // The correct choice text comes from the pack through the server, never from a player.
@@ -809,6 +821,22 @@ export function mountPhoneView(root: HTMLElement): void {
 
   input.focus();
   showForm(null);
+}
+
+/**
+ * Marks a pressed answer button (S10): the bounce and ripple live in the stylesheet
+ * inside the reduced-motion guard. A null event starts the ripple from the centre.
+ */
+function markPressed(button: HTMLButtonElement, event: PointerEvent | null): void {
+  if (event !== null) {
+    const rect = button.getBoundingClientRect();
+    button.style.setProperty('--ripple-x', `${event.clientX - rect.left}px`);
+    button.style.setProperty('--ripple-y', `${event.clientY - rect.top}px`);
+  }
+  button.classList.remove('is-pressed');
+  // Reading the layout restarts the animation on a button that was pressed before.
+  void button.offsetWidth;
+  button.classList.add('is-pressed');
 }
 
 function createScoreLine(): { box: HTMLParagraphElement; value: HTMLSpanElement } {

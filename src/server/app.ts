@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import http, { type ServerResponse } from 'node:http';
 import path from 'node:path';
-import { WebSocketServer } from 'ws';
+import { WebSocket, WebSocketServer } from 'ws';
 import { pickBestLanAddress } from './lan.js';
 import { loadClassicQuestions, loadFibbageQuestions, loadQuestionCount } from './questions.js';
 import { RoomRegistry } from './rooms.js';
@@ -18,6 +18,10 @@ const contentTypes: Record<string, string> = {
 
 // The phone view is served for /j/<CODE>, the TV view for /.
 const PHONE_PATH = /^\/j\/[^/]+\/?$/;
+
+// S10 heartbeat: a locked phone that stops answering pings is dropped from the room.
+const HEARTBEAT_INTERVAL_MS = 10_000;
+const HEARTBEAT_TIMEOUT_MS = 5_000;
 
 export interface KvizerisServerOptions {
   webRoot: string;
@@ -124,7 +128,10 @@ export function createKvizerisServer(options: KvizerisServerOptions): KvizerisSe
 
   // The lobby socket: one server, one port, path /ws (S03).
   const wss = new WebSocketServer({ noServer: true, maxPayload: 4096 });
-  wss.on('connection', (socket) => handleSocket(socket, registry));
+  wss.on('connection', (socket) => {
+    handleSocket(socket, registry);
+    startHeartbeat(socket);
+  });
   server.on('upgrade', (request, socket, head) => {
     let pathname = '';
     try {
@@ -147,4 +154,41 @@ export function createKvizerisServer(options: KvizerisServerOptions): KvizerisSe
   });
 
   return { server, registry };
+}
+
+/**
+ * S10 heartbeat: ping every open socket each 10 s and terminate a socket that has not
+ * ponged within 5 s, so a phone that went to sleep does not look connected. Both timers
+ * are cleared on close and unref'd so open sockets never hold a test process alive.
+ */
+function startHeartbeat(socket: WebSocket): void {
+  let pongTimer: NodeJS.Timeout | null = null;
+
+  function clearPongTimer(): void {
+    if (pongTimer !== null) clearTimeout(pongTimer);
+    pongTimer = null;
+  }
+
+  const interval = setInterval(() => {
+    if (socket.readyState !== WebSocket.OPEN) return;
+    clearPongTimer();
+    pongTimer = setTimeout(() => {
+      pongTimer = null;
+      if (socket.readyState === WebSocket.CLOSED) return;
+      socket.terminate();
+    }, HEARTBEAT_TIMEOUT_MS);
+    pongTimer.unref();
+    try {
+      socket.ping();
+    } catch {
+      // The socket is going away; `close` cleans the timers up.
+    }
+  }, HEARTBEAT_INTERVAL_MS);
+  interval.unref();
+
+  socket.on('pong', clearPongTimer);
+  socket.on('close', () => {
+    clearInterval(interval);
+    clearPongTimer();
+  });
 }

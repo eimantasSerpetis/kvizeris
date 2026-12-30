@@ -23,6 +23,11 @@
   --correct-text: color-mix(in srgb, var(--correct) 60%, var(--paper));
   --wrong-text: color-mix(in srgb, var(--wrong) 30%, var(--paper));
   --muted-text: color-mix(in srgb, var(--muted) 60%, var(--paper));
+  /* S10 review must-fix 2: page-level headings sit on the body glow, not on an opaque
+     --panel, where the raw --accent/--correct drop to about 5.4-6.3:1. These
+     paper-tinted variants keep every page-level heading at 7.5:1 or better. */
+  --accent-text: color-mix(in srgb, var(--accent) 40%, var(--paper));
+  --correct-heading: color-mix(in srgb, var(--correct) 30%, var(--paper));
   --radius: 20px;
 }
 
@@ -44,8 +49,33 @@ body {
   font-family: Inter, system-ui, sans-serif;
 }
 
+/* S10: the page background runs from --ink to a brand-tinted dark with two soft glows,
+   so the game stops looking like flat fills. Body text stays --paper on its own panel. */
+body {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(108, 76, 224, 0.38), transparent 55%),
+    radial-gradient(circle at 88% 100%, rgba(53, 198, 232, 0.24), transparent 55%),
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--ink) 82%, var(--brand)) 0%,
+      var(--ink) 52%,
+      #060d17 100%
+    );
+  background-attachment: fixed;
+}
+
 #app {
   min-height: 100vh;
+}
+
+/* S10: the particle canvas the TV appends lazily; it never takes pointer input. */
+.particle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
 }
 
 .label {
@@ -107,7 +137,7 @@ body {
   font-size: 2.5rem;
   font-weight: 800;
   letter-spacing: 0.2em;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .tv-controls {
@@ -165,18 +195,43 @@ body {
   flex: 1;
 }
 
+/* S10: panels sit on soft brand and accent glows instead of a flat page. */
 .panel {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   padding: 2rem;
+  border: 2px solid rgba(245, 247, 250, 0.08);
   border-radius: var(--radius);
   background: var(--panel);
+  box-shadow:
+    0 18px 50px rgba(6, 13, 23, 0.55),
+    0 0 70px rgba(108, 76, 224, 0.22);
 }
 
+/* S10: the room-code panel carries the brand gradient; the 96 px code stays --paper,
+   which is about 9:1 on the tinted fill. */
 .join-panel {
   align-items: center;
   text-align: center;
+  border-color: rgba(108, 76, 224, 0.55);
+  background:
+    linear-gradient(
+      165deg,
+      rgba(108, 76, 224, 0.35),
+      rgba(53, 198, 232, 0.16) 55%,
+      rgba(23, 41, 61, 0) 85%
+    ),
+    var(--panel);
+  box-shadow:
+    0 18px 50px rgba(6, 13, 23, 0.55),
+    0 0 90px rgba(108, 76, 224, 0.35);
+}
+
+/* S10 review must-fix 3: --accent on the tinted top of the join panel falls to about
+   5.4:1, so the label takes --paper (10.2:1 or better on the same fill). */
+.join-panel .label {
+  color: var(--paper);
 }
 
 .room-code {
@@ -362,7 +417,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .question-prompt {
@@ -370,6 +425,21 @@ body {
   font-size: 4.5rem;
   font-weight: 800;
   line-height: 1.15;
+}
+
+/* S10: the greeting on the first question; it is the only exclamation on the screen.
+   The pill keeps the plain --panel fill, so --timer stays at 8:1. */
+.question-banner {
+  align-self: flex-start;
+  margin: 0;
+  padding: 0.35rem 1.25rem;
+  border: 2px solid rgba(255, 193, 69, 0.65);
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: 0 0 40px rgba(255, 193, 69, 0.18);
+  color: var(--timer);
+  font-size: 2rem;
+  font-weight: 800;
 }
 
 .timer {
@@ -406,6 +476,8 @@ body {
   stroke: var(--timer-color);
   stroke-width: 10;
   stroke-linecap: round;
+  /* S10: a soft glow in the current timer colour. */
+  filter: drop-shadow(0 0 6px var(--timer-color));
 }
 
 .timer-value {
@@ -425,15 +497,39 @@ body {
   gap: 1.25rem;
 }
 
+/* S10: each answer slot carries its own hue on the border and a low tint in the fill.
+   The tile text stays --paper, so every slot keeps 10:1 or better. */
+.tile-0 {
+  --tile-hue: rgba(108, 76, 224, 0.85);
+  --tile-tint: rgba(108, 76, 224, 0.18);
+}
+
+.tile-1 {
+  --tile-hue: rgba(53, 198, 232, 0.85);
+  --tile-tint: rgba(53, 198, 232, 0.14);
+}
+
+.tile-2 {
+  --tile-hue: rgba(255, 193, 69, 0.85);
+  --tile-tint: rgba(255, 193, 69, 0.12);
+}
+
+.tile-3 {
+  --tile-hue: rgba(138, 155, 174, 0.85);
+  --tile-tint: rgba(138, 155, 174, 0.14);
+}
+
 .answer-tile {
   display: flex;
   align-items: center;
   gap: 1rem;
   min-height: 7rem;
   padding: 1.5rem 1.75rem;
-  border: 3px solid transparent;
+  border: 3px solid var(--tile-hue, rgba(245, 247, 250, 0.18));
   border-radius: var(--radius);
-  background: var(--panel);
+  background:
+    linear-gradient(155deg, var(--tile-tint, transparent), rgba(23, 41, 61, 0) 70%),
+    var(--panel);
   font-size: 2.5rem;
   font-weight: 700;
   line-height: 1.2;
@@ -560,7 +656,7 @@ body {
   margin: 0;
   font-size: 3rem;
   font-weight: 800;
-  color: var(--correct);
+  color: var(--correct-heading);
 }
 
 /* Fibbage (S09) ---------------------------------------------------------- */
@@ -576,7 +672,7 @@ body {
   margin: 0;
   font-size: 2.5rem;
   font-weight: 800;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .fib-options {
@@ -593,8 +689,9 @@ body {
   align-items: center;
   gap: 1rem;
   padding: 0.9rem 1.25rem;
-  border: 3px solid transparent;
+  border: 3px solid rgba(53, 198, 232, 0.3);
   border-radius: 16px;
+  /* The fill stays plain --panel: the votes and author lines keep their 7:1 contrast. */
   background: var(--panel);
   font-size: 2rem;
   font-weight: 700;
@@ -677,7 +774,7 @@ body {
   margin: 0;
   font-size: 3rem;
   font-weight: 800;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .scoreboard-countdown {
@@ -767,7 +864,7 @@ body {
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .winner-name {
@@ -793,6 +890,8 @@ body {
   min-width: 0;
 }
 
+/* S10: the podium cards carry a brand gradient and the winner gets a gold glow; the
+   gradient fades back to plain --panel, so names and scores keep 8:1 or better. */
 .podium-card {
   display: flex;
   flex-direction: column;
@@ -802,7 +901,9 @@ body {
   max-width: 16rem;
   padding: 1.25rem 1rem;
   border-radius: var(--radius);
-  background: var(--panel);
+  background:
+    linear-gradient(180deg, rgba(108, 76, 224, 0.3), rgba(23, 41, 61, 0) 70%), var(--panel);
+  box-shadow: 0 0 45px rgba(108, 76, 224, 0.25);
   font-size: 1.75rem;
   font-weight: 700;
 }
@@ -814,6 +915,15 @@ body {
 .podium-place-1 .podium-card {
   padding-top: 2rem;
   border-bottom: 1.5rem solid var(--timer);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 193, 69, 0.28),
+      rgba(108, 76, 224, 0.18) 45%,
+      rgba(23, 41, 61, 0) 75%
+    ),
+    var(--panel);
+  box-shadow: 0 0 70px rgba(255, 193, 69, 0.3);
 }
 
 .podium-place-3 .podium-card {
@@ -1152,9 +1262,11 @@ body {
   width: 100%;
   min-height: 4.5rem;
   padding: 1rem 1.25rem;
-  border: 2px solid rgba(138, 155, 174, 0.35);
+  border: 2px solid var(--tile-hue, rgba(138, 155, 174, 0.35));
   border-radius: 16px;
-  background: var(--panel);
+  background:
+    linear-gradient(150deg, var(--tile-tint, transparent), rgba(23, 41, 61, 0) 70%),
+    var(--panel);
   color: var(--paper);
   font-family: inherit;
   font-size: 1.5rem;
@@ -1236,6 +1348,31 @@ body {
 /* Motion: every transition and animation lives behind this guard. ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
+  /* S10: screens slide and fade in, the question text drops in, tiles stagger in. */
+  .screen-enter {
+    animation: screen-in 280ms ease backwards;
+  }
+
+  .question-prompt {
+    animation: prompt-in 280ms ease backwards;
+  }
+
+  .answer-tile {
+    animation: tile-in 260ms ease backwards;
+  }
+
+  .answer-tile:nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  .answer-tile:nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  .answer-tile:nth-child(4) {
+    animation-delay: 180ms;
+  }
+
   .answer-button {
     transition:
       transform 120ms ease,
@@ -1253,6 +1390,32 @@ body {
 
   .answer-button.chosen {
     animation: chip-pop 220ms ease both;
+  }
+
+  /* S10: press bounce plus a ripple from the touch point; the chosen button replays
+     both from its centre once the answer is in. */
+  .answer-button.is-pressed {
+    position: relative;
+    overflow: hidden;
+    animation: button-bounce 260ms ease backwards;
+  }
+
+  .answer-button.chosen.is-pressed {
+    animation: button-bounce 260ms ease backwards;
+  }
+
+  .answer-button.is-pressed::after {
+    content: '';
+    position: absolute;
+    left: var(--ripple-x, 50%);
+    top: var(--ripple-y, 50%);
+    width: 12rem;
+    height: 12rem;
+    margin: -6rem 0 0 -6rem;
+    border-radius: 999px;
+    background: rgba(245, 247, 250, 0.22);
+    pointer-events: none;
+    animation: answer-ripple 480ms ease-out both;
   }
 
   .answer-tile {
@@ -1312,6 +1475,27 @@ body {
 
   .reveal-point {
     animation: chip-pop 240ms ease both;
+  }
+
+  /* S10: the +N floats up beside the player chip on a correct reveal. */
+  .reveal-point-score {
+    animation: score-float 420ms ease backwards;
+  }
+
+  .reveal-point:nth-child(2) .reveal-point-score {
+    animation-delay: 80ms;
+  }
+
+  .reveal-point:nth-child(3) .reveal-point-score {
+    animation-delay: 160ms;
+  }
+
+  .reveal-point:nth-child(4) .reveal-point-score {
+    animation-delay: 240ms;
+  }
+
+  .reveal-point:nth-child(5) .reveal-point-score {
+    animation-delay: 320ms;
   }
 
   .start-button,
@@ -1418,5 +1602,78 @@ body {
   100% {
     transform: scale(1);
     opacity: 1;
+  }
+}
+
+/* S10 keyframes ---------------------------------------------------------- */
+
+@keyframes screen-in {
+  from {
+    transform: translateY(1.25rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes prompt-in {
+  from {
+    transform: translateY(-1rem) scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tile-in {
+  from {
+    transform: translateY(0.75rem) scale(0.94);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes score-float {
+  0% {
+    transform: translateY(0.75rem) scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(-0.4rem) scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes button-bounce {
+  0% {
+    transform: scale(0.94);
+  }
+  55% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes answer-ripple {
+  from {
+    transform: scale(0.1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
   }
 }

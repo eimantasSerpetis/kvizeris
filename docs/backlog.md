@@ -8,6 +8,11 @@ slice, or when the user asks. Move an item to "Done" with the slice that fixed i
 
 ## Open
 
+- [ ] B015 | S10 review | answer-tile letter badges are under 7:1 (`.tile-0 .tile-letter` paper on brand ~5.2:1, `.tile-3 .tile-letter` ink on muted ~6.1:1) | if the 7:1 rule covers the A-D letters, mix brand 50% with paper and use ink for tile 0, darker muted for tile 3
+- [ ] B016 | S10 review | the 10 s ws heartbeat has no test; export the two intervals on `KvizerisServerOptions` and test with a raw `ws` client that never pongs | small server-test hook, makes the heartbeat deterministic
+- [ ] B017 | S10 review | a TV reconnecting during `finished` gets the scoreboard frame before the `room` frame, so no podium fanfare or confetti; comment in `tv.ts` says phase lands first | clarify the comment or handle the reconnect case
+- [ ] B018 | S10 review | `.answer-button.chosen.is-pressed` duplicates the `button-bounce` rule of `.answer-button.is-pressed` | delete the redundant rule
+- [ ] B019 | S10 review | `.fib-option.is-truth` translucent fill drops `--timer` votes text to ~6.4:1 | give the truth row `--paper` votes or an opaque `--panel` base under the tint
 - [ ] B012 | S09 review | a fibbage round where nobody wrote a lie still pays +1000 to anyone voting the truth; require at least one lie or scale the truth bonus
 - [ ] B013 | S09 review | many-player vote layout: option rows with long lies may overflow on the TV; cap the displayed text and check 15 players
 - [ ] B014 | S09 review | S06 nice-to-haves remaining: 32 px scoreboard row, unused 400-weight Inter imports, F-key repeat guard, lobby height at 1080p, `.join-url` font

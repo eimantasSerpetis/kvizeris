@@ -21,14 +21,21 @@ import {
 } from '../../shared/protocol.js';
 import { createAvatar, createNumberBadge } from '../shared/avatar.js';
 import { choiceLetter } from '../shared/choice.js';
+import { createParticleLayer, prefersReducedMotion } from '../shared/particles.js';
 import { openLobbySocket, type LobbySocket } from '../shared/socket.js';
 import {
   PULSE_AT_MS,
+  answerIn,
   cueFor,
   fail,
   fanfare,
+  fibReveal as fibRevealChord,
+  finalBeep,
   isMuted,
+  pointTick,
   revealCueFor,
+  roundStart,
+  scoreboard as scoreboardWhoosh,
   setMuted,
   success,
   tick,
@@ -61,6 +68,9 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const RING_RADIUS = 52;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 const SCOREBOARD_TOP_COUNT = 5;
+/** S10: the scoreboard counts each score up from its previous value over this long. */
+const SCORE_COUNT_MS = 400;
+const POINT_TICK_GAP_MS = 130;
 
 /** The TV: lobby, question with countdown and tiles, reveal, scoreboard, podium. */
 export function mountTvView(root: HTMLElement): void {
@@ -221,6 +231,11 @@ export function mountTvView(root: HTMLElement): void {
   timerRow.className = 'question-top';
   timerRow.append(questionCounter, timer.box);
 
+  // S10: a one-line greeting on the first question only.
+  const questionBanner = document.createElement('p');
+  questionBanner.className = 'question-banner';
+  questionBanner.hidden = true;
+
   const promptText = document.createElement('h2');
   promptText.className = 'question-prompt';
 
@@ -237,7 +252,7 @@ export function mountTvView(root: HTMLElement): void {
 
   const questionScreen = document.createElement('section');
   questionScreen.className = 'screen question-screen';
-  questionScreen.append(timerRow, promptText, tilesGrid, answeredCount, playerChips);
+  questionScreen.append(timerRow, questionBanner, promptText, tilesGrid, answeredCount, playerChips);
 
   // Fibbage lie screen (S09): prompt with the blank and the countdown. --------
 
@@ -321,7 +336,7 @@ export function mountTvView(root: HTMLElement): void {
 
   const scoreboardCountdownLabel = document.createElement('span');
   scoreboardCountdownLabel.className = 'scoreboard-countdown-label';
-  scoreboardCountdownLabel.textContent = 'Kitas klausimas';
+  scoreboardCountdownLabel.textContent = 'Kitas klausimas!';
 
   const scoreboardCountdownValue = document.createElement('span');
   scoreboardCountdownValue.className = 'scoreboard-countdown-value';
@@ -346,7 +361,7 @@ export function mountTvView(root: HTMLElement): void {
 
   const finishedHeading = document.createElement('h2');
   finishedHeading.className = 'finished-heading';
-  finishedHeading.textContent = 'Laimėtojas';
+  finishedHeading.textContent = 'Laimėtojas!';
 
   const winnerName = document.createElement('p');
   winnerName.className = 'winner-name';
@@ -360,7 +375,7 @@ export function mountTvView(root: HTMLElement): void {
   const playAgainButton = document.createElement('button');
   playAgainButton.type = 'button';
   playAgainButton.className = 'play-again-button';
-  playAgainButton.textContent = 'Žaisti dar kartą';
+  playAgainButton.textContent = 'Dar kartą?';
 
   const finishedScreen = document.createElement('section');
   finishedScreen.className = 'screen finished-screen';
@@ -377,6 +392,20 @@ export function mountTvView(root: HTMLElement): void {
     scoreboardScreen,
     finishedScreen,
   );
+
+  // S10: the particle canvas is created lazily on the first effect, over the TV only.
+  const particles = createParticleLayer(root);
+
+  const screenElements: Record<Screen, HTMLElement> = {
+    lobby: lobbyScreen,
+    question: questionScreen,
+    lie: fibLieScreen,
+    vote: fibVoteScreen,
+    fibreveal: fibRevealScreen,
+    reveal: revealScreen,
+    scoreboard: scoreboardScreen,
+    finished: finishedScreen,
+  };
 
   // State -----------------------------------------------------------------
 
@@ -397,18 +426,33 @@ export function mountTvView(root: HTMLElement): void {
   let categoryBoxes: Array<{ slug: string; box: HTMLInputElement }> = [];
   let countdownFrame = 0;
   let scoreboardFrame = 0;
+  let scoreCountFrame = 0;
+  /** The score each player showed last, so the next scoreboard counts up from it (S10). */
+  const shownScores = new Map<string, number>();
 
   function showScreen(next: Screen): void {
+    const changed = screen !== next;
     screen = next;
     title.hidden = next !== 'lobby';
-    lobbyScreen.hidden = next !== 'lobby';
-    questionScreen.hidden = next !== 'question';
-    fibLieScreen.hidden = next !== 'lie';
-    fibVoteScreen.hidden = next !== 'vote';
-    fibRevealScreen.hidden = next !== 'fibreveal';
-    revealScreen.hidden = next !== 'reveal';
-    scoreboardScreen.hidden = next !== 'scoreboard';
-    finishedScreen.hidden = next !== 'finished';
+    for (const [name, element] of Object.entries(screenElements)) {
+      element.hidden = name !== next;
+    }
+    if (!changed) return;
+    // S10: effects belong to one screen; a new screen starts with an empty canvas.
+    stopScoreCount();
+    particles.clear();
+    if (next === 'lobby') particles.startAmbient();
+    if (next === 'question' || next === 'lie') roundStart();
+    if (next === 'scoreboard') scoreboardWhoosh();
+    if (next === 'fibreveal') fibRevealChord();
+    enterScreen(screenElements[next]);
+  }
+
+  /** Restarts the short slide/fade the stylesheet gives `.screen-enter`. */
+  function enterScreen(element: HTMLElement): void {
+    element.classList.remove('screen-enter');
+    void element.offsetWidth;
+    element.classList.add('screen-enter');
   }
 
   function renderPlayers(players: PlayerView[]): void {
@@ -519,6 +563,8 @@ export function mountTvView(root: HTMLElement): void {
       if (previousPhase !== 'lobby') setSelectedMode('classic');
       stopCountdown();
       stopScoreboardCountdown();
+      stopScoreCount();
+      shownScores.clear();
       scoreboard = null;
       question = null;
       reveal = null;
@@ -558,6 +604,9 @@ export function mountTvView(root: HTMLElement): void {
     };
     showScreen('question');
     questionCounter.textContent = `Klausimas ${message.index + 1} iš ${message.total}`;
+    // S10: the greeting shows on the first question only.
+    questionBanner.textContent = 'Pasiruošę? Pradedam!';
+    questionBanner.hidden = message.index !== 0;
     promptText.textContent = message.prompt;
     tilesGrid.replaceChildren(
       ...message.choices.map((choice, index) => createTile(choice, index, 'neutral')),
@@ -568,10 +617,13 @@ export function mountTvView(root: HTMLElement): void {
   }
 
   function handleProgress(message: ProgressMessage): void {
+    const previous = progress;
     progress = message;
     if (screen === 'question') {
       updateProgressCount();
       renderPlayerChips();
+      // S10: one short blip per answer; `answerIn` itself throttles to 150 ms.
+      if (message.answeredIds.length > previous.answeredIds.length) answerIn();
     }
   }
 
@@ -582,6 +634,8 @@ export function mountTvView(root: HTMLElement): void {
     renderReveal();
     const cue = revealCueFor(message.counts, message.correctIndex);
     if (cue !== null) playCue(cue);
+    // S10: confetti when at least one answer was right.
+    if ((message.counts[message.correctIndex] ?? 0) > 0) particles.burst('confetti');
   }
 
   function handleLie(message: LieMessage): void {
@@ -627,6 +681,7 @@ export function mountTvView(root: HTMLElement): void {
       // The final podium appears once per game here: the phase frame lands first and
       // carries the previous standings, this scoreboard frame carries the real ones.
       fanfare();
+      particles.burst('podium');
       return;
     }
     showScreen('scoreboard');
@@ -726,11 +781,13 @@ export function mountTvView(root: HTMLElement): void {
   }
 
   function renderScoreboard(): void {
+    stopScoreCount();
     scoreboardList.replaceChildren();
     const current = scoreboard;
     if (current === null) return;
     const byId = new Map((room?.players ?? []).map((player) => [player.playerId, player]));
     const ranks = rankMap(current.standings);
+    const counted: Array<{ element: HTMLElement; from: number; to: number }> = [];
     for (const entry of current.standings.slice(0, SCOREBOARD_TOP_COUNT)) {
       const item = document.createElement('li');
       item.className = 'scoreboard-row';
@@ -741,7 +798,10 @@ export function mountTvView(root: HTMLElement): void {
 
       const score = document.createElement('span');
       score.className = 'standings-score';
-      score.textContent = String(entry.score);
+      // S10: start from the score shown last time and count up to the new one.
+      const from = shownScores.get(entry.playerId) ?? 0;
+      score.textContent = String(from);
+      counted.push({ element: score, from, to: entry.score });
 
       const arrow = document.createElement('span');
       const direction =
@@ -756,6 +816,40 @@ export function mountTvView(root: HTMLElement): void {
       item.append(createPlayerName(entry.nickname), score, arrow);
       scoreboardList.append(item);
     }
+    // The shown value is the target from here on, so a redraw of the same frame is still.
+    for (const entry of current.standings) shownScores.set(entry.playerId, entry.score);
+    startScoreCount(counted);
+  }
+
+  /** Counts every changed score up to its new value over about 400 ms (S10). */
+  function startScoreCount(rows: Array<{ element: HTMLElement; from: number; to: number }>): void {
+    const moving = rows.filter((row) => row.from !== row.to);
+    if (moving.length === 0) return;
+    if (prefersReducedMotion()) {
+      for (const row of moving) row.element.textContent = String(row.to);
+      return;
+    }
+    const start = performance.now();
+    let lastTick = 0;
+    const paint = (now: number): void => {
+      const elapsed = now - start;
+      const fraction = Math.min(1, elapsed / SCORE_COUNT_MS);
+      const eased = 1 - (1 - fraction) * (1 - fraction);
+      for (const row of moving) {
+        row.element.textContent = String(Math.round(row.from + (row.to - row.from) * eased));
+      }
+      if (elapsed - lastTick >= POINT_TICK_GAP_MS) {
+        lastTick = elapsed;
+        pointTick();
+      }
+      scoreCountFrame = fraction < 1 ? window.requestAnimationFrame(paint) : 0;
+    };
+    scoreCountFrame = window.requestAnimationFrame(paint);
+  }
+
+  function stopScoreCount(): void {
+    if (scoreCountFrame !== 0) window.cancelAnimationFrame(scoreCountFrame);
+    scoreCountFrame = 0;
   }
 
   function renderFinished(): void {
@@ -822,7 +916,11 @@ export function mountTvView(root: HTMLElement): void {
 
       const cue = cueFor(remaining, durationMs);
       const second = Math.ceil(remaining / 1000);
-      if (cue !== null && second !== lastCueSecond) playCue(cue);
+      if (cue !== null && second !== lastCueSecond) {
+        // S10: the last second gets a longer beep and the ring throws sparks.
+        playCue(cue === 'tick' && second === 1 ? 'finalbeep' : cue);
+        if (second <= 3) burstSparks(target.box);
+      }
       lastCueSecond = second;
 
       if (remaining > 0) {
@@ -837,6 +935,16 @@ export function mountTvView(root: HTMLElement): void {
   function stopCountdown(): void {
     if (countdownFrame !== 0) window.cancelAnimationFrame(countdownFrame);
     countdownFrame = 0;
+  }
+
+  /** A small spark burst around the timer ring; skipped while the ring is not on screen. */
+  function burstSparks(box: HTMLElement): void {
+    const rect = box.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    particles.burst('sparks', {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    });
   }
 
   /** Display-only countdown of the 6 s scoreboard; the server owns the real timer. */
@@ -999,6 +1107,10 @@ export function mountTvView(root: HTMLElement): void {
   })();
 
   showScreen('lobby');
+  // S10 review must-fix 1: this first call is not a screen change and returns before
+  // the effects block, so start the lobby ambient shapes here. They still stop on any
+  // screen change because showScreen calls particles.clear().
+  particles.startAmbient();
   connect();
 }
 
@@ -1020,6 +1132,9 @@ function playCue(cue: CueName): void {
       return;
     case 'tick':
       tick();
+      return;
+    case 'finalbeep':
+      finalBeep();
       return;
     case 'success':
       success();

@@ -1,4 +1,4 @@
-// Sound cues and timer-warning helpers for the TV and phone views (S08).
+// Sound cues and timer-warning helpers for the TV and phone views (S08, S10).
 // Every cue is synthesized at runtime with the Web Audio API: no audio files ship with
 // the game. One shared AudioContext is created lazily on the first host gesture
 // (`unlock()`), and a missing, blocked or muted context turns every cue into a no-op.
@@ -9,9 +9,12 @@ export const MUTE_STORAGE_KEY = 'kvizeris.muted';
 export const WARNING_AT_MS = 5_000;
 export const PULSE_AT_MS = 3_000;
 
-export type CueName = 'warning' | 'tick' | 'success' | 'fail' | 'fanfare';
+export type CueName = 'warning' | 'tick' | 'finalbeep' | 'success' | 'fail' | 'fanfare';
 export type RevealCue = 'success' | 'fail' | null;
 export type TimerLevel = 'accent' | 'timer' | 'wrong';
+
+/** Minimum gap between two `answerIn` blips (S10). */
+export const ANSWER_IN_GAP_MS = 150;
 
 const WARNING_SECONDS = WARNING_AT_MS / 1000;
 const TICK_SECONDS: readonly number[] = [1, 2, 3];
@@ -53,6 +56,16 @@ export function timerLevelFor(remainingMs: number, durationMs: number): TimerLev
   if (remainingMs <= WARNING_AT_MS) return 'wrong';
   if (durationMs > 0 && remainingMs <= durationMs / 2) return 'timer';
   return 'accent';
+}
+
+/**
+ * Whether the `answerIn` blip may play at `nowMs`: false inside the 150 ms window after
+ * `lastAtMs`, so a burst of answers on the TV becomes a single blip. `null` means the
+ * blip has not played yet.
+ */
+export function answerInAllowed(lastAtMs: number | null, nowMs: number): boolean {
+  if (lastAtMs === null) return true;
+  return nowMs - lastAtMs >= ANSWER_IN_GAP_MS;
 }
 
 // Mute state -------------------------------------------------------------
@@ -137,6 +150,8 @@ export function unlock(): void {
 interface ToneSpec {
   /** Frequency in Hz. */
   frequency: number;
+  /** When set, the tone sweeps to this frequency over its duration (S10 whooshes). */
+  toFrequency?: number;
   /** Start offset in seconds from the cue start. */
   offset: number;
   /** Tone length in seconds. */
@@ -163,6 +178,9 @@ function playTones(tones: readonly ToneSpec[]): void {
       const oscillator = ctx.createOscillator();
       oscillator.type = tone.type ?? 'sine';
       oscillator.frequency.setValueAtTime(tone.frequency, start);
+      if (tone.toFrequency !== undefined) {
+        oscillator.frequency.exponentialRampToValueAtTime(tone.toFrequency, end);
+      }
 
       const envelope = ctx.createGain();
       envelope.gain.setValueAtTime(0.0001, start);
@@ -199,12 +217,63 @@ export function fail(): void {
   playTones([{ frequency: 196, offset: 0, duration: 0.45, type: 'sawtooth', gain: 0.12 }]);
 }
 
-/** A short rising fanfare for the finished podium. */
+/** A richer three-note fanfare for the finished podium (S10). */
 export function fanfare(): void {
   playTones([
-    { frequency: 523.25, offset: 0, duration: 0.16, type: 'triangle' },
-    { frequency: 659.25, offset: 0.14, duration: 0.16, type: 'triangle' },
-    { frequency: 783.99, offset: 0.28, duration: 0.16, type: 'triangle' },
-    { frequency: 1046.5, offset: 0.42, duration: 0.55, type: 'triangle', gain: 0.2 },
+    { frequency: 523.25, offset: 0, duration: 0.18, type: 'triangle', gain: 0.18 },
+    { frequency: 659.25, offset: 0.16, duration: 0.18, type: 'triangle', gain: 0.18 },
+    // The third note holds, with an octave and a fifth underneath to make it fuller.
+    { frequency: 783.99, offset: 0.32, duration: 0.7, type: 'triangle', gain: 0.22 },
+    { frequency: 1046.5, offset: 0.32, duration: 0.7, type: 'triangle', gain: 0.1 },
+    { frequency: 392, offset: 0.32, duration: 0.7, type: 'sine', gain: 0.09 },
+  ]);
+}
+
+/** A length of time since the last blip, or null before the first one (S10). */
+let lastAnswerInAt: number | null = null;
+
+/** One short blip when a player answers on the TV; throttled to one per 150 ms (S10). */
+export function answerIn(): void {
+  const now = Date.now();
+  if (!answerInAllowed(lastAnswerInAt, now)) return;
+  lastAnswerInAt = now;
+  playTones([{ frequency: 1245, offset: 0, duration: 0.06, type: 'sine', gain: 0.08 }]);
+}
+
+/** A rising whoosh when a question opens (S10). */
+export function roundStart(): void {
+  playTones([
+    { frequency: 220, toFrequency: 880, offset: 0, duration: 0.28, type: 'triangle', gain: 0.1 },
+    { frequency: 330, toFrequency: 1320, offset: 0.05, duration: 0.24, type: 'sine', gain: 0.07 },
+  ]);
+}
+
+/** A longer beep on the last second of the countdown (S10). */
+export function finalBeep(): void {
+  playTones([
+    { frequency: 784, offset: 0, duration: 0.55, type: 'triangle', gain: 0.2 },
+    { frequency: 1046.5, offset: 0, duration: 0.55, type: 'sine', gain: 0.08 },
+  ]);
+}
+
+/** A falling whoosh when the scoreboard appears (S10). */
+export function scoreboard(): void {
+  playTones([
+    { frequency: 880, toFrequency: 330, offset: 0, duration: 0.26, type: 'triangle', gain: 0.1 },
+    { frequency: 587.33, offset: 0.16, duration: 0.2, type: 'triangle', gain: 0.08 },
+  ]);
+}
+
+/** A quiet tick during the score count-up (S10). */
+export function pointTick(): void {
+  playTones([{ frequency: 1568, offset: 0, duration: 0.03, type: 'square', gain: 0.035 }]);
+}
+
+/** A held chord on the fibbage reveal (S10). */
+export function fibReveal(): void {
+  playTones([
+    { frequency: 440, offset: 0, duration: 0.6, type: 'triangle', gain: 0.12 },
+    { frequency: 554.37, offset: 0, duration: 0.6, type: 'triangle', gain: 0.1 },
+    { frequency: 659.25, offset: 0, duration: 0.6, type: 'triangle', gain: 0.1 },
   ]);
 }

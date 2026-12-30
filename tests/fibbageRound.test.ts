@@ -191,7 +191,8 @@ describe('fibbage mode over WebSocket (S09)', () => {
         endsAt: tvLie.endsAt,
       });
       expect(lieB).toEqual(lieA);
-      expect(tvLie.endsAt - startedAt).toBeLessThanOrEqual(10_000);
+      // 50 ms of wall-clock slack: the server stamps `endsAt` just after `startedAt`.
+      expect(tvLie.endsAt - startedAt).toBeLessThanOrEqual(10_050);
       expect(tvLie.endsAt - startedAt).toBeGreaterThan(0);
 
       // The truth as a lie is rejected with the dedicated error, and the room stays in `lie`.
