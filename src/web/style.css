@@ -110,8 +110,15 @@ body {
   color: var(--accent);
 }
 
-.fullscreen-button {
+.tv-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   margin-left: auto;
+}
+
+.fullscreen-button,
+.sound-button {
   min-height: 3.25rem;
   padding: 0.65rem 1.4rem;
   border: 2px solid rgba(245, 247, 250, 0.25);
@@ -124,13 +131,21 @@ body {
   cursor: pointer;
 }
 
+/* The label already names the state; the tint is a second cue, never the only one. */
+.sound-button[aria-pressed='false'] {
+  color: var(--muted-text);
+}
+
 .fullscreen-button:hover,
-.fullscreen-button:focus-visible {
+.fullscreen-button:focus-visible,
+.sound-button:hover,
+.sound-button:focus-visible {
   border-color: var(--accent);
   color: var(--accent);
 }
 
 .fullscreen-button:focus-visible,
+.sound-button:focus-visible,
 .start-button:focus-visible,
 .play-again-button:focus-visible,
 .join-button:focus-visible,
@@ -357,6 +372,16 @@ body {
   flex: none;
   width: 7rem;
   height: 7rem;
+  /* S08: accent at the start, amber at half time, red in the last 5 s. */
+  --timer-color: var(--accent);
+}
+
+.timer[data-level='timer'] {
+  --timer-color: var(--timer);
+}
+
+.timer[data-level='wrong'] {
+  --timer-color: var(--wrong);
 }
 
 .timer-ring {
@@ -373,7 +398,7 @@ body {
 
 .timer-progress {
   fill: none;
-  stroke: var(--timer);
+  stroke: var(--timer-color);
   stroke-width: 10;
   stroke-linecap: round;
 }
@@ -902,14 +927,23 @@ body {
   min-height: 60vh;
 }
 
-/* Seconds left, read by the phone from `endsAt`; the server never ticks it. */
+/* Seconds left, read by the phone from `endsAt`; the server never ticks it.
+   S08: accent at the start, amber at half time, red in the last 5 s, like the TV ring. */
 .phone-time {
   margin: 0;
   font-size: 2.5rem;
   font-weight: 800;
-  color: var(--timer);
+  color: var(--accent);
   text-align: center;
   font-variant-numeric: tabular-nums;
+}
+
+.phone-time[data-level='timer'] {
+  color: var(--timer);
+}
+
+.phone-time[data-level='wrong'] {
+  color: var(--wrong);
 }
 
 .phone-game .player-identity {
@@ -1136,11 +1170,25 @@ body {
   .start-button,
   .play-again-button,
   .fullscreen-button,
+  .sound-button,
   .join-button {
     transition:
       transform 120ms ease,
       background-color 140ms ease,
       border-color 140ms ease;
+  }
+
+  /* S08: the ring colour and the pulse in the last 3 s; colour stays without motion. */
+  .timer-progress {
+    transition: stroke 200ms ease;
+  }
+
+  .timer.timer-pulse {
+    animation: timer-pulse 600ms ease-in-out infinite;
+  }
+
+  .phone-time {
+    transition: color 200ms ease;
   }
 }
 
@@ -1196,6 +1244,18 @@ body {
   to {
     transform: translateY(0);
     opacity: 1;
+  }
+}
+
+@keyframes timer-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.72;
   }
 }
 

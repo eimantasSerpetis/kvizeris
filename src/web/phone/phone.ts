@@ -12,6 +12,7 @@ import type {
 import { createAvatar, createNumberBadge } from '../shared/avatar.js';
 import { choiceLetter } from '../shared/choice.js';
 import { openLobbySocket, type LobbySocket } from '../shared/socket.js';
+import { timerLevelFor } from '../shared/sound.js';
 
 // The token is stored per room code, so one phone can keep several rooms apart.
 const TOKEN_KEY = 'kvizeris.token.';
@@ -200,6 +201,8 @@ export function mountPhoneView(root: HTMLElement): void {
   /** The player's own result of the closed question (S07); null until the reveal. */
   let phoneReveal: PhoneRevealMessage | null = null;
   let timeTimer: number | null = null;
+  /** Round length seen when this question first painted; 0 until then (S08). */
+  let timeDurationMs = 0;
   let phase: GamePhase = 'lobby';
   let standings: StandingEntry[] | null = null;
 
@@ -384,13 +387,24 @@ export function mountPhoneView(root: HTMLElement): void {
     if (question === null) return;
     const endsAt = question.endsAt;
     let shown = '';
+    let shownLevel = '';
     const paint = (): void => {
       // Four times a second, so a value the server sent is never stale by a full second.
       const remaining = Math.max(0, endsAt - Date.now());
+      // The phone is not told the round length; the time left at the question's first
+      // paint stands in for it, so the half-time colour follows the host's duration.
+      if (timeDurationMs === 0) timeDurationMs = Math.max(remaining, 1);
       const text = `${Math.ceil(remaining / 1000)} s`;
-      if (text === shown) return;
-      shown = text;
-      phoneTime.textContent = text;
+      if (text !== shown) {
+        shown = text;
+        phoneTime.textContent = text;
+      }
+      // Same thresholds as the TV ring; phones make no sound.
+      const level = timerLevelFor(remaining, timeDurationMs);
+      if (level !== shownLevel) {
+        shownLevel = level;
+        phoneTime.dataset.level = level;
+      }
     };
     paint();
     timeTimer = window.setInterval(paint, 250);
@@ -418,6 +432,7 @@ export function mountPhoneView(root: HTMLElement): void {
 
     if (roomPhase === 'lobby') {
       question = null;
+      timeDurationMs = 0;
       answeredChoice = null;
       questionClosed = false;
       phoneReveal = null;
@@ -454,6 +469,7 @@ export function mountPhoneView(root: HTMLElement): void {
         };
         myNickname = null;
         question = null;
+        timeDurationMs = 0;
         answeredChoice = null;
         questionClosed = false;
         phoneReveal = null;
@@ -476,6 +492,7 @@ export function mountPhoneView(root: HTMLElement): void {
       case 'question':
         phase = 'question';
         question = message;
+        timeDurationMs = 0;
         answeredChoice = null;
         questionClosed = false;
         phoneReveal = null;

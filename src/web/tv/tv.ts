@@ -18,6 +18,21 @@ import {
 import { createAvatar, createNumberBadge } from '../shared/avatar.js';
 import { choiceLetter } from '../shared/choice.js';
 import { openLobbySocket, type LobbySocket } from '../shared/socket.js';
+import {
+  PULSE_AT_MS,
+  cueFor,
+  fail,
+  fanfare,
+  isMuted,
+  revealCueFor,
+  setMuted,
+  success,
+  tick,
+  timerLevelFor,
+  unlock,
+  warning,
+  type CueName,
+} from '../shared/sound.js';
 
 interface InfoResponse {
   roomCode: string | null;
@@ -48,9 +63,18 @@ export function mountTvView(root: HTMLElement): void {
   fullscreenButton.textContent = 'Visas ekranas';
   if (!document.fullscreenEnabled) fullscreenButton.hidden = true;
 
+  // Speaker toggle (S08): visible in the lobby and during the game.
+  const soundButton = document.createElement('button');
+  soundButton.type = 'button';
+  soundButton.className = 'sound-button';
+
+  const topbarControls = document.createElement('div');
+  topbarControls.className = 'tv-controls';
+  topbarControls.append(soundButton, fullscreenButton);
+
   const topbar = document.createElement('div');
   topbar.className = 'tv-topbar';
-  topbar.append(title, fullscreenButton);
+  topbar.append(title, topbarControls);
 
   // Lobby screen ----------------------------------------------------------
 
@@ -414,7 +438,7 @@ export function mountTvView(root: HTMLElement): void {
     );
     updateProgressCount();
     renderPlayerChips();
-    startCountdown(message.endsAt);
+    startCountdown(message.endsAt, durationEstimateMs(message.endsAt));
   }
 
   function handleProgress(message: ProgressMessage): void {
@@ -430,6 +454,8 @@ export function mountTvView(root: HTMLElement): void {
     reveal = message;
     showScreen('reveal');
     renderReveal();
+    const cue = revealCueFor(message.counts, message.correctIndex);
+    if (cue !== null) playCue(cue);
   }
 
   function handleScoreboard(message: ScoreboardMessage): void {
@@ -437,6 +463,9 @@ export function mountTvView(root: HTMLElement): void {
     if (currentPhase === 'finished') {
       showScreen('finished');
       renderFinished();
+      // The final podium appears once per game here: the phase frame lands first and
+      // carries the previous standings, this scoreboard frame carries the real ones.
+      fanfare();
       return;
     }
     showScreen('scoreboard');
@@ -571,13 +600,25 @@ export function mountTvView(root: HTMLElement): void {
     }
   }
 
-  function startCountdown(endsAt: number): void {
+  function startCountdown(endsAt: number, durationMs: number): void {
     stopCountdown();
+    // One cue per displayed second, read from the same `endsAt` as the ring.
+    let lastCueSecond = Number.POSITIVE_INFINITY;
     const paint = (): void => {
       const remaining = Math.max(0, endsAt - Date.now());
-      const fraction = Math.min(1, remaining / QUESTION_DURATION_MS);
+      const fraction = Math.min(1, remaining / durationMs);
       timer.progress.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - fraction));
       timer.value.textContent = String(Math.ceil(remaining / 1000));
+
+      const level = timerLevelFor(remaining, durationMs);
+      if (timer.box.dataset.level !== level) timer.box.dataset.level = level;
+      timer.box.classList.toggle('timer-pulse', remaining > 0 && remaining <= PULSE_AT_MS);
+
+      const cue = cueFor(remaining, durationMs);
+      const second = Math.ceil(remaining / 1000);
+      if (cue !== null && second !== lastCueSecond) playCue(cue);
+      lastCueSecond = second;
+
       if (remaining > 0) {
         countdownFrame = window.requestAnimationFrame(paint);
       } else {
@@ -683,9 +724,25 @@ export function mountTvView(root: HTMLElement): void {
     void toggleFullscreen();
   });
 
+  function updateSoundButton(): void {
+    const muted = isMuted();
+    soundButton.textContent = muted ? 'Garsas išjungtas' : 'Garsas įjungtas';
+    soundButton.setAttribute('aria-pressed', String(!muted));
+  }
+
+  soundButton.addEventListener('click', () => {
+    setMuted(!isMuted());
+    updateSoundButton();
+    // The mute click is a user gesture, so it may unlock audio as well.
+    unlock();
+  });
+
+  updateSoundButton();
   updateFullscreenLabel();
 
   startButton.addEventListener('click', () => {
+    // The first host gesture creates and resumes the shared AudioContext (S08).
+    unlock();
     lobbyError.hidden = true;
     socket?.send({
       type: 'startGame',
@@ -726,6 +783,37 @@ export function mountTvView(root: HTMLElement): void {
 
   showScreen('lobby');
   connect();
+}
+
+/**
+ * The round length of the question at `endsAt`. The frame carries no duration field, so
+ * the time left when the frame lands, rounded to the nearest second, stands in for it.
+ * Fresh questions give the host's choice; a TV that reloaded mid-question scales its ring
+ * to the time it still saw.
+ */
+function durationEstimateMs(endsAt: number): number {
+  return Math.max(1000, Math.round((endsAt - Date.now()) / 1000) * 1000);
+}
+
+/** Plays one named cue; a missing or muted AudioContext makes it silent. */
+function playCue(cue: CueName): void {
+  switch (cue) {
+    case 'warning':
+      warning();
+      return;
+    case 'tick':
+      tick();
+      return;
+    case 'success':
+      success();
+      return;
+    case 'fail':
+      fail();
+      return;
+    case 'fanfare':
+      fanfare();
+      return;
+  }
 }
 
 /** Rank is 1 + the count of strictly higher scores, matching the server's standings. */

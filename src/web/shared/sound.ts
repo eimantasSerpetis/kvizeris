@@ -1,0 +1,210 @@
+// Sound cues and timer-warning helpers for the TV and phone views (S08).
+// Every cue is synthesized at runtime with the Web Audio API: no audio files ship with
+// the game. One shared AudioContext is created lazily on the first host gesture
+// (`unlock()`), and a missing, blocked or muted context turns every cue into a no-op.
+
+export const MUTE_STORAGE_KEY = 'kvizeris.muted';
+
+/** The warning cue plays with 5 s left; the ticks at 3, 2 and 1 s. */
+export const WARNING_AT_MS = 5_000;
+export const PULSE_AT_MS = 3_000;
+
+export type CueName = 'warning' | 'tick' | 'success' | 'fail' | 'fanfare';
+export type RevealCue = 'success' | 'fail' | null;
+export type TimerLevel = 'accent' | 'timer' | 'wrong';
+
+const WARNING_SECONDS = WARNING_AT_MS / 1000;
+const TICK_SECONDS: readonly number[] = [1, 2, 3];
+
+/**
+ * The countdown cue due at the displayed second of `remainingMs`, or null.
+ * The TV shows `Math.ceil(remainingMs / 1000)`, so the warning covers the whole 5 s
+ * second and each tick covers the seconds 3, 2 and 1; more than 5 s left is silent.
+ * Callers fire a cue once per displayed second.
+ */
+export function cueFor(remainingMs: number, durationMs: number): CueName | null {
+  if (remainingMs <= 0) return null;
+  // More time left than the round lasts means the countdown has not started yet.
+  if (durationMs > 0 && remainingMs > durationMs) return null;
+  const secondsLeft = Math.ceil(remainingMs / 1000);
+  if (secondsLeft === WARNING_SECONDS) return 'warning';
+  if (TICK_SECONDS.includes(secondsLeft)) return 'tick';
+  return null;
+}
+
+/**
+ * The reveal tone: `success` when more than half of the answers were correct, `fail`
+ * when none were (nobody answering is also none), and no tone in between.
+ */
+export function revealCueFor(counts: readonly number[], correctIndex: number): RevealCue {
+  let total = 0;
+  for (const count of counts) total += count > 0 ? count : 0;
+  const correct = counts[correctIndex] ?? 0;
+  if (correct <= 0) return 'fail';
+  if (correct * 2 > total) return 'success';
+  return null;
+}
+
+/**
+ * The timer colour level: `accent` at the start, `timer` at half time and `wrong` in
+ * the last 5 s. The 5 s warning wins over half time on the shortest rounds.
+ */
+export function timerLevelFor(remainingMs: number, durationMs: number): TimerLevel {
+  if (remainingMs <= WARNING_AT_MS) return 'wrong';
+  if (durationMs > 0 && remainingMs <= durationMs / 2) return 'timer';
+  return 'accent';
+}
+
+// Mute state -------------------------------------------------------------
+
+// Used only when localStorage is unavailable or refuses the write.
+let memoryMuted = false;
+
+function storage(): Storage | null {
+  try {
+    // Tests and non-browser hosts have no window; the in-memory state covers them.
+    if (typeof window === 'undefined') return null;
+    return window.localStorage ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** Whether sound is muted; the stored value wins, default unmuted (false). */
+export function isMuted(): boolean {
+  const store = storage();
+  if (store === null) return memoryMuted;
+  try {
+    return store.getItem(MUTE_STORAGE_KEY) === 'true';
+  } catch {
+    return memoryMuted;
+  }
+}
+
+/** Stores the mute toggle under `kvizeris.muted`; never touches the AudioContext. */
+export function setMuted(muted: boolean): void {
+  memoryMuted = muted;
+  const store = storage();
+  if (store === null) return;
+  try {
+    store.setItem(MUTE_STORAGE_KEY, muted ? 'true' : 'false');
+  } catch {
+    // Storage refused the write; the in-memory state still applies to this page.
+  }
+}
+
+// Audio context ----------------------------------------------------------
+
+type AudioContextConstructor = new () => AudioContext;
+
+let context: AudioContext | null = null;
+
+function audioContext(): AudioContext | null {
+  if (context !== null) return context;
+  try {
+    const scope = globalThis as unknown as {
+      AudioContext?: AudioContextConstructor;
+      webkitAudioContext?: AudioContextConstructor;
+    };
+    const Constructor = scope.AudioContext ?? scope.webkitAudioContext;
+    if (Constructor === undefined) return null;
+    context = new Constructor();
+  } catch {
+    context = null;
+  }
+  return context;
+}
+
+/**
+ * Creates and resumes the shared AudioContext. Call it from a user gesture (the TV's
+ * `Pradėti žaidimą` click or the mute button), never on page load.
+ */
+export function unlock(): void {
+  try {
+    const ctx = audioContext();
+    if (ctx !== null && ctx.state === 'suspended') {
+      void ctx.resume().catch(() => {
+        // The browser refused to resume; the cues stay silent.
+      });
+    }
+  } catch {
+    // Audio is unavailable in this browser; the game still works without sound.
+  }
+}
+
+// Cues -------------------------------------------------------------------
+
+interface ToneSpec {
+  /** Frequency in Hz. */
+  frequency: number;
+  /** Start offset in seconds from the cue start. */
+  offset: number;
+  /** Tone length in seconds. */
+  duration: number;
+  type?: OscillatorType;
+  gain?: number;
+}
+
+const TONE_GAIN = 0.16;
+const ATTACK_SECONDS = 0.015;
+
+/** Schedules envelope-shaped oscillator tones; every failure is swallowed. */
+function playTones(tones: readonly ToneSpec[]): void {
+  if (isMuted()) return;
+  try {
+    const ctx = context;
+    if (ctx === null || ctx.state !== 'running') return;
+    const cueStart = ctx.currentTime + 0.01;
+    for (const tone of tones) {
+      const start = cueStart + tone.offset;
+      const end = start + tone.duration;
+      const attack = Math.min(ATTACK_SECONDS, tone.duration / 3);
+
+      const oscillator = ctx.createOscillator();
+      oscillator.type = tone.type ?? 'sine';
+      oscillator.frequency.setValueAtTime(tone.frequency, start);
+
+      const envelope = ctx.createGain();
+      envelope.gain.setValueAtTime(0.0001, start);
+      envelope.gain.exponentialRampToValueAtTime(tone.gain ?? TONE_GAIN, start + attack);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, end);
+
+      oscillator.connect(envelope);
+      envelope.connect(ctx.destination);
+      oscillator.start(start);
+      oscillator.stop(end + 0.02);
+    }
+  } catch {
+    // A failing audio graph must never break the game.
+  }
+}
+
+/** One mid tone when 5 s remain, lower and longer than a tick. */
+export function warning(): void {
+  playTones([{ frequency: 660, offset: 0, duration: 0.3, type: 'triangle', gain: 0.2 }]);
+}
+
+/** One short high click for each of the last three seconds. */
+export function tick(): void {
+  playTones([{ frequency: 1040, offset: 0, duration: 0.07, type: 'square', gain: 0.09 }]);
+}
+
+/** One bright tone for a majority-correct reveal. */
+export function success(): void {
+  playTones([{ frequency: 880, offset: 0, duration: 0.4, type: 'triangle', gain: 0.2 }]);
+}
+
+/** One low tone for a reveal where none were correct. */
+export function fail(): void {
+  playTones([{ frequency: 196, offset: 0, duration: 0.45, type: 'sawtooth', gain: 0.12 }]);
+}
+
+/** A short rising fanfare for the finished podium. */
+export function fanfare(): void {
+  playTones([
+    { frequency: 523.25, offset: 0, duration: 0.16, type: 'triangle' },
+    { frequency: 659.25, offset: 0.14, duration: 0.16, type: 'triangle' },
+    { frequency: 783.99, offset: 0.28, duration: 0.16, type: 'triangle' },
+    { frequency: 1046.5, offset: 0.42, duration: 0.55, type: 'triangle', gain: 0.2 },
+  ]);
+}
