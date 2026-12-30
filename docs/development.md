@@ -1,0 +1,181 @@
+# Kvizeris — development guide
+
+Technical reference for developers. The user-facing README is in Lithuanian at the project
+root; this file keeps the engineering details.
+
+## Overview
+
+Kvizeris is a local-network party quiz game. The main game view runs in a browser on a TV
+(or a PC on HDMI); players join from their phones with a QR code or a 4-character room code.
+UI text and questions are Lithuanian; code, comments and docs are English.
+
+The game works without internet at run time. The only exception is image questions, whose
+picture is loaded on demand from its source URL by the TV (see [Image questions](#image-questions)).
+
+## Features
+
+- **Rooms** — 4-character code from an unambiguous alphabet, QR code on the TV, up to 15
+  players, nickname + avatar (5 hues x 3 shapes), reconnect, join by LAN IP.
+- **Classic mode** — multiple choice and true/false questions, server-side timer,
+  speed-based scoring (500-1000 points), reveal, scoreboard with rank arrows, final podium,
+  play again in the same room.
+- **Fibbage-style mode** — everyone writes a lie, all answers are shown anonymously, vote for
+  the truth; truth +1000, +500 to the lie's author for every vote it got.
+- **Lobby options** — mode, round duration (10/20/30/45 s), categories.
+- **Juice** — canvas 2D particles (confetti, timer sparks, podium strips, lobby shapes,
+  capped at 200, off under `prefers-reduced-motion`), fully synthesized Web Audio cues with a
+  persisted mute toggle (no audio files), livelier transitions, playful Lithuanian copy.
+- **Image questions** — the TV fetches the image when the question opens; the round timer
+  starts only after the TV reports the image loaded and painted (12 s server fallback).
+- **Question library** — 10 categories x 600 Lithuanian questions (360 `multiple_choice`,
+  120 `true_false`, 120 `fibbage`) plus image questions, all validated against a JSON Schema.
+- **Authoring CLI** — validate packs and generate new questions with an OpenAI-compatible
+  chat API (`npm run questions:check`, `npm run questions:ai`), with token/cost logging.
+- **Hardening** — server authority (scoring, timing, correct answers and game state never
+  live on the phones), input validation, 10 s WebSocket heartbeat that drops silent sockets.
+
+## Requirements
+
+- Node.js 20 or newer (developed on Node 26)
+- A modern browser for the TV view and for the phones, on the same LAN / Wi-Fi
+- Internet on the host only when playing **image questions**
+
+## Running the server
+
+```bash
+npm install
+npm run build
+PORT=3000 node dist/server/main.js
+```
+
+PowerShell:
+
+```powershell
+$env:PORT=3000; node dist/server/main.js
+```
+
+The server prints the join URLs, for example:
+
+```
+Kvizeris server listening on port 3000
+Join URL: http://192.168.0.24:3000/
+```
+
+- **TV view:** `http://localhost:3000/` (on the host PC) or the LAN URL above
+- **Phones:** scan the QR code on the TV, or open `http://<lan-ip>:3000/j/<CODE>`
+
+`npm run dev` builds and starts the server in one step. The default port is 3000.
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `npm run dev` | Build and start the server |
+| `npm run build` | Build the server (`tsc`) and the web views (`vite`) into `dist/` |
+| `npm run typecheck` | Type-check everything with no emit |
+| `npm test` | Run the Vitest suite |
+| `npm run validate:questions` | Validate every pack in `data/questions/` against the schema (ajv, draft 2020-12) |
+| `npm run questions:check -- <path>` | Validate one pack: schema plus cross-field rules; exit 1 with field paths on error |
+| `npm run questions:ai -- --pack <pack> --category <slug> --count <n> [--type <t>] [--difficulty <d>] [--label <label>]` | Ask an LLM for new questions, validate them, append to `data/questions/<pack>.json`, log tokens and cost |
+
+`questions:ai --help` prints the full usage.
+
+## Configuration
+
+Copy `.env.example` to `.env` (gitignored) and fill in the values. Only the dev-time
+authoring CLI reads them; the game server never uses the key and never calls the internet at
+run time.
+
+| Variable | Meaning |
+|---|---|
+| `LLM_API_KEY` | API key for the chat completions endpoint (`OPENROUTER_API_KEY` is also accepted) |
+| `LLM_BASE_URL` | Base URL, default `https://openrouter.ai/api/v1` |
+| `LLM_MODEL` | Model name, default `deepseek/deepseek-v4.1-flash-1214` |
+
+Every `questions:ai` call appends one JSON line to `logs/questions-ai.jsonl` (gitignored)
+with the messages, the reply, token usage, cost (when the provider returns it), kept/dropped
+counts and drop reasons. The CLI prints the per-call tokens/cost and the cumulative logged
+cost after each run.
+
+## Question packs
+
+- One JSON file per pack in `data/questions/<pack>.json`, each with `schemaVersion: 1`,
+  a `pack` slug, a `categories` map (slug to Lithuanian label) and a `questions` array.
+- Schema: `schemas/question-pack.v1.schema.json` (JSON Schema draft 2020-12).
+- Question fields:
+  - `id` — slug, unique in the pack
+  - `category` — a key of the pack's `categories` map
+  - `difficulty` — `easy` | `medium` | `hard`
+  - `type` — `multiple_choice` | `true_false` | `fibbage` | `image` | `audio`
+  - `prompt` — Lithuanian, one short sentence; `fibbage` prompts contain `___`
+  - `answers` — non-empty array; `answers[0]` is the correct answer for classic types,
+    fibbage accepts any entry as truth
+  - `choices` — 4 distinct choices for `multiple_choice`; `["Tiesa", "Netiesa"]` for
+    `true_false`; absent for `fibbage`
+  - `media` — for `image`: `image` (absolute `https://` URL) and `alt` (Lithuanian text)
+  - `source` — `text` (short, honest), optional `url` and `license`; required for `image`
+    questions with the Wikimedia Commons author, file page and licence
+- Current packs: `geografija`, `istorija`, `gamta`, `mokslas`, `kultura`, `lietuva`,
+  `sportas`, `menas`, `kinas`, `pasaulis`.
+
+### Image questions
+
+No image files are stored in the project. An image question carries the URL of its picture
+on Wikimedia Commons (a 1280 px thumbnail); the TV loads it when the question opens and the
+round timer starts only after the TV reports that the image was loaded and painted. If the
+image fails to load, the TV shows `Nuotrauka neįkelta` and the round continues. Phones never
+receive the image or its URL.
+
+## Project structure
+
+```
+src/server/        HTTP + WebSocket server (node:http + ws)
+  app.ts           HTTP routes, static files, WebSocket upgrade, heartbeat
+  game.ts          Pure game state machine (classic + fibbage), injected clock and random
+  rooms.ts         Room registry: players, host sockets, frame dispatch
+  questions.ts     Pack loader for the server
+  socketHub.ts     Per-socket frame routing and validation
+  lan.ts, paths.ts, roomCode.ts, nickname.ts, identity.ts
+src/shared/        protocol.ts: message types and shared constants
+src/web/           Browser views
+  tv/              TV view (host screen, lobby options, question, reveal, podium)
+  phone/           Phone view (join, lobby waiting, answers, lie/vote, own result)
+  shared/          sound.ts (Web Audio cues), particles.ts (canvas effects), socket.ts, ...
+  style.css        R5 palette tokens, layouts, motion behind prefers-reduced-motion
+scripts/           Dev-time authoring CLI (questions.mjs)
+schemas/           JSON Schema for question packs
+data/questions/    Question packs (one JSON file per category)
+tests/             Vitest unit and WebSocket integration tests
+docs/              Process, decisions, slice specs, research notes, reviews, backlog
+```
+
+## Documentation
+
+| Path | Purpose |
+|---|---|
+| `README.md` | User-facing guide in Lithuanian |
+| `docs/process.md` | Workflow: slices, pipeline, batching, commit handoff |
+| `docs/decisions.md` | Project decisions D001-D044 with status |
+| `docs/slices/` | One spec per slice (S00-S13 done, S14-S23 planned) |
+| `docs/research/` | Research notes: stack, question format, models, images, style guide |
+| `docs/reviews/` | Per-slice review findings and resolutions |
+| `docs/backlog.md` | Small fixes waiting for a batch |
+| `AGENTS.md` | Working rules for the delegator and subagents |
+
+## Status
+
+Slices S00-S13 are implemented: skeleton, lobby, classic round loop, scoreboard and podium,
+look and polish, game options, sound and timer warning, fibbage-style mode, juice pass,
+authoring CLI, seed question packs, image questions.
+
+Planned next (specs in `docs/slices/`): backlog batches (S14, S15), random draw with
+difficulty and question-count options (S16), recent-questions memory (S17), co-host on the
+phone (S18), question text on phones (S19), fibbage image questions (S20), image question
+generator (S21), image content (S22), fibbage tone refresh (S23). Audio questions and a
+music mode are planned later.
+
+## Credits
+
+- Inter font, bundled via `@fontsource/inter` (SIL Open Font License 1.1)
+- Image question photos come from Wikimedia Commons; author and licence are recorded in each
+  question's `source` block
