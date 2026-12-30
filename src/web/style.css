@@ -1,0 +1,75 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #101322;
+  color: #f4f6ff;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.starter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: 3rem;
+  letter-spacing: 0.08em;
+  color: #63e6be;
+}
+
+.label {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  color: #a9b1d6;
+}
+
+.room-code {
+  margin: 0;
+  font-size: 5rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  font-variant-numeric: tabular-nums;
+}
+
+.qr {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background: #ffffff;
+  border-radius: 0.75rem;
+  line-height: 0;
+}
+
+.qr svg {
+  display: block;
+  width: 14rem;
+  height: 14rem;
+}
+
+.lan-url {
+  margin: 0;
+  font-size: 1.25rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: #63e6be;
+}
+
+.question-count {
+  margin: 0.75rem 0 0;
+  font-size: 1rem;
+  color: #a9b1d6;
+}

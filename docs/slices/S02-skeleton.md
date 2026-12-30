@@ -29,7 +29,7 @@ validation command. Tests, type check and build all pass. No game logic yet.
   `vite build`, then `node dist/server/main.js` (one command, no watcher needed).
 - Port from `PORT` env var, default 3000. Listen on `0.0.0.0`; print every non-internal
   IPv4 address as `http://<ip>:<port>/` on start; if none, print a warning and still start.
-- Room codes: 4 characters from a 30-character unambiguous alphabet
+- Room codes: 4 characters from a 32-character unambiguous alphabet (A-Z without I and O, digits 2-9)
   (`ABCDEFGHJKLMNPQRSTUVWXYZ23456789`, no I, O, 0, 1), chosen with `crypto.randomInt`.
   The skeleton shows one code on the starter page; it does not store rooms yet.
 - QR: SVG generated on the server with `qr`, encoding the first LAN URL. No image upload,

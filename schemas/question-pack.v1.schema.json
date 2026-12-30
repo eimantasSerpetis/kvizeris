@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kvizeris.local/schemas/question-pack.v1.schema.json",
+  "title": "Kvizeris question pack v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "pack", "categories", "questions"],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "pack": {
+      "$ref": "#/$defs/slug"
+    },
+    "categories": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/slug"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "category", "difficulty", "type", "prompt", "answers"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "category": {
+          "$ref": "#/$defs/slug"
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["easy", "medium", "hard"]
+        },
+        "type": {
+          "type": "string",
+          "enum": ["multiple_choice", "true_false", "fibbage", "image", "audio"]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "media": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "image": {
+              "type": "string",
+              "pattern": "^https://\\S+$"
+            },
+            "alt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "audio": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text"],
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https?://\\S+$"
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["type"],
+            "properties": {
+              "type": {
+                "enum": ["multiple_choice", "true_false", "image", "audio"]
+              }
+            }
+          },
+          "then": {
+            "required": ["choices"],
+            "properties": {
+              "choices": {
+                "type": "array"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["type"],
+            "properties": {
+              "type": {
+                "const": "fibbage"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "prompt": {
+                "type": "string",
+                "pattern": "___"
+              },
+              "choices": false
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["type"],
+            "properties": {
+              "type": {
+                "const": "image"
+              }
+            }
+          },
+          "then": {
+            "required": ["media", "source"],
+            "properties": {
+              "media": {
+                "type": "object",
+                "required": ["image", "alt"],
+                "properties": {
+                  "image": true,
+                  "alt": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

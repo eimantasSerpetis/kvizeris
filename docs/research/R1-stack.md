@@ -30,7 +30,7 @@ Answer: `node:http` + `ws`, Preact on Vite, Vitest, LAN IP shown as text and QR,
 | Room code, alt | `nanoid` | 6.0.2 | MIT | 14.7 kB unpacked |
 | QR | `qr` | 0.7.3 | MIT OR Apache-2.0 | 549 kB unpacked, zero deps [E] (https://registry.npmjs.org/qr/latest) |
 | QR, alt | `qrcode` | 1.5.4 | MIT | 135 kB unpacked [E] (https://registry.npmjs.org/qrcode/latest) |
-- [I] 4 characters from a 30-character unambiguous alphabet is ~810k codes, enough and readable aloud, so `crypto.randomInt` removes a dependency; the QR SVG is generated on the server so the browser bundle pays nothing.
+- [I] 4 characters from a 32-character unambiguous alphabet (A-Z without I and O, digits 2-9) is ~1.05M codes, enough and readable aloud, so `crypto.randomInt` removes a dependency; the QR SVG is generated on the server so the browser bundle pays nothing.
 
 ## 6. Exact skeleton package list
 - `dependencies`: `ws`, `qr`

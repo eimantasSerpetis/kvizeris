@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "pack": "lt-basics",
+  "categories": {
+    "geografija": "Geografija",
+    "istorija": "Istorija"
+  },
+  "questions": [
+    {
+      "id": "geografija-001",
+      "category": "geografija",
+      "difficulty": "easy",
+      "type": "multiple_choice",
+      "prompt": "Kuri yra Lietuvos sostinė?",
+      "answers": ["Vilnius"],
+      "choices": ["Vilnius", "Kaunas", "Klaipėda", "Šiauliai"],
+      "source": { "text": "S02 pradinis rinkinys" }
+    },
+    {
+      "id": "geografija-002",
+      "category": "geografija",
+      "difficulty": "easy",
+      "type": "multiple_choice",
+      "prompt": "Kuri upė teka pro Kauną?",
+      "answers": ["Nemunas"],
+      "choices": ["Nemunas", "Minija", "Venta", "Šventoji"],
+      "source": { "text": "S02 pradinis rinkinys" }
+    },
+    {
+      "id": "geografija-003",
+      "category": "geografija",
+      "difficulty": "medium",
+      "type": "fibbage",
+      "prompt": "Vilnius įsikūręs prie ___ upės.",
+      "answers": ["Neries", "neries"],
+      "source": { "text": "S02 pradinis rinkinys" }
+    },
+    {
+      "id": "istorija-001",
+      "category": "istorija",
+      "difficulty": "medium",
+      "type": "multiple_choice",
+      "prompt": "Kuriais metais Lietuva paskelbė nepriklausomybę nuo Sovietų Sąjungos?",
+      "answers": ["1990"],
+      "choices": ["1990", "1989", "1991", "1988"],
+      "source": { "text": "S02 pradinis rinkinys" }
+    },
+    {
+      "id": "istorija-002",
+      "category": "istorija",
+      "difficulty": "easy",
+      "type": "true_false",
+      "prompt": "Vilnius buvo Lietuvos Didžiosios Kunigaikštystės sostinė.",
+      "answers": ["Tiesa"],
+      "choices": ["Tiesa", "Netiesa"],
+      "source": { "text": "S02 pradinis rinkinys" }
+    },
+    {
+      "id": "istorija-003",
+      "category": "istorija",
+      "difficulty": "medium",
+      "type": "fibbage",
+      "prompt": "Lietuvos valstybės diena minima ___ mėnesio 6 dieną.",
+      "answers": ["Liepos", "liepos"],
+      "source": { "text": "S02 pradinis rinkinys" }
+    }
+  ]
+}

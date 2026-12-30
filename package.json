@@ -1,0 +1,29 @@
+{
+  "name": "kvizeris",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-network party quiz game",
+  "scripts": {
+    "dev": "npm run build && node dist/server/main.js",
+    "build": "npm run build:server && npm run build:web",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:web": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "validate:questions": "ajv validate --spec=draft2020 -s schemas/question-pack.v1.schema.json -d \"data/questions/*.json\" --all-errors"
+  },
+  "dependencies": {
+    "qr": "^0.7.3",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "ajv": "^8.21.0",
+    "ajv-cli": "^5.0.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
