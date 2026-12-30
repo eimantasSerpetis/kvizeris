@@ -61,6 +61,50 @@ export interface MergeOptions {
   questions: QuestionRecord[];
 }
 
+export interface UsageInfo {
+  prompt_tokens: number | null;
+  completion_tokens: number | null;
+  total_tokens: number | null;
+  cost: number | null;
+  cost_details?: Record<string, unknown>;
+}
+
+export interface LogRecord {
+  timestamp: string;
+  baseUrl: string | null;
+  model: string | null;
+  pack: string | null;
+  category: string | null;
+  requested: { count: number | null; type: string | null; difficulty: string | null };
+  durationMs: number;
+  messages: { system: string | null; user: string | null };
+  replyText: string | null;
+  usage: UsageInfo | null;
+  kept: number;
+  dropped: number;
+  drops: Array<{ index: number; reason: string }>;
+  packQuestionCount: number | null;
+  error: string | null;
+}
+
+export interface LogRecordInput {
+  timestamp?: string;
+  baseUrl: string;
+  model: string;
+  pack: string;
+  category: string;
+  requested?: { count?: number | null; type?: string | null; difficulty?: string | null };
+  durationMs?: number;
+  messages?: { system?: string | null; user?: string | null };
+  replyText?: string | null;
+  usage?: unknown;
+  kept?: number;
+  dropped?: Array<{ index: number; id?: string | null; reason: string }> | number;
+  drops?: Array<{ index: number; reason: string }>;
+  packQuestionCount?: number | null;
+  error?: string | null;
+}
+
 export interface GenerateOptions {
   packSlug: string;
   category: string;
@@ -74,17 +118,30 @@ export interface GenerateOptions {
   baseUrl?: string;
   model?: string;
   fetchImpl?: typeof fetch;
+  logPath?: string | null;
 }
 
 export interface GenerateResult {
   kept: number;
   dropped: DroppedQuestion[];
   packPath: string;
+  packQuestionCount: number | null;
+  usage: UsageInfo | null;
+  logRecord: LogRecord | null;
+  logPath: string;
+}
+
+export interface RunAiOptions {
+  fetchImpl?: typeof fetch;
+  logPath?: string | null;
+  env?: Record<string, string | undefined> | null;
 }
 
 export const projectRoot: string;
 export const questionsDir: string;
 export const schemaPath: string;
+export const logsDir: string;
+export const defaultLogPath: string;
 export const DEFAULT_BASE_URL: string;
 export const DEFAULT_MODEL: string;
 export const TONE_RULES: string[];
@@ -120,7 +177,13 @@ export function resolveLlmConfig(env?: NodeJS.ProcessEnv): {
   baseUrl: string;
   model: string;
 };
+export function isOpenRouterBaseUrl(baseUrl: string): boolean;
+export function buildLogRecord(input: LogRecordInput): LogRecord;
+export function formatUsageSummary(usage: UsageInfo | null | undefined): string;
+export function appendLog(record: LogRecord, logPath?: string): void;
+export function readCumulativeCost(logPath?: string): number;
 export function generateAndAppend(options: GenerateOptions): Promise<GenerateResult>;
+export function runAi(argv: string[], options?: RunAiOptions): Promise<number>;
 export function parseArgs(argv: string[]): {
   flags: Record<string, string | true>;
   positionals: string[];

@@ -5,7 +5,7 @@
 //   npm run questions:check -- <path>
 //   npm run questions:ai -- --pack <pack> --category <slug> --count <n> [options]
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Ajv2020 } from 'ajv/dist/2020.js';
@@ -14,6 +14,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 export const projectRoot = path.resolve(here, '..');
 export const questionsDir = path.join(projectRoot, 'data', 'questions');
 export const schemaPath = path.join(projectRoot, 'schemas', 'question-pack.v1.schema.json');
+export const logsDir = path.join(projectRoot, 'logs');
+export const defaultLogPath = path.join(logsDir, 'questions-ai.jsonl');
 
 export const DEFAULT_BASE_URL = 'https://openrouter.ai/api/v1';
 export const DEFAULT_MODEL = 'deepseek/deepseek-v4.1-flash-1214';
@@ -462,6 +464,130 @@ export function resolveLlmConfig(env = process.env) {
 }
 
 // ---------------------------------------------------------------------------
+// Call logging and usage cost
+// ---------------------------------------------------------------------------
+
+/** True when the base URL host is OpenRouter, which accepts `usage: { include: true }`. */
+export function isOpenRouterBaseUrl(baseUrl) {
+  try {
+    return new URL(String(baseUrl)).hostname.toLowerCase().includes('openrouter.ai');
+  } catch {
+    return false;
+  }
+}
+
+function numericOrNull(value) {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
+}
+
+/** Keep the token counts and cost from a provider usage object (OpenRouter or OpenAI-shaped). */
+function normaliseUsage(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const usage = {
+    prompt_tokens: numericOrNull(raw.prompt_tokens),
+    completion_tokens: numericOrNull(raw.completion_tokens),
+    total_tokens: numericOrNull(raw.total_tokens),
+    cost: numericOrNull(raw.cost),
+  };
+  const details = raw.cost_details;
+  if (details && typeof details === 'object' && !Array.isArray(details)) {
+    if (usage.cost === null) usage.cost = numericOrNull(details.total_cost ?? details.total ?? null);
+    usage.cost_details = details;
+  }
+  return usage;
+}
+
+function redactSecret(text, secret) {
+  if (!secret || typeof text !== 'string') return text;
+  return text.split(secret).join('[redacted]');
+}
+
+/**
+ * Build one JSONL record. Only whitelisted fields are copied, so the API key and the
+ * Authorization header can never reach the log file.
+ */
+export function buildLogRecord({
+  timestamp = new Date().toISOString(),
+  baseUrl,
+  model,
+  pack,
+  category,
+  requested = {},
+  durationMs = 0,
+  messages = {},
+  replyText = null,
+  usage = null,
+  kept = 0,
+  dropped = [],
+  drops = undefined,
+  packQuestionCount = null,
+  error = null,
+} = {}) {
+  const droppedList = Array.isArray(drops) ? drops : Array.isArray(dropped) ? dropped : [];
+  const droppedCount = typeof dropped === 'number' ? dropped : droppedList.length;
+  return {
+    timestamp,
+    baseUrl: baseUrl ?? null,
+    model: model ?? null,
+    pack: pack ?? null,
+    category: category ?? null,
+    requested: {
+      count: requested?.count ?? null,
+      type: requested?.type ?? null,
+      difficulty: requested?.difficulty ?? null,
+    },
+    durationMs,
+    messages: {
+      system: messages?.system ?? null,
+      user: messages?.user ?? null,
+    },
+    replyText: typeof replyText === 'string' ? replyText : null,
+    usage: normaliseUsage(usage),
+    kept,
+    dropped: droppedCount,
+    drops: droppedList.map((item) => ({ index: item.index, reason: item.reason })),
+    packQuestionCount: typeof packQuestionCount === 'number' ? packQuestionCount : null,
+    error: typeof error === 'string' ? error : null,
+  };
+}
+
+function formatCost(cost) {
+  return `$${cost.toFixed(4)}`;
+}
+
+/** `tokens: <in> in / <out> out, cost: $<x.xxxx>` (or `cost: unknown`). */
+export function formatUsageSummary(usage) {
+  const promptTokens = numericOrNull(usage?.prompt_tokens) ?? 0;
+  const completionTokens = numericOrNull(usage?.completion_tokens) ?? 0;
+  const cost = numericOrNull(usage?.cost);
+  return `tokens: ${promptTokens} in / ${completionTokens} out, cost: ${cost === null ? 'unknown' : formatCost(cost)}`;
+}
+
+/** Append one record as a single JSON line, creating the log directory when missing. */
+export function appendLog(record, logPath = defaultLogPath) {
+  mkdirSync(path.dirname(logPath), { recursive: true });
+  appendFileSync(logPath, `${JSON.stringify(record)}\n`, 'utf8');
+}
+
+/** Sum `usage.cost` across every line already in the JSONL log; malformed lines are skipped. */
+export function readCumulativeCost(logPath = defaultLogPath) {
+  if (!existsSync(logPath)) return 0;
+  let total = 0;
+  for (const rawLine of readFileSync(logPath, 'utf8').split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    try {
+      const entry = JSON.parse(line);
+      const cost = numericOrNull(entry?.usage?.cost);
+      if (cost !== null) total += cost;
+    } catch {
+      // Skip a malformed line rather than failing the whole CLI run.
+    }
+  }
+  return total;
+}
+
+// ---------------------------------------------------------------------------
 // Generation: one chat-completions request, validated and appended
 // ---------------------------------------------------------------------------
 
@@ -484,8 +610,9 @@ function isInsideQuestionsDir(resolvedPath) {
 
 /**
  * Ask the model for questions, keep the valid ones and append them to the pack file.
- * `fetchImpl` is injected so tests never touch the network.
- * @returns {Promise<{ kept: number, dropped: Array<{ index: number, id: string | null, reason: string }>, packPath: string }>}
+ * `fetchImpl` is injected so tests never touch the network; `logPath` lets tests keep the
+ * JSONL call log out of the real `logs/` folder.
+ * @returns {Promise<{ kept: number, dropped: Array<{ index: number, id: string | null, reason: string }>, packPath: string, packQuestionCount: number | null, usage: object | null, logRecord: object | null, logPath: string }>}
  */
 export async function generateAndAppend({
   packSlug,
@@ -500,6 +627,7 @@ export async function generateAndAppend({
   baseUrl = DEFAULT_BASE_URL,
   model = DEFAULT_MODEL,
   fetchImpl = globalThis.fetch,
+  logPath = null,
 }) {
   if (!apiKey) throw new Error('missing API key: set LLM_API_KEY (or OPENROUTER_API_KEY)');
   if (typeof fetchImpl !== 'function') throw new Error('fetch is not available (Node 20+ required)');
@@ -539,59 +667,137 @@ export async function generateAndAppend({
     pack: packSlug,
   });
 
-  const response = await fetchImpl(`${baseUrl.replace(/\/+$/, '')}/chat/completions`, {
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model,
-      messages: [
-        { role: 'system', content: system },
-        { role: 'user', content: user },
-      ],
-    }),
-  });
+  const messages = { system, user };
+  const logFile = logPath ?? defaultLogPath;
+  const requestUrl = `${baseUrl.replace(/\/+$/, '')}/chat/completions`;
+  const requestBody = {
+    model,
+    messages: [
+      { role: 'system', content: system },
+      { role: 'user', content: user },
+    ],
+  };
+  if (isOpenRouterBaseUrl(baseUrl)) requestBody.usage = { include: true };
 
-  if (!response.ok) {
-    const detail = typeof response.text === 'function' ? await response.text().catch(() => '') : '';
-    throw new Error(`chat API returned HTTP ${response.status} ${response.statusText ?? ''}${detail ? `: ${detail.slice(0, 500)}` : ''}`.trim());
-  }
+  const startedAt = Date.now();
+  let replyText = null;
+  let usage = null;
+  let kept = [];
+  let dropped = [];
+  let packQuestionCount = null;
+  let logRecord = null;
+  let logged = false;
 
-  const payload = await response.json();
-  const content = payload?.choices?.[0]?.message?.content;
-  if (typeof content !== 'string') {
-    throw new Error('chat API reply has no choices[0].message.content');
-  }
-
-  const candidates = parseResponse(content);
-  const knownCategories = existingPack?.categories && typeof existingPack.categories === 'object'
-    ? { ...existingPack.categories, [category]: categoryLabel || deriveLabel(category) }
-    : { [category]: categoryLabel || deriveLabel(category) };
-
-  const { kept, dropped } = filterAndDedupe(candidates, {
-    existingIds,
-    existingPrompts,
-    categories: knownCategories,
-  });
-
-  if (kept.length > 0) {
-    const merged = mergePack(existingPack, {
-      slug: packSlug,
-      category,
-      label: categoryLabel,
-      questions: kept,
+  try {
+    const response = await fetchImpl(requestUrl, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify(requestBody),
     });
-    const check = validatePack(merged, packSchema);
-    if (!check.ok) {
-      throw new Error(`merged pack is invalid: ${check.problems.join('; ')}`);
-    }
-    mkdirSync(path.dirname(resolvedPath), { recursive: true });
-    writeFileSync(resolvedPath, `${JSON.stringify(merged, null, 2)}\n`, 'utf8');
-  }
 
-  return { kept: kept.length, dropped, packPath: resolvedPath };
+    if (!response.ok) {
+      const detail = typeof response.text === 'function' ? await response.text().catch(() => '') : '';
+      throw new Error(`chat API returned HTTP ${response.status} ${response.statusText ?? ''}${detail ? `: ${detail.slice(0, 500)}` : ''}`.trim());
+    }
+
+    const payload = await response.json();
+    usage = normaliseUsage(payload?.usage);
+    const content = payload?.choices?.[0]?.message?.content;
+    if (typeof content !== 'string') {
+      throw new Error('chat API reply has no choices[0].message.content');
+    }
+    replyText = content;
+
+    const candidates = parseResponse(content);
+    const knownCategories = existingPack?.categories && typeof existingPack.categories === 'object'
+      ? { ...existingPack.categories, [category]: categoryLabel || deriveLabel(category) }
+      : { [category]: categoryLabel || deriveLabel(category) };
+
+    ({ kept, dropped } = filterAndDedupe(candidates, {
+      existingIds,
+      existingPrompts,
+      categories: knownCategories,
+    }));
+
+    if (kept.length > 0) {
+      const merged = mergePack(existingPack, {
+        slug: packSlug,
+        category,
+        label: categoryLabel,
+        questions: kept,
+      });
+      const check = validatePack(merged, packSchema);
+      if (!check.ok) {
+        throw new Error(`merged pack is invalid: ${check.problems.join('; ')}`);
+      }
+      mkdirSync(path.dirname(resolvedPath), { recursive: true });
+      writeFileSync(resolvedPath, `${JSON.stringify(merged, null, 2)}\n`, 'utf8');
+      packQuestionCount = merged.questions.length;
+    }
+
+    logRecord = buildLogRecord({
+      baseUrl,
+      model,
+      pack: packSlug,
+      category,
+      requested: { count, type, difficulty },
+      durationMs: Date.now() - startedAt,
+      messages,
+      replyText,
+      usage,
+      kept: kept.length,
+      dropped,
+      packQuestionCount,
+      error: null,
+    });
+    appendLog(logRecord, logFile);
+    logged = true;
+
+    return {
+      kept: kept.length,
+      dropped,
+      packPath: resolvedPath,
+      packQuestionCount,
+      usage,
+      logRecord,
+      logPath: logFile,
+    };
+  } catch (error) {
+    if (!logged) {
+      try {
+        const message = error && typeof error.message === 'string' ? error.message : String(error);
+        logRecord = buildLogRecord({
+          baseUrl,
+          model,
+          pack: packSlug,
+          category,
+          requested: { count, type, difficulty },
+          durationMs: Date.now() - startedAt,
+          messages,
+          replyText,
+          usage,
+          kept: kept.length,
+          dropped,
+          packQuestionCount: null,
+          error: redactSecret(message, apiKey),
+        });
+        appendLog(logRecord, logFile);
+      } catch {
+        // Never mask the original failure with a logging failure.
+      }
+    }
+    if (error && typeof error === 'object') {
+      try {
+        error.logRecord = logRecord;
+      } catch {
+        // A frozen error object is fine; runAi then skips the usage summary.
+      }
+    }
+    throw error;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -619,6 +825,10 @@ Options for questions:ai:
   --label <label>        Lithuanian label for the category when the pack is created
                          or the category is new (optional, derived from the slug)
   --help                 Print this usage and exit 0
+
+Logging:
+  Each chat call appends one JSON line to logs/questions-ai.jsonl (gitignored);
+  the API key is never logged. A token and cost summary is printed after each run.
 
 Environment (.env in the project root is read when present):
   LLM_API_KEY            API key (OPENROUTER_API_KEY is also accepted)
@@ -688,7 +898,24 @@ function runCheck(argv) {
   return status;
 }
 
-async function runAi(argv) {
+function displayLogPath(target) {
+  const relative = path.relative(projectRoot, target);
+  return relative && !relative.startsWith('..') && !path.isAbsolute(relative) ? relative : target;
+}
+
+function printUsageReport(usage, logPath) {
+  console.log(formatUsageSummary(usage));
+  console.log(`log: ${displayLogPath(logPath)}`);
+  console.log(`logged cost so far: ${formatCost(readCumulativeCost(logPath))}`);
+}
+
+/**
+ * Run the `ai` subcommand. The options let tests inject a fake fetch, a temp log path and a
+ * controlled environment without touching the network or the real `logs/` folder.
+ * @returns {Promise<number>} process exit code
+ */
+export async function runAi(argv, options = {}) {
+  const { fetchImpl = globalThis.fetch, logPath = null, env = null } = options ?? {};
   const { flags } = parseArgs(argv);
   if (flags.help || flags.h) {
     console.log(USAGE);
@@ -712,12 +939,18 @@ async function runAi(argv) {
     return 1;
   }
 
-  loadEnvFile();
-  const { apiKey, baseUrl, model } = resolveLlmConfig();
+  let resolvedEnv = env;
+  if (resolvedEnv === null || resolvedEnv === undefined) {
+    loadEnvFile();
+    resolvedEnv = process.env;
+  }
+  const { apiKey, baseUrl, model } = resolveLlmConfig(resolvedEnv);
   if (!apiKey) {
     console.error('questions:ai needs an API key: set LLM_API_KEY (or OPENROUTER_API_KEY) in the environment or in .env');
     return 1;
   }
+
+  const logTarget = logPath ?? defaultLogPath;
 
   try {
     const result = await generateAndAppend({
@@ -730,15 +963,20 @@ async function runAi(argv) {
       apiKey,
       baseUrl,
       model,
+      fetchImpl,
+      logPath: logTarget,
     });
 
     console.log(`kept ${result.kept}, dropped ${result.dropped.length} -> ${path.relative(projectRoot, result.packPath)}`);
     for (const item of result.dropped) {
       console.log(`  dropped #${item.index + 1}${item.id ? ` (${item.id})` : ''}: ${item.reason}`);
     }
+    printUsageReport(result.usage, result.logPath ?? logTarget);
     return 0;
   } catch (error) {
     console.error(`questions:ai failed: ${error.message}`);
+    const record = error && typeof error === 'object' ? error.logRecord : null;
+    if (record) printUsageReport(record.usage, logTarget);
     return 1;
   }
 }

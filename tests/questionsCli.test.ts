@@ -3,15 +3,22 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import {
+  appendLog,
+  buildLogRecord,
   buildPrompt,
   filterAndDedupe,
+  formatUsageSummary,
   generateAndAppend,
+  isOpenRouterBaseUrl,
   mergePack,
   parseEnvFile,
   parseResponse,
+  readCumulativeCost,
+  runAi,
   validatePack,
+  type LogRecord,
   type QuestionPackFile,
   type QuestionRecord,
 } from '../scripts/questions.mjs';
@@ -286,6 +293,7 @@ describe('generateAndAppend', () => {
       baseUrl: 'http://localhost:9/v1',
       model: 'test-model',
       fetchImpl: fakeFetch,
+      logPath: path.join(dir, 'logs', 'questions-ai.jsonl'),
     });
 
     expect(calls).toHaveLength(1);
@@ -333,6 +341,7 @@ describe('generateAndAppend', () => {
       packPath,
       apiKey: 'test-key',
       fetchImpl: fakeFetch,
+      logPath: path.join(dir, 'logs', 'questions-ai.jsonl'),
     });
 
     expect(result.kept).toBe(1);
@@ -356,16 +365,259 @@ describe('generateAndAppend', () => {
       json: async () => ({}),
     })) as unknown as typeof fetch;
 
+    const failDir = makeTempDir();
+    const failLog = path.join(failDir, 'logs', 'questions-ai.jsonl');
     await expect(
       generateAndAppend({
         packSlug: 'lt-temp',
         category: 'geografija',
         count: 1,
-        packPath: path.join(makeTempDir(), 'lt-temp.json'),
+        packPath: path.join(failDir, 'lt-temp.json'),
         apiKey: 'test-key',
         fetchImpl: failingFetch,
+        logPath: failLog,
       }),
     ).rejects.toThrow(/HTTP 401/);
+
+    const failRecord = JSON.parse(readFileSync(failLog, 'utf8').trim()) as LogRecord;
+    expect(failRecord.error).toContain('HTTP 401');
+    expect(failRecord.replyText).toBeNull();
+    expect(failRecord.packQuestionCount).toBeNull();
+  });
+});
+
+describe('AI call log and usage cost', () => {
+  const cannedQuestion = generatedQuestion({
+    id: 'geografija-301',
+    prompt: 'Kuri upė teka pro Kauną?',
+  });
+
+  function replyFetch(payload: unknown, calls: Array<{ url: string; body: string }> = []) {
+    return (async (url: string | URL | Request, init?: RequestInit) => {
+      calls.push({ url: String(url), body: String(init?.body ?? '') });
+      return {
+        ok: true,
+        status: 200,
+        statusText: 'OK',
+        json: async () => payload,
+        text: async () => '',
+      } as unknown as Response;
+    }) as unknown as typeof fetch;
+  }
+
+  it('writes one JSONL line with messages, replyText, usage and cost and never the API key', async () => {
+    const dir = makeTempDir();
+    const logPath = path.join(dir, 'logs', 'questions-ai.jsonl');
+    const content = `\`\`\`json\n${JSON.stringify([cannedQuestion])}\n\`\`\``;
+    const apiKey = 'sk-or-v1-super-secret-test-key';
+    const calls: Array<{ url: string; body: string }> = [];
+
+    const result = await generateAndAppend({
+      packSlug: 'lt-temp',
+      category: 'geografija',
+      count: 1,
+      type: 'multiple_choice',
+      difficulty: 'easy',
+      packPath: path.join(dir, 'lt-temp.json'),
+      apiKey,
+      baseUrl: 'https://openrouter.ai/api/v1',
+      model: 'test-model',
+      logPath,
+      fetchImpl: replyFetch(
+        {
+          choices: [{ message: { content } }],
+          usage: { prompt_tokens: 120, completion_tokens: 45, total_tokens: 165, cost: 0.00042 },
+        },
+        calls,
+      ),
+    });
+
+    expect(result.kept).toBe(1);
+    expect(existsSync(logPath)).toBe(true);
+
+    const raw = readFileSync(logPath, 'utf8');
+    const lines = raw.trim().split(/\r?\n/);
+    expect(lines).toHaveLength(1);
+    expect(raw).not.toContain(apiKey);
+    expect(raw).not.toContain('sk-or-');
+    expect(raw.toLowerCase()).not.toContain('authorization');
+    expect(raw.toLowerCase()).not.toContain('bearer');
+
+    const record = JSON.parse(lines[0]!) as LogRecord;
+    expect(new Date(record.timestamp).toISOString()).toBe(record.timestamp);
+    expect(record.baseUrl).toBe('https://openrouter.ai/api/v1');
+    expect(record.model).toBe('test-model');
+    expect(record.pack).toBe('lt-temp');
+    expect(record.category).toBe('geografija');
+    expect(record.requested).toEqual({ count: 1, type: 'multiple_choice', difficulty: 'easy' });
+    expect(typeof record.durationMs).toBe('number');
+    expect(record.durationMs).toBeGreaterThanOrEqual(0);
+    expect(record.messages.system).toContain('Lithuanian tone and style rules');
+    expect(record.messages.system).toContain('"$defs"');
+    expect(record.messages.user).toContain('Exactly 1 question');
+    expect(record.replyText).toBe(content);
+    expect(record.usage).toEqual({
+      prompt_tokens: 120,
+      completion_tokens: 45,
+      total_tokens: 165,
+      cost: 0.00042,
+    });
+    expect(record.kept).toBe(1);
+    expect(record.dropped).toBe(0);
+    expect(record.drops).toEqual([]);
+    expect(record.packQuestionCount).toBe(1);
+    expect(record.error).toBeNull();
+
+    expect(calls).toHaveLength(1);
+    expect(calls[0]!.url).toBe('https://openrouter.ai/api/v1/chat/completions');
+    const body = JSON.parse(calls[0]!.body) as Record<string, unknown>;
+    expect(body.usage).toEqual({ include: true });
+    expect(body.messages).toEqual([
+      { role: 'system', content: record.messages.system },
+      { role: 'user', content: record.messages.user },
+    ]);
+  });
+
+  it('sums the usage cost across two log lines', () => {
+    const dir = makeTempDir();
+    const logPath = path.join(dir, 'logs', 'questions-ai.jsonl');
+    expect(readCumulativeCost(logPath)).toBe(0);
+
+    appendLog(
+      buildLogRecord({
+        timestamp: '2026-01-01T00:00:00.000Z',
+        baseUrl: 'https://openrouter.ai/api/v1',
+        model: 'test-model',
+        pack: 'lt-temp',
+        category: 'geografija',
+        usage: { prompt_tokens: 10, completion_tokens: 5, total_tokens: 15, cost: 0.0012 },
+      }),
+      logPath,
+    );
+    appendLog(
+      buildLogRecord({
+        timestamp: '2026-01-01T00:01:00.000Z',
+        baseUrl: 'https://openrouter.ai/api/v1',
+        model: 'test-model',
+        pack: 'lt-temp',
+        category: 'geografija',
+        usage: { prompt_tokens: 20, completion_tokens: 10, total_tokens: 30, cost: 0.0034 },
+      }),
+      logPath,
+    );
+
+    expect(readCumulativeCost(logPath)).toBeCloseTo(0.0046, 10);
+    expect(readFileSync(logPath, 'utf8').trim().split(/\r?\n/)).toHaveLength(2);
+  });
+
+  it('formats the token and cost summary and falls back to unknown cost', () => {
+    expect(
+      formatUsageSummary({ prompt_tokens: 120, completion_tokens: 45, total_tokens: 165, cost: 0.0004 }),
+    ).toBe('tokens: 120 in / 45 out, cost: $0.0004');
+    expect(
+      formatUsageSummary({ prompt_tokens: 10, completion_tokens: 2, total_tokens: 12, cost: null }),
+    ).toBe('tokens: 10 in / 2 out, cost: unknown');
+    expect(formatUsageSummary(null)).toBe('tokens: 0 in / 0 out, cost: unknown');
+
+    const record = buildLogRecord({
+      timestamp: '2026-01-01T00:00:00.000Z',
+      baseUrl: 'http://localhost:9/v1',
+      model: 'test-model',
+      pack: 'lt-temp',
+      category: 'geografija',
+      requested: { count: 2, type: null, difficulty: 'medium' },
+      messages: { system: 'sys', user: 'usr' },
+      dropped: [{ index: 1, id: 'geografija-002', reason: 'duplicate id "x"' }],
+      kept: 0,
+      error: 'boom',
+    });
+    expect(record.dropped).toBe(1);
+    expect(record.drops).toEqual([{ index: 1, reason: 'duplicate id "x"' }]);
+    expect(record.packQuestionCount).toBeNull();
+    expect(record.usage).toBeNull();
+    expect(record.replyText).toBeNull();
+    expect(record.error).toBe('boom');
+  });
+
+  it('asks OpenRouter for usage cost but leaves other base URLs alone', async () => {
+    async function bodyFor(baseUrl: string) {
+      const dir = makeTempDir();
+      const calls: Array<{ url: string; body: string }> = [];
+      const fetchImpl = replyFetch({ choices: [{ message: { content: '[]' } }] }, calls);
+      await generateAndAppend({
+        packSlug: 'lt-temp',
+        category: 'geografija',
+        count: 1,
+        packPath: path.join(dir, 'lt-temp.json'),
+        apiKey: 'test-key',
+        baseUrl,
+        logPath: path.join(dir, 'logs', 'questions-ai.jsonl'),
+        fetchImpl,
+      });
+      return JSON.parse(calls[0]!.body) as Record<string, unknown>;
+    }
+
+    const openRouterBody = await bodyFor('https://openrouter.ai/api/v1');
+    expect(openRouterBody.usage).toEqual({ include: true });
+
+    const localBody = await bodyFor('http://localhost:9/v1');
+    expect(localBody.usage).toBeUndefined();
+
+    expect(isOpenRouterBaseUrl('https://openrouter.ai/api/v1')).toBe(true);
+    expect(isOpenRouterBaseUrl('http://localhost:9/v1')).toBe(false);
+  });
+
+  it('logs an error line and returns a non-zero code from runAi when the fetch fails', async () => {
+    const dir = makeTempDir();
+    const logPath = path.join(dir, 'logs', 'questions-ai.jsonl');
+    const failingFetch = (async () => {
+      throw new Error('network is down');
+    }) as unknown as typeof fetch;
+
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const code = await runAi(
+        ['--pack', 'lt-logtest', '--category', 'geografija', '--count', '1'],
+        {
+          env: {
+            LLM_API_KEY: 'sk-or-v1-secret-test-key',
+            LLM_BASE_URL: 'https://openrouter.ai/api/v1',
+            LLM_MODEL: 'test-model',
+          },
+          fetchImpl: failingFetch,
+          logPath,
+        },
+      );
+
+      expect(code).toBe(1);
+      const errorOutput = errorSpy.mock.calls.map((args) => args.join(' ')).join('\n');
+      expect(errorOutput).toContain('questions:ai failed: network is down');
+      expect(errorOutput).not.toContain('sk-or-');
+
+      const logOutput = logSpy.mock.calls.map((args) => args.join(' ')).join('\n');
+      expect(logOutput).toContain('tokens: 0 in / 0 out, cost: unknown');
+      expect(logOutput).toContain(`log: ${logPath}`);
+      expect(logOutput).toContain('logged cost so far: $0.0000');
+    } finally {
+      logSpy.mockRestore();
+      errorSpy.mockRestore();
+    }
+
+    const raw = readFileSync(logPath, 'utf8');
+    const lines = raw.trim().split(/\r?\n/);
+    expect(lines).toHaveLength(1);
+    expect(raw).not.toContain('sk-or-');
+    expect(raw.toLowerCase()).not.toContain('authorization');
+
+    const record = JSON.parse(lines[0]!) as LogRecord;
+    expect(record.error).toBe('network is down');
+    expect(record.replyText).toBeNull();
+    expect(record.usage).toBeNull();
+    expect(record.kept).toBe(0);
+    expect(record.dropped).toBe(0);
+    expect(record.packQuestionCount).toBeNull();
+    expect(record.messages.user).toContain('Exactly 1 question');
   });
 });
 

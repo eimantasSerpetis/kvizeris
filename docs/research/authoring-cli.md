@@ -33,7 +33,34 @@ id is taken or its prompt duplicates one already in the pack (case-insensitive, 
 CLI prints kept/dropped counts and a reason per dropped question, and validates the merged pack
 before writing it. Nothing is written when no question survives.
 
-## Known gap
+## Call log and cost
 
-`.gitignore` has `.env.*`, which also matches `.env.example`; the template file is created but
-Git ignores it until a `!.env.example` negation line is added (not in this slice's scope).
+Every `npm run questions:ai` chat call appends one JSON line to `logs/questions-ai.jsonl`
+(relative to the project root; the folder is created on demand and ignored via `logs/` in
+`.gitignore`). The API key and the `Authorization` header are never written to the log.
+Each line has:
+
+- `timestamp` (ISO 8601), `baseUrl`, `model`, `pack`, `category`;
+- `requested`: `{ count, type, difficulty }`;
+- `durationMs`;
+- `messages`: `{ system, user }`, the exact strings sent to the model;
+- `replyText`: the assistant content received, or `null` when the call failed;
+- `usage`: `{ prompt_tokens, completion_tokens, total_tokens, cost }`, or `null` when the
+  provider returned none (OpenRouter's `usage.cost_details` is kept when present);
+- `kept` and `dropped` counts, plus `drops`: `[{ index, reason }]`;
+- `packQuestionCount`: questions in the pack after the merge, or `null` when nothing was written;
+- `error`: the failure message, otherwise `null`.
+
+When the base URL host contains `openrouter.ai`, the request body carries
+`usage: { include: true }` so OpenRouter returns `usage.cost`; other base URLs do not get
+that field.
+
+After each run the CLI prints a token and cost line, the log path and the cumulative cost
+summed across every line in the log file:
+
+    tokens: 123 in / 45 out, cost: $0.0004
+    log: logs/questions-ai.jsonl
+    logged cost so far: $0.0123
+
+`cost: unknown` is printed when the provider returned no cost. A failed call still appends
+a line with `error` and `replyText: null`, prints the error and exits 1.
