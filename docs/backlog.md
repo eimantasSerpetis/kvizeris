@@ -8,6 +8,17 @@ slice, or when the user asks. Move an item to "Done" with the slice that fixed i
 
 ## Open
 
+- [ ] B020 | S11 review | the raw ajv message wins over the readable cross-field message on the same path (fibbage `choices: false`, prompt pattern) | collect cross-field problems before schema errors in `uniqueByField`
+- [ ] B021 | S11 review | the prompt claims the validator enforces `true_false` choices `Tiesa`/`Netiesa` and `___` exactly once, but neither is enforced; a model returning `Taip`/`Ne` is kept | fix the prompt wording and decide whether to enforce the two rules in the cross-field validator
+- [ ] B022 | S11 review | no test for the default LLM config or the `OPENROUTER_API_KEY` fallback, nor for a JSON-object reply without `questions` | one small test each in `tests/questionsCli.test.ts`
+- [ ] B023 | S11 review | `kept 0` still prints the pack path as if the file was written | print `(nothing written)` when `result.kept === 0`
+- [ ] B024 | S11 review | the chat request has no timeout, a stalled connection hangs the CLI | add `signal: AbortSignal.timeout(120_000)`
+- [ ] B025 | S11 review | `--count` has no upper bound and `--type`/`--difficulty` are not checked against the schema enums | cap count (e.g. 50) and validate the two enums before the request
+- [ ] B026 | S11 review | the pack write is not atomic (truncate before write) | write to `<file>.tmp` then rename
+- [ ] B027 | S11 review | the first `questions:ai` run on a hand-written pack reformats its inline arrays | note it in `docs/research/authoring-cli.md`
+- [ ] B028 | S11 review | `questions:check -- --help` exits 1 with the "needs a pack path" error | honour `flags.help` in `runCheck`
+- [ ] B029 | S11 review | `deriveLabel` only capitalises the first character, multi-word slugs degrade | document "pass `--label` for anything but a single-word slug" or capitalise each word
+- [ ] B030 | S11 review | two doc nits in `docs/research/authoring-cli.md` (intra-batch duplicate prompts; `count` is a request, not a cap) | add the two sentences
 - [ ] B015 | S10 review | answer-tile letter badges are under 7:1 (`.tile-0 .tile-letter` paper on brand ~5.2:1, `.tile-3 .tile-letter` ink on muted ~6.1:1) | if the 7:1 rule covers the A-D letters, mix brand 50% with paper and use ink for tile 0, darker muted for tile 3
 - [ ] B016 | S10 review | the 10 s ws heartbeat has no test; export the two intervals on `KvizerisServerOptions` and test with a raw `ws` client that never pongs | small server-test hook, makes the heartbeat deterministic
 - [ ] B017 | S10 review | a TV reconnecting during `finished` gets the scoreboard frame before the `room` frame, so no podium fanfare or confetti; comment in `tv.ts` says phase lands first | clarify the comment or handle the reconnect case
