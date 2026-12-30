@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   Game,
+  filterQuestionsByCategory,
+  parseStartGameOptions,
   selectClassicQuestions,
   type ClassicQuestion,
   type GameClock,
@@ -130,6 +132,8 @@ function makeGame(
 
 const QUESTION_A: ClassicQuestion = {
   id: 'geografija-001',
+  category: 'geografija',
+  categoryLabel: 'Geografija',
   type: 'multiple_choice',
   prompt: 'Kuri yra Lietuvos sostinė?',
   answers: ['Vilnius'],
@@ -138,10 +142,23 @@ const QUESTION_A: ClassicQuestion = {
 
 const QUESTION_B: ClassicQuestion = {
   id: 'istorija-002',
+  category: 'istorija',
+  categoryLabel: 'Istorija',
   type: 'true_false',
   prompt: 'Vilnius buvo Lietuvos Didžiosios Kunigaikštystės sostinė.',
   answers: ['Tiesa'],
   choices: ['Tiesa', 'Netiesa'],
+};
+
+/** A second geography question, so a category filter can keep more than one. */
+const QUESTION_C: ClassicQuestion = {
+  id: 'geografija-002',
+  category: 'geografija',
+  categoryLabel: 'Geografija',
+  type: 'multiple_choice',
+  prompt: 'Kuri upė teka pro Kauną?',
+  answers: ['Nemunas'],
+  choices: ['Nemunas', 'Minija', 'Venta', 'Šventoji'],
 };
 
 function correctChoice(question: ClassicQuestion, message: QuestionMessage): number {
@@ -152,17 +169,20 @@ describe('classic question selection', () => {
   it('keeps only multiple_choice and true_false questions in pack order', () => {
     const packs = [
       {
+        categories: { geografija: 'Geografija' },
         questions: [
-          { id: 'a', type: 'multiple_choice', prompt: 'P1', answers: ['T1'], choices: ['T1', 'T2', 'T3', 'T4'] },
-          { id: 'f1', type: 'fibbage', prompt: '___', answers: ['x'] },
-          { id: 'b', type: 'true_false', prompt: 'P2', answers: ['Tiesa'], choices: ['Tiesa', 'Netiesa'] },
-          { id: 'broken', type: 'multiple_choice', prompt: 'P3', answers: ['missing'], choices: ['one', 'two'] },
-          { id: 'dup', type: 'multiple_choice', prompt: 'P3d', answers: ['A'], choices: ['A', 'A', 'B', 'C'] },
+          { id: 'a', category: 'geografija', type: 'multiple_choice', prompt: 'P1', answers: ['T1'], choices: ['T1', 'T2', 'T3', 'T4'] },
+          { id: 'f1', category: 'geografija', type: 'fibbage', prompt: '___', answers: ['x'] },
+          { id: 'b', category: 'geografija', type: 'true_false', prompt: 'P2', answers: ['Tiesa'], choices: ['Tiesa', 'Netiesa'] },
+          { id: 'broken', category: 'geografija', type: 'multiple_choice', prompt: 'P3', answers: ['missing'], choices: ['one', 'two'] },
+          { id: 'dup', category: 'geografija', type: 'multiple_choice', prompt: 'P3d', answers: ['A'], choices: ['A', 'A', 'B', 'C'] },
+          { id: 'nocat', type: 'multiple_choice', prompt: 'P3n', answers: ['A'], choices: ['A', 'B'] },
         ],
       },
       {
+        categories: { istorija: 'Istorija' },
         questions: [
-          { id: 'c', type: 'multiple_choice', prompt: 'P4', answers: ['Teisingas'], choices: ['Klaida', 'Teisingas'] },
+          { id: 'c', category: 'istorija', type: 'multiple_choice', prompt: 'P4', answers: ['Teisingas'], choices: ['Klaida', 'Teisingas'] },
         ],
       },
     ];
@@ -173,12 +193,20 @@ describe('classic question selection', () => {
       'true_false',
       'multiple_choice',
     ]);
+    // Each question carries its pack category slug and the Lithuanian label.
+    expect(selected.map((question) => question.category)).toEqual([
+      'geografija',
+      'geografija',
+      'istorija',
+    ]);
+    expect(selected[0]?.categoryLabel).toBe('Geografija');
+    expect(selected[2]?.categoryLabel).toBe('Istorija');
   });
 
   it('skips the fibbage questions of the seed pack', () => {
     const seedPack = JSON.parse(
       readFileSync(path.join(projectRoot, 'data', 'questions', 'lt-basics.json'), 'utf8'),
-    ) as { questions: unknown[] };
+    ) as { categories: Record<string, string>; questions: unknown[] };
     const selected = selectClassicQuestions([seedPack]);
     expect(selected.map((question) => question.id)).toEqual([
       'geografija-001',
@@ -187,6 +215,13 @@ describe('classic question selection', () => {
       'istorija-002',
     ]);
     expect(selected.some((question) => (question.type as string) === 'fibbage')).toBe(false);
+    // The Lithuanian labels come from the pack's categories map.
+    expect(selected.map((question) => question.categoryLabel)).toEqual([
+      'Geografija',
+      'Geografija',
+      'Istorija',
+      'Istorija',
+    ]);
   });
 });
 
@@ -255,9 +290,9 @@ describe('classic round state machine', () => {
     expect(harness.game.scoreOf('p1')).toBe(1000);
     expect(harness.game.scoreOf('p2')).toBe(750);
     expect(harness.progress).toEqual([
-      { type: 'progress', answered: 0, total: 2 },
-      { type: 'progress', answered: 1, total: 2 },
-      { type: 'progress', answered: 2, total: 2 },
+      { type: 'progress', answered: 0, total: 2, answeredIds: [] },
+      { type: 'progress', answered: 1, total: 2, answeredIds: ['p1'] },
+      { type: 'progress', answered: 2, total: 2, answeredIds: ['p1', 'p2'] },
     ]);
   });
 
@@ -278,7 +313,10 @@ describe('classic round state machine', () => {
     ]);
     expect(game.start()).toBe(true);
     expect(events.map((event) => event.type)).toEqual(['question', 'progress', 'phase']);
-    expect(events[1]).toEqual({ type: 'progress', message: { type: 'progress', answered: 0, total: 2 } });
+    expect(events[1]).toEqual({
+      type: 'progress',
+      message: { type: 'progress', answered: 0, total: 2, answeredIds: [] },
+    });
   });
 
   it('ignores late answers, answers in reveal and answers with bad indexes', () => {
@@ -293,7 +331,9 @@ describe('classic round state machine', () => {
     expect(harness.game.submitAnswer('p1', 0, 1.5)).toBe(false);
     expect(harness.game.submitAnswer('p1', 0, '0')).toBe(false);
     // Only the progress frame sent when the question opened; rejected answers add none.
-    expect(harness.progress).toEqual([{ type: 'progress', answered: 0, total: 2 }]);
+    expect(harness.progress).toEqual([
+      { type: 'progress', answered: 0, total: 2, answeredIds: [] },
+    ]);
 
     harness.clock.set(question.endsAt + 1);
     expect(harness.game.submitAnswer('p1', 0, correct)).toBe(false);
@@ -316,8 +356,13 @@ describe('classic round state machine', () => {
     expect(harness.game.submitAnswer('p1', 0, correct)).toBe(true);
     expect(harness.game.phase).toBe('question');
     expect(harness.reveals).toHaveLength(0);
-    expect(harness.progress[0]).toEqual({ type: 'progress', answered: 0, total: 2 });
-    expect(harness.progress[1]).toEqual({ type: 'progress', answered: 1, total: 2 });
+    expect(harness.progress[0]).toEqual({ type: 'progress', answered: 0, total: 2, answeredIds: [] });
+    expect(harness.progress[1]).toEqual({
+      type: 'progress',
+      answered: 1,
+      total: 2,
+      answeredIds: ['p1'],
+    });
 
     harness.clock.set(1_000);
     expect(harness.game.submitAnswer('p2', 0, (correct + 1) % question.choices.length)).toBe(true);
@@ -592,7 +637,7 @@ describe('scoreboard, podium and play again', () => {
     expect(harness.game.submitAnswer('p1', 0, correctChoice(QUESTION_A, questionOne))).toBe(true);
     expect(harness.game.phase).toBe('reveal');
     expect(harness.reveals[0]?.points).toEqual({ p1: 1000 });
-    expect(harness.progress[0]).toEqual({ type: 'progress', answered: 0, total: 1 });
+    expect(harness.progress[0]).toEqual({ type: 'progress', answered: 0, total: 1, answeredIds: [] });
 
     harness.clock.advance(5_000);
     expect(harness.game.phase).toBe('scoreboard');
@@ -615,5 +660,229 @@ describe('scoreboard, podium and play again', () => {
     expect(harness.game.isParticipant('p2')).toBe(true);
     const third = harness.questions[2]!;
     expect(harness.game.submitAnswer('p2', 0, correctChoice(QUESTION_A, third))).toBe(true);
+  });
+});
+
+describe('startGame options (S07)', () => {
+  it('accepts every allowed duration and keeps the 20000 ms default', () => {
+    for (const durationMs of [10_000, 20_000, 30_000, 45_000]) {
+      expect(parseStartGameOptions({ durationMs })).toEqual({ durationMs, categories: [] });
+      const harness = makeGame([QUESTION_A], ['p1']);
+      const options = parseStartGameOptions({ durationMs })!;
+      expect(harness.game.start(options)).toBe(true);
+      const question = harness.questions[0]!;
+      expect(question.endsAt - harness.clock.now()).toBe(durationMs);
+      // The scoring window scales with the chosen duration: 1000 at once, 500 at the end.
+      expect(harness.game.submitAnswer('p1', 0, correctChoice(QUESTION_A, question))).toBe(true);
+      expect(harness.reveals[0]?.points.p1).toBe(1000);
+    }
+
+    // A missing durationMs keeps the Game's default, which is 20000 without a test hook.
+    expect(parseStartGameOptions({})).toEqual({ categories: [] });
+    const clock = new FakeClock();
+    const questions: QuestionMessage[] = [];
+    const game = new Game({
+      questions: [QUESTION_A],
+      clock,
+      random: () => 0.42,
+      revealDurationMs: 5_000,
+      onEvent: (event: GameEvent) => {
+        if (event.type === 'question') questions.push(event.message);
+      },
+    });
+    game.syncPlayers([{ playerId: 'p1', connected: true, number: 1, nickname: 'P1' }]);
+    expect(game.start(parseStartGameOptions({})!)).toBe(true);
+    expect(questions[0]?.endsAt).toBe(20_000);
+    // The default 20000 ms window also scales the score: halfway is 750 points.
+    clock.set(10_000);
+    expect(game.submitAnswer('p1', 0, correctChoice(QUESTION_A, questions[0]!))).toBe(true);
+    expect(game.scoreOf('p1')).toBe(750);
+  });
+
+  it('drops the frame for any other duration, mode or malformed categories', () => {
+    for (const durationMs of [0, 5_000, 15_000, 25_000, 60_000, -10_000, 10_001, '10000', null]) {
+      expect(parseStartGameOptions({ durationMs })).toBeNull();
+    }
+    for (const mode of ['fibbage', 'classic ', 1, null]) {
+      expect(parseStartGameOptions({ mode })).toBeNull();
+    }
+    expect(parseStartGameOptions({ mode: 'classic', durationMs: 30_000 })).toEqual({
+      durationMs: 30_000,
+      categories: [],
+    });
+    expect(parseStartGameOptions({ categories: 'geografija' })).toBeNull();
+    expect(parseStartGameOptions({ categories: ['geografija', 7] })).toBeNull();
+    expect(parseStartGameOptions({ categories: ['geografija', 'istorija'] })).toEqual({
+      categories: ['geografija', 'istorija'],
+    });
+  });
+
+  it('filters the classic set by category, ignoring unknown slugs and keeping order', () => {
+    const questions = [QUESTION_A, QUESTION_B, QUESTION_C];
+
+    // All: missing or empty categories keeps every question in pack order.
+    expect(filterQuestionsByCategory(questions, [])).toEqual([QUESTION_A, QUESTION_B, QUESTION_C]);
+
+    // A subset keeps pack order, not the order the slugs were sent in.
+    expect(filterQuestionsByCategory(questions, ['geografija'])).toEqual([QUESTION_A, QUESTION_C]);
+    expect(filterQuestionsByCategory(questions, ['istorija', 'geografija'])).toEqual(questions);
+
+    // Unknown slugs are ignored; they neither add nor remove a question.
+    expect(filterQuestionsByCategory(questions, ['istorija', 'nezinoma'])).toEqual([QUESTION_B]);
+    expect(filterQuestionsByCategory(questions, ['nezinoma'])).toEqual([]);
+
+    const harness = makeGame(questions, ['p1']);
+    expect(harness.game.start({ durationMs: 10_000, categories: ['istorija', 'nezinoma'] })).toBe(true);
+    expect(harness.game.questionCount).toBe(1);
+    expect(harness.questions[0]?.prompt).toBe(QUESTION_B.prompt);
+    expect(harness.questions[0]?.total).toBe(1);
+  });
+
+  it('keeps the room in the lobby when the chosen categories hold no question', () => {
+    const harness = makeGame([QUESTION_A, QUESTION_B], ['p1']);
+    expect(harness.game.start({ categories: ['nezinoma'] })).toBe(false);
+    expect(harness.game.phase).toBe('lobby');
+    expect(harness.questions).toHaveLength(0);
+    expect(harness.game.currentQuestion).toBeNull();
+    expect(harness.phaseEvents).toBe(0);
+
+    // A failed start changes nothing: the full set still plays afterwards.
+    expect(harness.game.start()).toBe(true);
+    expect(harness.game.questionCount).toBe(2);
+    expect(harness.questions[0]?.total).toBe(2);
+
+    // And after playAgain the same filter fails again without touching the room.
+    harness.clock.advance(20_000);
+    harness.clock.advance(5_000);
+    harness.clock.advance(6_000);
+    harness.clock.advance(20_000);
+    harness.clock.advance(5_000);
+    expect(harness.game.playAgain()).toBe(true);
+    const opened = harness.questions.length;
+    expect(harness.game.start({ categories: ['nezinoma'] })).toBe(false);
+    expect(harness.questions).toHaveLength(opened);
+    expect(harness.game.phase).toBe('lobby');
+  });
+});
+
+describe('progress answeredIds and phone reveals (S07)', () => {
+  it('lists answeredIds after one and after two answers and never a spectator', () => {
+    const harness = makeGame([QUESTION_A, QUESTION_B], ['p1', 'p2']);
+    harness.game.start();
+    const question = harness.questions[0]!;
+    const correct = correctChoice(QUESTION_A, question);
+    expect(harness.progress[0]).toEqual({
+      type: 'progress',
+      answered: 0,
+      total: 2,
+      answeredIds: [],
+    });
+
+    expect(harness.game.submitAnswer('p1', 0, correct)).toBe(true);
+    expect(harness.progress[1]).toEqual({
+      type: 'progress',
+      answered: 1,
+      total: 2,
+      answeredIds: ['p1'],
+    });
+
+    // p3 joins while question 1 is open: a spectator, never in answeredIds.
+    harness.game.syncPlayers([
+      { playerId: 'p1', connected: true, number: 1, nickname: 'P1' },
+      { playerId: 'p2', connected: true, number: 2, nickname: 'P2' },
+      { playerId: 'p3', connected: true, number: 3, nickname: 'P3' },
+    ]);
+    expect(harness.game.isParticipant('p3')).toBe(false);
+    expect(harness.game.submitAnswer('p3', 0, correct)).toBe(false);
+
+    harness.clock.set(1_000);
+    const wrong = (correct + 1) % question.choices.length;
+    expect(harness.game.submitAnswer('p2', 0, wrong)).toBe(true);
+    expect(harness.progress[harness.progress.length - 1]).toEqual({
+      type: 'progress',
+      answered: 2,
+      total: 2,
+      answeredIds: ['p1', 'p2'],
+    });
+  });
+
+  it('drops answeredIds of a participant who disconnected but keeps the answered count', () => {
+    const harness = makeGame([QUESTION_A], ['p1', 'p2']);
+    harness.game.start();
+    const question = harness.questions[0]!;
+    expect(harness.game.submitAnswer('p1', 0, correctChoice(QUESTION_A, question))).toBe(true);
+
+    // p1 drops after answering: the score stands, the chip is no longer a live player.
+    harness.game.syncPlayers([
+      { playerId: 'p1', connected: false, number: 1, nickname: 'P1' },
+      { playerId: 'p2', connected: true, number: 2, nickname: 'P2' },
+    ]);
+    expect(harness.game.phase).toBe('question');
+    const last = harness.progress[harness.progress.length - 1]!;
+    expect(last.answered).toBe(1);
+    expect(last.total).toBe(2);
+    expect(last.answeredIds).toEqual([]);
+  });
+
+  it('gives each phone only its own reveal and never the correct index', () => {
+    const harness = makeGame([QUESTION_A], ['p1', 'p2', 'p3']);
+    harness.game.start();
+    const question = harness.questions[0]!;
+    const correct = correctChoice(QUESTION_A, question);
+    const wrong = (correct + 1) % question.choices.length;
+
+    // p1 is right at once (1000), p2 is wrong, p3 never answers.
+    expect(harness.game.submitAnswer('p1', 0, correct)).toBe(true);
+    harness.clock.set(10_000);
+    expect(harness.game.submitAnswer('p2', 0, wrong)).toBe(true);
+    harness.clock.advance(10_000);
+    expect(harness.game.phase).toBe('reveal');
+
+    const forP1 = harness.game.phoneRevealFor('p1');
+    expect(forP1).toEqual({
+      type: 'reveal',
+      index: 0,
+      correct: true,
+      points: 1000,
+      correctText: QUESTION_A.answers[0],
+    });
+    expect(forP1).not.toHaveProperty('correctIndex');
+    expect(forP1).not.toHaveProperty('counts');
+    expect(forP1).not.toHaveProperty('choices');
+    expect(Object.keys(forP1!).sort()).toEqual(['correct', 'correctText', 'index', 'points', 'type']);
+
+    expect(harness.game.phoneRevealFor('p2')).toEqual({
+      type: 'reveal',
+      index: 0,
+      correct: false,
+      points: 0,
+      correctText: QUESTION_A.answers[0],
+    });
+    // No answer at all is wrong with 0 points and still shows the correct text.
+    expect(harness.game.phoneRevealFor('p3')).toEqual({
+      type: 'reveal',
+      index: 0,
+      correct: false,
+      points: 0,
+      correctText: QUESTION_A.answers[0],
+    });
+
+    // The TV keeps the full reveal with the correct index, counts and points map.
+    const tvReveal = harness.reveals[0]!;
+    expect(tvReveal.correctIndex).toBe(correct);
+    expect(tvReveal.counts[correct]).toBe(1);
+    expect(tvReveal.points).toEqual({ p1: 1000, p2: 0, p3: 0 });
+
+    // A spectator gets no reveal, and nobody gets one outside the reveal phase.
+    harness.game.syncPlayers([
+      { playerId: 'p1', connected: true, number: 1, nickname: 'P1' },
+      { playerId: 'p2', connected: true, number: 2, nickname: 'P2' },
+      { playerId: 'p3', connected: true, number: 3, nickname: 'P3' },
+      { playerId: 'p4', connected: true, number: 4, nickname: 'P4' },
+    ]);
+    expect(harness.game.phoneRevealFor('p4')).toBeNull();
+    harness.clock.advance(5_000);
+    expect(harness.game.phase).toBe('finished');
+    expect(harness.game.phoneRevealFor('p1')).toBeNull();
   });
 });

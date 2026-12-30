@@ -1,9 +1,13 @@
 import encodeQR from 'qr';
 import {
+  QUESTION_DURATIONS_MS,
   QUESTION_DURATION_MS,
   SCOREBOARD_DURATION_MS,
+  type CategoryOption,
   type GamePhase,
   type PlayerView,
+  type ProgressMessage,
+  type QuestionDurationMs,
   type QuestionMessage,
   type RevealMessage,
   type ScoreboardMessage,
@@ -66,6 +70,52 @@ export function mountTvView(root: HTMLElement): void {
   const playerList = document.createElement('ul');
   playerList.className = 'player-list';
 
+  // Lobby settings (S07): round duration and categories, read only when start is pressed.
+  const durationLabel = document.createElement('p');
+  durationLabel.className = 'label';
+  durationLabel.textContent = 'Trukmė';
+
+  const durationRow = document.createElement('div');
+  durationRow.className = 'duration-row';
+
+  let selectedDurationMs: QuestionDurationMs = QUESTION_DURATION_MS;
+  const durationButtons = QUESTION_DURATIONS_MS.map((durationMs): HTMLButtonElement => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'duration-button';
+    button.textContent = `${durationMs / 1000} s`;
+    button.classList.toggle('selected', durationMs === selectedDurationMs);
+    button.setAttribute('aria-pressed', String(durationMs === selectedDurationMs));
+    button.addEventListener('click', () => {
+      selectedDurationMs = durationMs;
+      for (const other of durationButtons) {
+        other.classList.toggle('selected', other === button);
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+    });
+    durationRow.append(button);
+    return button;
+  });
+
+  const durationGroup = document.createElement('div');
+  durationGroup.className = 'setting-group';
+  durationGroup.append(durationLabel, durationRow);
+
+  const categoriesLabel = document.createElement('p');
+  categoriesLabel.className = 'label';
+  categoriesLabel.textContent = 'Kategorijos';
+
+  const categoryList = document.createElement('div');
+  categoryList.className = 'category-list';
+
+  const categoriesGroup = document.createElement('div');
+  categoriesGroup.className = 'setting-group';
+  categoriesGroup.append(categoriesLabel, categoryList);
+
+  const settings = document.createElement('div');
+  settings.className = 'lobby-settings';
+  settings.append(durationGroup, categoriesGroup);
+
   const startButton = document.createElement('button');
   startButton.type = 'button';
   startButton.className = 'start-button';
@@ -86,7 +136,7 @@ export function mountTvView(root: HTMLElement): void {
 
   const playersPanel = document.createElement('section');
   playersPanel.className = 'panel players-panel';
-  playersPanel.append(countText, playerList, startButton, lobbyError);
+  playersPanel.append(countText, playerList, settings, startButton, lobbyError);
 
   const lobbyScreen = document.createElement('div');
   lobbyScreen.className = 'tv-lobby';
@@ -112,9 +162,13 @@ export function mountTvView(root: HTMLElement): void {
   answeredCount.className = 'answered-count';
   answeredCount.textContent = 'Atsakė 0 iš 0';
 
+  // One chip per player, dimmed until that player has answered (S07).
+  const playerChips = document.createElement('ul');
+  playerChips.className = 'player-chips';
+
   const questionScreen = document.createElement('section');
   questionScreen.className = 'screen question-screen';
-  questionScreen.append(timerRow, promptText, tilesGrid, answeredCount);
+  questionScreen.append(timerRow, promptText, tilesGrid, answeredCount, playerChips);
 
   // Reveal screen ---------------------------------------------------------
 
@@ -196,9 +250,11 @@ export function mountTvView(root: HTMLElement): void {
   let question: QuestionMessage | null = null;
   let reveal: RevealMessage | null = null;
   let scoreboard: ScoreboardMessage | null = null;
-  let progress = { answered: 0, total: 0 };
+  let progress: ProgressMessage = { type: 'progress', answered: 0, total: 0, answeredIds: [] };
   let socket: LobbySocket | null = null;
   let renderedJoinUrl: string | null = null;
+  let renderedCategoryKey = '';
+  let categoryBoxes: Array<{ slug: string; box: HTMLInputElement }> = [];
   let countdownFrame = 0;
   let scoreboardFrame = 0;
 
@@ -226,8 +282,71 @@ export function mountTvView(root: HTMLElement): void {
     }
   }
 
+  /**
+   * One checkbox per pack category, all ticked by default. Rebuilt only when the pack's
+   * category list changes, so the host's ticks survive a roster change.
+   */
+  function renderCategoryOptions(categories: CategoryOption[]): void {
+    const key = categories.map((option) => option.slug).join('|');
+    if (key === renderedCategoryKey) return;
+    renderedCategoryKey = key;
+    categoryBoxes = [];
+    categoryList.replaceChildren();
+    for (const option of categories) {
+      const label = document.createElement('label');
+      label.className = 'category-option';
+
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.className = 'category-checkbox';
+      box.value = option.slug;
+      box.checked = true;
+
+      const name = document.createElement('span');
+      name.className = 'category-name';
+      // Category labels come from the pack; always text nodes, never HTML.
+      name.textContent = option.label;
+
+      label.append(box, name);
+      categoryList.append(label);
+      categoryBoxes.push({ slug: option.slug, box });
+    }
+    categoriesGroup.hidden = categories.length === 0;
+  }
+
+  /** The checked category slugs; an empty list means every category to the server. */
+  function selectedCategories(): string[] {
+    return categoryBoxes.filter((entry) => entry.box.checked).map((entry) => entry.slug);
+  }
+
   function updateProgressCount(): void {
     answeredCount.textContent = `Atsakė ${progress.answered} iš ${progress.total}`;
+  }
+
+  /** One chip per connected player: dimmed until answered, lit with a check after. */
+  function renderPlayerChips(): void {
+    playerChips.replaceChildren();
+    if (room === null) return;
+    const answered = new Set(progress.answeredIds);
+    const players = room.players
+      .filter((player) => player.connected)
+      .sort((left, right) => left.number - right.number);
+    for (const player of players) {
+      const hasAnswered = answered.has(player.playerId);
+      const item = document.createElement('li');
+      item.className = hasAnswered ? 'player-chip answered' : 'player-chip';
+      // The player's hue, applied by CSS on the answered chip only.
+      item.style.setProperty('--chip-hue', player.color);
+      item.append(createNumberBadge(player.number), createPlayerName(player.nickname));
+      if (hasAnswered) {
+        const tick = document.createElement('span');
+        tick.className = 'player-chip-tick';
+        tick.textContent = '✓';
+        tick.setAttribute('aria-label', 'Atsakė');
+        item.append(tick);
+      }
+      playerChips.append(item);
+    }
   }
 
   function applyRoom(message: TvRoomMessage): void {
@@ -237,7 +356,10 @@ export function mountTvView(root: HTMLElement): void {
     codeText.textContent = message.code;
     countText.textContent = `Žaidėjai: ${connected.length}/${message.maxPlayers}`;
     renderPlayers(connected);
+    renderCategoryOptions(message.categories);
     startButton.disabled = connected.length === 0;
+    // A roster change mid-question updates the player chips at the bottom.
+    if (screen === 'question') renderPlayerChips();
 
     if (lanUrl !== null) {
       const joinUrl = `${lanUrl}j/${message.code}`;
@@ -279,8 +401,10 @@ export function mountTvView(root: HTMLElement): void {
     question = message;
     reveal = null;
     progress = {
+      type: 'progress',
       answered: 0,
       total: room === null ? 0 : room.players.filter((player) => player.connected).length,
+      answeredIds: [],
     };
     showScreen('question');
     questionCounter.textContent = `Klausimas ${message.index + 1} iš ${message.total}`;
@@ -289,12 +413,16 @@ export function mountTvView(root: HTMLElement): void {
       ...message.choices.map((choice, index) => createTile(choice, index, 'neutral')),
     );
     updateProgressCount();
+    renderPlayerChips();
     startCountdown(message.endsAt);
   }
 
-  function handleProgress(message: { answered: number; total: number }): void {
-    progress = { answered: message.answered, total: message.total };
-    if (screen === 'question') updateProgressCount();
+  function handleProgress(message: ProgressMessage): void {
+    progress = message;
+    if (screen === 'question') {
+      updateProgressCount();
+      renderPlayerChips();
+    }
   }
 
   function handleReveal(message: RevealMessage): void {
@@ -488,7 +616,8 @@ export function mountTvView(root: HTMLElement): void {
   function handleMessage(message: ServerMessage): void {
     switch (message.type) {
       case 'room':
-        applyRoom(message);
+        // Only the TV's room frame carries the pack's `categories`.
+        if ('categories' in message) applyRoom(message);
         return;
       case 'question':
         handleQuestion(message);
@@ -505,7 +634,7 @@ export function mountTvView(root: HTMLElement): void {
         return;
       case 'error':
         if (message.code === 'no_questions') {
-          lobbyError.textContent = 'Nėra klausimų žaidimui';
+          lobbyError.textContent = 'Pasirinktose kategorijose nėra klausimų';
           lobbyError.hidden = false;
         } else {
           console.warn('TV error', message.code);
@@ -558,7 +687,11 @@ export function mountTvView(root: HTMLElement): void {
 
   startButton.addEventListener('click', () => {
     lobbyError.hidden = true;
-    socket?.send({ type: 'startGame' });
+    socket?.send({
+      type: 'startGame',
+      durationMs: selectedDurationMs,
+      categories: selectedCategories(),
+    });
   });
 
   playAgainButton.addEventListener('click', () => {

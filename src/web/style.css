@@ -18,6 +18,11 @@
   --wrong: #e4572e;
   --timer: #ffc145;
   --muted: #8a9bae;
+  /* Paper-tinted text variants (S06 review must-fix 1 and 3): the raw tokens stay for
+     fills, borders and strokes, and these keep text on a panel at 7:1 or better. */
+  --correct-text: color-mix(in srgb, var(--correct) 60%, var(--paper));
+  --wrong-text: color-mix(in srgb, var(--wrong) 30%, var(--paper));
+  --muted-text: color-mix(in srgb, var(--muted) 60%, var(--paper));
   --radius: 20px;
 }
 
@@ -129,7 +134,9 @@ body {
 .start-button:focus-visible,
 .play-again-button:focus-visible,
 .join-button:focus-visible,
-.answer-button:focus-visible {
+.answer-button:focus-visible,
+.duration-button:focus-visible,
+.category-checkbox:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
@@ -242,6 +249,70 @@ body {
   background: rgba(138, 155, 174, 0.35);
   color: var(--muted);
   cursor: not-allowed;
+}
+
+/* Lobby settings (S07): round duration and categories, read at start only. ---- */
+
+.lobby-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.setting-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.duration-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.duration-button {
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid rgba(245, 247, 250, 0.25);
+  border-radius: 999px;
+  background: rgba(245, 247, 250, 0.06);
+  color: var(--paper);
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.duration-button.selected {
+  /* A 12% accent tint keeps the 24 px label at ~7.8:1 on the panel. */
+  border-color: var(--accent);
+  background: rgba(53, 198, 232, 0.12);
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.category-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.category-checkbox {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
 }
 
 .lobby-error {
@@ -387,11 +458,23 @@ body {
 }
 
 .answer-tile.state-wrong {
-  opacity: 0.5;
+  border-color: rgba(228, 87, 46, 0.55);
+  background: rgba(228, 87, 46, 0.14);
+}
+
+/* S06 review must-fix 2: the reveal dims the tile fill, border and letter badge only.
+   `.tile-text` stays full `--paper`, so every tile keeps 9:1 or better on the page. */
+.answer-tile.state-wrong .tile-letter {
+  opacity: 0.55;
 }
 
 .answer-tile.state-dimmed {
-  opacity: 0.35;
+  border-color: rgba(245, 247, 250, 0.12);
+  background: rgba(245, 247, 250, 0.05);
+}
+
+.answer-tile.state-dimmed .tile-letter {
+  opacity: 0.4;
 }
 
 .answered-count {
@@ -399,6 +482,48 @@ body {
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--accent);
+}
+
+/* One chip per player under the tiles (S07): dimmed until that player answers. ---- */
+
+.player-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.player-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid rgba(245, 247, 250, 0.12);
+  border-radius: 999px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: rgba(245, 247, 250, 0.62);
+}
+
+.player-chip .badge {
+  opacity: 0.6;
+}
+
+.player-chip.answered {
+  border-color: var(--chip-hue, var(--accent));
+  background: var(--panel);
+  color: var(--paper);
+}
+
+.player-chip.answered .badge {
+  opacity: 1;
+}
+
+.player-chip-tick {
+  font-weight: 800;
+  color: var(--paper);
 }
 
 .reveal-heading {
@@ -429,7 +554,7 @@ body {
 }
 
 .reveal-point-score {
-  color: var(--correct);
+  color: var(--correct-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -512,15 +637,15 @@ body {
 }
 
 .arrow-up {
-  color: var(--correct);
+  color: var(--correct-text);
 }
 
 .arrow-down {
-  color: var(--wrong);
+  color: var(--wrong-text);
 }
 
 .arrow-flat {
-  color: var(--muted);
+  color: var(--muted-text);
 }
 
 .finished-screen {
@@ -723,10 +848,19 @@ body {
 .error {
   min-height: 1.5rem;
   margin: 0;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
   font-size: 1.125rem;
   font-weight: 600;
-  color: var(--wrong);
+  color: var(--wrong-text);
   text-align: center;
+}
+
+/* The wrong hue stays as the alert accent: 8:1 for the text, far above 4.0:1 raw. */
+.error:not(:empty) {
+  border-color: rgba(228, 87, 46, 0.55);
+  background: rgba(228, 87, 46, 0.16);
 }
 
 .waiting {
@@ -757,7 +891,7 @@ body {
   color: var(--timer);
 }
 
-/* Phone game screens (S04) ---------------------------------------------- */
+/* Phone game screens (S04, S07) ----------------------------------------- */
 
 .phone-game {
   display: flex;
@@ -765,6 +899,63 @@ body {
   gap: 1rem;
   width: 100%;
   max-width: 26rem;
+  min-height: 60vh;
+}
+
+/* Seconds left, read by the phone from `endsAt`; the server never ticks it. */
+.phone-time {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--timer);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.phone-game .player-identity {
+  margin-top: auto;
+  justify-content: center;
+}
+
+.phone-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 1.25rem 1rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-align: center;
+}
+
+.phone-reveal-heading {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.phone-reveal-heading.is-correct {
+  color: var(--correct-text);
+}
+
+.phone-reveal-heading.is-wrong {
+  color: var(--wrong-text);
+}
+
+.phone-reveal-points {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--correct-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.phone-reveal-correct {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--paper);
 }
 
 .phone-answers {
@@ -886,7 +1077,6 @@ body {
   .answer-tile {
     transition:
       transform 160ms ease,
-      opacity 240ms ease,
       background-color 240ms ease,
       border-color 240ms ease;
   }
@@ -901,10 +1091,6 @@ body {
 
   .answer-tile.state-wrong {
     animation: tile-fade-shake 480ms ease both;
-  }
-
-  .answer-tile.state-dimmed {
-    animation: tile-dim 400ms ease both;
   }
 
   .scoreboard-row {
@@ -973,36 +1159,21 @@ body {
 @keyframes tile-fade-shake {
   0% {
     transform: translateX(0);
-    opacity: 1;
   }
   15% {
     transform: translateX(-0.5rem);
-    opacity: 0.85;
   }
   30% {
     transform: translateX(0.5rem);
-    opacity: 0.7;
   }
   45% {
     transform: translateX(-0.35rem);
-    opacity: 0.6;
   }
   60% {
     transform: translateX(0.35rem);
-    opacity: 0.55;
   }
   100% {
     transform: translateX(0);
-    opacity: 0.5;
-  }
-}
-
-@keyframes tile-dim {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0.35;
   }
 }
 

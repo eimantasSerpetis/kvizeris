@@ -191,7 +191,12 @@ describe('classic round over WebSocket', () => {
         const questionA = (await playerA.phone.next('question')) as QuestionMessage;
         const questionB = (await playerB.phone.next('question')) as QuestionMessage;
         // The question opens with a progress frame before any answer arrives.
-        expect(await tv.next('progress')).toEqual({ type: 'progress', answered: 0, total: 2 });
+        expect(await tv.next('progress')).toEqual({
+          type: 'progress',
+          answered: 0,
+          total: 2,
+          answeredIds: [],
+        });
 
         // Phones get the question without the prompt; everything else matches the TV.
         const expectedPhoneQuestion = {
@@ -221,7 +226,12 @@ describe('classic round over WebSocket', () => {
         // Aistė answers first; a duplicate answer from her is ignored.
         playerA.phone.send({ type: 'answer', index, choice: correctIndex });
         const firstProgress = (await tv.next('progress')) as ProgressMessage;
-        expect(firstProgress).toEqual({ type: 'progress', answered: 1, total: 2 });
+        expect(firstProgress).toEqual({
+          type: 'progress',
+          answered: 1,
+          total: 2,
+          answeredIds: [playerA.joined.playerId],
+        });
         playerA.phone.send({
           type: 'answer',
           index,
@@ -231,7 +241,12 @@ describe('classic round over WebSocket', () => {
         await delay(60);
         playerB.phone.send({ type: 'answer', index, choice: correctIndex });
         const secondProgress = (await tv.next('progress')) as ProgressMessage;
-        expect(secondProgress).toEqual({ type: 'progress', answered: 2, total: 2 });
+        expect(secondProgress).toEqual({
+          type: 'progress',
+          answered: 2,
+          total: 2,
+          answeredIds: [playerA.joined.playerId, playerB.joined.playerId],
+        });
 
         const reveal = (await tv.next('reveal')) as RevealMessage;
         expect(reveal.index).toBe(index);
@@ -247,12 +262,25 @@ describe('classic round over WebSocket', () => {
         scores.set(playerA.joined.playerId, scores.get(playerA.joined.playerId)! + pointsA);
         scores.set(playerB.joined.playerId, scores.get(playerB.joined.playerId)! + pointsB);
 
-        // Phones learn only that the question closed, never the correct index.
+        // Each phone learns only its own result, never the correct index or the counts.
         const phoneRevealA = await playerA.phone.next('reveal');
         const phoneRevealB = await playerB.phone.next('reveal');
-        expect(phoneRevealA).toEqual({ type: 'reveal', index });
-        expect(phoneRevealB).toEqual({ type: 'reveal', index });
+        expect(phoneRevealA).toEqual({
+          type: 'reveal',
+          index,
+          correct: true,
+          points: pointsA,
+          correctText: source!.answers[0],
+        });
+        expect(phoneRevealB).toEqual({
+          type: 'reveal',
+          index,
+          correct: true,
+          points: pointsB,
+          correctText: source!.answers[0],
+        });
         expect(phoneRevealA).not.toHaveProperty('correctIndex');
+        expect(phoneRevealA).not.toHaveProperty('counts');
       }
 
       const finished = (await tv.waitMatching(
@@ -294,9 +322,16 @@ describe('classic round over WebSocket', () => {
       const correctIndex = tvQuestion.choices.indexOf(source.answers[0]!);
       player.phone.send({ type: 'answer', index: tvQuestion.index, choice: correctIndex });
 
-      // The phone learns only that the question closed; the TV gets the correct index.
+      // The phone learns only its own result; the TV gets the correct index.
       const phoneReveal = await player.phone.next('reveal');
-      expect(phoneReveal).toEqual({ type: 'reveal', index: tvQuestion.index });
+      expect(phoneReveal).toEqual({
+        type: 'reveal',
+        index: tvQuestion.index,
+        correct: true,
+        points: expect.any(Number),
+        correctText: source.answers[0],
+      });
+      expect(phoneReveal).not.toHaveProperty('correctIndex');
       const tvReveal = (await tv.next('reveal')) as RevealMessage;
       expect(tvReveal.correctIndex).toBe(correctIndex);
 

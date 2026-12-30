@@ -1,12 +1,14 @@
-// Pure classic-round state machine (S04, S05): no sockets, no timers of its own, no fs.
+// Pure classic-round state machine (S04, S05, S07): no sockets, no timers of its own, no fs.
 // The clock (now + timer callbacks) and the random source are injected so tests can
 // drive the round directly; the registry wires the emitted events to WebSocket frames.
 
 import {
+  QUESTION_DURATIONS_MS,
   QUESTION_DURATION_MS,
   REVEAL_DURATION_MS,
   SCOREBOARD_DURATION_MS,
   type GamePhase,
+  type PhoneRevealMessage,
   type ProgressMessage,
   type QuestionMessage,
   type QuestionType,
@@ -40,6 +42,10 @@ export const systemClock: GameClock = {
 /** A classic question in pack order; `answers[0]` is the correct choice text (D016). */
 export interface ClassicQuestion {
   id: string;
+  /** Category slug, as the pack's `categories` map keys it. */
+  category: string;
+  /** Lithuanian category label from the pack's `categories` map. */
+  categoryLabel: string;
   type: QuestionType;
   prompt: string;
   answers: string[];
@@ -49,6 +55,56 @@ export interface ClassicQuestion {
 /** The part of a question pack the classic selection reads. */
 export interface QuestionPackSource {
   questions: readonly unknown[];
+  /** The pack's `categories` map: slug -> Lithuanian label. */
+  categories?: unknown;
+}
+
+/** The host's `startGame` options (S07); every field is optional. */
+export interface StartGameOptions {
+  /** Round duration in ms; undefined keeps the game's default (20000 normally). */
+  durationMs?: number;
+  /** Category slugs to play; empty means every category. */
+  categories: string[];
+}
+
+/**
+ * Validates the host's `startGame` frame. Returns null when the frame must be dropped:
+ * a `durationMs` outside QUESTION_DURATIONS_MS, a `mode` other than `classic`, or a
+ * `categories` that is not an array of strings. A missing `durationMs` keeps the default.
+ * Unknown category slugs are kept here and ignored when the question set is filtered.
+ */
+export function parseStartGameOptions(raw: {
+  mode?: unknown;
+  durationMs?: unknown;
+  categories?: unknown;
+}): StartGameOptions | null {
+  if (raw.mode !== undefined && raw.mode !== 'classic') return null;
+
+  let durationMs: number | undefined;
+  if (raw.durationMs !== undefined) {
+    if (typeof raw.durationMs !== 'number') return null;
+    if (!(QUESTION_DURATIONS_MS as readonly number[]).includes(raw.durationMs)) return null;
+    durationMs = raw.durationMs;
+  }
+
+  let categories: string[] = [];
+  if (raw.categories !== undefined) {
+    if (!Array.isArray(raw.categories)) return null;
+    if (!raw.categories.every((slug): slug is string => typeof slug === 'string')) return null;
+    categories = [...raw.categories];
+  }
+
+  return durationMs === undefined ? { categories } : { durationMs, categories };
+}
+
+/** Classic questions whose category is in `categories`; an empty list keeps every one. */
+export function filterQuestionsByCategory(
+  questions: readonly ClassicQuestion[],
+  categories: readonly string[],
+): ClassicQuestion[] {
+  if (categories.length === 0) return [...questions];
+  const wanted = new Set(categories);
+  return questions.filter((question) => wanted.has(question.category));
 }
 
 interface OpenQuestion {
@@ -105,11 +161,24 @@ export function scoreForAnswer(answeredAt: number, endsAt: number, durationMs: n
   return MIN_CORRECT_POINTS + Math.min(MAX_CORRECT_POINTS - MIN_CORRECT_POINTS, Math.max(0, bonus));
 }
 
-function parseClassicQuestion(raw: unknown): ClassicQuestion | null {
+function readCategoryLabels(raw: unknown): Record<string, string> {
+  const labels: Record<string, string> = {};
+  if (typeof raw !== 'object' || raw === null) return labels;
+  for (const [slug, label] of Object.entries(raw)) {
+    if (typeof label === 'string' && label !== '') labels[slug] = label;
+  }
+  return labels;
+}
+
+function parseClassicQuestion(
+  raw: unknown,
+  categoryLabels: Record<string, string>,
+): ClassicQuestion | null {
   if (typeof raw !== 'object' || raw === null) return null;
   const question = raw as Record<string, unknown>;
   if (question.type !== 'multiple_choice' && question.type !== 'true_false') return null;
   if (typeof question.id !== 'string' || question.id === '') return null;
+  if (typeof question.category !== 'string' || question.category === '') return null;
   if (typeof question.prompt !== 'string' || question.prompt.trim() === '') return null;
   if (!Array.isArray(question.choices) || question.choices.length < 2) return null;
   if (!question.choices.every((choice): choice is string => typeof choice === 'string' && choice.trim() !== '')) {
@@ -123,6 +192,9 @@ function parseClassicQuestion(raw: unknown): ClassicQuestion | null {
   if (correctText === undefined || !question.choices.includes(correctText)) return null;
   return {
     id: question.id,
+    category: question.category,
+    // The pack's `categories` map carries the Lithuanian label; the slug is the fallback.
+    categoryLabel: categoryLabels[question.category] ?? question.category,
     type: question.type,
     prompt: question.prompt,
     answers,
@@ -137,8 +209,9 @@ function parseClassicQuestion(raw: unknown): ClassicQuestion | null {
 export function selectClassicQuestions(sources: readonly QuestionPackSource[]): ClassicQuestion[] {
   const selected: ClassicQuestion[] = [];
   for (const source of sources) {
+    const categoryLabels = readCategoryLabels(source.categories);
     for (const raw of source.questions) {
-      const question = parseClassicQuestion(raw);
+      const question = parseClassicQuestion(raw, categoryLabels);
       if (question !== null) selected.push(question);
     }
   }
@@ -165,10 +238,16 @@ export function shuffleChoices(
 }
 
 export class Game {
+  /** Every loaded classic question, in pack order. */
   private readonly questions: readonly ClassicQuestion[];
+  /** The questions of the running (or last) game, after the category filter. */
+  private playQuestions: readonly ClassicQuestion[];
   private readonly clock: GameClock;
   private readonly random: () => number;
-  private readonly questionDurationMs: number;
+  /** Default round duration when the host sends no `durationMs`. */
+  private readonly defaultQuestionDurationMs: number;
+  /** Round duration of the running game; scales the answer score (S07). */
+  private questionDurationMs: number;
   private readonly revealDurationMs: number;
   private readonly scoreboardDurationMs: number;
   private readonly onEvent: (event: GameEvent) => void;
@@ -192,9 +271,11 @@ export class Game {
 
   constructor(options: GameOptions) {
     this.questions = options.questions;
+    this.playQuestions = options.questions;
     this.clock = options.clock ?? systemClock;
     this.random = options.random ?? Math.random;
-    this.questionDurationMs = options.questionDurationMs ?? QUESTION_DURATION_MS;
+    this.defaultQuestionDurationMs = options.questionDurationMs ?? QUESTION_DURATION_MS;
+    this.questionDurationMs = this.defaultQuestionDurationMs;
     this.revealDurationMs = options.revealDurationMs ?? REVEAL_DURATION_MS;
     this.scoreboardDurationMs = options.scoreboardDurationMs ?? SCOREBOARD_DURATION_MS;
     this.onEvent = options.onEvent ?? (() => {});
@@ -204,8 +285,9 @@ export class Game {
     return this.phaseValue;
   }
 
+  /** Number of questions in the running (or last) game, after the category filter. */
   get questionCount(): number {
-    return this.questions.length;
+    return this.playQuestions.length;
   }
 
   /** The open question for a TV that (re)connects mid-question; null in other phases. */
@@ -296,10 +378,17 @@ export class Game {
     }
   }
 
-  /** Opens the first question. Returns false when not in `lobby` or there is nothing to play. */
-  start(): boolean {
+  /**
+   * Opens the first question of the chosen duration and categories (S07). Returns false
+   * when not in `lobby` or when no classic question is left after the category filter;
+   * a failed start leaves the room exactly as it was.
+   */
+  start(options: Partial<StartGameOptions> = {}): boolean {
     if (this.phaseValue !== 'lobby') return false;
-    if (this.questions.length === 0) return false;
+    const questions = filterQuestionsByCategory(this.questions, options.categories ?? []);
+    if (questions.length === 0) return false;
+    this.playQuestions = questions;
+    this.questionDurationMs = options.durationMs ?? this.defaultQuestionDurationMs;
     // Everyone in the lobby at start plays; late joiners spectate until the next game.
     for (const playerId of this.roster.keys()) {
       this.participants.add(playerId);
@@ -364,6 +453,26 @@ export class Game {
     return true;
   }
 
+  /**
+   * The reveal as one phone sees it (S07): only that player's own result. Null for a
+   * spectator and outside `reveal`, so the correct index never reaches a phone.
+   */
+  phoneRevealFor(playerId: string): PhoneRevealMessage | null {
+    const reveal = this.reveal;
+    const open = this.openQuestion;
+    if (this.phaseValue !== 'reveal' || reveal === null || open === null) return null;
+    if (!this.participants.has(playerId)) return null;
+    const answer = open.answers.get(playerId);
+    return {
+      type: 'reveal',
+      index: reveal.index,
+      correct: answer !== undefined && answer.choice === open.correctIndex,
+      points: answer?.points ?? 0,
+      // The correct choice text from the pack; never a player string.
+      correctText: reveal.choices[open.correctIndex] ?? '',
+    };
+  }
+
   /** Cancels pending timers when the room is deleted. */
   dispose(): void {
     this.disposed = true;
@@ -373,7 +482,7 @@ export class Game {
   // Internals -------------------------------------------------------------
 
   private openQuestionAt(index: number): void {
-    const source = this.questions[index];
+    const source = this.playQuestions[index];
     if (source === undefined) return;
 
     this.clearTimer();
@@ -382,7 +491,7 @@ export class Game {
     const message: QuestionMessage = {
       type: 'question',
       index,
-      total: this.questions.length,
+      total: this.playQuestions.length,
       questionType: source.type,
       prompt: source.prompt,
       choices,
@@ -439,7 +548,7 @@ export class Game {
   private advanceAfterReveal(): void {
     this.clearTimer();
     const next = this.questionIndex + 1;
-    if (next < this.questions.length) {
+    if (next < this.playQuestions.length) {
       this.enterScoreboard(next);
       return;
     }
@@ -520,16 +629,19 @@ export class Game {
   /**
    * `answered` counts every accepted answer this question (a player who dropped after
    * answering keeps it); `total` is every connected or already answered participant, so
-   * K never exceeds N. Spectators are in neither.
+   * K never exceeds N. Spectators are in neither. `answeredIds` names only the connected
+   * participants who answered, so the TV can light one chip per player (S07).
    */
   private buildProgress(): ProgressMessage {
     const open = this.openQuestion;
-    const answeredIds = open === null ? [] : [...open.answers.keys()];
-    const participants = new Set<string>([...this.connected, ...answeredIds]);
+    const answered = open === null ? [] : [...open.answers.keys()];
+    const answeredIds = answered.filter((playerId) => this.connected.has(playerId));
+    const participants = new Set<string>([...this.connected, ...answered]);
     return {
       type: 'progress',
-      answered: answeredIds.length,
+      answered: answered.length,
       total: participants.size,
+      answeredIds,
     };
   }
 

@@ -1,10 +1,13 @@
-// WebSocket protocol shared by the server and both browser views (S03, S04).
+// WebSocket protocol shared by the server and both browser views (S03, S04, S07).
 // One JSON object per text frame: { "type": "...", ...fields }.
 
 export const MAX_PLAYERS = 15;
 export const NICKNAME_MAX_LENGTH = 20;
 
 // Classic round timings (server authority; the TV uses the duration for its ring only).
+// The host picks the round duration from this list in the lobby (S07).
+export const QUESTION_DURATIONS_MS = [10_000, 20_000, 30_000, 45_000] as const;
+export type QuestionDurationMs = (typeof QUESTION_DURATIONS_MS)[number];
 export const QUESTION_DURATION_MS = 20_000;
 export const REVEAL_DURATION_MS = 5_000;
 export const SCOREBOARD_DURATION_MS = 6_000;
@@ -74,8 +77,16 @@ export interface HostRequest {
   type: 'host';
 }
 
+/**
+ * Host -> server in `lobby` (S07). `durationMs` must be one of QUESTION_DURATIONS_MS
+ * (missing -> 20000); `categories` are pack category slugs (missing or empty = all);
+ * `mode` is `classic` for now. The server drops the frame on any other value.
+ */
 export interface StartGameRequest {
   type: 'startGame';
+  mode?: 'classic';
+  durationMs?: QuestionDurationMs;
+  categories?: string[];
 }
 
 /** Only valid from a host socket in `finished`; ignored otherwise. */
@@ -112,13 +123,27 @@ export interface PhoneRoomMessage {
   hostConnected: boolean;
 }
 
-/** The phone learns that a question closed but never receives the correct index. */
+/**
+ * The phone learns only its own result: never the correct index, the counts or the
+ * other players' points (S07). `points` is 0 for a wrong or missing answer.
+ */
 export interface PhoneRevealMessage {
   type: 'reveal';
   index: number;
+  correct: boolean;
+  points: number;
+  /** The correct choice text from the pack, never a player string. */
+  correctText: string;
 }
 
 // Server -> TV (and shared frames) ----------------------------------------
+
+/** One category of the loaded pack: the slug a question carries and its label. */
+export interface CategoryOption {
+  slug: string;
+  /** Lithuanian label from the pack's `categories` map. */
+  label: string;
+}
 
 export interface TvRoomMessage {
   type: 'room';
@@ -126,6 +151,8 @@ export interface TvRoomMessage {
   code: string;
   players: PlayerView[];
   maxPlayers: number;
+  /** TV only: the pack's categories in pack order, for the lobby checkboxes (S07). */
+  categories: CategoryOption[];
 }
 
 /** Sent to the TV and to every connected phone when a question opens. */
@@ -145,6 +172,8 @@ export interface ProgressMessage {
   type: 'progress';
   answered: number;
   total: number;
+  /** Ids of the connected participants who have answered this question (S07). */
+  answeredIds: string[];
 }
 
 /** Sent to the TV only: `correctIndex` and `points` must never reach the phones. */

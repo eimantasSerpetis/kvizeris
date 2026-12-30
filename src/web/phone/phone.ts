@@ -1,6 +1,7 @@
 import type {
   ErrorCode,
   GamePhase,
+  PhoneRevealMessage,
   PhoneRoomMessage,
   PlayerShape,
   QuestionMessage,
@@ -112,7 +113,12 @@ export function mountPhoneView(root: HTMLElement): void {
 
   waiting.append(waitingCode, identity, waitingText);
 
-  // In-game screen: answer buttons only (no prompt), then a locked status line.
+  // In-game screen (S07): time left at the top, the answer buttons in the middle and the
+  // player's own identity at the bottom. The reveal replaces the buttons.
+  const phoneTime = document.createElement('p');
+  phoneTime.className = 'phone-time';
+  phoneTime.hidden = true;
+
   const answerGrid = document.createElement('div');
   answerGrid.className = 'phone-answers';
 
@@ -120,10 +126,27 @@ export function mountPhoneView(root: HTMLElement): void {
   statusText.className = 'phone-status';
   statusText.setAttribute('role', 'status');
 
+  const revealHeading = document.createElement('p');
+  revealHeading.className = 'phone-reveal-heading';
+
+  const revealPoints = document.createElement('p');
+  revealPoints.className = 'phone-reveal-points';
+
+  const revealCorrect = document.createElement('p');
+  revealCorrect.className = 'phone-reveal-correct';
+
+  const revealBox = document.createElement('div');
+  revealBox.className = 'phone-reveal';
+  revealBox.hidden = true;
+  revealBox.append(revealHeading, revealPoints, revealCorrect);
+
+  const gameIdentity = document.createElement('div');
+  gameIdentity.className = 'player-identity';
+
   const gameScreen = document.createElement('section');
   gameScreen.className = 'phone-game';
   gameScreen.hidden = true;
-  gameScreen.append(answerGrid, statusText);
+  gameScreen.append(phoneTime, answerGrid, statusText, revealBox, gameIdentity);
 
   // Between questions: own place and score only, the TV shows the standings.
   const scoreboardPlace = document.createElement('p');
@@ -174,6 +197,9 @@ export function mountPhoneView(root: HTMLElement): void {
   let question: QuestionMessage | null = null;
   let answeredChoice: number | null = null;
   let questionClosed = false;
+  /** The player's own result of the closed question (S07); null until the reveal. */
+  let phoneReveal: PhoneRevealMessage | null = null;
+  let timeTimer: number | null = null;
   let phase: GamePhase = 'lobby';
   let standings: StandingEntry[] | null = null;
 
@@ -204,6 +230,7 @@ export function mountPhoneView(root: HTMLElement): void {
   }
 
   function hidePanels(): void {
+    stopTimeDisplay();
     form.hidden = true;
     waiting.hidden = true;
     gameScreen.hidden = true;
@@ -217,16 +244,22 @@ export function mountPhoneView(root: HTMLElement): void {
     errorText.textContent = message ?? '';
   }
 
+  /** Number badge, avatar and the normalised nickname the server sent back. */
+  function renderIdentity(target: HTMLElement): void {
+    if (me === null || myNickname === null) return;
+    target.replaceChildren(
+      createNumberBadge(me.number),
+      createAvatar(me.shape, me.color, 56),
+      createName(myNickname),
+    );
+  }
+
   /** Renders once both the `joined` reply and the room's normalised nickname are known. */
   function showWaiting(): void {
     if (me === null || myNickname === null) return;
     hidePanels();
     waiting.hidden = false;
-    identity.replaceChildren(
-      createNumberBadge(me.number),
-      createAvatar(me.shape, me.color, 56),
-      createName(myNickname),
-    );
+    renderIdentity(identity);
   }
 
   function showGame(): void {
@@ -304,18 +337,68 @@ export function mountPhoneView(root: HTMLElement): void {
 
   function renderGame(): void {
     showGame();
+    renderIdentity(gameIdentity);
     if (question === null || questionClosed) {
-      // No answer text on the phone in reveal; a reloaded phone without the open
-      // question only waits here.
+      // No answer text on the phone once the question closed; the reveal shows the
+      // player's own result, and a reloaded phone without the open question only waits.
       answerGrid.replaceChildren();
       answerGrid.hidden = true;
+      phoneTime.hidden = true;
+      stopTimeDisplay();
+      if (renderPhoneReveal()) {
+        statusText.textContent = '';
+        return;
+      }
+      revealBox.hidden = true;
       statusText.textContent =
         answeredChoice !== null && questionClosed ? 'Atsakymas priimtas' : 'Laukiama kitų atsakymų';
       return;
     }
+    phoneTime.hidden = false;
+    revealBox.hidden = true;
     answerGrid.hidden = false;
     renderAnswerButtons();
     statusText.textContent = answeredChoice !== null ? 'Atsakymas priimtas' : '';
+    startTimeDisplay();
+  }
+
+  /** Shows this player's own result of the closed question; false when there is none. */
+  function renderPhoneReveal(): boolean {
+    const current = phoneReveal;
+    if (current === null) return false;
+    revealBox.hidden = false;
+    revealHeading.className = current.correct
+      ? 'phone-reveal-heading is-correct'
+      : 'phone-reveal-heading is-wrong';
+    revealHeading.textContent = current.correct ? 'Teisingai' : 'Neteisingai';
+    revealPoints.textContent = current.correct ? `+${current.points}` : '';
+    revealPoints.hidden = !current.correct;
+    // The correct choice text comes from the pack through the server, never from a player.
+    revealCorrect.textContent = current.correctText;
+    return true;
+  }
+
+  /** Seconds left, read from the question's `endsAt`: the phone never asks the server. */
+  function startTimeDisplay(): void {
+    stopTimeDisplay();
+    if (question === null) return;
+    const endsAt = question.endsAt;
+    let shown = '';
+    const paint = (): void => {
+      // Four times a second, so a value the server sent is never stale by a full second.
+      const remaining = Math.max(0, endsAt - Date.now());
+      const text = `${Math.ceil(remaining / 1000)} s`;
+      if (text === shown) return;
+      shown = text;
+      phoneTime.textContent = text;
+    };
+    paint();
+    timeTimer = window.setInterval(paint, 250);
+  }
+
+  function stopTimeDisplay(): void {
+    if (timeTimer !== null) window.clearInterval(timeTimer);
+    timeTimer = null;
   }
 
   function submitAnswer(choice: number): void {
@@ -337,6 +420,7 @@ export function mountPhoneView(root: HTMLElement): void {
       question = null;
       answeredChoice = null;
       questionClosed = false;
+      phoneReveal = null;
       standings = null;
       showWaiting();
       return;
@@ -372,6 +456,7 @@ export function mountPhoneView(root: HTMLElement): void {
         question = null;
         answeredChoice = null;
         questionClosed = false;
+        phoneReveal = null;
         standings = null;
         phase = 'lobby';
         showWaiting();
@@ -393,11 +478,14 @@ export function mountPhoneView(root: HTMLElement): void {
         question = message;
         answeredChoice = null;
         questionClosed = false;
+        phoneReveal = null;
         renderGame();
         return;
       case 'reveal':
-        if (question !== null && message.index === question.index) {
+        // The phone's reveal carries only this player's own result, never the TV frame.
+        if (question !== null && message.index === question.index && 'correct' in message) {
           questionClosed = true;
+          phoneReveal = message;
           phase = 'reveal';
           renderGame();
         }

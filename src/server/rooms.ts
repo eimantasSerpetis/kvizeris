@@ -2,6 +2,7 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { WebSocket } from 'ws';
 import {
   MAX_PLAYERS,
+  type CategoryOption,
   type ErrorCode,
   type JoinedMessage,
   type PhoneRevealMessage,
@@ -12,7 +13,7 @@ import {
   type ScoreboardMessage,
   type TvRoomMessage,
 } from '../shared/protocol.js';
-import { Game, type ClassicQuestion, type GameEvent } from './game.js';
+import { Game, parseStartGameOptions, type ClassicQuestion, type GameEvent } from './game.js';
 import { identityForNumber } from './identity.js';
 import { nicknameKey, normalizeNickname } from './nickname.js';
 import { ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH, generateRoomCode } from './roomCode.js';
@@ -104,6 +105,18 @@ function playersView(room: Room): PlayerView[] {
 }
 
 /**
+ * The lobby's category checkboxes: every category the loaded classic questions use, in
+ * pack order, with the Lithuanian label the pack's `categories` map gave it (S07).
+ */
+function categoryOptions(questions: readonly ClassicQuestion[]): CategoryOption[] {
+  const labels = new Map<string, string>();
+  for (const question of questions) {
+    if (!labels.has(question.category)) labels.set(question.category, question.categoryLabel);
+  }
+  return [...labels].map(([slug, label]) => ({ slug, label }));
+}
+
+/**
  * Owns every live room, its players and their sockets. The server is authoritative:
  * the phones only ask to join and answer, and never decide identities, numbers,
  * scores or the player list.
@@ -113,12 +126,14 @@ export class RoomRegistry {
   private readonly socketRoom = new Map<WebSocket, Room>();
   private readonly socketPlayer = new Map<WebSocket, PlayerBinding>();
   private readonly questions: readonly ClassicQuestion[];
+  private readonly categories: CategoryOption[];
   private readonly questionDurationMs: number | undefined;
   private readonly revealDurationMs: number | undefined;
   private readonly scoreboardDurationMs: number | undefined;
 
   constructor(options: RoomRegistryOptions = {}) {
     this.questions = options.questions ?? [];
+    this.categories = categoryOptions(this.questions);
     this.questionDurationMs = options.questionDurationMs;
     this.revealDurationMs = options.revealDurationMs;
     this.scoreboardDurationMs = options.scoreboardDurationMs;
@@ -294,13 +309,19 @@ export class RoomRegistry {
     this.scheduleIdleCleanupIfEmpty(room);
   }
 
-  /** TV -> server: start the run in this host's room. Ignored unless host in `lobby`. */
-  startGame(socket: WebSocket): void {
+  /**
+   * TV -> server: start the run in this host's room with the lobby's options (S07).
+   * Ignored unless the frame comes from a host in `lobby`; a frame with an invalid
+   * option is dropped, and an empty category result answers `no_questions`.
+   */
+  startGame(socket: WebSocket, fields: Record<string, unknown> = {}): void {
     const room = this.socketRoom.get(socket);
     if (room === undefined || !room.hosts.has(socket)) return;
     if (room.game.phase !== 'lobby') return;
+    const options = parseStartGameOptions(fields);
+    if (options === null) return;
     this.syncGame(room);
-    if (!room.game.start()) {
+    if (!room.game.start(options)) {
       this.sendError(socket, 'no_questions');
     }
   }
@@ -464,10 +485,10 @@ export class RoomRegistry {
         break;
       case 'reveal': {
         for (const socket of room.hosts) sendJson(socket, event.message);
-        // The phone only learns that the question closed; the correct index stays on the TV.
-        const phoneReveal: PhoneRevealMessage = { type: 'reveal', index: event.message.index };
+        // Each phone learns only its own result: never the correct index or the counts.
         for (const player of room.players) {
-          if (!room.game.isParticipant(player.playerId)) continue;
+          const phoneReveal: PhoneRevealMessage | null = room.game.phoneRevealFor(player.playerId);
+          if (phoneReveal === null) continue;
           for (const socket of player.sockets) sendJson(socket, phoneReveal);
         }
         break;
@@ -542,6 +563,7 @@ export class RoomRegistry {
       code: room.code,
       players,
       maxPlayers: MAX_PLAYERS,
+      categories: this.categories,
     };
     for (const socket of room.hosts) {
       sendJson(socket, tvMessage);

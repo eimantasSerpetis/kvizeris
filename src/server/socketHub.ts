@@ -55,7 +55,8 @@ export function handleSocket(socket: WebSocket, registry: RoomRegistry): void {
         registry.leave(socket);
         break;
       case 'startGame':
-        registry.startGame(socket);
+        // S07: the lobby's duration and category choices travel with the start frame.
+        registry.startGame(socket, message);
         break;
       case 'playAgain':
         registry.playAgain(socket);

@@ -190,17 +190,32 @@ describe('scoreboard, podium and play again over WebSocket', () => {
         const tvQuestion = (await tv.next('question')) as QuestionMessage;
         await playerA.phone.next('question');
         await playerB.phone.next('question');
-        expect(await tv.next('progress')).toEqual({ type: 'progress', answered: 0, total: 2 });
+        expect(await tv.next('progress')).toEqual({
+          type: 'progress',
+          answered: 0,
+          total: 2,
+          answeredIds: [],
+        });
 
         const source = classicByPrompt.get(tvQuestion.prompt)!;
         const correctIndex = tvQuestion.choices.indexOf(source.answers[0]!);
 
         playerA.phone.send({ type: 'answer', index, choice: correctIndex });
-        expect(await tv.next('progress')).toEqual({ type: 'progress', answered: 1, total: 2 });
+        expect(await tv.next('progress')).toEqual({
+          type: 'progress',
+          answered: 1,
+          total: 2,
+          answeredIds: [playerA.joined.playerId],
+        });
         await delay(50);
         playerB.phone.send({ type: 'answer', index, choice: correctIndex });
         const full = (await tv.next('progress')) as ProgressMessage;
-        expect(full).toEqual({ type: 'progress', answered: 2, total: 2 });
+        expect(full).toEqual({
+          type: 'progress',
+          answered: 2,
+          total: 2,
+          answeredIds: [playerA.joined.playerId, playerB.joined.playerId],
+        });
 
         const reveal = (await tv.next('reveal')) as RevealMessage;
         expect(reveal.index).toBe(index);
