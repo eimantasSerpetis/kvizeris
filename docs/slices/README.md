@@ -9,8 +9,8 @@ user can run and try. The order of S07 to S09 may change after the research in S
 | S01 | Research and decisions | Approved stack, question format, image approach, reviewer model |
 | S02 | Skeleton | The server runs on the LAN, the TV starter page shows a room code and QR, the question schema validates a seed pack |
 | S03 | Lobby | Nicknames, player list on the TV, join by room code or QR link, reconnect, 15-player cap |
-| S04 | Game loop | Questions on the TV, answers on phones, speed-based scoring |
-| S05 | Results | Scoreboard between rounds, final podium and a play-again button |
+| S04 | Classic round loop | Questions on the TV, answers on phones, speed-based scoring |
+| S05 | Scoreboard and podium | Scoreboard between rounds, final podium and play again in the same room |
 | S06 | Fibbage-style mode | A second mode in the same room flow |
 | S07 | Question authoring tool | A dev-time CLI (D032) that adds questions to a shipped build with AI or validates hand-edited packs |
 | S08 | Question packs | A seed set of Lithuanian questions written by `question-author`, replacing the S02 placeholder pack |

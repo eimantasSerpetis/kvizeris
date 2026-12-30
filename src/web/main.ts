@@ -1,27 +1,14 @@
 import './style.css';
+import { mountPhoneView } from './phone/phone.js';
+import { mountTvView } from './tv/tv.js';
 
-interface InfoResponse {
-  roomCode: string;
-  lanUrl: string;
-  questionCount: number;
-}
+const PHONE_PATH = /^\/j\/[^/]+\/?$/;
 
-function setText(id: string, text: string): void {
-  const element = document.getElementById(id);
-  if (element) element.textContent = text;
-}
-
-async function refreshInfo(): Promise<void> {
-  try {
-    const response = await fetch('/api/info', { cache: 'no-store' });
-    if (!response.ok) return;
-    const info = (await response.json()) as InfoResponse;
-    setText('room-code', info.roomCode);
-    setText('lan-url', info.lanUrl);
-    setText('question-count', String(info.questionCount));
-  } catch {
-    // Keep the server-rendered values when the JSON endpoint is unavailable.
+const root = document.getElementById('app');
+if (root !== null) {
+  if (PHONE_PATH.test(window.location.pathname)) {
+    mountPhoneView(root);
+  } else {
+    mountTvView(root);
   }
 }
-
-void refreshInfo();

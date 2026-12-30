@@ -1,0 +1,136 @@
+import { readFileSync } from 'node:fs';
+import http, { type ServerResponse } from 'node:http';
+import path from 'node:path';
+import { WebSocketServer } from 'ws';
+import { pickBestLanAddress } from './lan.js';
+import { loadQuestionCount } from './questions.js';
+import { RoomRegistry } from './rooms.js';
+import { handleSocket } from './socketHub.js';
+
+const contentTypes: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.json': 'application/json; charset=utf-8',
+  '.ico': 'image/x-icon',
+};
+
+// The phone view is served for /j/<CODE>, the TV view for /.
+const PHONE_PATH = /^\/j\/[^/]+\/?$/;
+
+export interface KvizerisServerOptions {
+  webRoot: string;
+  questionsDir: string;
+  fallbackPort: number;
+}
+
+export interface KvizerisServer {
+  server: http.Server;
+  registry: RoomRegistry;
+}
+
+function sendBody(res: ServerResponse, status: number, body: string | Buffer, contentType: string): void {
+  res.writeHead(status, { 'Content-Type': contentType, 'Cache-Control': 'no-store' });
+  res.end(body);
+}
+
+function resolveStaticPath(webRoot: string, pathname: string): string | null {
+  if (pathname.includes('\0')) return null;
+  const resolved = path.resolve(webRoot, `.${pathname}`);
+  if (resolved !== webRoot && !resolved.startsWith(webRoot + path.sep)) return null;
+  return resolved;
+}
+
+export function createKvizerisServer(options: KvizerisServerOptions): KvizerisServer {
+  const { webRoot } = options;
+  const shellPath = path.join(webRoot, 'index.html');
+  const questionCount = loadQuestionCount(options.questionsDir);
+  const registry = new RoomRegistry();
+  // Resolved once: the interface of the default route, then RFC 1918, never link-local.
+  const lanAddress = pickBestLanAddress();
+
+  const server = http.createServer((request, response) => {
+    const method = request.method ?? 'GET';
+    if (method !== 'GET' && method !== 'HEAD') {
+      sendBody(response, 405, 'Metodas neleidžiamas', 'text/plain; charset=utf-8');
+      return;
+    }
+
+    let pathname: string;
+    try {
+      pathname = decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname);
+    } catch {
+      sendBody(response, 400, 'Bloga užklausa', 'text/plain; charset=utf-8');
+      return;
+    }
+
+    if (pathname === '/' || pathname === '/index.html' || PHONE_PATH.test(pathname)) {
+      try {
+        sendBody(response, 200, readFileSync(shellPath, 'utf8'), 'text/html; charset=utf-8');
+      } catch {
+        sendBody(response, 500, 'Nerastas puslapis', 'text/plain; charset=utf-8');
+      }
+      return;
+    }
+
+    if (pathname === '/api/info') {
+      void (async () => {
+        const address = server.address();
+        const port = typeof address === 'object' && address !== null ? address.port : options.fallbackPort;
+        const ip = await lanAddress;
+        const lanUrl = ip === null ? `http://localhost:${port}/` : `http://${ip}:${port}/`;
+        sendBody(
+          response,
+          200,
+          JSON.stringify({ roomCode: registry.activeRoomCode(), lanUrl, questionCount }),
+          'application/json; charset=utf-8',
+        );
+      })();
+      return;
+    }
+
+    const filePath = resolveStaticPath(webRoot, pathname);
+    if (filePath === null) {
+      sendBody(response, 404, 'Nerasta', 'text/plain; charset=utf-8');
+      return;
+    }
+
+    let contents: Buffer;
+    try {
+      contents = readFileSync(filePath);
+    } catch {
+      sendBody(response, 404, 'Nerasta', 'text/plain; charset=utf-8');
+      return;
+    }
+
+    const contentType = contentTypes[path.extname(filePath).toLowerCase()] ?? 'application/octet-stream';
+    sendBody(response, 200, contents, contentType);
+  });
+
+  // The lobby socket: one server, one port, path /ws (S03).
+  const wss = new WebSocketServer({ noServer: true, maxPayload: 4096 });
+  wss.on('connection', (socket) => handleSocket(socket, registry));
+  server.on('upgrade', (request, socket, head) => {
+    let pathname = '';
+    try {
+      pathname = new URL(request.url ?? '/', 'http://localhost').pathname;
+    } catch {
+      pathname = '';
+    }
+    if (pathname !== '/ws') {
+      socket.destroy();
+      return;
+    }
+    try {
+      wss.handleUpgrade(request, socket, head, (ws) => {
+        wss.emit('connection', ws, request);
+      });
+    } catch {
+      // A bad handshake must never take the server down mid-party.
+      socket.destroy();
+    }
+  });
+
+  return { server, registry };
+}

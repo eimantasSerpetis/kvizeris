@@ -29,7 +29,8 @@ the player count. The server owns the room and the player list; the phone only a
 - Phone -> server: `join { code, nickname, token? }`, `updateNickname { nickname }`,
   `leave {}`. Server -> phone: `joined { playerId, token, color, shape, number }`,
   `room { code, players[], maxPlayers, hostConnected }` after every change, `error { code }`
-  with codes `bad_code`, `bad_nickname`, `name_taken`, `room_full`, `room_not_found`.
+  with codes `bad_code`, `bad_nickname`, `name_taken`, `room_full`, `room_not_found`,
+  `bad_message` for a malformed or unknown frame.
   Server -> TV: `room { code, players[], maxPlayers }` on connect and after every change.
   The shared types live in `src/shared/protocol.ts` and are imported by both sides.
 - Room: created when a TV socket sends `host { }` or when the TV page loads and asks for one
