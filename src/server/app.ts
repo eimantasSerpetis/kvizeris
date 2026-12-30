@@ -3,7 +3,7 @@ import http, { type ServerResponse } from 'node:http';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
 import { pickBestLanAddress } from './lan.js';
-import { loadClassicQuestions, loadQuestionCount } from './questions.js';
+import { loadClassicQuestions, loadFibbageQuestions, loadQuestionCount } from './questions.js';
 import { RoomRegistry } from './rooms.js';
 import { handleSocket } from './socketHub.js';
 
@@ -23,9 +23,10 @@ export interface KvizerisServerOptions {
   webRoot: string;
   questionsDir: string;
   fallbackPort: number;
-  /** Test hooks for the round timings; the defaults are 20000, 5000 and 6000 ms. */
+  /** Test hooks for the round timings; defaults 20000, 5000, 8000 and 6000 ms. */
   questionDurationMs?: number;
   revealDurationMs?: number;
+  fibRevealDurationMs?: number;
   scoreboardDurationMs?: number;
 }
 
@@ -51,10 +52,13 @@ export function createKvizerisServer(options: KvizerisServerOptions): KvizerisSe
   const shellPath = path.join(webRoot, 'index.html');
   const questionCount = loadQuestionCount(options.questionsDir);
   const classicQuestions = loadClassicQuestions(options.questionsDir);
+  const fibbageQuestions = loadFibbageQuestions(options.questionsDir);
   const registry = new RoomRegistry({
     questions: classicQuestions,
+    fibbageQuestions,
     questionDurationMs: options.questionDurationMs,
     revealDurationMs: options.revealDurationMs,
+    fibRevealDurationMs: options.fibRevealDurationMs,
     scoreboardDurationMs: options.scoreboardDurationMs,
   });
   // Resolved once: the interface of the default route, then RFC 1918, never link-local.

@@ -151,6 +151,8 @@ body {
 .join-button:focus-visible,
 .answer-button:focus-visible,
 .duration-button:focus-visible,
+.mode-button:focus-visible,
+.lie-button:focus-visible,
 .category-checkbox:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
@@ -280,13 +282,15 @@ body {
   gap: 0.5rem;
 }
 
-.duration-row {
+.duration-row,
+.mode-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
 }
 
-.duration-button {
+.duration-button,
+.mode-button {
   min-height: 3rem;
   padding: 0.5rem 1.25rem;
   border: 2px solid rgba(245, 247, 250, 0.25);
@@ -300,7 +304,8 @@ body {
   cursor: pointer;
 }
 
-.duration-button.selected {
+.duration-button.selected,
+.mode-button.selected {
   /* A 12% accent tint keeps the 24 px label at ~7.8:1 on the panel. */
   border-color: var(--accent);
   background: rgba(53, 198, 232, 0.12);
@@ -556,6 +561,82 @@ body {
   font-size: 3rem;
   font-weight: 800;
   color: var(--correct);
+}
+
+/* Fibbage (S09) ---------------------------------------------------------- */
+
+.fib-prompt {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.fib-vote-heading {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.fib-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fib-option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  background: var(--panel);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.fib-option.is-truth {
+  border-color: var(--correct);
+  background: rgba(47, 191, 113, 0.25);
+}
+
+.fib-option-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.fib-truth-tag {
+  flex: none;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: var(--correct);
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fib-option-author {
+  flex: none;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--muted-text);
+}
+
+.fib-option-votes {
+  flex: none;
+  min-width: 2.5ch;
+  text-align: right;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--timer);
+  font-variant-numeric: tabular-nums;
 }
 
 .reveal-points {
@@ -990,6 +1071,72 @@ body {
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--paper);
+}
+
+.phone-fib-prompt {
+  font-size: 1.375rem;
+  text-align: center;
+}
+
+.fib-heading {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-align: center;
+}
+
+.lie-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.lie-input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid rgba(138, 155, 174, 0.45);
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.lie-input:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lie-button {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 1rem 1.5rem;
+  border: 0;
+  border-radius: 14px;
+  background: var(--brand);
+  color: var(--paper);
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lie-button:disabled,
+.lie-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.lie-error {
+  text-align: left;
+}
+
+.answer-button.is-own-lie {
+  opacity: 0.45;
 }
 
 .phone-answers {

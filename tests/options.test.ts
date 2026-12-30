@@ -293,8 +293,8 @@ describe('startGame options over WebSocket (S07)', () => {
       expect(error.code).toBe('no_questions');
       await expect(tv.next('question', 150)).rejects.toThrow();
 
-      // A mode other than classic is dropped as well, and the room is still in the lobby.
-      tv.send({ type: 'startGame', mode: 'fibbage' });
+      // An unknown mode is dropped as well, and the room is still in the lobby.
+      tv.send({ type: 'startGame', mode: 'other' });
       await expect(tv.next('question', 150)).rejects.toThrow();
 
       // The lobby was never left: a valid start frame still runs the chosen category.

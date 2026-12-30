@@ -4,7 +4,10 @@ import {
   QUESTION_DURATION_MS,
   SCOREBOARD_DURATION_MS,
   type CategoryOption,
+  type FibRevealMessage,
+  type GameMode,
   type GamePhase,
+  type LieMessage,
   type PlayerView,
   type ProgressMessage,
   type QuestionDurationMs,
@@ -14,6 +17,7 @@ import {
   type ServerMessage,
   type StandingEntry,
   type TvRoomMessage,
+  type VoteMessage,
 } from '../../shared/protocol.js';
 import { createAvatar, createNumberBadge } from '../shared/avatar.js';
 import { choiceLetter } from '../shared/choice.js';
@@ -40,8 +44,17 @@ interface InfoResponse {
   questionCount: number;
 }
 
-type Screen = 'lobby' | 'question' | 'reveal' | 'scoreboard' | 'finished';
+type Screen =
+  | 'lobby'
+  | 'question'
+  | 'reveal'
+  | 'lie'
+  | 'vote'
+  | 'fibreveal'
+  | 'scoreboard'
+  | 'finished';
 type TileState = 'neutral' | 'correct' | 'wrong' | 'dimmed';
+type TimerBox = ReturnType<typeof createTimer>;
 
 const RECONNECT_DELAY_MS = 1500;
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -94,7 +107,39 @@ export function mountTvView(root: HTMLElement): void {
   const playerList = document.createElement('ul');
   playerList.className = 'player-list';
 
-  // Lobby settings (S07): round duration and categories, read only when start is pressed.
+  // Lobby settings (S07, S09): mode, round duration and categories, read at start.
+  const modeLabel = document.createElement('p');
+  modeLabel.className = 'label';
+  modeLabel.textContent = 'Žaidimo režimas';
+
+  const modeRow = document.createElement('div');
+  modeRow.className = 'mode-row';
+
+  let selectedMode: GameMode = 'classic';
+  const modeButtons = (['classic', 'fibbage'] as const).map((mode) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'mode-button';
+    button.textContent = mode === 'classic' ? 'Klasika' : 'Fibbage';
+    button.classList.toggle('selected', mode === selectedMode);
+    button.setAttribute('aria-pressed', String(mode === selectedMode));
+    button.addEventListener('click', () => setSelectedMode(mode));
+    modeRow.append(button);
+    return { mode, button };
+  });
+
+  function setSelectedMode(mode: GameMode): void {
+    selectedMode = mode;
+    for (const entry of modeButtons) {
+      entry.button.classList.toggle('selected', entry.mode === mode);
+      entry.button.setAttribute('aria-pressed', String(entry.mode === mode));
+    }
+  }
+
+  const modeGroup = document.createElement('div');
+  modeGroup.className = 'setting-group';
+  modeGroup.append(modeLabel, modeRow);
+
   const durationLabel = document.createElement('p');
   durationLabel.className = 'label';
   durationLabel.textContent = 'Trukmė';
@@ -138,7 +183,7 @@ export function mountTvView(root: HTMLElement): void {
 
   const settings = document.createElement('div');
   settings.className = 'lobby-settings';
-  settings.append(durationGroup, categoriesGroup);
+  settings.append(modeGroup, durationGroup, categoriesGroup);
 
   const startButton = document.createElement('button');
   startButton.type = 'button';
@@ -193,6 +238,64 @@ export function mountTvView(root: HTMLElement): void {
   const questionScreen = document.createElement('section');
   questionScreen.className = 'screen question-screen';
   questionScreen.append(timerRow, promptText, tilesGrid, answeredCount, playerChips);
+
+  // Fibbage lie screen (S09): prompt with the blank and the countdown. --------
+
+  const fibLieTimer = createTimer();
+  const fibLieCounter = document.createElement('p');
+  fibLieCounter.className = 'question-counter';
+  const fibLieTop = document.createElement('div');
+  fibLieTop.className = 'question-top';
+  fibLieTop.append(fibLieCounter, fibLieTimer.box);
+
+  const fibLiePrompt = document.createElement('h2');
+  fibLiePrompt.className = 'question-prompt';
+
+  const fibLieScreen = document.createElement('section');
+  fibLieScreen.className = 'screen lie-screen';
+  fibLieScreen.append(fibLieTop, fibLiePrompt);
+
+  // Fibbage vote screen (S09): anonymous options plus the truth question. ----
+
+  const fibVoteTimer = createTimer();
+  const fibVoteCounter = document.createElement('p');
+  fibVoteCounter.className = 'question-counter';
+  const fibVoteTop = document.createElement('div');
+  fibVoteTop.className = 'question-top';
+  fibVoteTop.append(fibVoteCounter, fibVoteTimer.box);
+
+  const fibVoteHeading = document.createElement('h2');
+  fibVoteHeading.className = 'fib-vote-heading';
+  fibVoteHeading.textContent = 'Tai tiesa ar kažkieno melas?';
+
+  const fibVotePrompt = document.createElement('p');
+  fibVotePrompt.className = 'fib-prompt';
+
+  const fibVoteOptions = document.createElement('div');
+  fibVoteOptions.className = 'answer-grid tv-answers';
+
+  const fibVoteScreen = document.createElement('section');
+  fibVoteScreen.className = 'screen vote-screen';
+  fibVoteScreen.append(fibVoteTop, fibVoteHeading, fibVotePrompt, fibVoteOptions);
+
+  // Fibbage reveal screen (S09): truth in green, lies with authors and votes. -
+
+  const fibRevealHeading = document.createElement('h2');
+  fibRevealHeading.className = 'reveal-heading';
+  fibRevealHeading.textContent = 'Teisingas atsakymas';
+
+  const fibRevealPrompt = document.createElement('p');
+  fibRevealPrompt.className = 'fib-prompt';
+
+  const fibRevealOptions = document.createElement('ul');
+  fibRevealOptions.className = 'fib-options';
+
+  const fibRevealPoints = document.createElement('ul');
+  fibRevealPoints.className = 'reveal-points';
+
+  const fibRevealScreen = document.createElement('section');
+  fibRevealScreen.className = 'screen fibreveal-screen';
+  fibRevealScreen.append(fibRevealHeading, fibRevealPrompt, fibRevealOptions, fibRevealPoints);
 
   // Reveal screen ---------------------------------------------------------
 
@@ -263,7 +366,17 @@ export function mountTvView(root: HTMLElement): void {
   finishedScreen.className = 'screen finished-screen';
   finishedScreen.append(finishedHeading, winnerName, podium, fullStandings, playAgainButton);
 
-  root.append(topbar, lobbyScreen, questionScreen, revealScreen, scoreboardScreen, finishedScreen);
+  root.append(
+    topbar,
+    lobbyScreen,
+    questionScreen,
+    fibLieScreen,
+    fibVoteScreen,
+    fibRevealScreen,
+    revealScreen,
+    scoreboardScreen,
+    finishedScreen,
+  );
 
   // State -----------------------------------------------------------------
 
@@ -273,6 +386,9 @@ export function mountTvView(root: HTMLElement): void {
   let room: TvRoomMessage | null = null;
   let question: QuestionMessage | null = null;
   let reveal: RevealMessage | null = null;
+  let fibLie: LieMessage | null = null;
+  let fibVote: VoteMessage | null = null;
+  let fibReveal: FibRevealMessage | null = null;
   let scoreboard: ScoreboardMessage | null = null;
   let progress: ProgressMessage = { type: 'progress', answered: 0, total: 0, answeredIds: [] };
   let socket: LobbySocket | null = null;
@@ -287,6 +403,9 @@ export function mountTvView(root: HTMLElement): void {
     title.hidden = next !== 'lobby';
     lobbyScreen.hidden = next !== 'lobby';
     questionScreen.hidden = next !== 'question';
+    fibLieScreen.hidden = next !== 'lie';
+    fibVoteScreen.hidden = next !== 'vote';
+    fibRevealScreen.hidden = next !== 'fibreveal';
     revealScreen.hidden = next !== 'reveal';
     scoreboardScreen.hidden = next !== 'scoreboard';
     finishedScreen.hidden = next !== 'finished';
@@ -374,6 +493,7 @@ export function mountTvView(root: HTMLElement): void {
   }
 
   function applyRoom(message: TvRoomMessage): void {
+    const previousPhase = currentPhase;
     room = message;
     currentPhase = message.phase;
     const connected = message.players.filter((player) => player.connected);
@@ -395,11 +515,16 @@ export function mountTvView(root: HTMLElement): void {
     }
 
     if (message.phase === 'lobby') {
+      // Returning to the lobby after a game resets the mode choice to classic (S09).
+      if (previousPhase !== 'lobby') setSelectedMode('classic');
       stopCountdown();
       stopScoreboardCountdown();
       scoreboard = null;
       question = null;
       reveal = null;
+      fibLie = null;
+      fibVote = null;
+      fibReveal = null;
       showScreen('lobby');
       return;
     }
@@ -416,8 +541,9 @@ export function mountTvView(root: HTMLElement): void {
       renderScoreboard();
       return;
     }
-    // A roster change during the reveal updates the player names beside the points.
+    // A roster change during a reveal updates the player names beside the points.
     if (screen === 'reveal') renderReveal();
+    if (screen === 'fibreveal') renderFibRevealPoints();
   }
 
   function handleQuestion(message: QuestionMessage): void {
@@ -458,6 +584,41 @@ export function mountTvView(root: HTMLElement): void {
     if (cue !== null) playCue(cue);
   }
 
+  function handleLie(message: LieMessage): void {
+    stopScoreboardCountdown();
+    fibLie = message;
+    fibVote = null;
+    fibReveal = null;
+    showScreen('lie');
+    fibLieCounter.textContent = `Klausimas ${message.index + 1} iš ${message.total}`;
+    fibLiePrompt.textContent = message.prompt;
+    startCountdown(message.endsAt, durationEstimateMs(message.endsAt), fibLieTimer);
+  }
+
+  function handleVote(message: VoteMessage): void {
+    stopScoreboardCountdown();
+    fibVote = message;
+    fibLie = null;
+    fibReveal = null;
+    showScreen('vote');
+    fibVoteCounter.textContent = `Klausimas ${message.index + 1} iš ${message.total}`;
+    fibVotePrompt.textContent = message.prompt;
+    fibVoteOptions.replaceChildren(
+      ...message.options.map((option, index) => createTile(option, index, 'neutral')),
+    );
+    startCountdown(message.endsAt, durationEstimateMs(message.endsAt), fibVoteTimer);
+  }
+
+  function handleFibReveal(message: FibRevealMessage): void {
+    stopCountdown();
+    fibReveal = message;
+    fibLie = null;
+    fibVote = null;
+    showScreen('fibreveal');
+    fibRevealPrompt.textContent = message.prompt;
+    renderFibReveal();
+  }
+
   function handleScoreboard(message: ScoreboardMessage): void {
     scoreboard = message;
     if (currentPhase === 'finished') {
@@ -491,11 +652,16 @@ export function mountTvView(root: HTMLElement): void {
   }
 
   function renderRevealPoints(): void {
-    revealPoints.replaceChildren();
-    if (reveal === null || room === null) return;
+    if (reveal === null) return;
+    renderPointList(revealPoints, reveal.points);
+  }
+
+  function renderPointList(target: HTMLUListElement, points: Record<string, number>): void {
+    target.replaceChildren();
+    if (room === null) return;
     const byId = new Map(room.players.map((player) => [player.playerId, player]));
-    const rows = Object.entries(reveal.points)
-      .map(([playerId, points]) => ({ points, player: byId.get(playerId) }))
+    const rows = Object.entries(points)
+      .map(([playerId, gained]) => ({ points: gained, player: byId.get(playerId) }))
       .filter(
         (row): row is { points: number; player: PlayerView } =>
           row.player !== undefined && row.points > 0,
@@ -515,8 +681,48 @@ export function mountTvView(root: HTMLElement): void {
         createPlayerName(row.player.nickname),
         score,
       );
-      revealPoints.append(item);
+      target.append(item);
     }
+  }
+
+  function renderFibReveal(): void {
+    fibRevealOptions.replaceChildren();
+    const current = fibReveal;
+    if (current === null) return;
+    for (const option of current.options) {
+      const item = document.createElement('li');
+      item.className = option.isTruth ? 'fib-option is-truth' : 'fib-option';
+
+      const text = document.createElement('span');
+      text.className = 'fib-option-text';
+      // Lie texts are player input; always text nodes, never HTML.
+      text.textContent = option.text;
+      item.append(text);
+
+      if (option.isTruth) {
+        const tag = document.createElement('span');
+        tag.className = 'fib-truth-tag';
+        tag.textContent = 'Teisingas atsakymas';
+        item.append(tag);
+      } else if (option.authorNickname !== null) {
+        const author = document.createElement('span');
+        author.className = 'fib-option-author';
+        author.textContent = `— ${option.authorNickname}`;
+        item.append(author);
+      }
+
+      const votes = document.createElement('span');
+      votes.className = 'fib-option-votes';
+      votes.textContent = String(option.votes);
+      item.append(votes);
+      fibRevealOptions.append(item);
+    }
+    renderFibRevealPoints();
+  }
+
+  function renderFibRevealPoints(): void {
+    if (fibReveal === null) return;
+    renderPointList(fibRevealPoints, fibReveal.points);
   }
 
   function renderScoreboard(): void {
@@ -600,19 +806,19 @@ export function mountTvView(root: HTMLElement): void {
     }
   }
 
-  function startCountdown(endsAt: number, durationMs: number): void {
+  function startCountdown(endsAt: number, durationMs: number, target: TimerBox = timer): void {
     stopCountdown();
     // One cue per displayed second, read from the same `endsAt` as the ring.
     let lastCueSecond = Number.POSITIVE_INFINITY;
     const paint = (): void => {
       const remaining = Math.max(0, endsAt - Date.now());
       const fraction = Math.min(1, remaining / durationMs);
-      timer.progress.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - fraction));
-      timer.value.textContent = String(Math.ceil(remaining / 1000));
+      target.progress.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - fraction));
+      target.value.textContent = String(Math.ceil(remaining / 1000));
 
       const level = timerLevelFor(remaining, durationMs);
-      if (timer.box.dataset.level !== level) timer.box.dataset.level = level;
-      timer.box.classList.toggle('timer-pulse', remaining > 0 && remaining <= PULSE_AT_MS);
+      if (target.box.dataset.level !== level) target.box.dataset.level = level;
+      target.box.classList.toggle('timer-pulse', remaining > 0 && remaining <= PULSE_AT_MS);
 
       const cue = cueFor(remaining, durationMs);
       const second = Math.ceil(remaining / 1000);
@@ -669,6 +875,16 @@ export function mountTvView(root: HTMLElement): void {
       case 'reveal':
         // Only the TV's reveal carries the correct index.
         if ('correctIndex' in message) handleReveal(message);
+        return;
+      case 'lie':
+        handleLie(message);
+        return;
+      case 'vote':
+        handleVote(message);
+        return;
+      case 'fibreveal':
+        // Only the TV's fibbage reveal carries the option list; phones get `truthText`.
+        if ('options' in message) handleFibReveal(message);
         return;
       case 'scoreboard':
         handleScoreboard(message);
@@ -746,6 +962,7 @@ export function mountTvView(root: HTMLElement): void {
     lobbyError.hidden = true;
     socket?.send({
       type: 'startGame',
+      mode: selectedMode,
       durationMs: selectedDurationMs,
       categories: selectedCategories(),
     });

@@ -1,6 +1,8 @@
 import type {
   ErrorCode,
   GamePhase,
+  LieMessage,
+  PhoneFibRevealMessage,
   PhoneRevealMessage,
   PhoneRoomMessage,
   PlayerShape,
@@ -8,6 +10,7 @@ import type {
   ServerMessage,
   StandingEntry,
   TvRoomMessage,
+  VoteMessage,
 } from '../../shared/protocol.js';
 import { createAvatar, createNumberBadge } from '../shared/avatar.js';
 import { choiceLetter } from '../shared/choice.js';
@@ -27,6 +30,7 @@ const ERROR_MESSAGES: Record<ErrorCode, string> = {
   room_not_found: 'Kambarys nerastas',
   bad_message: 'Nepavyko išsiųsti duomenų',
   no_questions: 'Nėra klausimų žaidimui',
+  lie_is_truth: 'Tai teisingas atsakymas, sugalvok kitą',
 };
 
 function readRoomCode(): string {
@@ -141,13 +145,54 @@ export function mountPhoneView(root: HTMLElement): void {
   revealBox.hidden = true;
   revealBox.append(revealHeading, revealPoints, revealCorrect);
 
+  // Fibbage (S09): prompt with the blank, lie form, anonymous vote buttons, own result.
+  const fibPrompt = document.createElement('p');
+  fibPrompt.className = 'fib-prompt phone-fib-prompt';
+  fibPrompt.hidden = true;
+
+  const fibHeading = document.createElement('p');
+  fibHeading.className = 'fib-heading';
+  fibHeading.hidden = true;
+
+  const lieInput = document.createElement('input');
+  lieInput.className = 'lie-input';
+  lieInput.type = 'text';
+  lieInput.maxLength = 80;
+  lieInput.autocomplete = 'off';
+  lieInput.autocapitalize = 'off';
+  lieInput.spellcheck = false;
+
+  const lieSubmit = document.createElement('button');
+  lieSubmit.type = 'submit';
+  lieSubmit.className = 'lie-button';
+  lieSubmit.textContent = 'Pateikti';
+
+  const lieError = document.createElement('p');
+  lieError.className = 'error lie-error';
+  lieError.setAttribute('role', 'alert');
+  lieError.hidden = true;
+
+  const lieForm = document.createElement('form');
+  lieForm.className = 'lie-form';
+  lieForm.hidden = true;
+  lieForm.append(lieInput, lieSubmit, lieError);
+
   const gameIdentity = document.createElement('div');
   gameIdentity.className = 'player-identity';
 
   const gameScreen = document.createElement('section');
   gameScreen.className = 'phone-game';
   gameScreen.hidden = true;
-  gameScreen.append(phoneTime, answerGrid, statusText, revealBox, gameIdentity);
+  gameScreen.append(
+    phoneTime,
+    fibPrompt,
+    fibHeading,
+    lieForm,
+    answerGrid,
+    statusText,
+    revealBox,
+    gameIdentity,
+  );
 
   // Between questions: own place and score only, the TV shows the standings.
   const scoreboardPlace = document.createElement('p');
@@ -205,6 +250,14 @@ export function mountPhoneView(root: HTMLElement): void {
   let timeDurationMs = 0;
   let phase: GamePhase = 'lobby';
   let standings: StandingEntry[] | null = null;
+  // Fibbage state (S09): the current frames and this player's own actions.
+  let fibLie: LieMessage | null = null;
+  let fibVote: VoteMessage | null = null;
+  let fibReveal: PhoneFibRevealMessage | null = null;
+  let lieSubmitted = false;
+  /** Normalised lower-case own lie, to block voting for an option holding it. */
+  let ownLieKey: string | null = null;
+  let votedOption: number | null = null;
 
   function sendJoin(nickname: string): void {
     const token = readStorage(TOKEN_KEY + code);
@@ -338,9 +391,16 @@ export function mountPhoneView(root: HTMLElement): void {
     );
   }
 
+  function hideFibElements(): void {
+    fibPrompt.hidden = true;
+    fibHeading.hidden = true;
+    lieForm.hidden = true;
+  }
+
   function renderGame(): void {
     showGame();
     renderIdentity(gameIdentity);
+    hideFibElements();
     if (question === null || questionClosed) {
       // No answer text on the phone once the question closed; the reveal shows the
       // player's own result, and a reloaded phone without the open question only waits.
@@ -362,7 +422,132 @@ export function mountPhoneView(root: HTMLElement): void {
     answerGrid.hidden = false;
     renderAnswerButtons();
     statusText.textContent = answeredChoice !== null ? 'Atsakymas priimtas' : '';
-    startTimeDisplay();
+    startTimeDisplay(question.endsAt);
+  }
+
+  /** Renders the fibbage step the phone is in; a reload without a frame only waits. */
+  function renderFibFrame(): void {
+    if (phase === 'lie' && fibLie !== null) {
+      renderLie(fibLie);
+      return;
+    }
+    if (phase === 'vote' && fibVote !== null) {
+      renderVote(fibVote);
+      return;
+    }
+    if (phase === 'fibreveal' && fibReveal !== null) {
+      renderFibReveal(fibReveal);
+      return;
+    }
+    showWaiting();
+  }
+
+  function renderLie(lie: LieMessage): void {
+    showGame();
+    renderIdentity(gameIdentity);
+    fibPrompt.hidden = false;
+    fibPrompt.textContent = lie.prompt;
+    fibHeading.hidden = false;
+    fibHeading.textContent = 'Sugalvok įtikinamą melą';
+    lieForm.hidden = false;
+    lieInput.disabled = lieSubmitted;
+    lieSubmit.disabled = lieSubmitted;
+    answerGrid.hidden = true;
+    answerGrid.replaceChildren();
+    revealBox.hidden = true;
+    phoneTime.hidden = false;
+    statusText.textContent = lieSubmitted ? 'Atsakymas priimtas' : '';
+    startTimeDisplay(lie.endsAt);
+  }
+
+  function renderVote(vote: VoteMessage): void {
+    showGame();
+    renderIdentity(gameIdentity);
+    fibPrompt.hidden = false;
+    fibPrompt.textContent = vote.prompt;
+    fibHeading.hidden = false;
+    fibHeading.textContent = 'Balsuok už teisingą atsakymą';
+    lieForm.hidden = true;
+    revealBox.hidden = true;
+    phoneTime.hidden = false;
+    answerGrid.hidden = false;
+    renderVoteButtons(vote);
+    statusText.textContent = votedOption !== null ? 'Atsakymas priimtas' : '';
+    startTimeDisplay(vote.endsAt);
+  }
+
+  function renderVoteButtons(vote: VoteMessage): void {
+    answerGrid.replaceChildren(
+      ...vote.options.map((option, index) => {
+        const voteButton = document.createElement('button');
+        voteButton.type = 'button';
+        voteButton.className = `answer-button tile-${index % 4}`;
+
+        const letter = document.createElement('span');
+        letter.className = 'tile-letter';
+        letter.textContent = choiceLetter(index);
+
+        const text = document.createElement('span');
+        text.className = 'tile-text';
+        // Options are player input or pack data; always text nodes, never HTML.
+        text.textContent = option;
+        voteButton.append(letter, text);
+
+        const ownLie =
+          ownLieKey !== null &&
+          option.trim().replace(/\s+/g, ' ').toLowerCase() === ownLieKey;
+        if (votedOption !== null) {
+          voteButton.disabled = true;
+          if (index === votedOption) voteButton.classList.add('chosen');
+          else voteButton.hidden = true;
+        } else if (ownLie) {
+          // The server ignores a vote for the option holding the player's own lie.
+          voteButton.disabled = true;
+          voteButton.classList.add('is-own-lie');
+        } else {
+          voteButton.addEventListener('click', () => submitVote(index));
+        }
+        return voteButton;
+      }),
+    );
+  }
+
+  function renderFibReveal(current: PhoneFibRevealMessage): void {
+    showGame();
+    renderIdentity(gameIdentity);
+    hideFibElements();
+    answerGrid.hidden = true;
+    answerGrid.replaceChildren();
+    phoneTime.hidden = true;
+    stopTimeDisplay();
+    revealBox.hidden = false;
+    if (current.correct) {
+      revealHeading.className = 'phone-reveal-heading is-correct';
+      revealHeading.textContent = 'Teisingai!';
+      revealPoints.textContent = `+${current.points}`;
+      revealPoints.hidden = false;
+    } else if (current.points > 0) {
+      revealHeading.className = 'phone-reveal-heading is-correct';
+      revealHeading.textContent = `Surinkai ${current.points} taškų`;
+      revealPoints.textContent = '';
+      revealPoints.hidden = true;
+    } else {
+      revealHeading.className = 'phone-reveal-heading is-wrong';
+      revealHeading.textContent = 'Neteisingai';
+      revealPoints.textContent = '';
+      revealPoints.hidden = true;
+    }
+    // The truth text comes from the pack through the server, never from a player.
+    revealCorrect.textContent = current.truthText;
+    statusText.textContent = '';
+  }
+
+  function submitVote(optionId: number): void {
+    if (fibVote === null || votedOption !== null || phase !== 'vote') return;
+    if (Date.now() >= fibVote.endsAt) return;
+    votedOption = optionId;
+    socket?.send({ type: 'vote', index: fibVote.index, optionId });
+    renderVote(fibVote);
   }
 
   /** Shows this player's own result of the closed question; false when there is none. */
@@ -381,11 +566,9 @@ export function mountPhoneView(root: HTMLElement): void {
     return true;
   }
 
-  /** Seconds left, read from the question's `endsAt`: the phone never asks the server. */
-  function startTimeDisplay(): void {
+  /** Seconds left, read from the frame's `endsAt`: the phone never asks the server. */
+  function startTimeDisplay(endsAt: number): void {
     stopTimeDisplay();
-    if (question === null) return;
-    const endsAt = question.endsAt;
     let shown = '';
     let shownLevel = '';
     const paint = (): void => {
@@ -437,6 +620,14 @@ export function mountPhoneView(root: HTMLElement): void {
       questionClosed = false;
       phoneReveal = null;
       standings = null;
+      fibLie = null;
+      fibVote = null;
+      fibReveal = null;
+      lieSubmitted = false;
+      ownLieKey = null;
+      votedOption = null;
+      lieInput.value = '';
+      lieError.hidden = true;
       showWaiting();
       return;
     }
@@ -446,6 +637,15 @@ export function mountPhoneView(root: HTMLElement): void {
     }
     if (roomPhase === 'scoreboard') {
       showScoreboard();
+      return;
+    }
+    if (roomPhase === 'lie' || roomPhase === 'vote' || roomPhase === 'fibreveal') {
+      // A spectator (or a phone that reloaded after acting) has no fibbage frame.
+      if (fibLie === null && fibVote === null && fibReveal === null) {
+        showWaiting();
+        return;
+      }
+      renderFibFrame();
       return;
     }
     // A spectator (or a phone that reloaded after answering) has no question to show.
@@ -474,11 +674,26 @@ export function mountPhoneView(root: HTMLElement): void {
         questionClosed = false;
         phoneReveal = null;
         standings = null;
+        fibLie = null;
+        fibVote = null;
+        fibReveal = null;
+        lieSubmitted = false;
+        ownLieKey = null;
+        votedOption = null;
         phase = 'lobby';
         showWaiting();
         return;
       }
       case 'error': {
+        if (message.code === 'lie_is_truth') {
+          // The lie equalled an accepted truth: let the player type another one.
+          lieSubmitted = false;
+          ownLieKey = null;
+          lieError.textContent = ERROR_MESSAGES.lie_is_truth;
+          lieError.hidden = false;
+          if (fibLie !== null && phase === 'lie') renderLie(fibLie);
+          return;
+        }
         // The server refused this join: stop retrying and let the player fix the input.
         desiredNickname = null;
         me = null;
@@ -507,6 +722,38 @@ export function mountPhoneView(root: HTMLElement): void {
           renderGame();
         }
         return;
+      case 'lie':
+        phase = 'lie';
+        fibLie = message;
+        fibVote = null;
+        fibReveal = null;
+        lieSubmitted = false;
+        ownLieKey = null;
+        votedOption = null;
+        timeDurationMs = 0;
+        lieInput.value = '';
+        lieError.hidden = true;
+        renderFibFrame();
+        return;
+      case 'vote':
+        phase = 'vote';
+        fibVote = message;
+        fibLie = null;
+        fibReveal = null;
+        votedOption = null;
+        timeDurationMs = 0;
+        renderFibFrame();
+        return;
+      case 'fibreveal':
+        // The phone frame carries only this player's own result, never the TV frame.
+        if ('truthText' in message) {
+          phase = 'fibreveal';
+          fibReveal = message;
+          fibLie = null;
+          fibVote = null;
+          renderFibFrame();
+        }
+        return;
       case 'scoreboard':
         standings = message.standings;
         if (phase === 'finished') showFinished();
@@ -516,6 +763,19 @@ export function mountPhoneView(root: HTMLElement): void {
         return;
     }
   }
+
+  lieForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (fibLie === null || phase !== 'lie' || lieSubmitted) return;
+    if (Date.now() >= fibLie.endsAt) return;
+    const normalized = lieInput.value.trim().replace(/\s+/g, ' ');
+    if (normalized === '' || [...normalized].length > 80) return;
+    lieSubmitted = true;
+    ownLieKey = normalized.toLowerCase();
+    lieError.hidden = true;
+    socket?.send({ type: 'lie', index: fibLie.index, text: normalized });
+    renderLie(fibLie);
+  });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();

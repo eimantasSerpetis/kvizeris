@@ -8,6 +8,9 @@ slice, or when the user asks. Move an item to "Done" with the slice that fixed i
 
 ## Open
 
+- [ ] B012 | S09 review | a fibbage round where nobody wrote a lie still pays +1000 to anyone voting the truth; require at least one lie or scale the truth bonus
+- [ ] B013 | S09 review | many-player vote layout: option rows with long lies may overflow on the TV; cap the displayed text and check 15 players
+- [ ] B014 | S09 review | S06 nice-to-haves remaining: 32 px scoreboard row, unused 400-weight Inter imports, F-key repeat guard, lobby height at 1080p, `.join-url` font
 - [ ] B004 | S05 review | a TV reconnecting during `scoreboard` restarts the 6 s countdown; send `endsAt` in the `scoreboard` frame and show remaining time
 - [ ] B005 | S05 review | the TV's first `progress.total` of a question counts spectators; build `progress.total` from participants only
 - [ ] B006 | S05 review | one stale frame when entering `finished`; repaint before showing

@@ -64,6 +64,14 @@ export function handleSocket(socket: WebSocket, registry: RoomRegistry): void {
       case 'answer':
         registry.answer(socket, message.index, message.choice);
         break;
+      case 'lie':
+        // S09: fibbage lie text; validated and scored in the room's game.
+        registry.lie(socket, message.index, message.text);
+        break;
+      case 'vote':
+        // S09: fibbage vote for an anonymised option index.
+        registry.vote(socket, message.index, message.optionId);
+        break;
       default:
         sendError(socket, 'bad_message');
     }

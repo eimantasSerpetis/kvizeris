@@ -1,6 +1,11 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { selectClassicQuestions, type ClassicQuestion } from './game.js';
+import {
+  selectClassicQuestions,
+  selectFibbageQuestions,
+  type ClassicQuestion,
+  type FibbageQuestion,
+} from './game.js';
 
 export interface QuestionPack {
   schemaVersion: number;
@@ -27,4 +32,9 @@ export function loadQuestionCount(questionsDir: string): number {
 /** Every classic question of every pack in the folder, in pack order (S04). */
 export function loadClassicQuestions(questionsDir: string): ClassicQuestion[] {
   return selectClassicQuestions(loadQuestionPacks(questionsDir));
+}
+
+/** Every fibbage question of every pack in the folder, in pack order (S09). */
+export function loadFibbageQuestions(questionsDir: string): FibbageQuestion[] {
+  return selectFibbageQuestions(loadQuestionPacks(questionsDir));
 }

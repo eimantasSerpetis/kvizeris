@@ -666,7 +666,11 @@ describe('scoreboard, podium and play again', () => {
 describe('startGame options (S07)', () => {
   it('accepts every allowed duration and keeps the 20000 ms default', () => {
     for (const durationMs of [10_000, 20_000, 30_000, 45_000]) {
-      expect(parseStartGameOptions({ durationMs })).toEqual({ durationMs, categories: [] });
+      expect(parseStartGameOptions({ durationMs })).toEqual({
+        mode: 'classic',
+        durationMs,
+        categories: [],
+      });
       const harness = makeGame([QUESTION_A], ['p1']);
       const options = parseStartGameOptions({ durationMs })!;
       expect(harness.game.start(options)).toBe(true);
@@ -678,7 +682,7 @@ describe('startGame options (S07)', () => {
     }
 
     // A missing durationMs keeps the Game's default, which is 20000 without a test hook.
-    expect(parseStartGameOptions({})).toEqual({ categories: [] });
+    expect(parseStartGameOptions({})).toEqual({ mode: 'classic', categories: [] });
     const clock = new FakeClock();
     const questions: QuestionMessage[] = [];
     const game = new Game({
@@ -703,16 +707,24 @@ describe('startGame options (S07)', () => {
     for (const durationMs of [0, 5_000, 15_000, 25_000, 60_000, -10_000, 10_001, '10000', null]) {
       expect(parseStartGameOptions({ durationMs })).toBeNull();
     }
-    for (const mode of ['fibbage', 'classic ', 1, null]) {
+    for (const mode of ['other', 'Fibbage', 'classic ', 1, null]) {
       expect(parseStartGameOptions({ mode })).toBeNull();
     }
     expect(parseStartGameOptions({ mode: 'classic', durationMs: 30_000 })).toEqual({
+      mode: 'classic',
       durationMs: 30_000,
+      categories: [],
+    });
+    // S09: `fibbage` is a valid mode; a missing mode becomes `classic`.
+    expect(parseStartGameOptions({ mode: 'fibbage', durationMs: 20_000 })).toEqual({
+      mode: 'fibbage',
+      durationMs: 20_000,
       categories: [],
     });
     expect(parseStartGameOptions({ categories: 'geografija' })).toBeNull();
     expect(parseStartGameOptions({ categories: ['geografija', 7] })).toBeNull();
     expect(parseStartGameOptions({ categories: ['geografija', 'istorija'] })).toEqual({
+      mode: 'classic',
       categories: ['geografija', 'istorija'],
     });
   });

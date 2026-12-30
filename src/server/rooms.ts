@@ -4,7 +4,10 @@ import {
   MAX_PLAYERS,
   type CategoryOption,
   type ErrorCode,
+  type FibRevealMessage,
   type JoinedMessage,
+  type LieMessage,
+  type PhoneFibRevealMessage,
   type PhoneRevealMessage,
   type PhoneRoomMessage,
   type PlayerShape,
@@ -12,8 +15,15 @@ import {
   type QuestionMessage,
   type ScoreboardMessage,
   type TvRoomMessage,
+  type VoteMessage,
 } from '../shared/protocol.js';
-import { Game, parseStartGameOptions, type ClassicQuestion, type GameEvent } from './game.js';
+import {
+  Game,
+  parseStartGameOptions,
+  type ClassicQuestion,
+  type FibbageQuestion,
+  type GameEvent,
+} from './game.js';
 import { identityForNumber } from './identity.js';
 import { nicknameKey, normalizeNickname } from './nickname.js';
 import { ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH, generateRoomCode } from './roomCode.js';
@@ -26,8 +36,11 @@ export const PLAYER_GRACE_MS = ROOM_IDLE_TIMEOUT_MS;
 
 export interface RoomRegistryOptions {
   questions?: readonly ClassicQuestion[];
+  /** Fibbage questions of the loaded packs; missing means fibbage starts with no_questions. */
+  fibbageQuestions?: readonly FibbageQuestion[];
   questionDurationMs?: number;
   revealDurationMs?: number;
+  fibRevealDurationMs?: number;
   scoreboardDurationMs?: number;
 }
 
@@ -105,10 +118,13 @@ function playersView(room: Room): PlayerView[] {
 }
 
 /**
- * The lobby's category checkboxes: every category the loaded classic questions use, in
- * pack order, with the Lithuanian label the pack's `categories` map gave it (S07).
+ * The lobby's category checkboxes: every category the loaded classic and fibbage
+ * questions use, in pack order, with the Lithuanian label the pack's `categories` map
+ * gave it (S07, S09).
  */
-function categoryOptions(questions: readonly ClassicQuestion[]): CategoryOption[] {
+function categoryOptions(
+  questions: readonly (ClassicQuestion | FibbageQuestion)[],
+): CategoryOption[] {
   const labels = new Map<string, string>();
   for (const question of questions) {
     if (!labels.has(question.category)) labels.set(question.category, question.categoryLabel);
@@ -126,16 +142,21 @@ export class RoomRegistry {
   private readonly socketRoom = new Map<WebSocket, Room>();
   private readonly socketPlayer = new Map<WebSocket, PlayerBinding>();
   private readonly questions: readonly ClassicQuestion[];
+  private readonly fibbageQuestions: readonly FibbageQuestion[];
   private readonly categories: CategoryOption[];
   private readonly questionDurationMs: number | undefined;
   private readonly revealDurationMs: number | undefined;
+  private readonly fibRevealDurationMs: number | undefined;
   private readonly scoreboardDurationMs: number | undefined;
 
   constructor(options: RoomRegistryOptions = {}) {
     this.questions = options.questions ?? [];
-    this.categories = categoryOptions(this.questions);
+    this.fibbageQuestions = options.fibbageQuestions ?? [];
+    // Classic questions come first, then any fibbage-only category in pack order.
+    this.categories = categoryOptions([...this.questions, ...this.fibbageQuestions]);
     this.questionDurationMs = options.questionDurationMs;
     this.revealDurationMs = options.revealDurationMs;
+    this.fibRevealDurationMs = options.fibRevealDurationMs;
     this.scoreboardDurationMs = options.scoreboardDurationMs;
   }
 
@@ -250,13 +271,18 @@ export class RoomRegistry {
     this.syncGame(room);
     // A phone that reloads mid-question gets the open question unless it already answered.
     // A player who joined while the game runs is a spectator and never gets one.
-    const question = room.game.currentQuestion;
-    if (
-      question !== null &&
-      room.game.isParticipant(player.playerId) &&
-      !room.game.hasAnswered(player.playerId)
-    ) {
-      sendJson(socket, phoneQuestion(question));
+    if (room.game.isParticipant(player.playerId)) {
+      const question = room.game.currentQuestion;
+      if (question !== null && !room.game.hasAnswered(player.playerId)) {
+        sendJson(socket, phoneQuestion(question));
+      }
+      // A phone that reloads mid-fibbage gets the open prompt (S09) unless it acted.
+      const lie = room.game.currentLie;
+      if (lie !== null && !room.game.hasSubmittedLie(player.playerId)) sendJson(socket, lie);
+      const vote = room.game.currentVote;
+      if (vote !== null && !room.game.hasVoted(player.playerId)) sendJson(socket, vote);
+      const fibReveal = room.game.phoneFibRevealFor(player.playerId);
+      if (fibReveal !== null) sendJson(socket, fibReveal);
     }
     this.broadcast(room);
     const scoreboard = room.game.currentScoreboard;
@@ -342,6 +368,21 @@ export class RoomRegistry {
     binding.room.game.submitAnswer(binding.player.playerId, index, choice);
   }
 
+  /** Phone -> server in `lie` (S09): only a truth answer gets an error frame back. */
+  lie(socket: WebSocket, index: unknown, text: unknown): void {
+    const binding = this.socketPlayer.get(socket);
+    if (binding === undefined) return;
+    const result = binding.room.game.submitLie(binding.player.playerId, index, text);
+    if (result === 'lie_is_truth') this.sendError(socket, 'lie_is_truth');
+  }
+
+  /** Phone -> server in `vote` (S09): bad, late, own-lie and duplicate votes are ignored. */
+  vote(socket: WebSocket, index: unknown, optionId: unknown): void {
+    const binding = this.socketPlayer.get(socket);
+    if (binding === undefined) return;
+    binding.room.game.submitVote(binding.player.playerId, index, optionId);
+  }
+
   // Internals -------------------------------------------------------------
 
   private createRoom(): Room {
@@ -351,8 +392,10 @@ export class RoomRegistry {
     }
     const game = new Game({
       questions: this.questions,
+      fibbageQuestions: this.fibbageQuestions,
       questionDurationMs: this.questionDurationMs,
       revealDurationMs: this.revealDurationMs,
+      fibRevealDurationMs: this.fibRevealDurationMs,
       scoreboardDurationMs: this.scoreboardDurationMs,
       onEvent: (event) => {
         const room = this.rooms.get(code);
@@ -493,12 +536,39 @@ export class RoomRegistry {
         }
         break;
       }
+      case 'lie':
+        this.sendToParticipants(room, event.message);
+        break;
+      case 'vote':
+        this.sendToParticipants(room, event.message);
+        break;
+      case 'fibreveal': {
+        for (const socket of room.hosts) sendJson(socket, event.message);
+        // Each phone gets only its own result: no authors, no other players' points.
+        for (const player of room.players) {
+          const phoneReveal: PhoneFibRevealMessage | null = room.game.phoneFibRevealFor(
+            player.playerId,
+          );
+          if (phoneReveal === null) continue;
+          for (const socket of player.sockets) sendJson(socket, phoneReveal);
+        }
+        break;
+      }
       case 'scoreboard':
         this.sendToAll(room, event.message);
         break;
       case 'phase':
         this.broadcast(room);
         break;
+    }
+  }
+
+  /** Sends a fibbage frame to the TV and to every participant phone, not to spectators. */
+  private sendToParticipants(room: Room, message: LieMessage | VoteMessage): void {
+    for (const socket of room.hosts) sendJson(socket, message);
+    for (const player of room.players) {
+      if (!room.game.isParticipant(player.playerId)) continue;
+      for (const socket of player.sockets) sendJson(socket, message);
     }
   }
 
@@ -519,6 +589,21 @@ export class RoomRegistry {
       sendJson(socket, question);
       const progress = room.game.currentProgress;
       if (progress !== null) sendJson(socket, progress);
+      return;
+    }
+    const lie = room.game.currentLie;
+    if (lie !== null) {
+      sendJson(socket, lie);
+      return;
+    }
+    const vote = room.game.currentVote;
+    if (vote !== null) {
+      sendJson(socket, vote);
+      return;
+    }
+    const fibReveal: FibRevealMessage | null = room.game.currentFibReveal;
+    if (fibReveal !== null) {
+      sendJson(socket, fibReveal);
       return;
     }
     const reveal = room.game.currentReveal;

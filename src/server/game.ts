@@ -1,13 +1,21 @@
-// Pure classic-round state machine (S04, S05, S07): no sockets, no timers of its own, no fs.
-// The clock (now + timer callbacks) and the random source are injected so tests can
-// drive the round directly; the registry wires the emitted events to WebSocket frames.
+// Pure game state machine (S04, S05, S07, S09): classic rounds and the fibbage mode.
+// No sockets, no timers of its own, no fs. The clock (now + timer callbacks) and the
+// random source are injected so tests can drive the round directly; the registry wires
+// the emitted events to WebSocket frames.
 
 import {
+  FIBREVEAL_DURATION_MS,
+  MAX_LIE_LENGTH,
   QUESTION_DURATIONS_MS,
   QUESTION_DURATION_MS,
   REVEAL_DURATION_MS,
   SCOREBOARD_DURATION_MS,
+  type FibRevealMessage,
+  type FibRevealOption,
+  type GameMode,
   type GamePhase,
+  type LieMessage,
+  type PhoneFibRevealMessage,
   type PhoneRevealMessage,
   type ProgressMessage,
   type QuestionMessage,
@@ -15,10 +23,14 @@ import {
   type RevealMessage,
   type ScoreboardMessage,
   type StandingEntry,
+  type VoteMessage,
 } from '../shared/protocol.js';
 
 export const MIN_CORRECT_POINTS = 500;
 export const MAX_CORRECT_POINTS = 1000;
+/** Fibbage scoring (S09): voting the truth, and each vote a lie fools. */
+export const FIBGAGE_TRUTH_POINTS = 1000;
+export const FIBGAGE_LIE_VOTE_POINTS = 500;
 
 export interface GameClock {
   now(): number;
@@ -59,8 +71,21 @@ export interface QuestionPackSource {
   categories?: unknown;
 }
 
-/** The host's `startGame` options (S07); every field is optional. */
+/** A fibbage question (S09): a prompt with a blank and the accepted truths. */
+export interface FibbageQuestion {
+  id: string;
+  category: string;
+  categoryLabel: string;
+  type: 'fibbage';
+  prompt: string;
+  /** Every accepted truth; `answers[0]` is the option shown and scored as truth. */
+  answers: string[];
+}
+
+/** The host's `startGame` options (S07, S09). */
 export interface StartGameOptions {
+  /** `classic` or `fibbage`; a missing mode becomes `classic`. */
+  mode: GameMode;
   /** Round duration in ms; undefined keeps the game's default (20000 normally). */
   durationMs?: number;
   /** Category slugs to play; empty means every category. */
@@ -69,16 +94,21 @@ export interface StartGameOptions {
 
 /**
  * Validates the host's `startGame` frame. Returns null when the frame must be dropped:
- * a `durationMs` outside QUESTION_DURATIONS_MS, a `mode` other than `classic`, or a
- * `categories` that is not an array of strings. A missing `durationMs` keeps the default.
- * Unknown category slugs are kept here and ignored when the question set is filtered.
+ * a `durationMs` outside QUESTION_DURATIONS_MS, a `mode` other than `classic`/`fibbage`,
+ * or a `categories` that is not an array of strings. A missing `durationMs` keeps the
+ * default and a missing `mode` is `classic`. Unknown category slugs are kept here and
+ * ignored when the question set is filtered.
  */
 export function parseStartGameOptions(raw: {
   mode?: unknown;
   durationMs?: unknown;
   categories?: unknown;
 }): StartGameOptions | null {
-  if (raw.mode !== undefined && raw.mode !== 'classic') return null;
+  let mode: GameMode = 'classic';
+  if (raw.mode !== undefined) {
+    if (raw.mode !== 'classic' && raw.mode !== 'fibbage') return null;
+    mode = raw.mode;
+  }
 
   let durationMs: number | undefined;
   if (raw.durationMs !== undefined) {
@@ -94,18 +124,41 @@ export function parseStartGameOptions(raw: {
     categories = [...raw.categories];
   }
 
-  return durationMs === undefined ? { categories } : { durationMs, categories };
+  return durationMs === undefined ? { mode, categories } : { mode, durationMs, categories };
 }
 
-/** Classic questions whose category is in `categories`; an empty list keeps every one. */
-export function filterQuestionsByCategory(
-  questions: readonly ClassicQuestion[],
+/** Questions whose category is in `categories`; an empty list keeps every one. */
+export function filterQuestionsByCategory<T extends { category: string }>(
+  questions: readonly T[],
   categories: readonly string[],
-): ClassicQuestion[] {
+): T[] {
   if (categories.length === 0) return [...questions];
   const wanted = new Set(categories);
   return questions.filter((question) => wanted.has(question.category));
 }
+
+/**
+ * Applies the S09 lie rule: trim, collapse inner whitespace, 1-80 characters. Returns
+ * null when the raw text is not a usable lie. Comparison is left to the caller.
+ */
+export function normalizeLieText(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null;
+  const collapsed = raw.trim().replace(/\s+/g, ' ');
+  if ([...collapsed].length === 0) return null;
+  if ([...collapsed].length > MAX_LIE_LENGTH) return null;
+  return collapsed;
+}
+
+/** Case-insensitive comparison key for merging lies and rejecting a truth as a lie. */
+export function lieKey(text: string): string {
+  return text.trim().toLowerCase();
+}
+
+/**
+ * The result of a phone's `lie` frame: `accepted`, `lie_is_truth` (answer the phone
+ * should show the truth hint for) or `ignored` (silent drop).
+ */
+export type LieSubmitResult = 'accepted' | 'lie_is_truth' | 'ignored';
 
 interface OpenQuestion {
   index: number;
@@ -120,6 +173,42 @@ interface AcceptedAnswer {
   choice: number;
   answeredAt: number;
   points: number;
+}
+
+interface OpenLie {
+  index: number;
+  prompt: string;
+  /** Every accepted truth of this question; a lie equal to any of them is rejected. */
+  answers: string[];
+  endsAt: number;
+  message: LieMessage;
+  /** First accepted lie per player, normalised; insertion order drives option order. */
+  lies: Map<string, string>;
+}
+
+/** One vote option after the lies were merged and shuffled server-side. */
+interface VoteOption {
+  text: string;
+  isTruth: boolean;
+  /** Player ids whose lie this option holds; empty for the truth. */
+  authors: string[];
+}
+
+interface OpenVote {
+  index: number;
+  prompt: string;
+  endsAt: number;
+  options: VoteOption[];
+  truthText: string;
+  message: VoteMessage;
+  votes: Map<string, number>;
+}
+
+interface FibRevealState {
+  message: FibRevealMessage;
+  truthIndex: number;
+  truthText: string;
+  votes: Map<string, number>;
 }
 
 export interface GamePlayerState {
@@ -139,16 +228,22 @@ export type GameEvent =
   | { type: 'question'; message: QuestionMessage }
   | { type: 'progress'; message: ProgressMessage }
   | { type: 'reveal'; message: RevealMessage }
+  | { type: 'lie'; message: LieMessage }
+  | { type: 'vote'; message: VoteMessage }
+  | { type: 'fibreveal'; message: FibRevealMessage }
   | { type: 'scoreboard'; message: ScoreboardMessage }
   /** Phase or scores changed: the registry rebroadcasts `room` (it carries `phase`). */
   | { type: 'phase' };
 
 export interface GameOptions {
   questions: readonly ClassicQuestion[];
+  /** Fibbage questions of every loaded pack; missing means no fibbage game (S09). */
+  fibbageQuestions?: readonly FibbageQuestion[];
   clock?: GameClock;
   random?: () => number;
   questionDurationMs?: number;
   revealDurationMs?: number;
+  fibRevealDurationMs?: number;
   scoreboardDurationMs?: number;
   onEvent?: (event: GameEvent) => void;
 }
@@ -218,6 +313,62 @@ export function selectClassicQuestions(sources: readonly QuestionPackSource[]): 
   return selected;
 }
 
+function parseFibbageQuestion(
+  raw: unknown,
+  categoryLabels: Record<string, string>,
+): FibbageQuestion | null {
+  if (typeof raw !== 'object' || raw === null) return null;
+  const question = raw as Record<string, unknown>;
+  if (question.type !== 'fibbage') return null;
+  if (typeof question.id !== 'string' || question.id === '') return null;
+  if (typeof question.category !== 'string' || question.category === '') return null;
+  if (typeof question.prompt !== 'string' || question.prompt.trim() === '') return null;
+  if (!Array.isArray(question.answers)) return null;
+  if (!question.answers.every((answer): answer is string => typeof answer === 'string' && answer.trim() !== '')) {
+    return null;
+  }
+  const answers = question.answers as string[];
+  if (answers.length === 0) return null;
+  return {
+    id: question.id,
+    category: question.category,
+    categoryLabel: categoryLabels[question.category] ?? question.category,
+    type: 'fibbage',
+    prompt: question.prompt,
+    answers,
+  };
+}
+
+/**
+ * Fibbage question set: every `fibbage` question of every loaded pack, in pack order.
+ * Malformed entries are skipped, like the classic set (S09).
+ */
+export function selectFibbageQuestions(
+  sources: readonly QuestionPackSource[],
+): FibbageQuestion[] {
+  const selected: FibbageQuestion[] = [];
+  for (const source of sources) {
+    const categoryLabels = readCategoryLabels(source.categories);
+    for (const raw of source.questions) {
+      const question = parseFibbageQuestion(raw, categoryLabels);
+      if (question !== null) selected.push(question);
+    }
+  }
+  return selected;
+}
+
+/** Fisher-Yates shuffle of any list; returns a new array, never mutates the source. */
+export function shuffleList<T>(items: readonly T[], random: () => number): T[] {
+  const order = items.map((_, index) => index);
+  for (let index = order.length - 1; index > 0; index -= 1) {
+    const swapWith = Math.min(index, Math.floor(random() * (index + 1)));
+    const held = order[index]!;
+    order[index] = order[swapWith]!;
+    order[swapWith] = held;
+  }
+  return order.map((originalIndex) => items[originalIndex]!);
+}
+
 /** Fisher-Yates shuffle of the choices, returning the new correct index alongside. */
 export function shuffleChoices(
   question: Pick<ClassicQuestion, 'choices' | 'answers'>,
@@ -240,15 +391,22 @@ export function shuffleChoices(
 export class Game {
   /** Every loaded classic question, in pack order. */
   private readonly questions: readonly ClassicQuestion[];
-  /** The questions of the running (or last) game, after the category filter. */
+  /** Every loaded fibbage question, in pack order (S09). */
+  private readonly fibbageQuestions: readonly FibbageQuestion[];
+  /** The classic questions of the running (or last) game, after the category filter. */
   private playQuestions: readonly ClassicQuestion[];
+  /** The fibbage questions of the running (or last) game, after the category filter. */
+  private playFibbageQuestions: readonly FibbageQuestion[];
+  /** The mode of the running (or last) game; `playAgain` resets it to classic. */
+  private mode: GameMode = 'classic';
   private readonly clock: GameClock;
   private readonly random: () => number;
   /** Default round duration when the host sends no `durationMs`. */
   private readonly defaultQuestionDurationMs: number;
-  /** Round duration of the running game; scales the answer score (S07). */
+  /** Round duration of the running game; scales the answer score and sets lie/vote (S07, S09). */
   private questionDurationMs: number;
   private readonly revealDurationMs: number;
+  private readonly fibRevealDurationMs: number;
   private readonly scoreboardDurationMs: number;
   private readonly onEvent: (event: GameEvent) => void;
 
@@ -256,6 +414,9 @@ export class Game {
   private questionIndex = -1;
   private openQuestion: OpenQuestion | null = null;
   private reveal: RevealMessage | null = null;
+  private openLie: OpenLie | null = null;
+  private openVote: OpenVote | null = null;
+  private fibReveal: FibRevealState | null = null;
   private lastScoreboard: ScoreboardMessage | null = null;
   /** Everyone on the room's roster, with the identity the standings need. */
   private readonly roster = new Map<string, RosterEntry>();
@@ -271,12 +432,15 @@ export class Game {
 
   constructor(options: GameOptions) {
     this.questions = options.questions;
+    this.fibbageQuestions = options.fibbageQuestions ?? [];
     this.playQuestions = options.questions;
+    this.playFibbageQuestions = this.fibbageQuestions;
     this.clock = options.clock ?? systemClock;
     this.random = options.random ?? Math.random;
     this.defaultQuestionDurationMs = options.questionDurationMs ?? QUESTION_DURATION_MS;
     this.questionDurationMs = this.defaultQuestionDurationMs;
     this.revealDurationMs = options.revealDurationMs ?? REVEAL_DURATION_MS;
+    this.fibRevealDurationMs = options.fibRevealDurationMs ?? FIBREVEAL_DURATION_MS;
     this.scoreboardDurationMs = options.scoreboardDurationMs ?? SCOREBOARD_DURATION_MS;
     this.onEvent = options.onEvent ?? (() => {});
   }
@@ -287,13 +451,33 @@ export class Game {
 
   /** Number of questions in the running (or last) game, after the category filter. */
   get questionCount(): number {
-    return this.playQuestions.length;
+    return this.mode === 'fibbage'
+      ? this.playFibbageQuestions.length
+      : this.playQuestions.length;
   }
 
   /** The open question for a TV that (re)connects mid-question; null in other phases. */
   get currentQuestion(): QuestionMessage | null {
     if (this.phaseValue !== 'question') return null;
     return this.openQuestion?.message ?? null;
+  }
+
+  /** The current `lie` frame for a TV that (re)connects during the lie phase (S09). */
+  get currentLie(): LieMessage | null {
+    if (this.phaseValue !== 'lie') return null;
+    return this.openLie?.message ?? null;
+  }
+
+  /** The current `vote` frame for a TV that (re)connects during the vote phase (S09). */
+  get currentVote(): VoteMessage | null {
+    if (this.phaseValue !== 'vote') return null;
+    return this.openVote?.message ?? null;
+  }
+
+  /** The fibreveal for a TV that (re)connects during the 8 s reveal (S09). */
+  get currentFibReveal(): FibRevealMessage | null {
+    if (this.phaseValue !== 'fibreveal') return null;
+    return this.fibReveal?.message ?? null;
   }
 
   /** The current reveal for a TV that (re)connects during the reveal. */
@@ -324,6 +508,14 @@ export class Game {
 
   hasAnswered(playerId: string): boolean {
     return this.openQuestion?.answers.has(playerId) ?? false;
+  }
+
+  hasSubmittedLie(playerId: string): boolean {
+    return this.openLie?.lies.has(playerId) ?? false;
+  }
+
+  hasVoted(playerId: string): boolean {
+    return this.openVote?.votes.has(playerId) ?? false;
   }
 
   /**
@@ -375,19 +567,36 @@ export class Game {
     if (this.phaseValue === 'question' && this.openQuestion !== null) {
       this.emit({ type: 'progress', message: this.buildProgress() });
       if (this.allConnectedAnswered()) this.endQuestion();
+      return;
+    }
+    if (this.phaseValue === 'lie' && this.openLie !== null) {
+      if (this.allConnectedSubmitted()) this.endLie();
+      return;
+    }
+    if (this.phaseValue === 'vote' && this.openVote !== null) {
+      if (this.allConnectedVoted()) this.endVote();
     }
   }
 
   /**
-   * Opens the first question of the chosen duration and categories (S07). Returns false
-   * when not in `lobby` or when no classic question is left after the category filter;
-   * a failed start leaves the room exactly as it was.
+   * Opens the first question of the chosen mode, duration and categories (S07, S09).
+   * Returns false when not in `lobby` or when the filtered set is empty; a failed start
+   * leaves the room exactly as it was.
    */
   start(options: Partial<StartGameOptions> = {}): boolean {
     if (this.phaseValue !== 'lobby') return false;
-    const questions = filterQuestionsByCategory(this.questions, options.categories ?? []);
-    if (questions.length === 0) return false;
-    this.playQuestions = questions;
+    const mode: GameMode = options.mode ?? 'classic';
+    const categories = options.categories ?? [];
+    if (mode === 'fibbage') {
+      const fibbage = filterQuestionsByCategory(this.fibbageQuestions, categories);
+      if (fibbage.length === 0) return false;
+      this.playFibbageQuestions = fibbage;
+    } else {
+      const questions = filterQuestionsByCategory(this.questions, categories);
+      if (questions.length === 0) return false;
+      this.playQuestions = questions;
+    }
+    this.mode = mode;
     this.questionDurationMs = options.durationMs ?? this.defaultQuestionDurationMs;
     // Everyone in the lobby at start plays; late joiners spectate until the next game.
     for (const playerId of this.roster.keys()) {
@@ -396,21 +605,29 @@ export class Game {
     }
     this.lastScoreboard = null;
     this.previousRanks = null;
-    this.openQuestionAt(0);
+    this.openLie = null;
+    this.openVote = null;
+    this.fibReveal = null;
+    this.openNextQuestion(0);
     return true;
   }
 
   /**
    * Host action at `finished`: zeroes the scores, keeps every player and their identity,
-   * lets the spectators of the old game in, and returns the room to `lobby`.
+   * lets the spectators of the old game in, and returns the room to `lobby`. The mode
+   * resets to `classic` (S09).
    */
   playAgain(): boolean {
     if (this.phaseValue !== 'finished') return false;
     this.clearTimer();
     this.phaseValue = 'lobby';
+    this.mode = 'classic';
     this.questionIndex = -1;
     this.openQuestion = null;
     this.reveal = null;
+    this.openLie = null;
+    this.openVote = null;
+    this.fibReveal = null;
     this.lastScoreboard = null;
     this.previousRanks = null;
     this.participants.clear();
@@ -470,6 +687,69 @@ export class Game {
       points: answer?.points ?? 0,
       // The correct choice text from the pack; never a player string.
       correctText: reveal.choices[open.correctIndex] ?? '',
+    };
+  }
+
+  /**
+   * Accepts the first lie per player while `lie` is open (S09). Trimmed and whitespace
+   * collapsed, 1-80 characters; a text equal to any accepted truth answers with
+   * `lie_is_truth`; every other bad, late or duplicate frame is ignored silently.
+   */
+  submitLie(playerId: string, index: unknown, text: unknown): LieSubmitResult {
+    const open = this.openLie;
+    if (this.phaseValue !== 'lie' || open === null) return 'ignored';
+    if (!this.participants.has(playerId)) return 'ignored';
+    if (typeof index !== 'number' || !Number.isInteger(index) || index !== open.index) {
+      return 'ignored';
+    }
+    if (open.lies.has(playerId)) return 'ignored';
+    if (this.clock.now() > open.endsAt) return 'ignored';
+
+    const normalized = normalizeLieText(text);
+    if (normalized === null) return 'ignored';
+    const key = lieKey(normalized);
+    if (open.answers.some((answer) => lieKey(answer) === key)) return 'lie_is_truth';
+
+    open.lies.set(playerId, normalized);
+    if (this.allConnectedSubmitted()) this.endLie();
+    return 'accepted';
+  }
+
+  /**
+   * Accepts the first vote per player while `vote` is open (S09). A vote for the option
+   * holding the player's own lie, a bad index, a late vote and a duplicate are ignored.
+   */
+  submitVote(playerId: string, index: unknown, optionId: unknown): boolean {
+    const open = this.openVote;
+    if (this.phaseValue !== 'vote' || open === null) return false;
+    if (!this.participants.has(playerId)) return false;
+    if (typeof index !== 'number' || !Number.isInteger(index) || index !== open.index) return false;
+    if (typeof optionId !== 'number' || !Number.isInteger(optionId)) return false;
+    if (optionId < 0 || optionId >= open.options.length) return false;
+    if (open.votes.has(playerId)) return false;
+    if (this.clock.now() > open.endsAt) return false;
+    const option = open.options[optionId];
+    if (option === undefined || option.authors.includes(playerId)) return false;
+
+    open.votes.set(playerId, optionId);
+    if (this.allConnectedVoted()) this.endVote();
+    return true;
+  }
+
+  /**
+   * The fibbage reveal as one phone sees it (S09): only that player's own result, never
+   * author names, other players' points or the TV option list.
+   */
+  phoneFibRevealFor(playerId: string): PhoneFibRevealMessage | null {
+    const state = this.fibReveal;
+    if (this.phaseValue !== 'fibreveal' || state === null) return null;
+    if (!this.participants.has(playerId)) return null;
+    return {
+      type: 'fibreveal',
+      index: state.message.index,
+      correct: state.votes.get(playerId) === state.truthIndex,
+      points: state.message.points[playerId] ?? 0,
+      truthText: state.truthText,
     };
   }
 
@@ -555,11 +835,24 @@ export class Game {
     this.enterFinished();
   }
 
+  private advanceAfterFibReveal(): void {
+    this.clearTimer();
+    const next = this.questionIndex + 1;
+    if (next < this.playFibbageQuestions.length) {
+      this.enterScoreboard(next);
+      return;
+    }
+    this.enterFinished();
+  }
+
   /** A 6 s scoreboard between the reveal and the next question. */
   private enterScoreboard(nextIndex: number): void {
     this.phaseValue = 'scoreboard';
     this.openQuestion = null;
     this.reveal = null;
+    this.openLie = null;
+    this.openVote = null;
+    this.fibReveal = null;
     const message = this.buildScoreboard();
     this.lastScoreboard = message;
     this.emit({ type: 'phase' });
@@ -567,7 +860,7 @@ export class Game {
     this.timer = this.clock.setTimer(() => {
       this.timer = null;
       if (this.disposed) return;
-      if (this.phaseValue === 'scoreboard') this.openQuestionAt(nextIndex);
+      if (this.phaseValue === 'scoreboard') this.openNextQuestion(nextIndex);
     }, this.scoreboardDurationMs);
   }
 
@@ -576,10 +869,192 @@ export class Game {
     this.phaseValue = 'finished';
     this.openQuestion = null;
     this.reveal = null;
+    this.openLie = null;
+    this.openVote = null;
+    this.fibReveal = null;
     const message = this.buildScoreboard();
     this.lastScoreboard = message;
     this.emit({ type: 'phase' });
     this.emit({ type: 'scoreboard', message });
+  }
+
+  private openNextQuestion(index: number): void {
+    if (this.mode === 'fibbage') this.openLieAt(index);
+    else this.openQuestionAt(index);
+  }
+
+  /** Opens a fibbage `lie` phase: prompt with the blank, `durationMs` to type a lie. */
+  private openLieAt(index: number): void {
+    const source = this.playFibbageQuestions[index];
+    if (source === undefined) return;
+
+    this.clearTimer();
+    const endsAt = this.clock.now() + this.questionDurationMs;
+    const message: LieMessage = {
+      type: 'lie',
+      index,
+      total: this.playFibbageQuestions.length,
+      prompt: source.prompt,
+      endsAt,
+    };
+    this.questionIndex = index;
+    this.openLie = {
+      index,
+      prompt: source.prompt,
+      answers: [...source.answers],
+      endsAt,
+      message,
+      lies: new Map(),
+    };
+    this.openQuestion = null;
+    this.reveal = null;
+    this.openVote = null;
+    this.fibReveal = null;
+    this.phaseValue = 'lie';
+    this.timer = this.clock.setTimer(() => {
+      this.timer = null;
+      if (this.disposed) return;
+      if (this.phaseValue === 'lie' && this.openLie?.index === index) this.endLie();
+    }, this.questionDurationMs);
+
+    this.emit({ type: 'lie', message });
+    this.emit({ type: 'phase' });
+  }
+
+  /** Builds the shuffled, anonymous vote options from the truth plus every submitted lie. */
+  private buildVoteOptions(open: OpenLie): VoteOption[] {
+    const truthText = open.answers[0] ?? '';
+    const truthKey = lieKey(truthText);
+    const truthOption: VoteOption = { text: truthText, isTruth: true, authors: [] };
+    const lieOptions: VoteOption[] = [];
+    const byKey = new Map<string, VoteOption>();
+    for (const [playerId, text] of open.lies) {
+      if (!this.participants.has(playerId)) continue;
+      const key = lieKey(text);
+      const existing = byKey.get(key);
+      if (existing !== undefined) {
+        existing.authors.push(playerId);
+        continue;
+      }
+      // Defensive: submitLie already rejects a lie equal to any accepted truth.
+      if (key === truthKey) continue;
+      const option: VoteOption = { text, isTruth: false, authors: [playerId] };
+      byKey.set(key, option);
+      lieOptions.push(option);
+    }
+    return shuffleList([truthOption, ...lieOptions], this.random);
+  }
+
+  private endLie(): void {
+    const open = this.openLie;
+    if (this.phaseValue !== 'lie' || open === null) return;
+
+    this.clearTimer();
+    const options = this.buildVoteOptions(open);
+    const endsAt = this.clock.now() + this.questionDurationMs;
+    const message: VoteMessage = {
+      type: 'vote',
+      index: open.index,
+      total: this.playFibbageQuestions.length,
+      prompt: open.prompt,
+      options: options.map((option) => option.text),
+      endsAt,
+    };
+    this.openVote = {
+      index: open.index,
+      prompt: open.prompt,
+      endsAt,
+      options,
+      truthText: open.answers[0] ?? '',
+      message,
+      votes: new Map(),
+    };
+    this.openLie = null;
+    this.phaseValue = 'vote';
+    this.timer = this.clock.setTimer(() => {
+      this.timer = null;
+      if (this.disposed) return;
+      if (this.phaseValue === 'vote' && this.openVote?.index === open.index) this.endVote();
+    }, this.questionDurationMs);
+
+    this.emit({ type: 'vote', message });
+    this.emit({ type: 'phase' });
+  }
+
+  private endVote(): void {
+    const open = this.openVote;
+    if (this.phaseValue !== 'vote' || open === null) return;
+
+    this.clearTimer();
+    const truthIndex = open.options.findIndex((option) => option.isTruth);
+    const points: Record<string, number> = {};
+    for (const playerId of this.scores.keys()) points[playerId] = 0;
+
+    // Votes of players who left the roster or the game no longer count.
+    const votes = new Map<string, number>();
+    for (const [playerId, optionId] of open.votes) {
+      if (Object.hasOwn(points, playerId)) votes.set(playerId, optionId);
+    }
+    const counts = open.options.map(() => 0);
+    for (const optionId of votes.values()) {
+      counts[optionId] = (counts[optionId] ?? 0) + 1;
+    }
+    for (const [playerId, optionId] of votes) {
+      if (optionId === truthIndex) {
+        points[playerId] = (points[playerId] ?? 0) + FIBGAGE_TRUTH_POINTS;
+      }
+    }
+    // Every author of a merged lie gets +500 for each vote the merged lie received.
+    open.options.forEach((option, optionId) => {
+      if (option.isTruth) return;
+      const voteCount = counts[optionId] ?? 0;
+      if (voteCount === 0) return;
+      for (const author of option.authors) {
+        if (!Object.hasOwn(points, author)) continue;
+        points[author] = (points[author] ?? 0) + FIBGAGE_LIE_VOTE_POINTS * voteCount;
+      }
+    });
+    for (const [playerId, delta] of Object.entries(points)) {
+      if (delta > 0) this.scores.set(playerId, this.scoreOf(playerId) + delta);
+    }
+
+    const options: FibRevealOption[] = open.options.map((option, optionId) => {
+      const authorNickname = option.isTruth
+        ? null
+        : option.authors
+            .map((playerId) => this.roster.get(playerId)?.nickname ?? '')
+            .filter((nickname) => nickname !== '')
+            .join(', ') || null;
+      return {
+        text: option.text,
+        votes: counts[optionId] ?? 0,
+        isTruth: option.isTruth,
+        authorNickname,
+      };
+    });
+    const message: FibRevealMessage = {
+      type: 'fibreveal',
+      index: open.index,
+      prompt: open.prompt,
+      options,
+      points,
+    };
+    this.fibReveal = {
+      message,
+      truthIndex,
+      truthText: open.truthText,
+      votes,
+    };
+    this.openVote = null;
+    this.phaseValue = 'fibreveal';
+    this.timer = this.clock.setTimer(() => {
+      this.timer = null;
+      if (this.disposed) return;
+      if (this.phaseValue === 'fibreveal') this.advanceAfterFibReveal();
+    }, this.fibRevealDurationMs);
+
+    this.emit({ type: 'fibreveal', message });
+    this.emit({ type: 'phase' });
   }
 
   /**
@@ -622,6 +1097,26 @@ export class Game {
     if (open === null || this.connected.size === 0) return false;
     for (const playerId of this.connected) {
       if (!open.answers.has(playerId)) return false;
+    }
+    return true;
+  }
+
+  /** `lie` ends early once every connected participant has submitted a lie (S09). */
+  private allConnectedSubmitted(): boolean {
+    const open = this.openLie;
+    if (open === null || this.connected.size === 0) return false;
+    for (const playerId of this.connected) {
+      if (!open.lies.has(playerId)) return false;
+    }
+    return true;
+  }
+
+  /** `vote` ends early once every connected participant has voted (S09). */
+  private allConnectedVoted(): boolean {
+    const open = this.openVote;
+    if (open === null || this.connected.size === 0) return false;
+    for (const playerId of this.connected) {
+      if (!open.votes.has(playerId)) return false;
     }
     return true;
   }
