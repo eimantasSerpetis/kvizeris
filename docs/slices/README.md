@@ -11,15 +11,18 @@ user can run and try. The order of S07 to S09 may change after the research in S
 | S03 | Lobby | Nicknames, player list on the TV, join by room code or QR link, reconnect, 15-player cap |
 | S04 | Classic round loop | Questions on the TV, answers on phones, speed-based scoring |
 | S05 | Scoreboard and podium | Scoreboard between rounds, final podium and play again in the same room |
-| S06 | Fibbage-style mode | A second mode in the same room flow |
-| S07 | Question authoring tool | A dev-time CLI (D032) that adds questions to a shipped build with AI or validates hand-edited packs |
-| S08 | Question packs | A seed set of Lithuanian questions written by `question-author`, replacing the S02 placeholder pack |
-| S09 | Image questions | Questions with an image URL loaded on demand on the TV; the timer starts once the image has loaded (D033) |
+| S06 | Look and polish | R5 palette, bundled Inter, bigger QR, fullscreen toggle, transitions |
+| S07 | Game options and feedback | Duration and category selection, TV player bubbles, phone timer/nickname/own result |
+| S08 | Sound and timer warning | Web Audio cues with a mute toggle, colour-changing pulsing timer ring |
+| S09 | Fibbage-style mode | A second mode in the same room flow |
+| S10 | Question authoring tool | A dev-time CLI (D032) that adds questions to a shipped build with AI or validates hand-edited packs |
+| S11 | Question packs | A seed set of Lithuanian questions written by `question-author`, replacing the S02 placeholder pack |
+| S12 | Image questions | Questions with an image URL loaded on demand on the TV; the timer starts once the image has loaded (D033) |
 | Later | Music mode | Audio questions |
 
-The first playable version is S02 to S06. It covers one classic quiz mode, a fibbage-style
-mode, room code and QR join, a TV game view and a phone player view. S02 already carries
+The first playable version is S02 to S09 (skeleton through fibbage). S02 already carries
 the question schema, the validation command and a placeholder seed pack (D016, D025).
+D022's seed questions now land in S11.
 
 ## Rules
 
