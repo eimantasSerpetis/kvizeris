@@ -54,6 +54,12 @@ export function handleSocket(socket: WebSocket, registry: RoomRegistry): void {
       case 'leave':
         registry.leave(socket);
         break;
+      case 'startGame':
+        registry.startGame(socket);
+        break;
+      case 'answer':
+        registry.answer(socket, message.index, message.choice);
+        break;
       default:
         sendError(socket, 'bad_message');
     }

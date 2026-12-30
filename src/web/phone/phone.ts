@@ -1,9 +1,14 @@
 import type {
   ErrorCode,
+  GamePhase,
+  PhoneRoomMessage,
   PlayerShape,
+  QuestionMessage,
   ServerMessage,
+  TvRoomMessage,
 } from '../../shared/protocol.js';
 import { createAvatar, createNumberBadge } from '../shared/avatar.js';
+import { choiceLetter } from '../shared/choice.js';
 import { openLobbySocket, type LobbySocket } from '../shared/socket.js';
 
 // The token is stored per room code, so one phone can keep several rooms apart.
@@ -18,6 +23,7 @@ const ERROR_MESSAGES: Record<ErrorCode, string> = {
   room_full: 'Kambarys pilnas',
   room_not_found: 'Kambarys nerastas',
   bad_message: 'Nepavyko išsiųsti duomenų',
+  no_questions: 'Nėra klausimų žaidimui',
 };
 
 function readRoomCode(): string {
@@ -46,7 +52,7 @@ function writeStorage(key: string, value: string): void {
   }
 }
 
-/** The phone lobby: nickname, join button, then "Laukiama žaidimo pradžios". */
+/** The phone: join form, lobby waiting, answer buttons, then finished. */
 export function mountPhoneView(root: HTMLElement): void {
   const code = readRoomCode();
   root.classList.add('phone');
@@ -105,7 +111,29 @@ export function mountPhoneView(root: HTMLElement): void {
 
   waiting.append(waitingCode, identity, waitingText);
 
-  root.append(form, waiting);
+  // In-game screen: answer buttons only (no prompt), then a locked status line.
+  const answerGrid = document.createElement('div');
+  answerGrid.className = 'phone-answers';
+
+  const statusText = document.createElement('p');
+  statusText.className = 'phone-status';
+  statusText.setAttribute('role', 'status');
+
+  const gameScreen = document.createElement('section');
+  gameScreen.className = 'phone-game';
+  gameScreen.hidden = true;
+  gameScreen.append(answerGrid, statusText);
+
+  const finishedText = document.createElement('p');
+  finishedText.className = 'phone-finished';
+  finishedText.textContent = 'Žaidimas baigtas';
+
+  const finishedScreen = document.createElement('section');
+  finishedScreen.className = 'phone-finished-screen';
+  finishedScreen.hidden = true;
+  finishedScreen.append(finishedText);
+
+  root.append(form, waiting, gameScreen, finishedScreen);
 
   let socket: LobbySocket | null = null;
   let socketOpen = false;
@@ -113,6 +141,9 @@ export function mountPhoneView(root: HTMLElement): void {
   // The server owns the identity and the nickname; the phone only renders what it sends.
   let me: { playerId: string; number: number; color: string; shape: PlayerShape } | null = null;
   let myNickname: string | null = null;
+  let question: QuestionMessage | null = null;
+  let answeredChoice: number | null = null;
+  let questionClosed = false;
 
   function sendJoin(nickname: string): void {
     const token = readStorage(TOKEN_KEY + code);
@@ -141,8 +172,10 @@ export function mountPhoneView(root: HTMLElement): void {
   }
 
   function showForm(message: string | null): void {
-    waiting.hidden = true;
     form.hidden = false;
+    waiting.hidden = true;
+    gameScreen.hidden = true;
+    finishedScreen.hidden = true;
     errorText.textContent = message ?? '';
   }
 
@@ -151,6 +184,8 @@ export function mountPhoneView(root: HTMLElement): void {
     if (me === null || myNickname === null) return;
     form.hidden = true;
     waiting.hidden = false;
+    gameScreen.hidden = true;
+    finishedScreen.hidden = true;
     identity.replaceChildren(
       createNumberBadge(me.number),
       createAvatar(me.shape, me.color, 56),
@@ -158,37 +193,134 @@ export function mountPhoneView(root: HTMLElement): void {
     );
   }
 
-  function handleMessage(message: ServerMessage): void {
-    if (message.type === 'joined') {
-      writeStorage(TOKEN_KEY + code, message.token);
-      writeStorage(NICKNAME_KEY + code, desiredNickname ?? '');
-      me = {
-        playerId: message.playerId,
-        number: message.number,
-        color: message.color,
-        shape: message.shape,
-      };
-      myNickname = null;
+  function showGame(): void {
+    form.hidden = true;
+    waiting.hidden = true;
+    finishedScreen.hidden = true;
+    gameScreen.hidden = false;
+  }
+
+  function showFinished(): void {
+    form.hidden = true;
+    waiting.hidden = true;
+    gameScreen.hidden = true;
+    finishedScreen.hidden = false;
+  }
+
+  function renderAnswerButtons(): void {
+    if (question === null) return;
+    answerGrid.replaceChildren(
+      ...question.choices.map((choice, index) => {
+        const answerButton = document.createElement('button');
+        answerButton.type = 'button';
+        answerButton.className = `answer-button tile-${index % 4}`;
+
+        const letter = document.createElement('span');
+        letter.className = 'tile-letter';
+        letter.textContent = choiceLetter(index);
+
+        const text = document.createElement('span');
+        text.className = 'tile-text';
+        // Choices come from the pack; always text nodes, never HTML.
+        text.textContent = choice;
+
+        answerButton.append(letter, text);
+        if (answeredChoice === null) {
+          answerButton.addEventListener('click', () => submitAnswer(index));
+        } else {
+          answerButton.disabled = true;
+          if (index === answeredChoice) answerButton.classList.add('chosen');
+          else answerButton.hidden = true;
+        }
+        return answerButton;
+      }),
+    );
+  }
+
+  function renderGame(): void {
+    showGame();
+    if (question === null || questionClosed) {
+      // No answer text on the phone in reveal; a reloaded phone without the open
+      // question only waits here.
+      answerGrid.replaceChildren();
+      answerGrid.hidden = true;
+      statusText.textContent =
+        answeredChoice !== null && questionClosed ? 'Atsakymas priimtas' : 'Laukiama kitų atsakymų';
+      return;
+    }
+    answerGrid.hidden = false;
+    renderAnswerButtons();
+    statusText.textContent = answeredChoice !== null ? 'Atsakymas priimtas' : '';
+  }
+
+  function submitAnswer(choice: number): void {
+    if (question === null || answeredChoice !== null || questionClosed) return;
+    // The server rejects anything after `endsAt`; do not show it as accepted.
+    if (Date.now() >= question.endsAt) return;
+    answeredChoice = choice;
+    socket?.send({ type: 'answer', index: question.index, choice });
+    renderGame();
+  }
+
+  function handleRoom(message: PhoneRoomMessage | TvRoomMessage, phase: GamePhase): void {
+    if (me === null) return;
+    const mine = message.players.find((player) => player.playerId === me?.playerId);
+    if (mine !== undefined) myNickname = mine.nickname;
+
+    if (phase === 'lobby') {
       showWaiting();
       return;
     }
-
-    if (message.type === 'error') {
-      // The server refused this join: stop retrying and let the player fix the input.
-      desiredNickname = null;
-      me = null;
-      myNickname = null;
-      showForm(ERROR_MESSAGES[message.code] ?? 'Įvyko klaida');
+    if (phase === 'finished') {
+      showFinished();
       return;
     }
+    renderGame();
+  }
 
-    // A `room` frame keeps the phone in step with the same lobby the TV shows.
-    if (me !== null) {
-      const mine = message.players.find((player) => player.playerId === me?.playerId);
-      if (mine !== undefined) {
-        myNickname = mine.nickname;
+  function handleMessage(message: ServerMessage): void {
+    switch (message.type) {
+      case 'joined': {
+        writeStorage(TOKEN_KEY + code, message.token);
+        writeStorage(NICKNAME_KEY + code, desiredNickname ?? '');
+        me = {
+          playerId: message.playerId,
+          number: message.number,
+          color: message.color,
+          shape: message.shape,
+        };
+        myNickname = null;
+        question = null;
+        answeredChoice = null;
+        questionClosed = false;
         showWaiting();
+        return;
       }
+      case 'error': {
+        // The server refused this join: stop retrying and let the player fix the input.
+        desiredNickname = null;
+        me = null;
+        myNickname = null;
+        showForm(ERROR_MESSAGES[message.code] ?? 'Įvyko klaida');
+        return;
+      }
+      case 'room':
+        handleRoom(message, message.phase);
+        return;
+      case 'question':
+        question = message;
+        answeredChoice = null;
+        questionClosed = false;
+        renderGame();
+        return;
+      case 'reveal':
+        if (question !== null && message.index === question.index) {
+          questionClosed = true;
+          renderGame();
+        }
+        return;
+      default:
+        return;
     }
   }
 

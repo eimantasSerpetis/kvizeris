@@ -4,11 +4,14 @@ import {
   MAX_PLAYERS,
   type ErrorCode,
   type JoinedMessage,
+  type PhoneRevealMessage,
   type PhoneRoomMessage,
   type PlayerShape,
   type PlayerView,
+  type QuestionMessage,
   type TvRoomMessage,
 } from '../shared/protocol.js';
+import { Game, type ClassicQuestion, type GameEvent } from './game.js';
 import { identityForNumber } from './identity.js';
 import { nicknameKey, normalizeNickname } from './nickname.js';
 import { ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH, generateRoomCode } from './roomCode.js';
@@ -18,6 +21,12 @@ export const ROOM_IDLE_TIMEOUT_MS = 10 * 60 * 1000;
 // A disconnected player keeps their record for as long as the room lives, so a token
 // rejoin at any point while the room is alive returns the same player.
 export const PLAYER_GRACE_MS = ROOM_IDLE_TIMEOUT_MS;
+
+export interface RoomRegistryOptions {
+  questions?: readonly ClassicQuestion[];
+  questionDurationMs?: number;
+  revealDurationMs?: number;
+}
 
 interface Player {
   playerId: string;
@@ -37,6 +46,7 @@ interface Room {
   players: Player[];
   hosts: Set<WebSocket>;
   idleTimer: NodeJS.Timeout | null;
+  game: Game;
 }
 
 interface PlayerBinding {
@@ -63,9 +73,22 @@ function normalizeRoomCode(raw: unknown): string | null {
   return code;
 }
 
+/** Phones get the question without the prompt; the TV keeps the full frame. */
+type PhoneQuestionMessage = Omit<QuestionMessage, 'prompt'>;
+
+function phoneQuestion(message: QuestionMessage): PhoneQuestionMessage {
+  return {
+    type: 'question',
+    index: message.index,
+    total: message.total,
+    questionType: message.questionType,
+    choices: message.choices,
+    endsAt: message.endsAt,
+  };
+}
+
 function playersView(room: Room): PlayerView[] {
-  return room.players
-    .filter((player) => player.sockets.size > 0)
+  return [...room.players]
     .sort((left, right) => left.number - right.number)
     .map((player) => ({
       playerId: player.playerId,
@@ -73,17 +96,29 @@ function playersView(room: Room): PlayerView[] {
       nickname: player.nickname,
       color: player.color,
       shape: player.shape,
+      score: room.game.scoreOf(player.playerId),
+      connected: player.sockets.size > 0,
     }));
 }
 
 /**
  * Owns every live room, its players and their sockets. The server is authoritative:
- * the phones only ask to join and never decide identities, numbers or the player list.
+ * the phones only ask to join and answer, and never decide identities, numbers,
+ * scores or the player list.
  */
 export class RoomRegistry {
   private readonly rooms = new Map<string, Room>();
   private readonly socketRoom = new Map<WebSocket, Room>();
   private readonly socketPlayer = new Map<WebSocket, PlayerBinding>();
+  private readonly questions: readonly ClassicQuestion[];
+  private readonly questionDurationMs: number | undefined;
+  private readonly revealDurationMs: number | undefined;
+
+  constructor(options: RoomRegistryOptions = {}) {
+    this.questions = options.questions ?? [];
+    this.questionDurationMs = options.questionDurationMs;
+    this.revealDurationMs = options.revealDurationMs;
+  }
 
   /** Code of the most recently created live room, or null when there is none. */
   activeRoomCode(): string | null {
@@ -94,8 +129,12 @@ export class RoomRegistry {
   /** A TV socket asks for a room. One host socket owns at most one room. */
   host(socket: WebSocket): void {
     const existing = this.socketRoom.get(socket);
-    if (existing) {
-      this.broadcast(existing);
+    if (existing !== undefined) {
+      // Only a real host socket reconnects; a phone socket's `host` frame does nothing.
+      if (existing.hosts.has(socket)) {
+        this.sendActiveState(existing, socket);
+        this.broadcast(existing);
+      }
       return;
     }
 
@@ -103,6 +142,7 @@ export class RoomRegistry {
     this.clearIdleTimer(room);
     this.socketRoom.set(socket, room);
     room.hosts.add(socket);
+    this.sendActiveState(room, socket);
     this.broadcast(room);
   }
 
@@ -165,6 +205,7 @@ export class RoomRegistry {
     }
 
     // The socket may have been bound to a player in another room: release it first.
+    const previousRoom = this.socketRoom.get(socket);
     this.detach(socket, true);
     if (player.expiry !== null) {
       clearTimeout(player.expiry);
@@ -185,6 +226,14 @@ export class RoomRegistry {
       number: player.number,
     };
     sendJson(socket, joined);
+
+    if (previousRoom !== undefined && previousRoom !== room) this.syncGame(previousRoom);
+    this.syncGame(room);
+    // A phone that reloads mid-question gets the open question unless it already answered.
+    const question = room.game.currentQuestion;
+    if (question !== null && !room.game.hasAnswered(player.playerId)) {
+      sendJson(socket, phoneQuestion(question));
+    }
     this.broadcast(room);
   }
 
@@ -219,6 +268,7 @@ export class RoomRegistry {
     const room = binding?.room ?? this.socketRoom.get(socket);
     if (room === undefined) return;
     this.detach(socket, false);
+    this.syncGame(room);
     this.broadcast(room);
     this.scheduleIdleCleanupIfEmpty(room);
   }
@@ -228,8 +278,27 @@ export class RoomRegistry {
     const room = binding?.room ?? this.socketRoom.get(socket);
     if (room === undefined) return;
     this.detach(socket, true);
+    this.syncGame(room);
     this.broadcast(room);
     this.scheduleIdleCleanupIfEmpty(room);
+  }
+
+  /** TV -> server: start the run in this host's room. Ignored unless host in `lobby`. */
+  startGame(socket: WebSocket): void {
+    const room = this.socketRoom.get(socket);
+    if (room === undefined || !room.hosts.has(socket)) return;
+    if (room.game.phase !== 'lobby') return;
+    this.syncGame(room);
+    if (!room.game.start()) {
+      this.sendError(socket, 'no_questions');
+    }
+  }
+
+  /** Phone -> server: an answer is validated and scored in the game; bad ones are ignored. */
+  answer(socket: WebSocket, index: unknown, choice: unknown): void {
+    const binding = this.socketPlayer.get(socket);
+    if (binding === undefined) return;
+    binding.room.game.submitAnswer(binding.player.playerId, index, choice);
   }
 
   // Internals -------------------------------------------------------------
@@ -239,7 +308,16 @@ export class RoomRegistry {
     while (this.rooms.has(code)) {
       code = generateRoomCode();
     }
-    const room: Room = { code, players: [], hosts: new Set(), idleTimer: null };
+    const game = new Game({
+      questions: this.questions,
+      questionDurationMs: this.questionDurationMs,
+      revealDurationMs: this.revealDurationMs,
+      onEvent: (event) => {
+        const room = this.rooms.get(code);
+        if (room !== undefined) this.handleGameEvent(room, event);
+      },
+    });
+    const room: Room = { code, players: [], hosts: new Set(), idleTimer: null, game };
     this.rooms.set(code, room);
     return room;
   }
@@ -323,6 +401,7 @@ export class RoomRegistry {
 
   private removePlayer(room: Room, player: Player): void {
     this.dropPlayer(room, player);
+    this.syncGame(room);
     this.broadcast(room);
     this.scheduleIdleCleanupIfEmpty(room);
   }
@@ -336,6 +415,58 @@ export class RoomRegistry {
     if (index >= 0) room.players.splice(index, 1);
   }
 
+  private syncGame(room: Room): void {
+    room.game.syncPlayers(
+      room.players.map((player) => ({
+        playerId: player.playerId,
+        connected: player.sockets.size > 0,
+      })),
+    );
+  }
+
+  private handleGameEvent(room: Room, event: GameEvent): void {
+    switch (event.type) {
+      case 'question': {
+        for (const socket of room.hosts) sendJson(socket, event.message);
+        const forPhone = phoneQuestion(event.message);
+        for (const player of room.players) {
+          for (const socket of player.sockets) sendJson(socket, forPhone);
+        }
+        break;
+      }
+      case 'progress':
+        for (const socket of room.hosts) sendJson(socket, event.message);
+        break;
+      case 'reveal': {
+        for (const socket of room.hosts) sendJson(socket, event.message);
+        // The phone only learns that the question closed; the correct index stays on the TV.
+        const phoneReveal: PhoneRevealMessage = { type: 'reveal', index: event.message.index };
+        for (const player of room.players) {
+          for (const socket of player.sockets) sendJson(socket, phoneReveal);
+        }
+        break;
+      }
+      case 'phase':
+        this.broadcast(room);
+        break;
+    }
+  }
+
+  /** Brings a (re)connecting TV up to the current phase before the room roster lands. */
+  private sendActiveState(room: Room, socket: WebSocket): void {
+    // TV-only state: a socket that is not a host of this room never gets it.
+    if (!room.hosts.has(socket)) return;
+    const question = room.game.currentQuestion;
+    if (question !== null) {
+      sendJson(socket, question);
+      const progress = room.game.currentProgress;
+      if (progress !== null) sendJson(socket, progress);
+      return;
+    }
+    const reveal = room.game.currentReveal;
+    if (reveal !== null) sendJson(socket, reveal);
+  }
+
   private scheduleIdleCleanupIfEmpty(room: Room): void {
     const hasSockets = room.hosts.size > 0 || room.players.some((player) => player.sockets.size > 0);
     if (hasSockets || room.idleTimer !== null) return;
@@ -345,6 +476,7 @@ export class RoomRegistry {
 
   private deleteRoom(room: Room): void {
     room.idleTimer = null;
+    room.game.dispose();
     for (const player of room.players) {
       if (player.expiry !== null) clearTimeout(player.expiry);
     }
@@ -361,8 +493,10 @@ export class RoomRegistry {
 
   private broadcast(room: Room): void {
     const players = playersView(room);
+    const phase = room.game.phase;
     const tvMessage: TvRoomMessage = {
       type: 'room',
+      phase,
       code: room.code,
       players,
       maxPlayers: MAX_PLAYERS,
@@ -373,6 +507,7 @@ export class RoomRegistry {
 
     const phoneMessage: PhoneRoomMessage = {
       type: 'room',
+      phase,
       code: room.code,
       players,
       maxPlayers: MAX_PLAYERS,

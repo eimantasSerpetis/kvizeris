@@ -1,13 +1,23 @@
-// WebSocket protocol shared by the server and both browser views (S03).
+// WebSocket protocol shared by the server and both browser views (S03, S04).
 // One JSON object per text frame: { "type": "...", ...fields }.
 
 export const MAX_PLAYERS = 15;
 export const NICKNAME_MAX_LENGTH = 20;
 
+// Classic round timings (server authority; the TV uses the duration for its ring only).
+export const QUESTION_DURATION_MS = 20_000;
+export const REVEAL_DURATION_MS = 5_000;
+
 // Five hues in the R5 palette; colour is always paired with a shape and a number badge.
 export const PLAYER_HUES = ['#6C4CE0', '#35C6E8', '#2FBF71', '#E4572E', '#FFC145'] as const;
 
 export type PlayerShape = 'circle' | 'square' | 'triangle';
+
+/** Room phases of the classic round loop: lobby -> question -> reveal -> ... -> finished. */
+export type GamePhase = 'lobby' | 'question' | 'reveal' | 'finished';
+
+/** Classic question types (S04); fibbage questions are skipped by the classic set. */
+export type QuestionType = 'multiple_choice' | 'true_false';
 
 export type ErrorCode =
   | 'bad_code'
@@ -15,7 +25,8 @@ export type ErrorCode =
   | 'name_taken'
   | 'room_full'
   | 'room_not_found'
-  | 'bad_message';
+  | 'bad_message'
+  | 'no_questions';
 
 /** One player as both screens render them. Tokens never leave the server. */
 export interface PlayerView {
@@ -24,6 +35,8 @@ export interface PlayerView {
   nickname: string;
   color: string;
   shape: PlayerShape;
+  score: number;
+  connected: boolean;
 }
 
 // Phone -> server ---------------------------------------------------------
@@ -44,13 +57,30 @@ export interface LeaveRequest {
   type: 'leave';
 }
 
+/** `choice` is a 0-based index into the shuffled `choices` of question `index`. */
+export interface AnswerRequest {
+  type: 'answer';
+  index: number;
+  choice: number;
+}
+
 // TV -> server ------------------------------------------------------------
 
 export interface HostRequest {
   type: 'host';
 }
 
-export type ClientMessage = JoinRequest | UpdateNicknameRequest | LeaveRequest | HostRequest;
+export interface StartGameRequest {
+  type: 'startGame';
+}
+
+export type ClientMessage =
+  | JoinRequest
+  | UpdateNicknameRequest
+  | LeaveRequest
+  | AnswerRequest
+  | HostRequest
+  | StartGameRequest;
 
 // Server -> phone ---------------------------------------------------------
 
@@ -65,19 +95,56 @@ export interface JoinedMessage {
 
 export interface PhoneRoomMessage {
   type: 'room';
+  phase: GamePhase;
   code: string;
   players: PlayerView[];
   maxPlayers: number;
   hostConnected: boolean;
 }
 
-// Server -> TV ------------------------------------------------------------
+/** The phone learns that a question closed but never receives the correct index. */
+export interface PhoneRevealMessage {
+  type: 'reveal';
+  index: number;
+}
+
+// Server -> TV (and shared frames) ----------------------------------------
 
 export interface TvRoomMessage {
   type: 'room';
+  phase: GamePhase;
   code: string;
   players: PlayerView[];
   maxPlayers: number;
+}
+
+/** Sent to the TV and to every connected phone when a question opens. */
+export interface QuestionMessage {
+  type: 'question';
+  index: number;
+  total: number;
+  /** The frame discriminator is `type`, so the question kind travels as `questionType`. */
+  questionType: QuestionType;
+  prompt: string;
+  choices: string[];
+  endsAt: number;
+}
+
+/** Sent to the TV after every accepted answer. */
+export interface ProgressMessage {
+  type: 'progress';
+  answered: number;
+  total: number;
+}
+
+/** Sent to the TV only: `correctIndex` and `points` must never reach the phones. */
+export interface RevealMessage {
+  type: 'reveal';
+  index: number;
+  correctIndex: number;
+  choices: string[];
+  counts: number[];
+  points: Record<string, number>;
 }
 
 export interface ErrorMessage {
@@ -85,4 +152,12 @@ export interface ErrorMessage {
   code: ErrorCode;
 }
 
-export type ServerMessage = JoinedMessage | PhoneRoomMessage | TvRoomMessage | ErrorMessage;
+export type ServerMessage =
+  | JoinedMessage
+  | PhoneRoomMessage
+  | TvRoomMessage
+  | PhoneRevealMessage
+  | QuestionMessage
+  | ProgressMessage
+  | RevealMessage
+  | ErrorMessage;

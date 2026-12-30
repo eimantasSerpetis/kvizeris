@@ -28,7 +28,9 @@ faster-is-more, and the TV shows the correct answer with points. Works with the 
   or `true_false`, in pack order. The seed pack's 2 fibbage questions are skipped. A pack
   with no classic question is an error shown on the TV, the room stays in `lobby`.
 - TV -> server: `startGame {}` (only valid in `lobby`, only from the host socket; ignored
-  otherwise). Server -> all: `question { index, total, type, prompt, choices, endsAt }`.
+  otherwise). Server -> all: `question { index, total, questionType, prompt, choices, endsAt }`
+  (the field is `questionType` because `type` is the frame discriminator). Phones get the
+  same frame with `prompt` omitted and `choices` present so they can label buttons.
   `choices` is the question's `choices` shuffled server-side per question; the correct one
   is never sent to phones; the TV gets the same shuffled array plus `correctIndex` only in
   the reveal. `endsAt` is `Date.now() + durationMs` with `durationMs = 20000`.
@@ -37,9 +39,12 @@ faster-is-more, and the TV shows the correct answer with points. Works with the 
   the index is not the current question, the phase is not `question`, `Date.now() > endsAt`,
   the player already answered, or `choice` is not a valid index. The first accepted answer
   stands.
-- Server -> TV: `progress { answered, total }` after every accepted answer.
+- Server -> TV: `progress { answered, total }` when a question opens and after every
+  accepted answer.
 - Question ends when the timer expires or every connected player answered, whichever comes
-  first. Server then sends to all `reveal { index, correctIndex, choices, counts, points }`:
+  first. A phone that drops while others finish loses the rest of the window (recorded
+  assumption). Server then sends the full `reveal { index, correctIndex, choices, counts,
+  points }` to TV sockets only, and `{ type: 'reveal', index }` to phones:
   `counts` = answers per choice index, `points` = map of `playerId` -> points gained this
   question (0 for wrong, absent or abandoned). Reveal lasts 5 s, then the next question or
   `finished`.

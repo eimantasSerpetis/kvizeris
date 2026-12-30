@@ -3,7 +3,7 @@ import http, { type ServerResponse } from 'node:http';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
 import { pickBestLanAddress } from './lan.js';
-import { loadQuestionCount } from './questions.js';
+import { loadClassicQuestions, loadQuestionCount } from './questions.js';
 import { RoomRegistry } from './rooms.js';
 import { handleSocket } from './socketHub.js';
 
@@ -23,6 +23,9 @@ export interface KvizerisServerOptions {
   webRoot: string;
   questionsDir: string;
   fallbackPort: number;
+  /** Test hooks for the classic round timings; the defaults are 20000 ms and 5000 ms. */
+  questionDurationMs?: number;
+  revealDurationMs?: number;
 }
 
 export interface KvizerisServer {
@@ -46,7 +49,12 @@ export function createKvizerisServer(options: KvizerisServerOptions): KvizerisSe
   const { webRoot } = options;
   const shellPath = path.join(webRoot, 'index.html');
   const questionCount = loadQuestionCount(options.questionsDir);
-  const registry = new RoomRegistry();
+  const classicQuestions = loadClassicQuestions(options.questionsDir);
+  const registry = new RoomRegistry({
+    questions: classicQuestions,
+    questionDurationMs: options.questionDurationMs,
+    revealDurationMs: options.revealDurationMs,
+  });
   // Resolved once: the interface of the default route, then RFC 1918, never link-local.
   const lanAddress = pickBestLanAddress();
 

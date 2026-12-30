@@ -15,6 +15,7 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 
 interface RoomMessage {
   type: 'room';
+  phase: string;
   code: string;
   players: PlayerView[];
   maxPlayers: number;
@@ -160,12 +161,15 @@ describe('TV lobby and phone join', () => {
       const tvRoom = (await tv.waitMatching(
         (message) => message.type === 'room' && (message as unknown as RoomMessage).players.length === 1,
       )) as unknown as RoomMessage;
+      expect(tvRoom.phase).toBe('lobby');
       expect(tvRoom.players[0]).toEqual({
         playerId: joined.playerId,
         number: 1,
         nickname: 'Jonas',
         color: joined.color,
         shape: joined.shape,
+        score: 0,
+        connected: true,
       });
       // Tokens never appear in the TV message.
       expect(JSON.stringify(tvRoom)).not.toContain(joined.token);
@@ -260,11 +264,13 @@ describe('TV lobby and phone join', () => {
         const joined = first.reply as JoinedMessage;
 
         first.phone.close();
-        // The TV shows an empty lobby: the server has seen the disconnect.
-        await tv.waitMatching(
+        // The TV sees the disconnect; the record stays listed as disconnected.
+        const disconnected = (await tv.waitMatching(
           (message) =>
-            message.type === 'room' && (message as unknown as RoomMessage).players.length === 0,
-        );
+            message.type === 'room' &&
+            (message as unknown as RoomMessage).players[0]?.connected === false,
+        )) as unknown as RoomMessage;
+        expect(disconnected.players).toHaveLength(1);
         vi.advanceTimersByTime(31_000);
 
         const again = await join(port, clients, code, 'Jonas', joined.token);
@@ -291,10 +297,11 @@ describe('TV lobby and phone join', () => {
         const { phone, reply } = await join(port, clients, code, `Svečias ${index}`);
         ghosts.push(reply as JoinedMessage);
         phone.close();
-        await tv.waitMatching(
-          (message) =>
-            message.type === 'room' && (message as unknown as RoomMessage).players.length === 0,
-        );
+        await tv.waitMatching((message) => {
+          if (message.type !== 'room') return false;
+          const room = message as unknown as RoomMessage;
+          return room.players.length === index && room.players.every((player) => !player.connected);
+        });
       }
 
       const live: JoinedMessage[] = [];
@@ -302,13 +309,14 @@ describe('TV lobby and phone join', () => {
         const { reply } = await join(port, clients, code, `Žaidėjas ${index}`);
         live.push(reply as JoinedMessage);
       }
-      const tenConnected = (await tv.waitMatching(
-        (message) =>
-          message.type === 'room' && (message as unknown as RoomMessage).players.length === 10,
-      )) as unknown as RoomMessage;
-      expect(tenConnected.players.map((player) => player.number)).toEqual([
-        6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
-      ]);
+      const tenConnected = (await tv.waitMatching((message) => {
+        if (message.type !== 'room') return false;
+        const room = message as unknown as RoomMessage;
+        return room.players.filter((player) => player.connected).length === 10;
+      })) as unknown as RoomMessage;
+      expect(
+        tenConnected.players.filter((player) => player.connected).map((player) => player.number),
+      ).toEqual([6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
 
       // All 15 identities are held by records, but only 10 players are connected, so a
       // newcomer joins on the oldest disconnected player's slot.
@@ -316,11 +324,14 @@ describe('TV lobby and phone join', () => {
       const joinedNewcomer = newcomer.reply as JoinedMessage;
       expect(joinedNewcomer.number).toBe(ghosts[0].number);
 
-      const elevenConnected = (await tv.waitMatching(
-        (message) =>
-          message.type === 'room' && (message as unknown as RoomMessage).players.length === 11,
-      )) as unknown as RoomMessage;
-      const numbers = elevenConnected.players.map((player) => player.number);
+      const elevenConnected = (await tv.waitMatching((message) => {
+        if (message.type !== 'room') return false;
+        const room = message as unknown as RoomMessage;
+        return room.players.filter((player) => player.connected).length === 11;
+      })) as unknown as RoomMessage;
+      const numbers = elevenConnected.players
+        .filter((player) => player.connected)
+        .map((player) => player.number);
       expect(new Set(numbers).size).toBe(11);
       expect(numbers).toContain(joinedNewcomer.number);
       for (const player of live) expect(numbers).toContain(player.number);
@@ -369,6 +380,7 @@ describe('TV lobby and phone join', () => {
         (message) => message.type === 'room' && (message as unknown as RoomMessage).players.length === 0,
       )) as unknown as RoomMessage;
       expect(emptied.players).toEqual([]);
+      expect(emptied.phase).toBe('lobby');
     });
   });
 

@@ -1,0 +1,415 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import {
+  Game,
+  selectClassicQuestions,
+  type ClassicQuestion,
+  type GameClock,
+  type GameEvent,
+} from '../src/server/game.js';
+import type { ProgressMessage, QuestionMessage, RevealMessage } from '../src/shared/protocol.js';
+
+const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+/** Deterministic clock: `set` moves time without firing timers, `advance` fires due ones. */
+class FakeClock implements GameClock {
+  private time = 0;
+  private nextId = 1;
+  private readonly timers = new Map<number, { at: number; callback: () => void }>();
+
+  now(): number {
+    return this.time;
+  }
+
+  setTimer(callback: () => void, delayMs: number): unknown {
+    const id = this.nextId;
+    this.nextId += 1;
+    this.timers.set(id, { at: this.time + delayMs, callback });
+    return id;
+  }
+
+  clearTimer(handle: unknown): void {
+    this.timers.delete(handle as number);
+  }
+
+  set(time: number): void {
+    this.time = time;
+  }
+
+  advance(ms: number): void {
+    const target = this.time + ms;
+    for (;;) {
+      let dueId: number | null = null;
+      let dueAt = Number.POSITIVE_INFINITY;
+      for (const [id, timer] of this.timers) {
+        if (timer.at <= target && timer.at < dueAt) {
+          dueId = id;
+          dueAt = timer.at;
+        }
+      }
+      if (dueId === null) break;
+      const timer = this.timers.get(dueId)!;
+      this.timers.delete(dueId);
+      this.time = timer.at;
+      timer.callback();
+    }
+    this.time = target;
+  }
+}
+
+function seededRandom(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 0x100000000;
+  };
+}
+
+interface Harness {
+  game: Game;
+  clock: FakeClock;
+  questions: QuestionMessage[];
+  progress: ProgressMessage[];
+  reveals: RevealMessage[];
+  phaseEvents: number;
+}
+
+function makeGame(
+  questions: ClassicQuestion[],
+  players: string[] = ['p1'],
+  options: { durationMs?: number; revealMs?: number; random?: () => number } = {},
+): Harness {
+  const clock = new FakeClock();
+  const questionsSent: QuestionMessage[] = [];
+  const progress: ProgressMessage[] = [];
+  const reveals: RevealMessage[] = [];
+  const harness: Harness = {
+    game: null as unknown as Game,
+    clock,
+    questions: questionsSent,
+    progress,
+    reveals,
+    phaseEvents: 0,
+  };
+  const game = new Game({
+    questions,
+    clock,
+    random: options.random ?? (() => 0.42),
+    questionDurationMs: options.durationMs ?? 20_000,
+    revealDurationMs: options.revealMs ?? 5_000,
+    onEvent: (event: GameEvent) => {
+      if (event.type === 'question') questionsSent.push(event.message);
+      else if (event.type === 'progress') progress.push(event.message);
+      else if (event.type === 'reveal') reveals.push(event.message);
+      else harness.phaseEvents += 1;
+    },
+  });
+  harness.game = game;
+  game.syncPlayers(players.map((playerId) => ({ playerId, connected: true })));
+  return harness;
+}
+
+const QUESTION_A: ClassicQuestion = {
+  id: 'geografija-001',
+  type: 'multiple_choice',
+  prompt: 'Kuri yra Lietuvos sostinė?',
+  answers: ['Vilnius'],
+  choices: ['Vilnius', 'Kaunas', 'Klaipėda', 'Šiauliai'],
+};
+
+const QUESTION_B: ClassicQuestion = {
+  id: 'istorija-002',
+  type: 'true_false',
+  prompt: 'Vilnius buvo Lietuvos Didžiosios Kunigaikštystės sostinė.',
+  answers: ['Tiesa'],
+  choices: ['Tiesa', 'Netiesa'],
+};
+
+function correctChoice(question: ClassicQuestion, message: QuestionMessage): number {
+  return message.choices.indexOf(question.answers[0] ?? '');
+}
+
+describe('classic question selection', () => {
+  it('keeps only multiple_choice and true_false questions in pack order', () => {
+    const packs = [
+      {
+        questions: [
+          { id: 'a', type: 'multiple_choice', prompt: 'P1', answers: ['T1'], choices: ['T1', 'T2', 'T3', 'T4'] },
+          { id: 'f1', type: 'fibbage', prompt: '___', answers: ['x'] },
+          { id: 'b', type: 'true_false', prompt: 'P2', answers: ['Tiesa'], choices: ['Tiesa', 'Netiesa'] },
+          { id: 'broken', type: 'multiple_choice', prompt: 'P3', answers: ['missing'], choices: ['one', 'two'] },
+          { id: 'dup', type: 'multiple_choice', prompt: 'P3d', answers: ['A'], choices: ['A', 'A', 'B', 'C'] },
+        ],
+      },
+      {
+        questions: [
+          { id: 'c', type: 'multiple_choice', prompt: 'P4', answers: ['Teisingas'], choices: ['Klaida', 'Teisingas'] },
+        ],
+      },
+    ];
+    const selected = selectClassicQuestions(packs);
+    expect(selected.map((question) => question.id)).toEqual(['a', 'b', 'c']);
+    expect(selected.map((question) => question.type)).toEqual([
+      'multiple_choice',
+      'true_false',
+      'multiple_choice',
+    ]);
+  });
+
+  it('skips the fibbage questions of the seed pack', () => {
+    const seedPack = JSON.parse(
+      readFileSync(path.join(projectRoot, 'data', 'questions', 'lt-basics.json'), 'utf8'),
+    ) as { questions: unknown[] };
+    const selected = selectClassicQuestions([seedPack]);
+    expect(selected.map((question) => question.id)).toEqual([
+      'geografija-001',
+      'geografija-002',
+      'istorija-001',
+      'istorija-002',
+    ]);
+    expect(selected.some((question) => (question.type as string) === 'fibbage')).toBe(false);
+  });
+});
+
+describe('classic round state machine', () => {
+  it('starts only from the lobby and only with a classic question', () => {
+    const empty = makeGame([]);
+    expect(empty.game.start()).toBe(false);
+    expect(empty.game.phase).toBe('lobby');
+    expect(empty.questions).toHaveLength(0);
+
+    const ready = makeGame([QUESTION_A]);
+    expect(ready.game.start()).toBe(true);
+    expect(ready.game.start()).toBe(false);
+    expect(ready.game.phase).toBe('question');
+  });
+
+  it('scores 1000 at t=0, 500 at the deadline and 0 for a wrong choice', () => {
+    const fast = makeGame([QUESTION_A], ['p1']);
+    fast.game.start();
+    const fastQuestion = fast.questions[0]!;
+    expect(fastQuestion.index).toBe(0);
+    expect(fastQuestion.total).toBe(1);
+    expect(fastQuestion.questionType).toBe('multiple_choice');
+    expect(fastQuestion.endsAt).toBe(20_000);
+    expect('correctIndex' in fastQuestion).toBe(false);
+    expect(fast.game.submitAnswer('p1', 0, correctChoice(QUESTION_A, fastQuestion))).toBe(true);
+    expect(fast.reveals[0]?.points.p1).toBe(1000);
+    expect(fast.game.scoreOf('p1')).toBe(1000);
+
+    const deadline = makeGame([QUESTION_A], ['p1']);
+    deadline.game.start();
+    const deadlineQuestion = deadline.questions[0]!;
+    deadline.clock.set(deadlineQuestion.endsAt);
+    expect(deadline.game.submitAnswer('p1', 0, correctChoice(QUESTION_A, deadlineQuestion))).toBe(true);
+    expect(deadline.reveals[0]?.points.p1).toBe(500);
+    expect(deadline.game.scoreOf('p1')).toBe(500);
+
+    const wrong = makeGame([QUESTION_A], ['p1']);
+    wrong.game.start();
+    const wrongQuestion = wrong.questions[0]!;
+    const correct = correctChoice(QUESTION_A, wrongQuestion);
+    expect(wrong.game.submitAnswer('p1', 0, (correct + 1) % wrongQuestion.choices.length)).toBe(true);
+    expect(wrong.reveals[0]?.points.p1).toBe(0);
+    expect(wrong.game.scoreOf('p1')).toBe(0);
+  });
+
+  it('keeps the first answer and first score when the same player answers twice', () => {
+    const harness = makeGame([QUESTION_A], ['p1', 'p2']);
+    harness.game.start();
+    const question = harness.questions[0]!;
+    const correct = correctChoice(QUESTION_A, question);
+    const wrong = (correct + 1) % question.choices.length;
+
+    expect(harness.game.submitAnswer('p1', 0, correct)).toBe(true);
+    harness.clock.set(10_000);
+    expect(harness.game.submitAnswer('p1', 0, wrong)).toBe(false);
+    expect(harness.game.submitAnswer('p1', 0, correct)).toBe(false);
+    expect(harness.game.submitAnswer('p2', 0, correct)).toBe(true);
+
+    expect(harness.game.phase).toBe('reveal');
+    const reveal = harness.reveals[0]!;
+    expect(reveal.points.p1).toBe(1000);
+    expect(reveal.points.p2).toBe(750);
+    expect(reveal.counts[correct]).toBe(2);
+    expect(reveal.counts[wrong]).toBe(0);
+    expect(harness.game.scoreOf('p1')).toBe(1000);
+    expect(harness.game.scoreOf('p2')).toBe(750);
+    expect(harness.progress).toEqual([
+      { type: 'progress', answered: 0, total: 2 },
+      { type: 'progress', answered: 1, total: 2 },
+      { type: 'progress', answered: 2, total: 2 },
+    ]);
+  });
+
+  it('emits progress right after the question when a question opens', () => {
+    const events: GameEvent[] = [];
+    const clock = new FakeClock();
+    const game = new Game({
+      questions: [QUESTION_A],
+      clock,
+      random: () => 0.42,
+      questionDurationMs: 20_000,
+      revealDurationMs: 5_000,
+      onEvent: (event) => events.push(event),
+    });
+    game.syncPlayers([
+      { playerId: 'p1', connected: true },
+      { playerId: 'p2', connected: true },
+    ]);
+    expect(game.start()).toBe(true);
+    expect(events.map((event) => event.type)).toEqual(['question', 'progress', 'phase']);
+    expect(events[1]).toEqual({ type: 'progress', message: { type: 'progress', answered: 0, total: 2 } });
+  });
+
+  it('ignores late answers, answers in reveal and answers with bad indexes', () => {
+    const harness = makeGame([QUESTION_A], ['p1', 'p2']);
+    harness.game.start();
+    const question = harness.questions[0]!;
+    const correct = correctChoice(QUESTION_A, question);
+
+    expect(harness.game.submitAnswer('p1', 1, correct)).toBe(false);
+    expect(harness.game.submitAnswer('p1', 0, 99)).toBe(false);
+    expect(harness.game.submitAnswer('p1', 0, -1)).toBe(false);
+    expect(harness.game.submitAnswer('p1', 0, 1.5)).toBe(false);
+    expect(harness.game.submitAnswer('p1', 0, '0')).toBe(false);
+    // Only the progress frame sent when the question opened; rejected answers add none.
+    expect(harness.progress).toEqual([{ type: 'progress', answered: 0, total: 2 }]);
+
+    harness.clock.set(question.endsAt + 1);
+    expect(harness.game.submitAnswer('p1', 0, correct)).toBe(false);
+    harness.clock.advance(1);
+    expect(harness.game.phase).toBe('reveal');
+    // Absent players are listed with 0 points.
+    expect(harness.reveals[0]?.points).toEqual({ p1: 0, p2: 0 });
+
+    expect(harness.game.submitAnswer('p2', 0, correct)).toBe(false);
+    expect(harness.game.scoreOf('p2')).toBe(0);
+    expect(harness.reveals).toHaveLength(1);
+  });
+
+  it('ends the question early once every connected player has answered', () => {
+    const harness = makeGame([QUESTION_A, QUESTION_B], ['p1', 'p2']);
+    harness.game.start();
+    const question = harness.questions[0]!;
+    const correct = correctChoice(QUESTION_A, question);
+
+    expect(harness.game.submitAnswer('p1', 0, correct)).toBe(true);
+    expect(harness.game.phase).toBe('question');
+    expect(harness.reveals).toHaveLength(0);
+    expect(harness.progress[0]).toEqual({ type: 'progress', answered: 0, total: 2 });
+    expect(harness.progress[1]).toEqual({ type: 'progress', answered: 1, total: 2 });
+
+    harness.clock.set(1_000);
+    expect(harness.game.submitAnswer('p2', 0, (correct + 1) % question.choices.length)).toBe(true);
+    expect(harness.game.phase).toBe('reveal');
+    expect(harness.reveals).toHaveLength(1);
+
+    // The question timer was cancelled: no second reveal before the 5 s are over.
+    harness.clock.advance(4_000);
+    expect(harness.game.phase).toBe('reveal');
+    harness.clock.advance(1_000);
+    expect(harness.game.phase).toBe('question');
+    expect(harness.questions[1]?.index).toBe(1);
+  });
+
+  it('keeps the points of a player who disconnected before the deadline', () => {
+    const harness = makeGame([QUESTION_A], ['p1', 'p2']);
+    harness.game.start();
+    const question = harness.questions[0]!;
+    const correct = correctChoice(QUESTION_A, question);
+
+    expect(harness.game.submitAnswer('p1', 0, correct)).toBe(true);
+    harness.game.syncPlayers([
+      { playerId: 'p1', connected: false },
+      { playerId: 'p2', connected: true },
+    ]);
+    harness.clock.set(10_000);
+    expect(harness.game.submitAnswer('p2', 0, correct)).toBe(true);
+
+    expect(harness.game.phase).toBe('reveal');
+    const reveal = harness.reveals[0]!;
+    expect(reveal.points.p1).toBe(1000);
+    expect(reveal.points.p2).toBe(750);
+    expect(reveal.counts[correct]).toBe(2);
+    expect(harness.game.scoreOf('p1')).toBe(1000);
+  });
+
+  it('drops departed players from the reveal points', () => {
+    const harness = makeGame([QUESTION_A], ['p1', 'p2']);
+    harness.game.start();
+    const question = harness.questions[0]!;
+    expect(harness.game.submitAnswer('p1', 0, correctChoice(QUESTION_A, question))).toBe(true);
+
+    // p2 leaves the roster: p1 has answered, so the question closes and p2 is gone.
+    harness.game.syncPlayers([{ playerId: 'p1', connected: true }]);
+    expect(harness.game.phase).toBe('reveal');
+    expect(harness.reveals[0]?.points).toEqual({ p1: 1000 });
+    expect(harness.game.scoreOf('p2')).toBe(0);
+  });
+
+  it('ends the question when the last unanswered connected player drops', () => {
+    const harness = makeGame([QUESTION_A], ['p1', 'p2']);
+    harness.game.start();
+    const question = harness.questions[0]!;
+    expect(harness.game.submitAnswer('p1', 0, correctChoice(QUESTION_A, question))).toBe(true);
+    expect(harness.game.phase).toBe('question');
+
+    harness.game.syncPlayers([
+      { playerId: 'p1', connected: true },
+      { playerId: 'p2', connected: false },
+    ]);
+    expect(harness.game.phase).toBe('reveal');
+    expect(harness.reveals[0]?.points.p1).toBe(1000);
+  });
+
+  it('advances through every question and ends in finished', () => {
+    const harness = makeGame([QUESTION_A, QUESTION_B], ['p1']);
+    harness.game.start();
+    expect(harness.game.phase).toBe('question');
+
+    harness.clock.advance(20_000);
+    expect(harness.game.phase).toBe('reveal');
+    expect(harness.game.currentQuestion).toBeNull();
+    expect(harness.game.currentReveal?.index).toBe(0);
+
+    harness.clock.advance(5_000);
+    expect(harness.game.phase).toBe('question');
+    expect(harness.questions).toHaveLength(2);
+    expect(harness.questions[1]?.index).toBe(1);
+    expect(harness.questions[1]?.total).toBe(2);
+    expect(harness.questions[1]?.questionType).toBe('true_false');
+
+    harness.clock.advance(20_000);
+    expect(harness.game.phase).toBe('reveal');
+    expect(harness.reveals).toHaveLength(2);
+    expect(harness.reveals[1]?.index).toBe(1);
+
+    harness.clock.advance(5_000);
+    expect(harness.game.phase).toBe('finished');
+    expect(harness.game.currentQuestion).toBeNull();
+    expect(harness.game.currentReveal).toBeNull();
+    expect(harness.phaseEvents).toBe(5);
+  });
+
+  it('shuffles choices as a permutation and keeps the correct choice at correctIndex', () => {
+    for (const seed of [1, 2, 3, 7, 42, 99]) {
+      const harness = makeGame([QUESTION_A], ['p1'], { random: seededRandom(seed) });
+      harness.game.start();
+      const message = harness.questions[0]!;
+      expect([...message.choices].sort()).toEqual([...QUESTION_A.choices].sort());
+      expect('correctIndex' in message).toBe(false);
+
+      const correct = correctChoice(QUESTION_A, message);
+      expect(correct).toBeGreaterThanOrEqual(0);
+      expect(harness.game.submitAnswer('p1', 0, correct)).toBe(true);
+
+      const reveal = harness.reveals[0]!;
+      expect(reveal.choices).toEqual(message.choices);
+      expect(reveal.correctIndex).toBe(correct);
+      expect(reveal.choices[reveal.correctIndex]).toBe(QUESTION_A.answers[0]);
+    }
+  });
+});

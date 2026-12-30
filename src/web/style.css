@@ -69,20 +69,26 @@ body {
 /* TV view ---------------------------------------------------------------- */
 
 .tv {
-  display: grid;
-  grid-template-columns: minmax(20rem, 1fr) minmax(24rem, 1.2fr);
-  grid-template-rows: auto 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
+  min-height: 100vh;
   padding: 2rem 3rem 3rem;
 }
 
 .tv-title {
-  grid-column: 1 / -1;
   margin: 0;
   font-size: 2.5rem;
   font-weight: 800;
   letter-spacing: 0.2em;
   color: var(--accent);
+}
+
+.tv-lobby {
+  display: grid;
+  grid-template-columns: minmax(20rem, 1fr) minmax(24rem, 1.2fr);
+  gap: 1.5rem;
+  flex: 1;
 }
 
 .panel {
@@ -180,6 +186,206 @@ body {
   cursor: not-allowed;
 }
 
+.lobby-error {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+/* TV game screens (S04) ------------------------------------------------- */
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  flex: 1;
+}
+
+.question-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.question-counter {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.question-prompt {
+  margin: 0;
+  font-size: 4.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.timer {
+  position: relative;
+  flex: none;
+  width: 7rem;
+  height: 7rem;
+}
+
+.timer-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.timer-track {
+  fill: none;
+  stroke: rgba(245, 247, 250, 0.15);
+  stroke-width: 10;
+}
+
+.timer-progress {
+  fill: none;
+  stroke: var(--timer);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.timer-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.answer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.answer-tile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 6.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 3px solid transparent;
+  border-radius: var(--radius);
+  background: var(--panel);
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.tile-letter {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3em;
+  height: 2.3em;
+  border-radius: 16px;
+  background: var(--muted);
+  color: var(--ink);
+  font-size: 0.75em;
+  font-weight: 800;
+}
+
+.tile-0 .tile-letter {
+  background: var(--brand);
+  color: var(--paper);
+}
+
+.tile-1 .tile-letter {
+  background: var(--accent);
+}
+
+.tile-2 .tile-letter {
+  background: var(--timer);
+}
+
+.tile-3 .tile-letter {
+  background: var(--muted);
+}
+
+.tile-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.tile-tick {
+  flex: none;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--correct);
+}
+
+.answer-tile.state-correct {
+  border-color: var(--correct);
+  background: rgba(47, 191, 113, 0.25);
+}
+
+.answer-tile.state-wrong {
+  opacity: 0.5;
+}
+
+.answer-tile.state-dimmed {
+  opacity: 0.35;
+}
+
+.answered-count {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.reveal-heading {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--correct);
+}
+
+.reveal-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reveal-point {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 14px;
+  background: var(--panel);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.reveal-point-score {
+  color: var(--correct);
+  font-variant-numeric: tabular-nums;
+}
+
+.finished-screen {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.finished-heading {
+  margin: 0;
+  font-size: 4rem;
+  font-weight: 800;
+}
+
 /* Phone view ------------------------------------------------------------- */
 
 .phone {
@@ -273,4 +479,75 @@ body {
   font-size: 1.375rem;
   font-weight: 700;
   color: var(--timer);
+}
+
+/* Phone game screens (S04) ---------------------------------------------- */
+
+.phone-game {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.phone-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.answer-button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 4.25rem;
+  padding: 0.9rem 1.1rem;
+  border: 2px solid rgba(138, 155, 174, 0.35);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--paper);
+  font-family: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.answer-button.chosen {
+  border-color: var(--brand);
+}
+
+.answer-button:disabled {
+  cursor: default;
+}
+
+.phone-status {
+  margin: 0;
+  min-height: 1.5rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--timer);
+  text-align: center;
+}
+
+.phone-finished {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .answer-button {
+    transition: transform 120ms ease, border-color 120ms ease;
+  }
+
+  .answer-button:active {
+    transform: scale(0.97);
+  }
+
+  .answer-tile {
+    transition: opacity 200ms ease, background-color 200ms ease;
+  }
 }
