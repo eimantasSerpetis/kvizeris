@@ -8,6 +8,12 @@ slice, or when the user asks. Move an item to "Done" with the slice that fixed i
 
 ## Open
 
+- [ ] B031 | S12 review | 122 prompt groups (~2% of 6000) repeat across two packs (e.g. geografija-001/lietuva-001, geografija-006/lietuva-005); harmless unless the host ticks both categories | when a pack is next touched, retire or reword one copy
+- [ ] B032 | S12 review | same fact asked twice inside one pack across classic types (lietuva-004 mc / lietuva-363 true_false; kinas-001 / kinas-361; geografija-008 / geografija-457) | replace one of the pair during the next content pass
+- [ ] B033 | S12 review | `source.text` style is inconsistent: kinas, lietuva, gamta prefix `Šaltinis: `, and every easy kinas item shares the blanket value `Šaltinis: IMDb` | drop the prefix and name the per-item source
+- [ ] B034 | S12 review | long template runs: geografija-498..512 all `Miestas, kuriame stovi X, yra ___.`, geografija-585..594 all highest-peak / biggest-lake templates | reword a third of each run
+- [ ] B035 | S12 review | difficulty labels are loose (geografija-439 medium, geografija-384/446 easy count trivia) | re-label during the next content pass
+- [ ] B036 | S12 review | `questions[]` key order is not uniform between questions (menas-001 vs menas-361, geografija-001 vs geografija-021) and geografija-007 mixes `Drūkšiai` with `Platelių ežeras` | normalise key order in the next touch and unify the lake choice naming
 - [ ] B020 | S11 review | the raw ajv message wins over the readable cross-field message on the same path (fibbage `choices: false`, prompt pattern) | collect cross-field problems before schema errors in `uniqueByField`
 - [ ] B021 | S11 review | the prompt claims the validator enforces `true_false` choices `Tiesa`/`Netiesa` and `___` exactly once, but neither is enforced; a model returning `Taip`/`Ne` is kept | fix the prompt wording and decide whether to enforce the two rules in the cross-field validator
 - [ ] B022 | S11 review | no test for the default LLM config or the `OPENROUTER_API_KEY` fallback, nor for a JSON-object reply without `questions` | one small test each in `tests/questionsCli.test.ts`

@@ -86,7 +86,7 @@ class Client {
 async function startServer(): Promise<{ port: number; close(): Promise<void> }> {
   const { server } = createKvizerisServer({
     webRoot: path.join(projectRoot, 'dist', 'web'),
-    questionsDir: path.join(projectRoot, 'data', 'questions'),
+    questionsDir: path.join(projectRoot, 'tests', 'fixtures', 'questions'),
     fallbackPort: 0,
   });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));

@@ -205,7 +205,7 @@ describe('classic question selection', () => {
 
   it('skips the fibbage questions of the seed pack', () => {
     const seedPack = JSON.parse(
-      readFileSync(path.join(projectRoot, 'data', 'questions', 'lt-basics.json'), 'utf8'),
+      readFileSync(path.join(projectRoot, 'tests', 'fixtures', 'questions', 'lt-basics.json'), 'utf8'),
     ) as { categories: Record<string, string>; questions: unknown[] };
     const selected = selectClassicQuestions([seedPack]);
     expect(selected.map((question) => question.id)).toEqual([

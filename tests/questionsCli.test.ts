@@ -30,7 +30,7 @@ function readJson<T>(relativePath: string): T {
 }
 
 const schema = readJson<Record<string, unknown>>('schemas/question-pack.v1.schema.json');
-const seedPack = readJson<QuestionPackFile>('data/questions/lt-basics.json');
+const seedPack = readJson<QuestionPackFile>('tests/fixtures/questions/lt-basics.json');
 
 const tempDirs: string[] = [];
 

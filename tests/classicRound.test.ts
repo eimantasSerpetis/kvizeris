@@ -34,7 +34,7 @@ interface SeedQuestion {
 }
 
 const seedPack = JSON.parse(
-  readFileSync(path.join(projectRoot, 'data', 'questions', 'lt-basics.json'), 'utf8'),
+  readFileSync(path.join(projectRoot, 'tests', 'fixtures', 'questions', 'lt-basics.json'), 'utf8'),
 ) as { questions: Array<Record<string, unknown>> };
 
 const classicByPrompt = new Map<string, SeedQuestion>();
@@ -114,7 +114,7 @@ interface TestServer {
 }
 
 async function startServer(
-  questionsDir = path.join(projectRoot, 'data', 'questions'),
+  questionsDir = path.join(projectRoot, 'tests', 'fixtures', 'questions'),
   timings: { questionDurationMs?: number; revealDurationMs?: number; scoreboardDurationMs?: number } = {},
 ): Promise<TestServer> {
   const { server } = createKvizerisServer({

@@ -35,7 +35,7 @@ interface SeedQuestion {
 }
 
 const seedPack = JSON.parse(
-  readFileSync(path.join(projectRoot, 'data', 'questions', 'lt-basics.json'), 'utf8'),
+  readFileSync(path.join(projectRoot, 'tests', 'fixtures', 'questions', 'lt-basics.json'), 'utf8'),
 ) as { questions: Array<Record<string, unknown>> };
 
 const classicByPrompt = new Map<string, SeedQuestion>();
@@ -120,7 +120,7 @@ interface TestServer {
 async function startServer(): Promise<TestServer> {
   const { server } = createKvizerisServer({
     webRoot: path.join(projectRoot, 'dist', 'web'),
-    questionsDir: path.join(projectRoot, 'data', 'questions'),
+    questionsDir: path.join(projectRoot, 'tests', 'fixtures', 'questions'),
     fallbackPort: 0,
     // Only the first question is played here; the round timing comes from startGame.
     questionDurationMs: 30_000,

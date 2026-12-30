@@ -187,7 +187,7 @@ function optionIndex(vote: VoteMessage, text: string): number {
 describe('fibbage question selection (S09)', () => {
   it('reads the seed pack fibbage questions with their categories', () => {
     const seedPack = JSON.parse(
-      readFileSync(path.join(projectRoot, 'data', 'questions', 'lt-basics.json'), 'utf8'),
+      readFileSync(path.join(projectRoot, 'tests', 'fixtures', 'questions', 'lt-basics.json'), 'utf8'),
     ) as { categories: Record<string, string>; questions: unknown[] };
     const fibbage = selectFibbageQuestions([seedPack]);
     expect(fibbage.map((question) => question.id)).toEqual(['geografija-003', 'istorija-003']);

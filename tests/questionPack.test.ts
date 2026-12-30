@@ -12,7 +12,7 @@ function readJson<T>(relativePath: string): T {
 }
 
 const schema = readJson<AnySchema>('schemas/question-pack.v1.schema.json');
-const seedPack = readJson<unknown>('data/questions/lt-basics.json');
+const seedPack = readJson<unknown>('tests/fixtures/questions/lt-basics.json');
 
 function createValidator() {
   const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
