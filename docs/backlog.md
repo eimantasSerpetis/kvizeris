@@ -8,6 +8,14 @@ slice, or when the user asks. Move an item to "Done" with the slice that fixed i
 
 ## Open
 
+- [ ] B004 | S05 review | a TV reconnecting during `scoreboard` restarts the 6 s countdown; send `endsAt` in the `scoreboard` frame and show remaining time
+- [ ] B005 | S05 review | the TV's first `progress.total` of a question counts spectators; build `progress.total` from participants only
+- [ ] B006 | S05 review | one stale frame when entering `finished`; repaint before showing
+- [ ] B007 | S05 review | a spectator's phone briefly shows the scoreboard panel before the waiting panel
+- [ ] B008 | S05 review | a player joining during `finished` is marked participant of the ended game
+- [ ] B009 | S05 review | `deltaRank` not adjusted when a player is removed between scoreboards
+- [ ] B010 | S05 review | `tests/results.test.ts` relies on wall-clock margins; use injected clock
+- [ ] B011 | S05 review | `Taškai` is a new Lithuanian string not in the R5 list; add it to the string list or reuse an R5 term
 - [ ] B002 | S02 review | question schema does not enforce cross-field rules: `category` is a key of the pack's `categories`, `id` unique in a pack, `answers[0]` one of `choices` for choice types; enforce in the pack loader/validator once it exists | the schema can only do so much, cheap loader check
 
 ## Done

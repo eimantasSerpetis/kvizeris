@@ -5,6 +5,7 @@ import type {
   PlayerShape,
   QuestionMessage,
   ServerMessage,
+  StandingEntry,
   TvRoomMessage,
 } from '../../shared/protocol.js';
 import { createAvatar, createNumberBadge } from '../shared/avatar.js';
@@ -52,7 +53,7 @@ function writeStorage(key: string, value: string): void {
   }
 }
 
-/** The phone: join form, lobby waiting, answer buttons, then finished. */
+/** The phone: join form, lobby waiting, answer buttons, scoreboard, finished. */
 export function mountPhoneView(root: HTMLElement): void {
   const code = readRoomCode();
   root.classList.add('phone');
@@ -124,16 +125,45 @@ export function mountPhoneView(root: HTMLElement): void {
   gameScreen.hidden = true;
   gameScreen.append(answerGrid, statusText);
 
+  // Between questions: own place and score only, the TV shows the standings.
+  const scoreboardPlace = document.createElement('p');
+  scoreboardPlace.className = 'phone-place';
+  scoreboardPlace.hidden = true;
+
+  const scoreboardScore = createScoreLine();
+  scoreboardScore.box.hidden = true;
+
+  const scoreboardWait = document.createElement('p');
+  scoreboardWait.className = 'phone-wait';
+  scoreboardWait.textContent = 'Laukiama kito klausimo';
+
+  const scoreboardScreen = document.createElement('section');
+  scoreboardScreen.className = 'phone-scoreboard-screen';
+  scoreboardScreen.hidden = true;
+  scoreboardScreen.append(scoreboardPlace, scoreboardScore.box, scoreboardWait);
+
+  // Finished: own place and score, then wait for the host to restart the room.
   const finishedText = document.createElement('p');
   finishedText.className = 'phone-finished';
   finishedText.textContent = 'Žaidimas baigtas';
 
+  const finishedPlace = document.createElement('p');
+  finishedPlace.className = 'phone-place';
+  finishedPlace.hidden = true;
+
+  const finishedScore = createScoreLine();
+  finishedScore.box.hidden = true;
+
+  const finishedWait = document.createElement('p');
+  finishedWait.className = 'phone-wait';
+  finishedWait.textContent = 'Laukiama šeimininko';
+
   const finishedScreen = document.createElement('section');
   finishedScreen.className = 'phone-finished-screen';
   finishedScreen.hidden = true;
-  finishedScreen.append(finishedText);
+  finishedScreen.append(finishedText, finishedPlace, finishedScore.box, finishedWait);
 
-  root.append(form, waiting, gameScreen, finishedScreen);
+  root.append(form, waiting, gameScreen, scoreboardScreen, finishedScreen);
 
   let socket: LobbySocket | null = null;
   let socketOpen = false;
@@ -144,6 +174,8 @@ export function mountPhoneView(root: HTMLElement): void {
   let question: QuestionMessage | null = null;
   let answeredChoice: number | null = null;
   let questionClosed = false;
+  let phase: GamePhase = 'lobby';
+  let standings: StandingEntry[] | null = null;
 
   function sendJoin(nickname: string): void {
     const token = readStorage(TOKEN_KEY + code);
@@ -171,21 +203,25 @@ export function mountPhoneView(root: HTMLElement): void {
     });
   }
 
-  function showForm(message: string | null): void {
-    form.hidden = false;
+  function hidePanels(): void {
+    form.hidden = true;
     waiting.hidden = true;
     gameScreen.hidden = true;
+    scoreboardScreen.hidden = true;
     finishedScreen.hidden = true;
+  }
+
+  function showForm(message: string | null): void {
+    hidePanels();
+    form.hidden = false;
     errorText.textContent = message ?? '';
   }
 
   /** Renders once both the `joined` reply and the room's normalised nickname are known. */
   function showWaiting(): void {
     if (me === null || myNickname === null) return;
-    form.hidden = true;
+    hidePanels();
     waiting.hidden = false;
-    gameScreen.hidden = true;
-    finishedScreen.hidden = true;
     identity.replaceChildren(
       createNumberBadge(me.number),
       createAvatar(me.shape, me.color, 56),
@@ -194,17 +230,46 @@ export function mountPhoneView(root: HTMLElement): void {
   }
 
   function showGame(): void {
-    form.hidden = true;
-    waiting.hidden = true;
-    finishedScreen.hidden = true;
+    hidePanels();
     gameScreen.hidden = false;
   }
 
+  /** Own rank is 1 + the count of strictly higher scores; null for a spectator. */
+  function ownPlace(): { rank: number; score: number } | null {
+    if (me === null || standings === null) return null;
+    const entry = standings.find((row) => row.playerId === me!.playerId);
+    if (entry === undefined) return null;
+    const higher = standings.filter((row) => row.score > entry.score).length;
+    return { rank: 1 + higher, score: entry.score };
+  }
+
+  function showScoreboard(): void {
+    if (standings !== null && ownPlace() === null) {
+      // A late joiner is a spectator for the running game: stay in the lobby view.
+      showWaiting();
+      return;
+    }
+    hidePanels();
+    scoreboardScreen.hidden = false;
+    const place = ownPlace();
+    scoreboardPlace.hidden = place === null;
+    scoreboardScore.box.hidden = place === null;
+    if (place !== null) {
+      scoreboardPlace.textContent = `Tu esi ${place.rank} vietoje`;
+      scoreboardScore.value.textContent = String(place.score);
+    }
+  }
+
   function showFinished(): void {
-    form.hidden = true;
-    waiting.hidden = true;
-    gameScreen.hidden = true;
+    hidePanels();
     finishedScreen.hidden = false;
+    const place = ownPlace();
+    finishedPlace.hidden = place === null;
+    finishedScore.box.hidden = place === null;
+    if (place !== null) {
+      finishedPlace.textContent = `Tu esi ${place.rank} vietoje`;
+      finishedScore.value.textContent = String(place.score);
+    }
   }
 
   function renderAnswerButtons(): void {
@@ -262,17 +327,31 @@ export function mountPhoneView(root: HTMLElement): void {
     renderGame();
   }
 
-  function handleRoom(message: PhoneRoomMessage | TvRoomMessage, phase: GamePhase): void {
+  function handleRoom(message: PhoneRoomMessage | TvRoomMessage, roomPhase: GamePhase): void {
     if (me === null) return;
+    phase = roomPhase;
     const mine = message.players.find((player) => player.playerId === me?.playerId);
     if (mine !== undefined) myNickname = mine.nickname;
 
-    if (phase === 'lobby') {
+    if (roomPhase === 'lobby') {
+      question = null;
+      answeredChoice = null;
+      questionClosed = false;
+      standings = null;
       showWaiting();
       return;
     }
-    if (phase === 'finished') {
+    if (roomPhase === 'finished') {
       showFinished();
+      return;
+    }
+    if (roomPhase === 'scoreboard') {
+      showScoreboard();
+      return;
+    }
+    // A spectator (or a phone that reloaded after answering) has no question to show.
+    if (question === null) {
+      showWaiting();
       return;
     }
     renderGame();
@@ -293,6 +372,8 @@ export function mountPhoneView(root: HTMLElement): void {
         question = null;
         answeredChoice = null;
         questionClosed = false;
+        standings = null;
+        phase = 'lobby';
         showWaiting();
         return;
       }
@@ -308,6 +389,7 @@ export function mountPhoneView(root: HTMLElement): void {
         handleRoom(message, message.phase);
         return;
       case 'question':
+        phase = 'question';
         question = message;
         answeredChoice = null;
         questionClosed = false;
@@ -316,8 +398,14 @@ export function mountPhoneView(root: HTMLElement): void {
       case 'reveal':
         if (question !== null && message.index === question.index) {
           questionClosed = true;
+          phase = 'reveal';
           renderGame();
         }
+        return;
+      case 'scoreboard':
+        standings = message.standings;
+        if (phase === 'finished') showFinished();
+        else if (phase === 'scoreboard') showScoreboard();
         return;
       default:
         return;
@@ -356,6 +444,19 @@ export function mountPhoneView(root: HTMLElement): void {
 
   input.focus();
   showForm(null);
+}
+
+function createScoreLine(): { box: HTMLParagraphElement; value: HTMLSpanElement } {
+  const box = document.createElement('p');
+  box.className = 'phone-score';
+  const label = document.createElement('span');
+  label.className = 'label';
+  label.textContent = 'Taškai';
+  const value = document.createElement('span');
+  value.className = 'phone-score-value';
+  value.textContent = '0';
+  box.append(label, value);
+  return { box, value };
 }
 
 function createName(nickname: string): HTMLSpanElement {

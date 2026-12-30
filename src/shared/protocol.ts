@@ -7,14 +7,18 @@ export const NICKNAME_MAX_LENGTH = 20;
 // Classic round timings (server authority; the TV uses the duration for its ring only).
 export const QUESTION_DURATION_MS = 20_000;
 export const REVEAL_DURATION_MS = 5_000;
+export const SCOREBOARD_DURATION_MS = 6_000;
 
 // Five hues in the R5 palette; colour is always paired with a shape and a number badge.
 export const PLAYER_HUES = ['#6C4CE0', '#35C6E8', '#2FBF71', '#E4572E', '#FFC145'] as const;
 
 export type PlayerShape = 'circle' | 'square' | 'triangle';
 
-/** Room phases of the classic round loop: lobby -> question -> reveal -> ... -> finished. */
-export type GamePhase = 'lobby' | 'question' | 'reveal' | 'finished';
+/**
+ * Room phases of the classic round loop:
+ * lobby -> question -> reveal -> scoreboard -> question ... -> finished.
+ */
+export type GamePhase = 'lobby' | 'question' | 'reveal' | 'scoreboard' | 'finished';
 
 /** Classic question types (S04); fibbage questions are skipped by the classic set. */
 export type QuestionType = 'multiple_choice' | 'true_false';
@@ -74,13 +78,19 @@ export interface StartGameRequest {
   type: 'startGame';
 }
 
+/** Only valid from a host socket in `finished`; ignored otherwise. */
+export interface PlayAgainRequest {
+  type: 'playAgain';
+}
+
 export type ClientMessage =
   | JoinRequest
   | UpdateNicknameRequest
   | LeaveRequest
   | AnswerRequest
   | HostRequest
-  | StartGameRequest;
+  | StartGameRequest
+  | PlayAgainRequest;
 
 // Server -> phone ---------------------------------------------------------
 
@@ -147,6 +157,22 @@ export interface RevealMessage {
   points: Record<string, number>;
 }
 
+/** One row of the scoreboard, sorted by score descending then number ascending. */
+export interface StandingEntry {
+  playerId: string;
+  number: number;
+  nickname: string;
+  score: number;
+  /** Previous rank minus current rank: positive moved up, negative down, 0 unchanged. */
+  deltaRank: number;
+}
+
+/** Sent to the TV and to every connected phone at `scoreboard` and at `finished`. */
+export interface ScoreboardMessage {
+  type: 'scoreboard';
+  standings: StandingEntry[];
+}
+
 export interface ErrorMessage {
   type: 'error';
   code: ErrorCode;
@@ -160,4 +186,5 @@ export type ServerMessage =
   | QuestionMessage
   | ProgressMessage
   | RevealMessage
+  | ScoreboardMessage
   | ErrorMessage;

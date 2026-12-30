@@ -9,7 +9,12 @@ import {
   type GameClock,
   type GameEvent,
 } from '../src/server/game.js';
-import type { ProgressMessage, QuestionMessage, RevealMessage } from '../src/shared/protocol.js';
+import type {
+  ProgressMessage,
+  QuestionMessage,
+  RevealMessage,
+  ScoreboardMessage,
+} from '../src/shared/protocol.js';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -73,24 +78,27 @@ interface Harness {
   questions: QuestionMessage[];
   progress: ProgressMessage[];
   reveals: RevealMessage[];
+  scoreboards: ScoreboardMessage[];
   phaseEvents: number;
 }
 
 function makeGame(
   questions: ClassicQuestion[],
   players: string[] = ['p1'],
-  options: { durationMs?: number; revealMs?: number; random?: () => number } = {},
+  options: { durationMs?: number; revealMs?: number; scoreboardMs?: number; random?: () => number } = {},
 ): Harness {
   const clock = new FakeClock();
   const questionsSent: QuestionMessage[] = [];
   const progress: ProgressMessage[] = [];
   const reveals: RevealMessage[] = [];
+  const scoreboards: ScoreboardMessage[] = [];
   const harness: Harness = {
     game: null as unknown as Game,
     clock,
     questions: questionsSent,
     progress,
     reveals,
+    scoreboards,
     phaseEvents: 0,
   };
   const game = new Game({
@@ -99,15 +107,24 @@ function makeGame(
     random: options.random ?? (() => 0.42),
     questionDurationMs: options.durationMs ?? 20_000,
     revealDurationMs: options.revealMs ?? 5_000,
+    scoreboardDurationMs: options.scoreboardMs ?? 6_000,
     onEvent: (event: GameEvent) => {
       if (event.type === 'question') questionsSent.push(event.message);
       else if (event.type === 'progress') progress.push(event.message);
       else if (event.type === 'reveal') reveals.push(event.message);
+      else if (event.type === 'scoreboard') scoreboards.push(event.message);
       else harness.phaseEvents += 1;
     },
   });
   harness.game = game;
-  game.syncPlayers(players.map((playerId) => ({ playerId, connected: true })));
+  game.syncPlayers(
+    players.map((playerId, index) => ({
+      playerId,
+      connected: true,
+      number: index + 1,
+      nickname: playerId.toUpperCase(),
+    })),
+  );
   return harness;
 }
 
@@ -256,8 +273,8 @@ describe('classic round state machine', () => {
       onEvent: (event) => events.push(event),
     });
     game.syncPlayers([
-      { playerId: 'p1', connected: true },
-      { playerId: 'p2', connected: true },
+      { playerId: 'p1', connected: true, number: 1, nickname: 'P1' },
+      { playerId: 'p2', connected: true, number: 2, nickname: 'P2' },
     ]);
     expect(game.start()).toBe(true);
     expect(events.map((event) => event.type)).toEqual(['question', 'progress', 'phase']);
@@ -311,6 +328,11 @@ describe('classic round state machine', () => {
     harness.clock.advance(4_000);
     expect(harness.game.phase).toBe('reveal');
     harness.clock.advance(1_000);
+    // After the reveal the scoreboard runs for 6 s before the next question.
+    expect(harness.game.phase).toBe('scoreboard');
+    harness.clock.advance(5_999);
+    expect(harness.game.phase).toBe('scoreboard');
+    harness.clock.advance(1);
     expect(harness.game.phase).toBe('question');
     expect(harness.questions[1]?.index).toBe(1);
   });
@@ -323,8 +345,8 @@ describe('classic round state machine', () => {
 
     expect(harness.game.submitAnswer('p1', 0, correct)).toBe(true);
     harness.game.syncPlayers([
-      { playerId: 'p1', connected: false },
-      { playerId: 'p2', connected: true },
+      { playerId: 'p1', connected: false, number: 1, nickname: 'P1' },
+      { playerId: 'p2', connected: true, number: 2, nickname: 'P2' },
     ]);
     harness.clock.set(10_000);
     expect(harness.game.submitAnswer('p2', 0, correct)).toBe(true);
@@ -344,7 +366,7 @@ describe('classic round state machine', () => {
     expect(harness.game.submitAnswer('p1', 0, correctChoice(QUESTION_A, question))).toBe(true);
 
     // p2 leaves the roster: p1 has answered, so the question closes and p2 is gone.
-    harness.game.syncPlayers([{ playerId: 'p1', connected: true }]);
+    harness.game.syncPlayers([{ playerId: 'p1', connected: true, number: 1, nickname: 'P1' }]);
     expect(harness.game.phase).toBe('reveal');
     expect(harness.reveals[0]?.points).toEqual({ p1: 1000 });
     expect(harness.game.scoreOf('p2')).toBe(0);
@@ -358,14 +380,14 @@ describe('classic round state machine', () => {
     expect(harness.game.phase).toBe('question');
 
     harness.game.syncPlayers([
-      { playerId: 'p1', connected: true },
-      { playerId: 'p2', connected: false },
+      { playerId: 'p1', connected: true, number: 1, nickname: 'P1' },
+      { playerId: 'p2', connected: false, number: 2, nickname: 'P2' },
     ]);
     expect(harness.game.phase).toBe('reveal');
     expect(harness.reveals[0]?.points.p1).toBe(1000);
   });
 
-  it('advances through every question and ends in finished', () => {
+  it('advances through every question with a scoreboard between them and ends in finished', () => {
     const harness = makeGame([QUESTION_A, QUESTION_B], ['p1']);
     harness.game.start();
     expect(harness.game.phase).toBe('question');
@@ -376,6 +398,11 @@ describe('classic round state machine', () => {
     expect(harness.game.currentReveal?.index).toBe(0);
 
     harness.clock.advance(5_000);
+    expect(harness.game.phase).toBe('scoreboard');
+    expect(harness.game.currentScoreboard?.standings).toHaveLength(1);
+    expect(harness.scoreboards).toHaveLength(1);
+
+    harness.clock.advance(6_000);
     expect(harness.game.phase).toBe('question');
     expect(harness.questions).toHaveLength(2);
     expect(harness.questions[1]?.index).toBe(1);
@@ -387,11 +414,14 @@ describe('classic round state machine', () => {
     expect(harness.reveals).toHaveLength(2);
     expect(harness.reveals[1]?.index).toBe(1);
 
+    // No scoreboard phase after the last reveal: the podium follows directly.
     harness.clock.advance(5_000);
     expect(harness.game.phase).toBe('finished');
     expect(harness.game.currentQuestion).toBeNull();
     expect(harness.game.currentReveal).toBeNull();
-    expect(harness.phaseEvents).toBe(5);
+    expect(harness.game.currentScoreboard?.standings).toHaveLength(1);
+    expect(harness.scoreboards).toHaveLength(2);
+    expect(harness.phaseEvents).toBe(6);
   });
 
   it('shuffles choices as a permutation and keeps the correct choice at correctIndex', () => {
@@ -411,5 +441,179 @@ describe('classic round state machine', () => {
       expect(reveal.correctIndex).toBe(correct);
       expect(reveal.choices[reveal.correctIndex]).toBe(QUESTION_A.answers[0]);
     }
+  });
+});
+
+describe('scoreboard, podium and play again', () => {
+  function wrongChoice(question: ClassicQuestion, message: QuestionMessage): number {
+    const correct = correctChoice(question, message);
+    return (correct + 1) % message.choices.length;
+  }
+
+  it('sorts standings by score then number and gives deltaRank after an overtake', () => {
+    const harness = makeGame([QUESTION_A, QUESTION_B], ['p1', 'p2']);
+    harness.game.start();
+    const questionOne = harness.questions[0]!;
+    const correctOne = correctChoice(QUESTION_A, questionOne);
+
+    // Question 1: p1 is faster (1000) than p2 (750).
+    expect(harness.game.submitAnswer('p1', 0, correctOne)).toBe(true);
+    harness.clock.set(10_000);
+    expect(harness.game.submitAnswer('p2', 0, correctOne)).toBe(true);
+    harness.clock.advance(5_000);
+    expect(harness.game.phase).toBe('scoreboard');
+    expect(harness.scoreboards).toHaveLength(1);
+    expect(harness.scoreboards[0]).toEqual({
+      type: 'scoreboard',
+      standings: [
+        { playerId: 'p1', number: 1, nickname: 'P1', score: 1000, deltaRank: 0 },
+        { playerId: 'p2', number: 2, nickname: 'P2', score: 750, deltaRank: 0 },
+      ],
+    });
+
+    harness.clock.advance(6_000);
+    expect(harness.game.phase).toBe('question');
+    const questionTwo = harness.questions[1]!;
+    const correctTwo = correctChoice(QUESTION_B, questionTwo);
+    const openedAt = harness.clock.now();
+
+    // Question 2: p2 is fastest (1000) and p1 answers at the deadline (500).
+    expect(harness.game.submitAnswer('p2', 1, correctTwo)).toBe(true);
+    harness.clock.set(openedAt + 20_000);
+    expect(harness.game.submitAnswer('p1', 1, correctTwo)).toBe(true);
+    harness.clock.advance(5_000);
+    expect(harness.game.phase).toBe('finished');
+    expect(harness.scoreboards).toHaveLength(2);
+    // p2 overtook p1: +1 for moving up, -1 for moving down.
+    expect(harness.scoreboards[1]).toEqual({
+      type: 'scoreboard',
+      standings: [
+        { playerId: 'p2', number: 2, nickname: 'P2', score: 1750, deltaRank: 1 },
+        { playerId: 'p1', number: 1, nickname: 'P1', score: 1500, deltaRank: -1 },
+      ],
+    });
+  });
+
+  it('breaks a score tie by number ascending', () => {
+    const harness = makeGame([QUESTION_A], ['p1', 'p2']);
+    // Swap the numbers around so the tie order comes from `number`, not insertion order.
+    harness.game.syncPlayers([
+      { playerId: 'p1', connected: true, number: 2, nickname: 'P1' },
+      { playerId: 'p2', connected: true, number: 1, nickname: 'P2' },
+    ]);
+    harness.game.start();
+    harness.clock.advance(20_000);
+    harness.clock.advance(5_000);
+    expect(harness.game.phase).toBe('finished');
+    expect(harness.scoreboards[0]?.standings.map((entry) => entry.number)).toEqual([1, 2]);
+    expect(harness.scoreboards[0]?.standings.map((entry) => entry.playerId)).toEqual(['p2', 'p1']);
+  });
+
+  it('shares rank 1 for a tie and gives the next player rank 3', () => {
+    const harness = makeGame([QUESTION_A, QUESTION_B], ['p1', 'p2', 'p3']);
+    harness.game.start();
+    const questionOne = harness.questions[0]!;
+    const correctOne = correctChoice(QUESTION_A, questionOne);
+    // Question 1: p1 and p2 tie at 1000; p3 answers wrong.
+    expect(harness.game.submitAnswer('p1', 0, correctOne)).toBe(true);
+    expect(harness.game.submitAnswer('p2', 0, correctOne)).toBe(true);
+    expect(harness.game.submitAnswer('p3', 0, wrongChoice(QUESTION_A, questionOne))).toBe(true);
+    harness.clock.advance(5_000);
+    expect(harness.game.phase).toBe('scoreboard');
+    expect(harness.scoreboards[0]?.standings.map((entry) => entry.score)).toEqual([
+      1000, 1000, 0,
+    ]);
+
+    harness.clock.advance(6_000);
+    const questionTwo = harness.questions[1]!;
+    // Question 2: only p3 answers correctly, so all three tie on 1000.
+    expect(
+      harness.game.submitAnswer('p3', 1, correctChoice(QUESTION_B, questionTwo)),
+    ).toBe(true);
+    harness.clock.advance(20_000);
+    harness.clock.advance(5_000);
+    expect(harness.game.phase).toBe('finished');
+    const final = harness.scoreboards[1]!;
+    expect(final.standings.map((entry) => entry.playerId)).toEqual(['p1', 'p2', 'p3']);
+    expect(final.standings.map((entry) => entry.score)).toEqual([1000, 1000, 1000]);
+    // p1 and p2 were rank 1 and stay there (delta 0). p3 was rank 3 (two players had
+    // strictly higher scores) and is now rank 1, so deltaRank = previous 3 - current 1 = 2.
+    expect(final.standings.map((entry) => entry.deltaRank)).toEqual([0, 0, 2]);
+  });
+
+  it('playAgain zeroes scores, keeps players and identities and returns to lobby', () => {
+    const harness = makeGame([QUESTION_A], ['p1', 'p2']);
+    expect(harness.game.playAgain()).toBe(false);
+    harness.game.start();
+    expect(harness.game.playAgain()).toBe(false);
+    const question = harness.questions[0]!;
+    expect(harness.game.submitAnswer('p1', 0, correctChoice(QUESTION_A, question))).toBe(true);
+    expect(harness.game.submitAnswer('p2', 0, wrongChoice(QUESTION_A, question))).toBe(true);
+    harness.clock.advance(5_000);
+    expect(harness.game.phase).toBe('finished');
+    expect(harness.game.scoreOf('p1')).toBe(1000);
+
+    expect(harness.game.playAgain()).toBe(true);
+    expect(harness.game.phase).toBe('lobby');
+    expect(harness.game.currentScoreboard).toBeNull();
+    expect(harness.game.scoreOf('p1')).toBe(0);
+    expect(harness.game.scoreOf('p2')).toBe(0);
+    expect(harness.game.isParticipant('p1')).toBe(true);
+    expect(harness.game.isParticipant('p2')).toBe(true);
+
+    // A second game starts in the same room with the same players and identities.
+    expect(harness.game.start()).toBe(true);
+    const second = harness.questions[1]!;
+    expect(harness.game.submitAnswer('p2', 0, correctChoice(QUESTION_A, second))).toBe(true);
+    expect(harness.game.submitAnswer('p1', 0, wrongChoice(QUESTION_A, second))).toBe(true);
+    harness.clock.advance(5_000);
+    expect(harness.game.phase).toBe('finished');
+    const standings = harness.scoreboards[harness.scoreboards.length - 1]!.standings;
+    expect(standings).toEqual([
+      { playerId: 'p2', number: 2, nickname: 'P2', score: 1000, deltaRank: 0 },
+      { playerId: 'p1', number: 1, nickname: 'P1', score: 0, deltaRank: 0 },
+    ]);
+  });
+
+  it('keeps a late joiner out of the standings and the round, then lets them into playAgain', () => {
+    const harness = makeGame([QUESTION_A, QUESTION_B], ['p1']);
+    harness.game.start();
+    const questionOne = harness.questions[0]!;
+
+    // p2 joins while question 1 is open: spectator, score 0, not an answered participant.
+    harness.game.syncPlayers([
+      { playerId: 'p1', connected: true, number: 1, nickname: 'P1' },
+      { playerId: 'p2', connected: true, number: 2, nickname: 'P2' },
+    ]);
+    expect(harness.game.isParticipant('p2')).toBe(false);
+    expect(harness.game.scoreOf('p2')).toBe(0);
+    expect(harness.game.submitAnswer('p2', 0, correctChoice(QUESTION_A, questionOne))).toBe(false);
+    // The spectator does not block the early end: p1 answering closes the question.
+    expect(harness.game.submitAnswer('p1', 0, correctChoice(QUESTION_A, questionOne))).toBe(true);
+    expect(harness.game.phase).toBe('reveal');
+    expect(harness.reveals[0]?.points).toEqual({ p1: 1000 });
+    expect(harness.progress[0]).toEqual({ type: 'progress', answered: 0, total: 1 });
+
+    harness.clock.advance(5_000);
+    expect(harness.game.phase).toBe('scoreboard');
+    expect(harness.scoreboards[0]?.standings.map((entry) => entry.playerId)).toEqual(['p1']);
+
+    harness.clock.advance(6_000);
+    expect(harness.game.phase).toBe('question');
+    expect(harness.game.isParticipant('p2')).toBe(false);
+    expect(harness.questions).toHaveLength(2);
+
+    harness.clock.advance(20_000);
+    harness.clock.advance(5_000);
+    expect(harness.game.phase).toBe('finished');
+    expect(harness.scoreboards[1]?.standings.map((entry) => entry.playerId)).toEqual(['p1']);
+
+    // The next game in the same room includes the spectator.
+    expect(harness.game.playAgain()).toBe(true);
+    expect(harness.game.isParticipant('p2')).toBe(true);
+    expect(harness.game.start()).toBe(true);
+    expect(harness.game.isParticipant('p2')).toBe(true);
+    const third = harness.questions[2]!;
+    expect(harness.game.submitAnswer('p2', 0, correctChoice(QUESTION_A, third))).toBe(true);
   });
 });

@@ -374,16 +374,219 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* TV scoreboard and podium (S05) --------------------------------------- */
+
+.scoreboard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.scoreboard-heading {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.scoreboard-countdown {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scoreboard-countdown-value {
+  font-size: 2.5rem;
+  color: var(--timer);
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scoreboard-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 16px;
+  background: var(--panel);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.scoreboard-rank {
+  min-width: 2rem;
+  text-align: center;
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--timer);
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreboard-row .player-name {
+  flex: 1;
+}
+
+.standings-score {
+  min-width: 5ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreboard-arrow {
+  width: 2rem;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.arrow-up {
+  color: var(--correct);
+}
+
+.arrow-down {
+  color: var(--wrong);
+}
+
+.arrow-flat {
+  color: var(--muted);
+}
+
 .finished-screen {
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  gap: 1.25rem;
   text-align: center;
 }
 
 .finished-heading {
   margin: 0;
-  font-size: 4rem;
+  font-size: 2.5rem;
   font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.winner-name {
+  margin: 0;
+  font-size: 3.5rem;
+  font-weight: 800;
+}
+
+.podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.podium-place {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1rem;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.podium-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 16rem;
+  padding: 1.25rem 1rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.podium-place-2 .podium-card {
+  border-bottom: 0.75rem solid var(--muted);
+}
+
+.podium-place-1 .podium-card {
+  padding-top: 2rem;
+  border-bottom: 1.5rem solid var(--timer);
+}
+
+.podium-place-3 .podium-card {
+  border-bottom: 0.5rem solid var(--wrong);
+}
+
+.podium-score {
+  font-size: 2rem;
+  color: var(--timer);
+  font-variant-numeric: tabular-nums;
+}
+
+.standings-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.standings-list.standings-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.standings-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(245, 247, 250, 0.06);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.standings-rank {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 800;
+  color: var(--timer);
+  font-variant-numeric: tabular-nums;
+}
+
+.standings-row .player-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.play-again-button {
+  margin-top: 0.5rem;
+  padding: 1rem 2.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--paper);
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
 /* Phone view ------------------------------------------------------------- */
@@ -538,6 +741,50 @@ body {
   text-align: center;
 }
 
+/* Phone scoreboard and finished screens (S05) --------------------------- */
+
+.phone-scoreboard-screen,
+.phone-finished-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 26rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-align: center;
+}
+
+.phone-place {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.phone-score {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.phone-score-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--timer);
+  font-variant-numeric: tabular-nums;
+}
+
+.phone-wait {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .answer-button {
     transition: transform 120ms ease, border-color 120ms ease;
@@ -549,5 +796,20 @@ body {
 
   .answer-tile {
     transition: opacity 200ms ease, background-color 200ms ease;
+  }
+
+  .podium-card {
+    animation: podium-rise 300ms ease;
+  }
+}
+
+@keyframes podium-rise {
+  from {
+    transform: translateY(1.5rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
 }

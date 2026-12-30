@@ -23,9 +23,10 @@ export interface KvizerisServerOptions {
   webRoot: string;
   questionsDir: string;
   fallbackPort: number;
-  /** Test hooks for the classic round timings; the defaults are 20000 ms and 5000 ms. */
+  /** Test hooks for the round timings; the defaults are 20000, 5000 and 6000 ms. */
   questionDurationMs?: number;
   revealDurationMs?: number;
+  scoreboardDurationMs?: number;
 }
 
 export interface KvizerisServer {
@@ -54,6 +55,7 @@ export function createKvizerisServer(options: KvizerisServerOptions): KvizerisSe
     questions: classicQuestions,
     questionDurationMs: options.questionDurationMs,
     revealDurationMs: options.revealDurationMs,
+    scoreboardDurationMs: options.scoreboardDurationMs,
   });
   // Resolved once: the interface of the default route, then RFC 1918, never link-local.
   const lanAddress = pickBestLanAddress();

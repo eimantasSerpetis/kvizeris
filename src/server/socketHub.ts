@@ -57,6 +57,9 @@ export function handleSocket(socket: WebSocket, registry: RoomRegistry): void {
       case 'startGame':
         registry.startGame(socket);
         break;
+      case 'playAgain':
+        registry.playAgain(socket);
+        break;
       case 'answer':
         registry.answer(socket, message.index, message.choice);
         break;

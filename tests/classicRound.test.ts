@@ -115,15 +115,16 @@ interface TestServer {
 
 async function startServer(
   questionsDir = path.join(projectRoot, 'data', 'questions'),
-  timings: { questionDurationMs?: number; revealDurationMs?: number } = {},
+  timings: { questionDurationMs?: number; revealDurationMs?: number; scoreboardDurationMs?: number } = {},
 ): Promise<TestServer> {
   const { server } = createKvizerisServer({
     webRoot: path.join(projectRoot, 'dist', 'web'),
     questionsDir,
     fallbackPort: 0,
-    // Short timings keep the round test fast; the defaults stay 20000 ms and 5000 ms.
+    // Short timings keep the round test fast; the defaults stay 20000, 5000 and 6000 ms.
     questionDurationMs: timings.questionDurationMs ?? 3000,
     revealDurationMs: timings.revealDurationMs ?? 60,
+    scoreboardDurationMs: timings.scoreboardDurationMs ?? 60,
   });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   const port = (server.address() as AddressInfo).port;

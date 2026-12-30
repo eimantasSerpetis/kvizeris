@@ -1,10 +1,14 @@
 import encodeQR from 'qr';
 import {
   QUESTION_DURATION_MS,
+  SCOREBOARD_DURATION_MS,
+  type GamePhase,
   type PlayerView,
   type QuestionMessage,
   type RevealMessage,
+  type ScoreboardMessage,
   type ServerMessage,
+  type StandingEntry,
   type TvRoomMessage,
 } from '../../shared/protocol.js';
 import { createAvatar, createNumberBadge } from '../shared/avatar.js';
@@ -17,15 +21,16 @@ interface InfoResponse {
   questionCount: number;
 }
 
-type Screen = 'lobby' | 'question' | 'reveal' | 'finished';
+type Screen = 'lobby' | 'question' | 'reveal' | 'scoreboard' | 'finished';
 type TileState = 'neutral' | 'correct' | 'wrong' | 'dimmed';
 
 const RECONNECT_DELAY_MS = 1500;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const RING_RADIUS = 52;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+const SCOREBOARD_TOP_COUNT = 5;
 
-/** The TV: lobby, question with countdown and tiles, reveal, finished. */
+/** The TV: lobby, question with countdown and tiles, reveal, scoreboard, podium. */
 export function mountTvView(root: HTMLElement): void {
   root.classList.add('tv');
 
@@ -117,29 +122,75 @@ export function mountTvView(root: HTMLElement): void {
   revealScreen.className = 'screen reveal-screen';
   revealScreen.append(revealHeading, revealTiles, revealPoints);
 
+  // Scoreboard screen -----------------------------------------------------
+
+  const scoreboardHeading = document.createElement('h2');
+  scoreboardHeading.className = 'scoreboard-heading';
+  scoreboardHeading.textContent = 'Rezultatai';
+
+  const scoreboardCountdownLabel = document.createElement('span');
+  scoreboardCountdownLabel.className = 'scoreboard-countdown-label';
+  scoreboardCountdownLabel.textContent = 'Kitas klausimas';
+
+  const scoreboardCountdownValue = document.createElement('span');
+  scoreboardCountdownValue.className = 'scoreboard-countdown-value';
+  scoreboardCountdownValue.textContent = '0';
+
+  const scoreboardCountdown = document.createElement('div');
+  scoreboardCountdown.className = 'scoreboard-countdown';
+  scoreboardCountdown.append(scoreboardCountdownLabel, scoreboardCountdownValue);
+
+  const scoreboardTop = document.createElement('div');
+  scoreboardTop.className = 'scoreboard-top';
+  scoreboardTop.append(scoreboardHeading, scoreboardCountdown);
+
+  const scoreboardList = document.createElement('ol');
+  scoreboardList.className = 'scoreboard-list';
+
+  const scoreboardScreen = document.createElement('section');
+  scoreboardScreen.className = 'screen scoreboard-screen';
+  scoreboardScreen.append(scoreboardTop, scoreboardList);
+
   // Finished screen -------------------------------------------------------
 
   const finishedHeading = document.createElement('h2');
   finishedHeading.className = 'finished-heading';
-  finishedHeading.textContent = 'Žaidimas baigtas';
+  finishedHeading.textContent = 'Laimėtojas';
+
+  const winnerName = document.createElement('p');
+  winnerName.className = 'winner-name';
+
+  const podium = document.createElement('div');
+  podium.className = 'podium';
+
+  const fullStandings = document.createElement('ol');
+  fullStandings.className = 'standings-list';
+
+  const playAgainButton = document.createElement('button');
+  playAgainButton.type = 'button';
+  playAgainButton.className = 'play-again-button';
+  playAgainButton.textContent = 'Žaisti dar kartą';
 
   const finishedScreen = document.createElement('section');
   finishedScreen.className = 'screen finished-screen';
-  finishedScreen.append(finishedHeading);
+  finishedScreen.append(finishedHeading, winnerName, podium, fullStandings, playAgainButton);
 
-  root.append(title, lobbyScreen, questionScreen, revealScreen, finishedScreen);
+  root.append(title, lobbyScreen, questionScreen, revealScreen, scoreboardScreen, finishedScreen);
 
   // State -----------------------------------------------------------------
 
   let screen: Screen = 'lobby';
+  let currentPhase: GamePhase = 'lobby';
   let lanUrl: string | null = null;
   let room: TvRoomMessage | null = null;
   let question: QuestionMessage | null = null;
   let reveal: RevealMessage | null = null;
+  let scoreboard: ScoreboardMessage | null = null;
   let progress = { answered: 0, total: 0 };
   let socket: LobbySocket | null = null;
   let renderedJoinUrl: string | null = null;
   let countdownFrame = 0;
+  let scoreboardFrame = 0;
 
   function showScreen(next: Screen): void {
     screen = next;
@@ -147,6 +198,7 @@ export function mountTvView(root: HTMLElement): void {
     lobbyScreen.hidden = next !== 'lobby';
     questionScreen.hidden = next !== 'question';
     revealScreen.hidden = next !== 'reveal';
+    scoreboardScreen.hidden = next !== 'scoreboard';
     finishedScreen.hidden = next !== 'finished';
   }
 
@@ -170,6 +222,7 @@ export function mountTvView(root: HTMLElement): void {
 
   function applyRoom(message: TvRoomMessage): void {
     room = message;
+    currentPhase = message.phase;
     const connected = message.players.filter((player) => player.connected);
     codeText.textContent = message.code;
     countText.textContent = `Žaidėjai: ${connected.length}/${message.maxPlayers}`;
@@ -185,11 +238,26 @@ export function mountTvView(root: HTMLElement): void {
       }
     }
 
+    if (message.phase === 'lobby') {
+      stopCountdown();
+      stopScoreboardCountdown();
+      scoreboard = null;
+      question = null;
+      reveal = null;
+      showScreen('lobby');
+      return;
+    }
     if (message.phase === 'finished') {
-      if (screen !== 'finished') {
-        stopCountdown();
-        showScreen('finished');
-      }
+      stopCountdown();
+      stopScoreboardCountdown();
+      showScreen('finished');
+      renderFinished();
+      return;
+    }
+    if (message.phase === 'scoreboard') {
+      stopCountdown();
+      showScreen('scoreboard');
+      renderScoreboard();
       return;
     }
     // A roster change during the reveal updates the player names beside the points.
@@ -197,6 +265,7 @@ export function mountTvView(root: HTMLElement): void {
   }
 
   function handleQuestion(message: QuestionMessage): void {
+    stopScoreboardCountdown();
     question = message;
     reveal = null;
     progress = {
@@ -223,6 +292,18 @@ export function mountTvView(root: HTMLElement): void {
     reveal = message;
     showScreen('reveal');
     renderReveal();
+  }
+
+  function handleScoreboard(message: ScoreboardMessage): void {
+    scoreboard = message;
+    if (currentPhase === 'finished') {
+      showScreen('finished');
+      renderFinished();
+      return;
+    }
+    showScreen('scoreboard');
+    renderScoreboard();
+    startScoreboardCountdown();
   }
 
   function renderReveal(): void {
@@ -271,6 +352,87 @@ export function mountTvView(root: HTMLElement): void {
     }
   }
 
+  function renderScoreboard(): void {
+    scoreboardList.replaceChildren();
+    const current = scoreboard;
+    if (current === null) return;
+    const byId = new Map((room?.players ?? []).map((player) => [player.playerId, player]));
+    const ranks = rankMap(current.standings);
+    for (const entry of current.standings.slice(0, SCOREBOARD_TOP_COUNT)) {
+      const item = document.createElement('li');
+      item.className = 'scoreboard-row';
+
+      const rank = document.createElement('span');
+      rank.className = 'scoreboard-rank';
+      rank.textContent = String(ranks.get(entry.playerId) ?? 1);
+
+      const score = document.createElement('span');
+      score.className = 'standings-score';
+      score.textContent = String(entry.score);
+
+      const arrow = document.createElement('span');
+      const direction =
+        entry.deltaRank > 0 ? 'up' : entry.deltaRank < 0 ? 'down' : 'flat';
+      arrow.className = `scoreboard-arrow arrow-${direction}`;
+      arrow.textContent = entry.deltaRank > 0 ? '▲' : entry.deltaRank < 0 ? '▼' : '–';
+      arrow.setAttribute('aria-hidden', 'true');
+
+      item.append(rank, createNumberBadge(entry.number));
+      const player = byId.get(entry.playerId);
+      if (player !== undefined) item.append(createAvatar(player.shape, player.color, 48));
+      item.append(createPlayerName(entry.nickname), score, arrow);
+      scoreboardList.append(item);
+    }
+  }
+
+  function renderFinished(): void {
+    podium.replaceChildren();
+    fullStandings.replaceChildren();
+    const current = scoreboard;
+    if (current === null) {
+      winnerName.textContent = '';
+      return;
+    }
+    const byId = new Map((room?.players ?? []).map((player) => [player.playerId, player]));
+    const ranks = rankMap(current.standings);
+    const winners = current.standings.filter((entry) => ranks.get(entry.playerId) === 1);
+    winnerName.textContent = winners.map((entry) => entry.nickname).join(', ');
+
+    // Podium: 2nd on the left, 1st raised in the middle, 3rd on the right; tied
+    // players share a place side by side.
+    for (const place of [2, 1, 3] as const) {
+      const column = document.createElement('div');
+      column.className = `podium-place podium-place-${place}`;
+      for (const entry of current.standings) {
+        if (ranks.get(entry.playerId) !== place) continue;
+        column.append(createPodiumCard(entry, byId.get(entry.playerId)));
+      }
+      podium.append(column);
+    }
+
+    // More than 7 rows reads better in two columns.
+    fullStandings.className =
+      current.standings.length > 7 ? 'standings-list standings-columns' : 'standings-list';
+    for (const entry of current.standings) {
+      const item = document.createElement('li');
+      item.className = 'standings-row';
+
+      const rank = document.createElement('span');
+      rank.className = 'standings-rank';
+      rank.textContent = String(ranks.get(entry.playerId) ?? 1);
+
+      const score = document.createElement('span');
+      score.className = 'standings-score';
+      score.textContent = String(entry.score);
+
+      item.append(rank, createNumberBadge(entry.number));
+      const player = byId.get(entry.playerId);
+      if (player !== undefined) item.append(createAvatar(player.shape, player.color, 40));
+      item.append(createPlayerName(entry.nickname), score);
+      fullStandings.append(item);
+    }
+  }
+
   function startCountdown(endsAt: number): void {
     stopCountdown();
     const paint = (): void => {
@@ -292,6 +454,27 @@ export function mountTvView(root: HTMLElement): void {
     countdownFrame = 0;
   }
 
+  /** Display-only countdown of the 6 s scoreboard; the server owns the real timer. */
+  function startScoreboardCountdown(): void {
+    stopScoreboardCountdown();
+    const endsAt = Date.now() + SCOREBOARD_DURATION_MS;
+    const paint = (): void => {
+      const remaining = Math.max(0, endsAt - Date.now());
+      scoreboardCountdownValue.textContent = String(Math.ceil(remaining / 1000));
+      if (remaining > 0) {
+        scoreboardFrame = window.requestAnimationFrame(paint);
+      } else {
+        scoreboardFrame = 0;
+      }
+    };
+    paint();
+  }
+
+  function stopScoreboardCountdown(): void {
+    if (scoreboardFrame !== 0) window.cancelAnimationFrame(scoreboardFrame);
+    scoreboardFrame = 0;
+  }
+
   function handleMessage(message: ServerMessage): void {
     switch (message.type) {
       case 'room':
@@ -306,6 +489,9 @@ export function mountTvView(root: HTMLElement): void {
       case 'reveal':
         // Only the TV's reveal carries the correct index.
         if ('correctIndex' in message) handleReveal(message);
+        return;
+      case 'scoreboard':
+        handleScoreboard(message);
         return;
       case 'error':
         if (message.code === 'no_questions') {
@@ -325,6 +511,10 @@ export function mountTvView(root: HTMLElement): void {
     socket?.send({ type: 'startGame' });
   });
 
+  playAgainButton.addEventListener('click', () => {
+    socket?.send({ type: 'playAgain' });
+  });
+
   function connect(): void {
     socket = openLobbySocket({
       onOpen: () => socket?.send({ type: 'host' }),
@@ -332,6 +522,7 @@ export function mountTvView(root: HTMLElement): void {
       onClose: () => {
         socket = null;
         stopCountdown();
+        stopScoreboardCountdown();
         window.setTimeout(connect, RECONNECT_DELAY_MS);
       },
     });
@@ -352,6 +543,31 @@ export function mountTvView(root: HTMLElement): void {
 
   showScreen('lobby');
   connect();
+}
+
+/** Rank is 1 + the count of strictly higher scores, matching the server's standings. */
+function rankMap(standings: StandingEntry[]): Map<string, number> {
+  const ranks = new Map<string, number>();
+  for (const entry of standings) {
+    let higher = 0;
+    for (const other of standings) {
+      if (other.score > entry.score) higher += 1;
+    }
+    ranks.set(entry.playerId, 1 + higher);
+  }
+  return ranks;
+}
+
+function createPodiumCard(entry: StandingEntry, player: PlayerView | undefined): HTMLDivElement {
+  const card = document.createElement('div');
+  card.className = 'podium-card';
+  card.append(createNumberBadge(entry.number));
+  if (player !== undefined) card.append(createAvatar(player.shape, player.color, 64));
+  const score = document.createElement('span');
+  score.className = 'podium-score';
+  score.textContent = String(entry.score);
+  card.append(createPlayerName(entry.nickname), score);
+  return card;
 }
 
 function createTile(choice: string, index: number, state: TileState): HTMLDivElement {
