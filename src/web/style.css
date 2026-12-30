@@ -1,3 +1,12 @@
+@import '@fontsource/inter/latin-ext-400.css';
+@import '@fontsource/inter/latin-ext-600.css';
+@import '@fontsource/inter/latin-ext-700.css';
+@import '@fontsource/inter/latin-ext-800.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/inter/latin-800.css';
+
 :root {
   color-scheme: dark;
   --ink: #0e1b2a;
@@ -27,7 +36,7 @@ body {
   min-height: 100vh;
   background: var(--ink);
   color: var(--paper);
-  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: Inter, system-ui, sans-serif;
 }
 
 #app {
@@ -36,10 +45,15 @@ body {
 
 .label {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.125rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
+}
+
+.tv .label {
+  font-size: 1.5rem;
 }
 
 .player-name {
@@ -71,9 +85,16 @@ body {
 .tv {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
   min-height: 100vh;
   padding: 2rem 3rem 3rem;
+}
+
+.tv-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .tv-title {
@@ -84,9 +105,38 @@ body {
   color: var(--accent);
 }
 
+.fullscreen-button {
+  margin-left: auto;
+  min-height: 3.25rem;
+  padding: 0.65rem 1.4rem;
+  border: 2px solid rgba(245, 247, 250, 0.25);
+  border-radius: 999px;
+  background: rgba(245, 247, 250, 0.08);
+  color: var(--paper);
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fullscreen-button:hover,
+.fullscreen-button:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.fullscreen-button:focus-visible,
+.start-button:focus-visible,
+.play-again-button:focus-visible,
+.join-button:focus-visible,
+.answer-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .tv-lobby {
   display: grid;
-  grid-template-columns: minmax(20rem, 1fr) minmax(24rem, 1.2fr);
+  grid-template-columns: minmax(24rem, 1.15fr) minmax(22rem, 1fr);
   gap: 1.5rem;
   flex: 1;
 }
@@ -114,22 +164,27 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* 38rem outer with 1rem of paper leaves a 36rem (576px) QR with a white quiet zone. */
 .qr {
-  padding: 0.75rem;
-  border-radius: 16px;
+  width: 38rem;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 1rem;
+  border-radius: 20px;
   background: var(--paper);
   line-height: 0;
 }
 
 .qr svg {
   display: block;
-  width: 15rem;
-  height: 15rem;
+  width: 100%;
+  height: 100%;
 }
 
 .join-url {
   margin: 0;
   font-size: 1.5rem;
+  font-weight: 600;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   color: var(--accent);
   overflow-wrap: anywhere;
@@ -165,11 +220,13 @@ body {
   border-radius: 14px;
   background: rgba(245, 247, 250, 0.06);
   font-size: 1.75rem;
+  font-weight: 600;
 }
 
 .start-button {
   align-self: flex-start;
   margin-top: auto;
+  min-height: 3.5rem;
   padding: 1rem 2.25rem;
   border: 0;
   border-radius: 999px;
@@ -178,6 +235,7 @@ body {
   font-family: inherit;
   font-size: 1.5rem;
   font-weight: 700;
+  cursor: pointer;
 }
 
 .start-button:disabled {
@@ -209,16 +267,16 @@ body {
 
 .question-counter {
   margin: 0;
-  font-size: 2rem;
+  font-size: 1.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
 }
 
 .question-prompt {
   margin: 0;
-  font-size: 4.25rem;
+  font-size: 4.5rem;
   font-weight: 800;
   line-height: 1.15;
 }
@@ -270,13 +328,14 @@ body {
   display: flex;
   align-items: center;
   gap: 1rem;
-  min-height: 6.5rem;
-  padding: 1.25rem 1.5rem;
+  min-height: 7rem;
+  padding: 1.5rem 1.75rem;
   border: 3px solid transparent;
   border-radius: var(--radius);
   background: var(--panel);
-  font-size: 2.25rem;
+  font-size: 2.5rem;
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .tile-letter {
@@ -319,7 +378,7 @@ body {
   flex: none;
   font-size: 2.5rem;
   font-weight: 800;
-  color: var(--correct);
+  color: var(--paper);
 }
 
 .answer-tile.state-correct {
@@ -398,7 +457,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--paper);
 }
 
 .scoreboard-countdown-value {
@@ -579,6 +638,7 @@ body {
 
 .play-again-button {
   margin-top: 0.5rem;
+  min-height: 3.5rem;
   padding: 1rem 2.5rem;
   border: 0;
   border-radius: 999px;
@@ -587,6 +647,7 @@ body {
   font-family: inherit;
   font-size: 1.5rem;
   font-weight: 700;
+  cursor: pointer;
 }
 
 /* Phone view ------------------------------------------------------------- */
@@ -604,16 +665,16 @@ body {
 .join-form {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1rem;
   width: 100%;
   max-width: 24rem;
-  padding: 1.5rem;
+  padding: 1.75rem 1.5rem;
   border-radius: var(--radius);
   background: var(--panel);
 }
 
 .phone-code {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.25rem;
   font-size: 3rem;
   font-weight: 800;
   letter-spacing: 0.25em;
@@ -623,13 +684,15 @@ body {
 
 .nickname-input {
   width: 100%;
-  padding: 1rem;
+  min-height: 3.25rem;
+  padding: 0.9rem 1rem;
   border: 2px solid rgba(138, 155, 174, 0.45);
   border-radius: 14px;
   background: var(--ink);
   color: var(--paper);
   font-family: inherit;
   font-size: 1.5rem;
+  font-weight: 600;
 }
 
 .nickname-input:focus {
@@ -638,6 +701,8 @@ body {
 }
 
 .join-button {
+  width: 100%;
+  min-height: 3.25rem;
   padding: 1rem 1.5rem;
   border: 0;
   border-radius: 14px;
@@ -646,11 +711,13 @@ body {
   font-family: inherit;
   font-size: 1.5rem;
   font-weight: 700;
+  cursor: pointer;
 }
 
 .join-button:disabled {
   background: rgba(138, 155, 174, 0.35);
   color: var(--muted);
+  cursor: not-allowed;
 }
 
 .error {
@@ -659,14 +726,19 @@ body {
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--wrong);
+  text-align: center;
 }
 
 .waiting {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
-  padding: 1.5rem;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 24rem;
+  padding: 1.75rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--panel);
   text-align: center;
 }
 
@@ -675,6 +747,7 @@ body {
   align-items: center;
   gap: 0.9rem;
   font-size: 1.75rem;
+  font-weight: 700;
 }
 
 .waiting-text {
@@ -703,22 +776,25 @@ body {
 .answer-button {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
   width: 100%;
-  min-height: 4.25rem;
-  padding: 0.9rem 1.1rem;
+  min-height: 4.5rem;
+  padding: 1rem 1.25rem;
   border: 2px solid rgba(138, 155, 174, 0.35);
   border-radius: 16px;
   background: var(--panel);
   color: var(--paper);
   font-family: inherit;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   font-weight: 700;
+  line-height: 1.2;
   text-align: left;
+  cursor: pointer;
 }
 
 .answer-button.chosen {
   border-color: var(--brand);
+  background: rgba(108, 76, 224, 0.25);
 }
 
 .answer-button:disabled {
@@ -748,10 +824,10 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
   width: 100%;
   max-width: 26rem;
-  padding: 1.5rem;
+  padding: 1.75rem 1.5rem;
   border-radius: var(--radius);
   background: var(--panel);
   text-align: center;
@@ -785,21 +861,159 @@ body {
   color: var(--accent);
 }
 
+/* Motion: every transition and animation lives behind this guard. ---------- */
+
 @media (prefers-reduced-motion: no-preference) {
   .answer-button {
-    transition: transform 120ms ease, border-color 120ms ease;
+    transition:
+      transform 120ms ease,
+      border-color 120ms ease,
+      background-color 120ms ease;
   }
 
-  .answer-button:active {
+  .answer-button:hover:not(:disabled) {
+    transform: scale(1.02);
+  }
+
+  .answer-button:active:not(:disabled) {
     transform: scale(0.97);
   }
 
+  .answer-button.chosen {
+    animation: chip-pop 220ms ease both;
+  }
+
   .answer-tile {
-    transition: opacity 200ms ease, background-color 200ms ease;
+    transition:
+      transform 160ms ease,
+      opacity 240ms ease,
+      background-color 240ms ease,
+      border-color 240ms ease;
+  }
+
+  .answer-tile:hover {
+    transform: scale(1.02);
+  }
+
+  .answer-tile.state-correct {
+    animation: tile-pop 320ms ease both;
+  }
+
+  .answer-tile.state-wrong {
+    animation: tile-fade-shake 480ms ease both;
+  }
+
+  .answer-tile.state-dimmed {
+    animation: tile-dim 400ms ease both;
+  }
+
+  .scoreboard-row {
+    animation: scoreboard-row-in 280ms ease both;
+  }
+
+  .scoreboard-row:nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  .scoreboard-row:nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  .scoreboard-row:nth-child(4) {
+    animation-delay: 180ms;
+  }
+
+  .scoreboard-row:nth-child(5) {
+    animation-delay: 240ms;
   }
 
   .podium-card {
-    animation: podium-rise 300ms ease;
+    animation: podium-rise 360ms ease both;
+  }
+
+  .podium-place-3 .podium-card {
+    animation-delay: 80ms;
+  }
+
+  .podium-place-2 .podium-card {
+    animation-delay: 160ms;
+  }
+
+  .podium-place-1 .podium-card {
+    animation-delay: 240ms;
+  }
+
+  .reveal-point {
+    animation: chip-pop 240ms ease both;
+  }
+
+  .start-button,
+  .play-again-button,
+  .fullscreen-button,
+  .join-button {
+    transition:
+      transform 120ms ease,
+      background-color 140ms ease,
+      border-color 140ms ease;
+  }
+}
+
+@keyframes tile-pop {
+  0% {
+    transform: scale(0.88);
+  }
+  60% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes tile-fade-shake {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  15% {
+    transform: translateX(-0.5rem);
+    opacity: 0.85;
+  }
+  30% {
+    transform: translateX(0.5rem);
+    opacity: 0.7;
+  }
+  45% {
+    transform: translateX(-0.35rem);
+    opacity: 0.6;
+  }
+  60% {
+    transform: translateX(0.35rem);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0.5;
+  }
+}
+
+@keyframes tile-dim {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+
+@keyframes scoreboard-row-in {
+  from {
+    transform: translateX(-1.5rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
   }
 }
 
@@ -810,6 +1024,21 @@ body {
   }
   to {
     transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes chip-pop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
     opacity: 1;
   }
 }

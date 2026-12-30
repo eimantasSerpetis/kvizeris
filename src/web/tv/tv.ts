@@ -38,6 +38,16 @@ export function mountTvView(root: HTMLElement): void {
   title.className = 'tv-title';
   title.textContent = 'Kvizeris';
 
+  const fullscreenButton = document.createElement('button');
+  fullscreenButton.type = 'button';
+  fullscreenButton.className = 'fullscreen-button';
+  fullscreenButton.textContent = 'Visas ekranas';
+  if (!document.fullscreenEnabled) fullscreenButton.hidden = true;
+
+  const topbar = document.createElement('div');
+  topbar.className = 'tv-topbar';
+  topbar.append(title, fullscreenButton);
+
   // Lobby screen ----------------------------------------------------------
 
   const codeText = document.createElement('p');
@@ -175,7 +185,7 @@ export function mountTvView(root: HTMLElement): void {
   finishedScreen.className = 'screen finished-screen';
   finishedScreen.append(finishedHeading, winnerName, podium, fullStandings, playAgainButton);
 
-  root.append(title, lobbyScreen, questionScreen, revealScreen, scoreboardScreen, finishedScreen);
+  root.append(topbar, lobbyScreen, questionScreen, revealScreen, scoreboardScreen, finishedScreen);
 
   // State -----------------------------------------------------------------
 
@@ -505,6 +515,46 @@ export function mountTvView(root: HTMLElement): void {
         return;
     }
   }
+
+  function updateFullscreenLabel(): void {
+    fullscreenButton.textContent =
+      document.fullscreenElement === null ? 'Visas ekranas' : 'Išeiti iš viso ekrano';
+  }
+
+  async function toggleFullscreen(): Promise<void> {
+    if (!document.fullscreenEnabled) return;
+    try {
+      if (document.fullscreenElement === null) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (error) {
+      console.warn('Fullscreen toggle failed', error);
+    }
+  }
+
+  fullscreenButton.addEventListener('click', () => {
+    void toggleFullscreen();
+  });
+
+  document.addEventListener('fullscreenchange', updateFullscreenLabel);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'f' && event.key !== 'F') return;
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
+    const target = event.target;
+    if (
+      target instanceof HTMLElement &&
+      (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
+    ) {
+      return;
+    }
+    event.preventDefault();
+    void toggleFullscreen();
+  });
+
+  updateFullscreenLabel();
 
   startButton.addEventListener('click', () => {
     lobbyError.hidden = true;
