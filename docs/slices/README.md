@@ -17,7 +17,7 @@ user can run and try. The order of S07 to S09 may change after the research in S
 | S09 | Fibbage-style mode | A second mode in the same room flow |
 | S10 | Juice | Vibrant colour, particle effects, more sound cues, livelier motion, playful copy, ws heartbeat |
 | S11 | Question authoring tool | `npm run questions:ai` / `questions:check`: AI-written packs appended to `data/questions/`, cross-field validation |
-| S12 | Question packs | Real Lithuanian seed questions from `question-author` covering classic and fibbage |
+| S12 | Question packs | 10 categories x 600 Lithuanian questions (3600 multiple_choice, 1200 true_false, 1200 fibbage) via the S11 CLI + `question-author` review |
 | S13 | Image questions | Image URL loaded on demand on the TV; the timer starts once the image has loaded (D033) |
 | Later | Music mode | Audio questions |
 
