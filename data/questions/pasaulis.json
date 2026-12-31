@@ -10505,6 +10505,267 @@
       "source": {
         "text": "Encyclopaedia Britannica, Ukraine"
       }
+    },
+    {
+      "id": "pasaulis-601",
+      "category": "pasaulis",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kuriame mieste stovi paveikslėlyje matomas bokštas?",
+      "answers": [
+        "Londonas"
+      ],
+      "choices": [
+        "Londonas",
+        "Paryžius",
+        "Roma",
+        "Berlynas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg/1280px-Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg",
+        "alt": "Elizabeth Tower ir Vestminsterio rūmai Londone"
+      },
+      "source": {
+        "text": "Christian David",
+        "url": "https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "pasaulis-602",
+      "category": "pasaulis",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Koks garsus pastatas matomas paveikslėlyje?",
+      "answers": [
+        "Sidnėjaus operos teatras"
+      ],
+      "choices": [
+        "Sidnėjaus operos teatras",
+        "Koliziejus",
+        "Luvras",
+        "Sagrada Familia"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Sydney_opera_house_side_view.jpg/1280px-Sydney_opera_house_side_view.jpg",
+        "alt": "Sidnėjaus operos teatras iš šono"
+      },
+      "source": {
+        "text": "Mfield , Matthew Field, http://www.photography.mattfield.com",
+        "url": "https://commons.wikimedia.org/wiki/File:Sydney_opera_house_side_view.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "pasaulis-603",
+      "category": "pasaulis",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Pažvelk į paveikslėlį ir pasakyk, koks baltasis mauzoliejus su kupolu jame matomas.",
+      "answers": [
+        "Tadž Mahalas"
+      ],
+      "choices": [
+        "Tadž Mahalas",
+        "Angkor Wat",
+        "Petra",
+        "Čičen Ica"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1280px-Taj_Mahal_%28Edited%29.jpeg",
+        "alt": "Baltas marmurinis mauzoliejus Tadž Mahalas su dideliu kupolu ir minaretų bokštais"
+      },
+      "source": {
+        "text": "Yann ; edited by Jim Carter",
+        "url": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "pasaulis-604",
+      "category": "pasaulis",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kurioje valstybėje stovi paveikslėlyje matomas pasviręs bokštas?",
+      "answers": [
+        "Italija"
+      ],
+      "choices": [
+        "Italija",
+        "Graikija",
+        "Ispanija",
+        "Prancūzija"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Italy_-_Pisa_-_Leaning_Tower.jpg/1280px-Italy_-_Pisa_-_Leaning_Tower.jpg",
+        "alt": "Pasviręs baltas bokštas su kolonomis"
+      },
+      "source": {
+        "text": "Arne Müseler",
+        "url": "https://commons.wikimedia.org/wiki/File:Italy_-_Pisa_-_Leaning_Tower.jpg",
+        "license": "CC BY-SA 3.0 de"
+      }
+    },
+    {
+      "id": "pasaulis-605",
+      "category": "pasaulis",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Kokio sąsiaurio, jungiančio San Fransisko įlanką su Ramuoju vandenynu, pakrantes jungia paveikslėlyje matomas tiltas?",
+      "answers": [
+        "Golden Gate"
+      ],
+      "choices": [
+        "Golden Gate",
+        "Bosforo",
+        "Mesinos",
+        "Gibraltaro"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg/1280px-Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
+        "alt": "Raudonas pakabinamas Golden Gate tiltas virš sąsiaurio"
+      },
+      "source": {
+        "text": "Frank Schulenburg",
+        "url": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "pasaulis-606",
+      "category": "pasaulis",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Pažvelk į paveikslėlį ir pasakyk, koks bokštas jame matomas.",
+      "answers": [
+        "Tokijo bokštas"
+      ],
+      "choices": [
+        "Tokijo bokštas",
+        "Eifelio bokštas",
+        "Berlyno televizijos bokštas",
+        "Empire State Building"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Tokyo_Tower_2023.jpg/1280px-Tokyo_Tower_2023.jpg",
+        "alt": "Raudonai baltas metalinis Tokijo bokštas miesto fone"
+      },
+      "source": {
+        "text": "Akonnchiroll",
+        "url": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2023.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "pasaulis-607",
+      "category": "pasaulis",
+      "difficulty": "easy",
+      "type": "fibbage",
+      "prompt": "Pažvelk į paveikslėlį ir pasakyk, kokio Toronte stovinčio bokšto logotipas jame matomas: ___.",
+      "answers": [
+        "CN bokšto",
+        "CN Tower"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/CN_Tower_logo.svg/1280px-CN_Tower_logo.svg.png",
+        "alt": "CN bokšto logotipas"
+      },
+      "source": {
+        "text": "Canada Lands Company",
+        "url": "https://commons.wikimedia.org/wiki/File:CN_Tower_logo.svg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "pasaulis-608",
+      "category": "pasaulis",
+      "difficulty": "medium",
+      "type": "fibbage",
+      "prompt": "Paveikslėlyje matomas garsus krioklys Jungtinių Amerikos Valstijų ir Kanados pasienyje – tai ___.",
+      "answers": [
+        "Niagara",
+        "Niagaros krioklys"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/3Falls_Niagara.jpg/1280px-3Falls_Niagara.jpg",
+        "alt": "Niagaros krioklys iš Kanados pusės – matomi trys kriokliai"
+      },
+      "source": {
+        "text": "Saffron Blaze",
+        "url": "https://commons.wikimedia.org/wiki/File:3Falls_Niagara.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "pasaulis-609",
+      "category": "pasaulis",
+      "difficulty": "hard",
+      "type": "fibbage",
+      "prompt": "Paveikslėlyje matomas Pietų Dakotoje stovintis kalnas su iškaltomis keturių Jungtinių Amerikos Valstijų prezidentų galvomis – tai ___.",
+      "answers": [
+        "Rushmore",
+        "Rašmoro kalnas",
+        "Mount Rushmore"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Mount_Rushmore_detail_view_%28100MP%29.jpg/1280px-Mount_Rushmore_detail_view_%28100MP%29.jpg",
+        "alt": "Kalnas su iškaltomis keturių Jungtinių Amerikos Valstijų prezidentų galvomis"
+      },
+      "source": {
+        "text": "Thomas Wolf , www.foto-tw.de",
+        "url": "https://commons.wikimedia.org/wiki/File:Mount_Rushmore_detail_view_(100MP).jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "pasaulis-610",
+      "category": "pasaulis",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Pažvelk į paveikslėlį ir pasakyk, kurioje valstybėje stovi jame matoma Kristaus atpirkėjo statula.",
+      "answers": [
+        "Brazilija"
+      ],
+      "choices": [
+        "Brazilija",
+        "Portugalija",
+        "Ispanija",
+        "Meksika"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Christ_the_Redeemer_-_Cristo_Redentor.jpg/1280px-Christ_the_Redeemer_-_Cristo_Redentor.jpg",
+        "alt": "Kristaus atpirkėjo statula Rio de Žaneire, nufotografuota iš oro"
+      },
+      "source": {
+        "text": "Arne Müseler",
+        "url": "https://commons.wikimedia.org/wiki/File:Christ_the_Redeemer_-_Cristo_Redentor.jpg",
+        "license": "CC BY-SA 3.0 de"
+      }
+    },
+    {
+      "id": "pasaulis-611",
+      "category": "pasaulis",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Pažvelk į paveikslėlį ir pasakyk, kokia skulptūra su žmogaus galva ir liūto kūnu jame matoma.",
+      "answers": [
+        "Gizos sfinksas"
+      ],
+      "choices": [
+        "Gizos sfinksas",
+        "Luvro sfinksas",
+        "Rodo kolosas",
+        "Babilono liūtas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Sphinx_with_the_third_pyramid.jpg/1280px-Sphinx_with_the_third_pyramid.jpg",
+        "alt": "Gizos sfinksas su piramide fone"
+      },
+      "source": {
+        "text": "Hesham Ebaid",
+        "url": "https://commons.wikimedia.org/wiki/File:Sphinx_with_the_third_pyramid.jpg",
+        "license": "CC0"
+      }
     }
   ]
 }

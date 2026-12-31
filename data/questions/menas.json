@@ -10499,6 +10499,271 @@
       "source": {
         "text": "Šekspyro kūrinių leidimas"
       }
+    },
+    {
+      "id": "menas-601",
+      "category": "menas",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Koks garsus paveikslas pavaizduotas šioje nuotraukoje?",
+      "answers": [
+        "Mona Lisa"
+      ],
+      "choices": [
+        "Mona Lisa",
+        "The Last Supper",
+        "Girl with a Pearl Earring",
+        "The Birth of Venus"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/1280px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+        "alt": "Tamsiais drabužiais apsirengusi moteris, sėdinti prieš peizažą"
+      },
+      "source": {
+        "text": "Leonardo da Vinci",
+        "url": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "menas-602",
+      "category": "menas",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kokios šalies dailininkas nutapė šioje nuotraukoje matomą paveikslą „The Scream“?",
+      "answers": [
+        "Norvegijos"
+      ],
+      "choices": [
+        "Norvegijos",
+        "Švedijos",
+        "Danijos",
+        "Suomijos"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg/1280px-Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg",
+        "alt": "Paveikslas, kuriame išsigandusi figūra stovi ant tilto"
+      },
+      "source": {
+        "text": "Edvard Munch",
+        "url": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "menas-603",
+      "category": "menas",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kas ryškiai šviečia virš kaimelio šioje nuotraukoje matomame paveiksle?",
+      "answers": [
+        "Žvaigždės ir mėnulis"
+      ],
+      "choices": [
+        "Žvaigždės ir mėnulis",
+        "Saulė ir vaivorykštė",
+        "Tik pilki debesys",
+        "Mėnulis ir vaivorykštė"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/VanGogh-starry_night_ballance1.jpg/1280px-VanGogh-starry_night_ballance1.jpg",
+        "alt": "Žvaigždėtas dangus su ryškiu mėnuliu virš miegančio kaimelio"
+      },
+      "source": {
+        "text": "Vincent van Gogh",
+        "url": "https://commons.wikimedia.org/wiki/File:VanGogh-starry_night_ballance1.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "menas-604",
+      "category": "menas",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Ką mergina, pavaizduota šioje nuotraukoje matomame paveiksle, nešioja ausyje?",
+      "answers": [
+        "Perlo auskarą"
+      ],
+      "choices": [
+        "Perlo auskarą",
+        "Auksinį žiedą",
+        "Sidabrinę grandinėlę",
+        "Gėlių vainiką"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/1280px-1665_Girl_with_a_Pearl_Earring.jpg",
+        "alt": "Merginos su perliniu auskaru ir mėlynu turbana portretas"
+      },
+      "source": {
+        "text": "Johannes Vermeer",
+        "url": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "menas-605",
+      "category": "menas",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Koks yra šioje nuotraukoje matomo paveikslo pavadinimas?",
+      "answers": [
+        "The Last Supper"
+      ],
+      "choices": [
+        "The Last Supper",
+        "Mona Lisa",
+        "The School of Athens",
+        "The Creation of Adam"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Leonardo_da_Vinci_%281452-1519%29_-_The_Last_Supper_%281495-1498%29.jpg/1280px-Leonardo_da_Vinci_%281452-1519%29_-_The_Last_Supper_%281495-1498%29.jpg",
+        "alt": "Leonardo da Vinčio freska „The Last Supper“ su Jėzumi ir apaštalais prie ilgo stalo"
+      },
+      "source": {
+        "text": "Leonardo da Vinci",
+        "url": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_(1452-1519)_-_The_Last_Supper_(1495-1498).jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "menas-606",
+      "category": "menas",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kuri garsi skulptūra matoma šioje nuotraukoje?",
+      "answers": [
+        "Mikelandželo „David“"
+      ],
+      "choices": [
+        "Mikelandželo „David“",
+        "Mikelandželo „Pietà“",
+        "Mikelandželo „Mozė“",
+        "Rodeno „The Thinker“"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Michelangelo%27s_David_-_right_view_2.jpg/1280px-Michelangelo%27s_David_-_right_view_2.jpg",
+        "alt": "Mikelandželo marmurinė skulptūra „David“ iš šono"
+      },
+      "source": {
+        "text": "Commonists",
+        "url": "https://commons.wikimedia.org/wiki/File:Michelangelo%27s_David_-_right_view_2.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "menas-607",
+      "category": "menas",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Kokią poziciją užima šioje nuotraukoje matomoje skulptūroje vaizduojamas žmogus?",
+      "answers": [
+        "Sėdi pasviręs į priekį, smakrą remdamasis ranka",
+        "Stovi ištiesęs abi rankas į viršų",
+        "Guli ant šono, galvą padėjęs ant rankos",
+        "Sėdi tiesiai, rankas sudėjęs ant kelių"
+      ],
+      "choices": [
+        "Sėdi pasviręs į priekį, smakrą remdamasis ranka",
+        "Stovi ištiesęs abi rankas į viršų",
+        "Guli ant šono, galvą padėjęs ant rankos",
+        "Sėdi tiesiai, rankas sudėjęs ant kelių"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Le_Penseur_by_Rodin_%28Kunsthalle_Bielefeld%29_2014-04-10.JPG/1280px-Le_Penseur_by_Rodin_%28Kunsthalle_Bielefeld%29_2014-04-10.JPG",
+        "alt": "Rodino skulptūra, vaizduojanti sėdintį susimąsčiusį vyrą priešais pastatą"
+      },
+      "source": {
+        "text": "Kaisching",
+        "url": "https://commons.wikimedia.org/wiki/File:Le_Penseur_by_Rodin_(Kunsthalle_Bielefeld)_2014-04-10.JPG",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "menas-608",
+      "category": "menas",
+      "difficulty": "easy",
+      "type": "fibbage",
+      "prompt": "Šioje schemoje parodyti du galimi magnetinės burbulų atminties ___ išdėstymo variantai.",
+      "answers": [
+        "kreipiamųjų elementų",
+        "kreipiamųjų dalių",
+        "kreipimo elementų"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Bubble_memory_guide_patterns.png",
+        "alt": "Dvi magnetinės burbulų atminties kreipiamųjų elementų išdėstymo schemos"
+      },
+      "source": {
+        "text": "Søren Peo Pedersen",
+        "url": "https://commons.wikimedia.org/wiki/File:Bubble_memory_guide_patterns.png",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "menas-609",
+      "category": "menas",
+      "difficulty": "medium",
+      "type": "fibbage",
+      "prompt": "Šiame paveiksle vazoje stovi geltonos ___.",
+      "answers": [
+        "saulėgrąžos",
+        "saulėgrąža"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Vincent_Willem_van_Gogh_128.jpg/1280px-Vincent_Willem_van_Gogh_128.jpg",
+        "alt": "Geltonos saulėgrąžos vazoje"
+      },
+      "source": {
+        "text": "Vincent van Gogh",
+        "url": "https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh_128.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "menas-610",
+      "category": "menas",
+      "difficulty": "hard",
+      "type": "fibbage",
+      "prompt": "Dešinėje paveikslo „The Birth of Venus“ pusėje stovinti moteris ištiesia deivei gėlėtą ___.",
+      "answers": [
+        "apsiaustą",
+        "apklotą",
+        "drabužį"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/1280px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+        "alt": "Botičelio paveikslas, kuriame deivė stovi ant kriauklės prie jūros, o dešinėje moteris laiko gėlėtą apsiaustą"
+      },
+      "source": {
+        "text": "Sandro Botticelli",
+        "url": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "menas-611",
+      "category": "menas",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Koks medis matomas šioje nuotraukoje, laikomas Gernikos miesto simboliu?",
+      "answers": [
+        "Ąžuolas"
+      ],
+      "choices": [
+        "Ąžuolas",
+        "Liepa",
+        "Platanas",
+        "Kadagys"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Arbol_de_Gernika_d%C3%ADa.jpg",
+        "alt": "Gernikos medis – didelis ąžuolas"
+      },
+      "source": {
+        "text": "Papamanila",
+        "url": "https://commons.wikimedia.org/wiki/File:Arbol_de_Gernika_d%C3%ADa.jpg",
+        "license": "CC BY-SA 3.0"
+      }
     }
   ]
 }

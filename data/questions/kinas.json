@@ -10486,6 +10486,271 @@
       "source": {
         "text": "IMDb filmo „12 Angry Men“ siužetas"
       }
+    },
+    {
+      "id": "kinas-601",
+      "category": "kinas",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Koks garsus aktorius pavaizduotas šioje nuotraukoje?",
+      "answers": [
+        "Čarlis Čaplinas"
+      ],
+      "choices": [
+        "Čarlis Čaplinas",
+        "Basteris Kitonas",
+        "Haris Laudas",
+        "Rudolfas Valentinas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Charlie_Chaplin_portrait_Getty_1739411952.jpg/1280px-Charlie_Chaplin_portrait_Getty_1739411952.jpg",
+        "alt": "Čarlio Čaplino portretas"
+      },
+      "source": {
+        "text": "Strauss-Peyton Studio",
+        "url": "https://commons.wikimedia.org/wiki/File:Charlie_Chaplin_portrait_Getty_1739411952.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "kinas-602",
+      "category": "kinas",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kokia aktorė pavaizduota šioje nuotraukoje?",
+      "answers": [
+        "Merlin Monro"
+      ],
+      "choices": [
+        "Merlin Monro",
+        "Greis Kelė",
+        "Odri Hepbern",
+        "Elžbieta Teilor"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Monroecirca1953.jpg/1280px-Monroecirca1953.jpg",
+        "alt": "Aktorės Merlin Monro portretas, nufotografuotas apie 1953 metus"
+      },
+      "source": {
+        "text": "Bert Parry",
+        "url": "https://commons.wikimedia.org/wiki/File:Monroecirca1953.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "kinas-603",
+      "category": "kinas",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kokia aktorė šioje nuotraukoje pavaizduota kaip princesė Ana filme „Roman Holiday“?",
+      "answers": [
+        "Odri Hepbern"
+      ],
+      "choices": [
+        "Odri Hepbern",
+        "Merilin Monro",
+        "Greis Kelė",
+        "Elžbieta Teilor"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/7/74/AudreyKHepburn.jpg",
+        "alt": "Aktorė Odri Hepbern kaip princesė Ana filme „Roman Holiday“"
+      },
+      "source": {
+        "text": "Bud Fraker (1916-2002) [1]",
+        "url": "https://commons.wikimedia.org/wiki/File:AudreyKHepburn.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "kinas-604",
+      "category": "kinas",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Koks garsus kino režisierius pavaizduotas šioje nuotraukoje?",
+      "answers": [
+        "Alfredas Hičkokas"
+      ],
+      "choices": [
+        "Alfredas Hičkokas",
+        "Stivenas Spilbergas",
+        "Čarlis Čaplinas",
+        "Orsonas Velsas"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/9/94/Hitchcock%2C_Alfred_02.jpg",
+        "alt": "Alfredo Hičkoko studijinė reklaminė nuotrauka"
+      },
+      "source": {
+        "text": "Ante Brkan",
+        "url": "https://commons.wikimedia.org/wiki/File:Hitchcock,_Alfred_02.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "kinas-605",
+      "category": "kinas",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Koks filmavimo reikmuo pavaizduotas šioje nuotraukoje?",
+      "answers": [
+        "Kino klapė",
+        "Kino projektorius",
+        "Režisieriaus kėdė",
+        "Kino bilietų dėžutė"
+      ],
+      "choices": [
+        "Kino klapė",
+        "Kino projektorius",
+        "Režisieriaus kėdė",
+        "Kino bilietų dėžutė"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/ClapperboardColor.svg/1280px-ClapperboardColor.svg.png",
+        "alt": "Filmavimo klapė su dryžuota viršutine lentelė"
+      },
+      "source": {
+        "text": "רונאלדיניו המלך",
+        "url": "https://commons.wikimedia.org/wiki/File:ClapperboardColor.svg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "kinas-606",
+      "category": "kinas",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Kokio apdovanojimo statulėlę šioje nuotraukoje laiko vyras, 2006 metais apdovanotas už techninius pasiekimus?",
+      "answers": [
+        "Oskaro"
+      ],
+      "choices": [
+        "Oskaro",
+        "Auksinio gaublio",
+        "Cezario",
+        "Kanų palmės"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Kass_academy_award_photo.jpg",
+        "alt": "Vyras laiko Oskaro statulėlę"
+      },
+      "source": {
+        "text": "Donminion",
+        "url": "https://commons.wikimedia.org/wiki/File:Kass_academy_award_photo.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "kinas-607",
+      "category": "kinas",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Šioje nuotraukoje — asmeninių kadrų kolažas. Kuriame kino festivalyje šie kadrai daryti?",
+      "answers": [
+        "Kanų kino festivalyje"
+      ],
+      "choices": [
+        "Kanų kino festivalyje",
+        "Venecijos kino festivalyje",
+        "Berlyno kino festivalyje",
+        "Lokarno kino festivalyje"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Patchwork-Cannes-2.jpg",
+        "alt": "Kelių nuotraukų kolažas iš kino festivalio"
+      },
+      "source": {
+        "text": "Georges Biard",
+        "url": "https://commons.wikimedia.org/wiki/File:Patchwork-Cannes-2.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "kinas-608",
+      "category": "kinas",
+      "difficulty": "easy",
+      "type": "fibbage",
+      "prompt": "Šioje nuotraukoje – dubenėlis nesprogusių ___ grūdų, kuriuos kino teatre sprogina ir valgo žiūrovai.",
+      "answers": [
+        "kukurūzų",
+        "kukurūzai"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Popcorn_-_Studio_-_2011.jpg/1280px-Popcorn_-_Studio_-_2011.jpg",
+        "alt": "Dubenėlis nesprogusių kukurūzų grūdų"
+      },
+      "source": {
+        "text": "Bill Ebbesen",
+        "url": "https://commons.wikimedia.org/wiki/File:Popcorn_-_Studio_-_2011.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "kinas-609",
+      "category": "kinas",
+      "difficulty": "medium",
+      "type": "fibbage",
+      "prompt": "Šioje nuotraukoje filmas rodomas ant didžiulio pripučiamo ekrano, o žiūrovai sėdi automobiliuose, todėl tai yra ___.",
+      "answers": [
+        "autokinas",
+        "važiuojamasis kinas",
+        "kino teatras po atviru dangumi"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/3/37/Autokino.jpg",
+        "alt": "Automobiliai prie didžiulio pripučiamo kino ekrano"
+      },
+      "source": {
+        "text": "Assistant08",
+        "url": "https://commons.wikimedia.org/wiki/File:Autokino.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "kinas-610",
+      "category": "kinas",
+      "difficulty": "hard",
+      "type": "fibbage",
+      "prompt": "Šioje nuotraukoje – IMAX kamera nufilmuotas JAV kosminis erdvėlaivis, vardu ___.",
+      "answers": [
+        "Discovery",
+        "Space Shuttle Discovery",
+        "erdvėlaivis Discovery"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/STS-51_IMAX_footage_part_1.webm/1280px-STS-51_IMAX_footage_part_1.webm.jpg",
+        "alt": "IMAX kamera nufilmuotas kosminis erdvėlaivis Discovery skrydyje"
+      },
+      "source": {
+        "text": "NASA / STS-51 crew",
+        "url": "https://commons.wikimedia.org/wiki/File:STS-51_IMAX_footage_part_1.webm",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "kinas-611",
+      "category": "kinas",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Koks kino technikos prietaisas pavaizduotas šioje nuotraukoje?",
+      "answers": [
+        "35 mm kino projektorius"
+      ],
+      "choices": [
+        "35 mm kino projektorius",
+        "Kino kamera",
+        "Fotoaparatas",
+        "Mikroskopas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Projecteur_cin%C3%A9matographique_35mm.jpg/1280px-Projecteur_cin%C3%A9matographique_35mm.jpg",
+        "alt": "35 mm kino projektorius"
+      },
+      "source": {
+        "text": "This photo was taken by Roman Bonnefoy ( Romanceor [parlons-en] ) . Feel free to use my pictures, but please credit me as the author (as required by the license). An email or a message would be welcome. More free-licensed pictures on my french Wikipedia account . My website : www.romanceor.net .",
+        "url": "https://commons.wikimedia.org/wiki/File:Projecteur_cin%C3%A9matographique_35mm.jpg",
+        "license": "CC BY-SA 3.0"
+      }
     }
   ]
 }

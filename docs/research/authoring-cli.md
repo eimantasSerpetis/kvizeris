@@ -23,28 +23,58 @@ internet (D002). Node 20+; built-in `fetch` and the existing `ajv` devDependency
   derived from the slug (`gamta` -> `Gamta`, only the first character is capitalised) — pass
   `--label` for anything but a single-word slug.
   `--help` prints the same usage and exits 0.
-- `npm run questions:image -- --pack <pack> --category <slug> --count <n> [--mode
-  classic|fibbage] [--difficulty <level>] [--budget <usd>] [--label <label>] [--help]` —
-  same `npm run questions:image` script, `image` subcommand of `scripts/questions.mjs`. See
-  the image section below.
+- `npm run questions:image -- --pack <pack> --category <slug> --count <n> [--topic <query>]
+  [--mode classic|fibbage] [--difficulty <level>] [--budget <usd>] [--label <label>]
+  [--help]` — same `npm run questions:image` script, `image` subcommand of
+  `scripts/questions.mjs`. See the image section below.
 
 ## Image questions (S21)
 
-One run searches Wikimedia Commons for the category (the `--label`, or the slug with spaces)
-and asks the chat API for one Lithuanian question per image, up to `--count` images.
+One run resolves candidate images for a topic query and asks the chat API for one Lithuanian
+question per image, up to `--count` images. `--topic <query>` sets that query independently
+of the category (e.g. `--topic "Eiffel Tower"` for category `architektura`); without it the
+query is the `--label`, or the category slug with hyphens replaced by spaces.
 
-- Commons request: `action=query&generator=search&gsrsearch=filetype:bitmap <topic>&gsrnamespace=6`
+- Topic resolution: Commons `generator=search` currently answers
+  `cirrussearch-too-busy-error` for every query, so `--topic` resolves the topic through
+  Wikipedia first: `https://en.wikipedia.org/w/api.php?action=query&titles=<topic>&prop=pageimages&piprop=thumbnail|name&pithumbsize=1280&format=json&formatversion=2`
+  with the same descriptive `User-Agent`. When the page has a `pageimage`, the CLI reads that
+  file from Commons by title
+  (`action=query&titles=File:<pageimage>&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1280&format=json&formatversion=2`)
+  and normalises it through the same `parseCommonsSearch` path (allowed hosts, `utm_*`
+  stripping, artist/licence/description fields). When the page has no `pageimage`, or the
+  entry fails the image checks (missing thumbnail, licence or author), the run falls back to
+  the Commons `generator=search` query below; without `--topic` (default query) only the
+  Commons search runs.
+- Commons search fallback: `action=query&generator=search&gsrsearch=filetype:bitmap <topic>&gsrnamespace=6`
   (namespace 6, bitmap files only) with `prop=imageinfo`, `iiprop=url|extmetadata`,
   `iiurlwidth=1280` and `formatversion=2`. A descriptive `User-Agent`
   (`KvizerisAuthoringCli/0.1 (dev-time question authoring CLI)`) is sent, requests are serial,
   and a `429` waits out `Retry-After` (capped to 30 s, two retries). Responses are read in
   both formatversion=1 (pages object) and formatversion=2 (pages array) shapes.
+- MediaWiki API errors: search and lookup failures such as `cirrussearch-too-busy-error`
+  arrive as HTTP 200 with an `error` body and no `query.pages`. The CLI prints them to stderr
+  as `Commons search failed: cirrussearch-too-busy-error` (also
+  `Wikipedia page image lookup failed: <code>` and `Commons file lookup failed: <code>`), and
+  exits 1 without writing anything when no images could be fetched because of such an error.
+  A search that simply has no hits still exits 0 with `kept 0, dropped 0`. When a fallback
+  still produced images, the warning is printed and the run continues (exit 0).
 - Attribution mapping (R4): `extmetadata.LicenseShortName` -> `source.license`, HTML-stripped
   `extmetadata.Artist` (falling back to `Credit`) -> `source.text`, `descriptionurl` ->
-  `source.url`, and the 1280 px `thumburl` -> `media.image`. Image bytes are never downloaded
-  and no image file is stored (D033). An entry is dropped before any chat call when it lacks
-  a thumbnail, licence or author, or when either URL is not https on
-  `commons.wikimedia.org`/`upload.wikimedia.org`.
+  `source.url`, and the 1280 px `thumburl` -> `media.image`. Both URLs have `utm_*` tracking
+  parameters stripped (`utm_source`, `utm_campaign`, `utm_content` — Commons now appends them);
+  any other query parameter is kept, and a URL whose only parameters are `utm_*` comes back
+  bare. Image bytes are never downloaded and no image file is stored (D033). An entry is
+  dropped before any chat call when it lacks a thumbnail, licence or author, or when either
+  URL is not https on `commons.wikimedia.org`, `upload.wikimedia.org` or
+  `thumb.wikimedia.org` (live `thumburl` responses now come from the thumb host).
+- Picture context for the prompt (never copied onto the question): HTML-stripped and
+  whitespace-collapsed `extmetadata.ImageDescription` -> `description`, cut to about 300
+  characters with an ellipsis, and HTML-stripped `extmetadata.ObjectName` -> `objectName`.
+  `buildImagePrompt` prints `- Commons object name: ...` and `- Commons description: ...` in
+  the system message when they are non-empty and leaves both lines out when the metadata is
+  missing. The prompt tells the model to write the question only if the description confirms
+  what the picture shows, and to make `media.alt` match the picture and the question.
 - The model writes the id, prompt, `answers`, classic `choices` and `media.alt`. The CLI
   overwrites `category`, `difficulty` (from the flags), `type`, `media.image` and the whole
   `source` block with the fixed values, so the attribution can never be hallucinated.
@@ -58,13 +88,15 @@ and asks the chat API for one Lithuanian question per image, up to `--count` ima
   `.tmp` + rename, so a failed Commons or chat response exits 1 and writes nothing.
 - Each chat call appends one JSONL line to `logs/questions-ai.jsonl` (same record shape,
   `requested: { count: 1, type: image|fibbage, difficulty }`), and the run prints the
-  per-call usage line, kept/dropped counts with a reason per drop, the log path and the
-  cumulative cost.
+  per-call usage line, kept/dropped counts with a reason per drop, a `run total:` line
+  summing every call's tokens and cost, the log path and the cumulative logged cost.
 
 ### Budget cap (D043)
 
 `--budget <usd>` (default `2.00`, must be a positive number) is checked before every chat
-call against the cumulative cost in `logs/questions-ai.jsonl`. Once the logged total is at
+call against the cumulative cost in `logs/questions-ai.jsonl`. A bare `--budget` with no
+value is rejected with `--budget needs a USD amount` instead of silently meaning `$1.00`;
+the same applies to a bare `--topic`. Once the logged total is at
 or over the cap the run sends no further chat call, prints
 `budget cap reached (D043): logged $<spent> of $<budget>; remaining $<x>. Raise --budget to
 continue.`, still appends the questions already kept and exits 0. Because a call's own cost

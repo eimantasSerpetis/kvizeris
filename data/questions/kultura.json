@@ -10450,6 +10450,267 @@
       "source": {
         "text": "Kernavė, UNESCO pasaulio paveldas"
       }
+    },
+    {
+      "id": "kultura-601",
+      "category": "kultura",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kokia kaukė pavaizduota nuotraukoje?",
+      "answers": [
+        "Venecijos kaukė"
+      ],
+      "choices": [
+        "Venecijos kaukė",
+        "Graikijos teatro kaukė",
+        "Afrikos ritualinė kaukė",
+        "Japoniška No teatro kaukė"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Photo_of_a_venetian_mask_in_a_studio_photo_session.jpg/1280px-Photo_of_a_venetian_mask_in_a_studio_photo_session.jpg",
+        "alt": "Venecijos kaukė studijos nuotraukoje"
+      },
+      "source": {
+        "text": "Oncewerecolours",
+        "url": "https://commons.wikimedia.org/wiki/File:Photo_of_a_venetian_mask_in_a_studio_photo_session.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "kultura-602",
+      "category": "kultura",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Paveikslėlyje sujungti du rašto ženklai žymi chado, arbatos kelią. Kurios šalies tai tradicija?",
+      "answers": [
+        "Japonijos"
+      ],
+      "choices": [
+        "Japonijos",
+        "Kinijos",
+        "Indijos",
+        "Korėjos"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Chado.svg/1280px-Chado.svg.png",
+        "alt": "Sujungti du japonų rašto ženklai, reiškiantys arbatos kelią"
+      },
+      "source": {
+        "text": "CheChe",
+        "url": "https://commons.wikimedia.org/wiki/File:Chado.svg",
+        "license": "CC0"
+      }
+    },
+    {
+      "id": "kultura-603",
+      "category": "kultura",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Pažiūrėk į paveikslą ir pasakyk, kokios šalies šokėją jame nutapė dailininkas.",
+      "answers": [
+        "Ispanų šokėją"
+      ],
+      "choices": [
+        "Ispanų šokėją",
+        "Prancūzų šokėją",
+        "Italų šokėją",
+        "Rusų šokėją"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Sargent_John_Singer_Spanish_Dancer.jpg",
+        "alt": "Moteris ispanų šokėjos kostiume"
+      },
+      "source": {
+        "text": "John Singer Sargent",
+        "url": "https://commons.wikimedia.org/wiki/File:Sargent_John_Singer_Spanish_Dancer.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "kultura-604",
+      "category": "kultura",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Pažiūrėk į paveikslėlį ir pasakyk, kurios šalies tradicinis pučiamasis instrumentas didžeridas jame pavaizduotas.",
+      "answers": [
+        "Australijos"
+      ],
+      "choices": [
+        "Australijos",
+        "Naujosios Zelandijos",
+        "Indonezijos",
+        "Brazilijos"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Australiandidgeridoos.jpg",
+        "alt": "Keli mediniai didžeridai, australiški pučiamieji instrumentai, išskobti termitų"
+      },
+      "source": {
+        "text": "Hmarin",
+        "url": "https://commons.wikimedia.org/wiki/File:Australiandidgeridoos.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "kultura-605",
+      "category": "kultura",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Pažiūrėk į paveikslą ir pasakyk, kokios šalies tradicinis suvenyras jame pavaizduotas.",
+      "answers": [
+        "Rusijos"
+      ],
+      "choices": [
+        "Rusijos",
+        "Japonijos",
+        "Indijos",
+        "Meksikos"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Russian-Matroshka.jpg/1280px-Russian-Matroshka.jpg",
+        "alt": "Ryškiomis spalvomis dažytos medinės lizdinės lėlės"
+      },
+      "source": {
+        "text": "No machine-readable author provided. Fanghong assumed (based on copyright claims).",
+        "url": "https://commons.wikimedia.org/wiki/File:Russian-Matroshka.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "kultura-606",
+      "category": "kultura",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Pažiūrėk į paveikslėlį ir pasakyk, kurios šalies tradicinis skeletų damos personažas jame pavaizduotas.",
+      "answers": [
+        "Meksika"
+      ],
+      "choices": [
+        "Meksika",
+        "Ispanija",
+        "Brazilija",
+        "Portugalija"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Catrina_3.jpg/1280px-Catrina_3.jpg",
+        "alt": "Meksikietiška skeletų dama Katrina su plačia skrybėle"
+      },
+      "source": {
+        "text": "Paolaricaurte",
+        "url": "https://commons.wikimedia.org/wiki/File:Catrina_3.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "kultura-607",
+      "category": "kultura",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Pažiūrėk į nuotrauką ir pasakyk, kokioje šalyje vyksta joje pavaizduota Holi šventė.",
+      "answers": [
+        "Indija"
+      ],
+      "choices": [
+        "Indija",
+        "Nepalas",
+        "Šri Lanka",
+        "Mianmaras"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Lathmar_Holi_2022_in_Nandgaon%2C_Uttar_Pradesh_%28edited%29.jpg/1280px-Lathmar_Holi_2022_in_Nandgaon%2C_Uttar_Pradesh_%28edited%29.jpg",
+        "alt": "Spalvotais milteliais išmarginti žmonės gatvėje per Holi šventę Indijoje"
+      },
+      "source": {
+        "text": "Original: Sachinghai09 Derivative work: Radomianin",
+        "url": "https://commons.wikimedia.org/wiki/File:Lathmar_Holi_2022_in_Nandgaon,_Uttar_Pradesh_(edited).jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "kultura-608",
+      "category": "kultura",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Kurios šalies nepriklausomybę remia nuotraukoje žygiuojantys žmonės?",
+      "answers": [
+        "Škotijos"
+      ],
+      "choices": [
+        "Škotijos",
+        "Velso",
+        "Airijos",
+        "Katalonijos"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Scotland_Independence_March%2C_28_March_2026_%2832%29.jpg/1280px-Scotland_Independence_March%2C_28_March_2026_%2832%29.jpg",
+        "alt": "Žygis Edinburge su Škotijos vėliavomis už šalies nepriklausomybę"
+      },
+      "source": {
+        "text": "Lucas Kendall",
+        "url": "https://commons.wikimedia.org/wiki/File:Scotland_Independence_March,_28_March_2026_(32).jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "kultura-609",
+      "category": "kultura",
+      "difficulty": "easy",
+      "type": "fibbage",
+      "prompt": "Nuotraukoje pavaizduotas tradicinis kinų ___.",
+      "answers": [
+        "liūtų šokis",
+        "liūto šokis",
+        "liūtų šokiai"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/d/d8/A_lion_dance_competition_in_Dallas%2C_Texas.jpg",
+        "alt": "Spalvingas kinų liūtų šokis varžybose Dalase, Teksase"
+      },
+      "source": {
+        "text": "Bearictran",
+        "url": "https://commons.wikimedia.org/wiki/File:A_lion_dance_competition_in_Dallas,_Texas.jpg",
+        "license": "CC0"
+      }
+    },
+    {
+      "id": "kultura-610",
+      "category": "kultura",
+      "difficulty": "medium",
+      "type": "fibbage",
+      "prompt": "Pažiūrėk į nuotrauką ir įrašyk joje matomos grupės pavadinimą ___.",
+      "answers": [
+        "Originais do Samba",
+        "Os Originais do Samba"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Originais_do_Samba.tif/lossy-page1-1280px-Originais_do_Samba.tif.jpg",
+        "alt": "Juodai balta nuotrauka su grupės narių būriu"
+      },
+      "source": {
+        "text": "Unknown Unknown",
+        "url": "https://commons.wikimedia.org/wiki/File:Originais_do_Samba.tif",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "kultura-611",
+      "category": "kultura",
+      "difficulty": "hard",
+      "type": "fibbage",
+      "prompt": "Nuotraukoje matomas kasmetinis Miuncheno alaus festivalis vadinamas ___.",
+      "answers": [
+        "Oktoberfest",
+        "Oktoberfestas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/O%27zapft_is%21_M%C3%BCnchens_5_Jahreszeit_hat_begonnen_-_O%27zapft_is%21_Munich_5_season%2C_the_Oktoberfest_has_begun_%289855483374%29.jpg/1280px-O%27zapft_is%21_M%C3%BCnchens_5_Jahreszeit_hat_begonnen_-_O%27zapft_is%21_Munich_5_season%2C_the_Oktoberfest_has_begun_%289855483374%29.jpg",
+        "alt": "Šventinė minia Miuncheno alaus festivalyje"
+      },
+      "source": {
+        "text": "Heribert Pohl --- Thanks for half a million clicks! from Germering bei München, Bayern",
+        "url": "https://commons.wikimedia.org/wiki/File:O%27zapft_is!_M%C3%BCnchens_5_Jahreszeit_hat_begonnen_-_O%27zapft_is!_Munich_5_season,_the_Oktoberfest_has_begun_(9855483374).jpg",
+        "license": "CC BY-SA 2.0"
+      }
     }
   ]
 }

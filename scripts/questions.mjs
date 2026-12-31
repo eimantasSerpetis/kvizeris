@@ -866,6 +866,12 @@ export async function generateAndAppend({
 // ---------------------------------------------------------------------------
 
 export const COMMONS_API_URL = 'https://commons.wikimedia.org/w/api.php';
+/**
+ * Commons `generator=search` currently answers `cirrussearch-too-busy-error` for every query, so
+ * `--topic` resolves the topic to its Wikipedia page image first, then reads that file's
+ * Commons metadata by title; the Commons search stays as the fallback.
+ */
+export const WIKIPEDIA_API_URL = 'https://en.wikipedia.org/w/api.php';
 /** R4: Wikimedia rejects generic agents; always send a descriptive User-Agent. */
 export const COMMONS_USER_AGENT = 'KvizerisAuthoringCli/0.1 (dev-time question authoring CLI)';
 /** D033: the TV loads a 1280 px wide image on demand; the CLI never downloads bytes. */
@@ -874,7 +880,10 @@ export const COMMONS_THUMB_WIDTH = 1280;
 export const DEFAULT_BUDGET_USD = 2.0;
 
 const COMMONS_TIMEOUT_MS = 30_000;
-const COMMONS_ALLOWED_HOSTS = ['commons.wikimedia.org', 'upload.wikimedia.org'];
+// Live Commons `thumburl` responses now come from the thumbnail host, not upload.wikimedia.org.
+const COMMONS_ALLOWED_HOSTS = ['commons.wikimedia.org', 'upload.wikimedia.org', 'thumb.wikimedia.org'];
+/** `a, b or c`, for the URL problem messages. */
+const ALLOWED_HOST_TEXT = `${COMMONS_ALLOWED_HOSTS.slice(0, -1).join(', ')} or ${COMMONS_ALLOWED_HOSTS.at(-1)}`;
 const MAX_RETRY_WAIT_MS = 30_000;
 const IMAGE_MODES = ['classic', 'fibbage'];
 
@@ -913,7 +922,7 @@ function extmetadataValue(metadata, key) {
   return '';
 }
 
-/** True only for an absolute https URL on Wikimedia Commons or its upload host. */
+/** True only for an absolute https URL on Wikimedia Commons, its upload host or its thumb host. */
 export function isAllowedImageUrl(value) {
   if (typeof value !== 'string' || value.length === 0) return false;
   try {
@@ -922,6 +931,33 @@ export function isAllowedImageUrl(value) {
   } catch {
     return false;
   }
+}
+
+/** The problem line for a URL that is not an allowed https Commons URL. */
+function imageUrlProblem(field, value) {
+  return `${field}: URL must be https on ${ALLOWED_HOST_TEXT}, got "${value}"`;
+}
+
+/**
+ * Drop `utm_*` tracking parameters from a URL. Commons appends `utm_source`,
+ * `utm_campaign` and `utm_content` to `thumburl`/`descriptionurl`; any other query
+ * parameters are kept, and a URL whose only parameters are `utm_*` comes back bare.
+ * A value with no tracking parameters, or one that does not parse, is returned unchanged.
+ */
+export function stripTrackingParams(value) {
+  if (typeof value !== 'string' || value.length === 0) return '';
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    return value;
+  }
+  const tracking = [...url.searchParams.keys()].filter((name) => name.toLowerCase().startsWith('utm_'));
+  if (tracking.length === 0) return value;
+  for (const name of tracking) url.searchParams.delete(name);
+  const query = url.searchParams.toString();
+  url.search = query ? `?${query}` : '';
+  return url.toString();
 }
 
 /**
@@ -944,6 +980,46 @@ export function buildCommonsSearchUrl(query, { limit = 10, width = COMMONS_THUMB
   return `${COMMONS_API_URL}?${params.toString()}`;
 }
 
+/**
+ * Build the Wikipedia `pageimages` URL for a topic query: the page's lead image name
+ * (`pageimage`) plus its 1280 px thumbnail, with the same `formatversion=2` shape as Commons.
+ */
+export function buildWikipediaPageImageUrl(query, { width = COMMONS_THUMB_WIDTH } = {}) {
+  const params = new URLSearchParams({
+    action: 'query',
+    titles: query,
+    prop: 'pageimages',
+    piprop: 'thumbnail|name',
+    pithumbsize: String(width),
+    format: 'json',
+    formatversion: '2',
+  });
+  return `${WIKIPEDIA_API_URL}?${params.toString()}`;
+}
+
+/** Build the Commons `imageinfo` URL for one file title (`File:<pageimage>`), without a search. */
+export function buildCommonsFileUrl(fileTitle, { width = COMMONS_THUMB_WIDTH } = {}) {
+  const params = new URLSearchParams({
+    action: 'query',
+    titles: fileTitle,
+    prop: 'imageinfo',
+    iiprop: 'url|extmetadata',
+    iiurlwidth: String(width),
+    format: 'json',
+    formatversion: '2',
+  });
+  return `${COMMONS_API_URL}?${params.toString()}`;
+}
+
+/** Commons `ImageDescription` is often a paragraph; the prompt context keeps a short excerpt. */
+const MAX_DESCRIPTION_CHARS = 300;
+
+/** Cut `text` to at most `maxChars` characters and mark the cut with an ellipsis. */
+function truncateText(text, maxChars = MAX_DESCRIPTION_CHARS) {
+  if (text.length <= maxChars) return text;
+  return `${text.slice(0, maxChars - 1).trimEnd()}…`;
+}
+
 /** Normalise one Commons page into the fields the question needs. */
 export function parseCommonsImage(page) {
   const info = Array.isArray(page?.imageinfo) ? page.imageinfo[0] : page?.imageinfo;
@@ -952,22 +1028,55 @@ export function parseCommonsImage(page) {
   const credit = stripHtml(extmetadataValue(metadata, 'Credit'));
   return {
     title: typeof page?.title === 'string' ? page.title : '',
-    image: typeof info?.thumburl === 'string' ? info.thumburl : '',
-    descriptionUrl: typeof info?.descriptionurl === 'string' ? info.descriptionurl : '',
+    image: typeof info?.thumburl === 'string' ? stripTrackingParams(info.thumburl) : '',
+    descriptionUrl:
+      typeof info?.descriptionurl === 'string' ? stripTrackingParams(info.descriptionurl) : '',
     artist: artist || credit,
     license: stripHtml(extmetadataValue(metadata, 'LicenseShortName')),
+    // Prompt context only: what the picture shows, never copied onto the question.
+    description: truncateText(stripHtml(extmetadataValue(metadata, 'ImageDescription'))),
+    objectName: stripHtml(extmetadataValue(metadata, 'ObjectName')),
   };
+}
+
+/** `query.pages` in both the formatversion=1 object map and the formatversion=2 array. */
+function payloadPages(payload) {
+  const pages = payload?.query?.pages;
+  if (Array.isArray(pages)) return pages;
+  if (pages && typeof pages === 'object') return Object.values(pages);
+  return [];
+}
+
+/**
+ * The `File:` title of a Wikipedia page's lead image from a `pageimages` response, or null when
+ * the page is missing or has no `pageimage`.
+ */
+export function parseWikipediaPageImage(payload) {
+  for (const page of payloadPages(payload)) {
+    if (!page || typeof page !== 'object') continue;
+    const name = typeof page.pageimage === 'string' ? page.pageimage.trim() : '';
+    if (!name) continue;
+    return /^file:/i.test(name) ? name : `File:${name}`;
+  }
+  return null;
+}
+
+/**
+ * Warning line for a MediaWiki `payload.error` body. Search errors such as
+ * `cirrussearch-too-busy-error` arrive with HTTP 200 and no `query.pages`, so they have to be
+ * read from the body, not the status code. Returns null when the payload carries no error.
+ */
+export function wikimediaApiErrorWarning(label, payload) {
+  const error = payload?.error;
+  if (!error || typeof error !== 'object' || Array.isArray(error)) return null;
+  const code = typeof error.code === 'string' && error.code.trim() ? error.code.trim() : 'unknown-error';
+  const info = typeof error.info === 'string' && error.info.trim() ? ` (${error.info.trim()})` : '';
+  return `${label} failed: ${code}${info}`;
 }
 
 /** Accept both the formatversion=1 object map and the formatversion=2 array of pages. */
 export function parseCommonsSearch(payload) {
-  const pages = payload?.query?.pages;
-  const raw = Array.isArray(pages)
-    ? pages
-    : pages && typeof pages === 'object'
-      ? Object.values(pages)
-      : [];
-  const ordered = raw
+  const ordered = payloadPages(payload)
     .filter((page) => page && typeof page === 'object')
     .map((page, position) => ({
       page,
@@ -987,16 +1096,12 @@ export function imageCandidateProblems(entry) {
   if (!entry.image) {
     problems.push('media.image: missing 1280 px thumburl');
   } else if (!isAllowedImageUrl(entry.image)) {
-    problems.push(
-      `media.image: URL must be https on commons.wikimedia.org or upload.wikimedia.org, got "${entry.image}"`,
-    );
+    problems.push(imageUrlProblem('media.image', entry.image));
   }
   if (!entry.descriptionUrl) {
     problems.push('source.url: missing Commons descriptionurl');
   } else if (!isAllowedImageUrl(entry.descriptionUrl)) {
-    problems.push(
-      `source.url: URL must be https on commons.wikimedia.org or upload.wikimedia.org, got "${entry.descriptionUrl}"`,
-    );
+    problems.push(imageUrlProblem('source.url', entry.descriptionUrl));
   }
   if (!entry.license) problems.push('source.license: missing LicenseShortName');
   if (!entry.artist) problems.push('source.text: missing Artist');
@@ -1013,9 +1118,8 @@ export function parseRetryAfter(value, now = Date.now()) {
   return 1000;
 }
 
-/** Serial Commons search request with a descriptive User-Agent and Retry-After handling. */
-async function fetchCommonsImages({ query, limit, fetchImpl, sleepImpl }) {
-  const url = buildCommonsSearchUrl(query, { limit });
+/** Serial Wikimedia GET with a descriptive User-Agent and Retry-After handling on 429. */
+async function fetchWikimediaJson({ url, label, fetchImpl, sleepImpl }) {
   for (let attempt = 0; ; attempt += 1) {
     const response = await fetchImpl(url, {
       method: 'GET',
@@ -1029,11 +1133,88 @@ async function fetchCommonsImages({ query, limit, fetchImpl, sleepImpl }) {
     if (!response.ok) {
       const detail = typeof response.text === 'function' ? await response.text().catch(() => '') : '';
       throw new Error(
-        `Commons API returned HTTP ${response.status} ${response.statusText ?? ''}${detail ? `: ${detail.slice(0, 300)}` : ''}`.trim(),
+        `${label} returned HTTP ${response.status} ${response.statusText ?? ''}${detail ? `: ${detail.slice(0, 300)}` : ''}`.trim(),
       );
     }
-    return parseCommonsSearch(await response.json());
+    return response.json();
   }
+}
+
+/** Commons `generator=search` entries; a `payload.error` becomes a warning and no entries. */
+async function fetchCommonsSearchEntries({ query, limit, fetchImpl, sleepImpl, warnings }) {
+  const payload = await fetchWikimediaJson({
+    url: buildCommonsSearchUrl(query, { limit }),
+    label: 'Commons API',
+    fetchImpl,
+    sleepImpl,
+  });
+  const warning = wikimediaApiErrorWarning('Commons search', payload);
+  if (warning) {
+    warnings.push(warning);
+    return [];
+  }
+  return parseCommonsSearch(payload);
+}
+
+/** Commons `imageinfo` for one file title; a `payload.error` becomes a warning and no entries. */
+async function fetchCommonsFileEntries({ fileTitle, fetchImpl, sleepImpl, warnings }) {
+  const payload = await fetchWikimediaJson({
+    url: buildCommonsFileUrl(fileTitle),
+    label: 'Commons API',
+    fetchImpl,
+    sleepImpl,
+  });
+  const warning = wikimediaApiErrorWarning('Commons file lookup', payload);
+  if (warning) {
+    warnings.push(warning);
+    return [];
+  }
+  return parseCommonsSearch(payload);
+}
+
+/** The topic's Wikipedia page image as a `File:` title, or null when there is none. */
+async function fetchWikipediaPageImage({ query, fetchImpl, sleepImpl, warnings }) {
+  const payload = await fetchWikimediaJson({
+    url: buildWikipediaPageImageUrl(query),
+    label: 'Wikipedia API',
+    fetchImpl,
+    sleepImpl,
+  });
+  const warning = wikimediaApiErrorWarning('Wikipedia page image lookup', payload);
+  if (warning) {
+    warnings.push(warning);
+    return null;
+  }
+  return parseWikipediaPageImage(payload);
+}
+
+/**
+ * Candidate images for one run. An explicit `--topic` resolves through the topic's Wikipedia
+ * page image first, whose Commons metadata is read by file title; when that yields no usable
+ * entry the Commons `generator=search` fallback runs, which is also the only lookup without a
+ * topic. `payload.error` responses are collected in `warnings` instead of silently returning
+ * no images. Exported so one real lookup can be checked without a chat API key.
+ */
+export async function resolveTopicImages({
+  topic = null,
+  query = null,
+  limit = 10,
+  fetchImpl = globalThis.fetch,
+  sleepImpl = defaultSleep,
+} = {}) {
+  const warnings = [];
+  const topicQuery = typeof topic === 'string' ? topic.trim() : '';
+  const searchQuery = (typeof query === 'string' && query.trim()) || topicQuery;
+  if (topicQuery) {
+    const fileTitle = await fetchWikipediaPageImage({ query: topicQuery, fetchImpl, sleepImpl, warnings });
+    if (fileTitle) {
+      const entries = await fetchCommonsFileEntries({ fileTitle, fetchImpl, sleepImpl, warnings });
+      const usable = entries.filter((entry) => imageCandidateProblems(entry).length === 0);
+      if (usable.length > 0) return { entries: usable, warnings };
+    }
+  }
+  const entries = await fetchCommonsSearchEntries({ query: searchQuery, limit, fetchImpl, sleepImpl, warnings });
+  return { entries, warnings };
 }
 
 /**
@@ -1070,6 +1251,12 @@ export function buildImagePrompt({
   const schemaText = JSON.stringify(schema, null, 2);
   const ids = existingIds.length > 0 ? existingIds.join(', ') : '(none yet)';
   const fibbage = mode === 'fibbage';
+  const description = typeof image.description === 'string' ? image.description.trim() : '';
+  const objectName = typeof image.objectName === 'string' ? image.objectName.trim() : '';
+  // Blank lines stay in the source below, so only the non-empty metadata lines are added.
+  const pictureContext = [];
+  if (objectName) pictureContext.push(`- Commons object name: ${objectName}`);
+  if (description) pictureContext.push(`- Commons description: ${description}`);
 
   const system = [
     'You write Lithuanian quiz questions for Kvizeris, a local-network party quiz game.',
@@ -1090,11 +1277,13 @@ export function buildImagePrompt({
     `- source.url: ${image.descriptionUrl}`,
     `- source.license: ${image.license}`,
     `- Commons file: ${image.title}`,
+    ...(pictureContext.length > 0 ? ['', 'What the picture shows, from the Commons metadata:', ...pictureContext] : []),
     '',
     fibbage
       ? '- This is a fibbage question: type "fibbage", the prompt contains exactly one ___ and no choices, answers lists 1 to 3 accepted truth spellings.'
       : '- This is a classic image question: type "image", exactly 4 choices, and answers[0] is the correct choice and one of the choices.',
-    '- media.alt is a short Lithuanian description of what the picture shows, without a trailing full stop.',
+    '- media.alt is a short Lithuanian description of what the picture shows, without a trailing full stop; it must match the picture and the question asked about it.',
+    '- Write the question only if the description confirms what the picture shows; never ask about details no metadata or visible feature supports.',
     '- The prompt must work when read aloud and be answerable by looking at the picture.',
     '',
     'Ids already used in this pack — never reuse one:',
@@ -1152,7 +1341,7 @@ export function assembleImageQuestion(candidate, { image, category, difficulty =
 /**
  * Image-specific rules on top of the schema and the shared cross-field checks: classic needs
  * exactly 4 choices with answers[0] among them; fibbage needs exactly one blank and 1-3
- * answers; both need a Lithuanian alt text and https Commons/upload URLs.
+ * answers; both need a Lithuanian alt text and https Commons/upload/thumb URLs.
  */
 export function imageQuestionProblems(question, { mode = 'classic', categories = null } = {}) {
   const problems = [];
@@ -1187,23 +1376,25 @@ export function imageQuestionProblems(question, { mode = 'classic', categories =
     ['source.url', question?.source?.url],
   ]) {
     if (typeof value === 'string' && value.length > 0 && !isAllowedImageUrl(value)) {
-      problems.push(
-        `${field}: URL must be https on commons.wikimedia.org or upload.wikimedia.org, got "${value}"`,
-      );
+      problems.push(imageUrlProblem(field, value));
     }
   }
   return uniqueByField([...problems, ...validateQuestion(question, categories)]);
 }
 
 /**
- * Search Commons, ask the model for one question per image and append the kept ones to the
- * pack. `fetchImpl` and `sleepImpl` are injected so tests never touch the network.
- * @returns {Promise<{ kept: number, dropped: Array<object>, packPath: string, packQuestionCount: number | null, calls: Array<{ title: string, usage: object | null }>, usage: object | null, budgetMessage: string | null, logPath: string }>}
+ * Resolve candidate images for the topic (Wikipedia page image first, Commons search as the
+ * fallback), ask the model for one question per image and append the kept ones to the pack.
+ * `fetchImpl` and `sleepImpl` are injected so tests never touch the network. `warnings` holds
+ * one line per Commons/Wikipedia API `payload.error`; the run throws instead when such an
+ * error leaves no images at all.
+ * @returns {Promise<{ kept: number, dropped: Array<object>, packPath: string, packQuestionCount: number | null, calls: Array<{ title: string, usage: object | null }>, usage: object | null, budgetMessage: string | null, warnings: string[], logPath: string }>}
  */
 export async function generateImageQuestions({
   packSlug,
   category,
   categoryLabel = null,
+  topic = null,
   count,
   mode = 'classic',
   difficulty = null,
@@ -1250,10 +1441,14 @@ export async function generateImageQuestions({
       : { [category]: categoryLabel || deriveLabel(category) };
 
   const logFile = logPath ?? defaultLogPath;
-  const query = categoryLabel || category.replace(/-/g, ' ');
+  const query =
+    (typeof topic === 'string' && topic.trim()) || categoryLabel || category.replace(/-/g, ' ');
   const limit = Math.min(50, Math.max(10, count * 2));
 
-  const entries = await fetchCommonsImages({ query, limit, fetchImpl, sleepImpl });
+  const { entries, warnings } = await resolveTopicImages({ topic, query, limit, fetchImpl, sleepImpl });
+  // A `payload.error` body (`cirrussearch-too-busy-error`) carries no pages: with nothing to
+  // work from the run fails instead of silently reporting `kept 0, dropped 0`.
+  if (entries.length === 0 && warnings.length > 0) throw new Error(warnings.join('; '));
 
   const usable = [];
   const dropped = [];
@@ -1444,6 +1639,7 @@ export async function generateImageQuestions({
     calls,
     usage: lastUsage,
     budgetMessage,
+    warnings,
     logPath: logFile,
   };
 }
@@ -1483,7 +1679,11 @@ Options for questions:ai:
 
 Options for questions:image:
   --pack <pack>          Pack file name without .json (data/questions/<pack>.json)
-  --category <slug>      Category slug; also the Commons search topic
+  --category <slug>      Category slug the questions must use
+  --topic <query>        Topic to look up, e.g. --topic "Eiffel Tower": the
+                         Wikipedia page image of the topic is tried first, then a
+                         Wikimedia Commons search
+                         (default: --label, or the category slug with spaces)
   --count <n>            How many image questions to generate (1-50)
   --mode <mode>          classic (type image, 4 choices) | fibbage (type fibbage,
                          one ___ blank, 1-3 answers, no choices); default classic
@@ -1578,10 +1778,27 @@ function displayLogPath(target) {
   return relative && !relative.startsWith('..') && !path.isAbsolute(relative) ? relative : target;
 }
 
-function printUsageReport(usage, logPath) {
-  console.log(formatUsageSummary(usage));
+function printUsageReport(usage, logPath, label = '') {
+  console.log(`${label ? `${label} ` : ''}${formatUsageSummary(usage)}`);
   console.log(`log: ${displayLogPath(logPath)}`);
   console.log(`logged cost so far: ${formatCost(readCumulativeCost(logPath))}`);
+}
+
+/** Sum every call's usage so the image run summary is not just the last call. */
+function sumCallUsage(calls) {
+  let promptTokens = 0;
+  let completionTokens = 0;
+  let totalTokens = 0;
+  let cost = null;
+  for (const call of calls) {
+    const usage = call?.usage;
+    promptTokens += numericOrNull(usage?.prompt_tokens) ?? 0;
+    completionTokens += numericOrNull(usage?.completion_tokens) ?? 0;
+    totalTokens += numericOrNull(usage?.total_tokens) ?? 0;
+    const callCost = numericOrNull(usage?.cost);
+    if (callCost !== null) cost = (cost ?? 0) + callCost;
+  }
+  return { prompt_tokens: promptTokens, completion_tokens: completionTokens, total_tokens: totalTokens, cost };
 }
 
 /**
@@ -1691,7 +1908,19 @@ export async function runImage(argv, options = {}) {
   const count = Number(flags.count);
   const difficulty = typeof flags.difficulty === 'string' ? flags.difficulty : null;
   const mode = typeof flags.mode === 'string' ? flags.mode : 'classic';
+
+  // A bare `--budget` or `--topic` parses to `true`; reject it rather than turning
+  // `Number(true) === 1` into a silent $1.00 cap or searching for the literal "true".
+  if (flags.budget !== undefined && (typeof flags.budget !== 'string' || flags.budget.trim() === '')) {
+    console.error('--budget needs a USD amount, e.g. --budget 2.00');
+    return 1;
+  }
+  if (flags.topic !== undefined && (typeof flags.topic !== 'string' || flags.topic.trim() === '')) {
+    console.error('--topic needs a Commons search query, e.g. --topic "Eiffel Tower"');
+    return 1;
+  }
   const budget = flags.budget === undefined ? DEFAULT_BUDGET_USD : Number(flags.budget);
+  const topic = typeof flags.topic === 'string' ? flags.topic.trim() : null;
 
   const problem = requestProblem({ count, rawCount: flags.count, difficulty });
   if (problem !== null) {
@@ -1727,6 +1956,7 @@ export async function runImage(argv, options = {}) {
       packSlug: String(flags.pack),
       category: String(flags.category),
       categoryLabel: typeof flags.label === 'string' ? flags.label : null,
+      topic,
       count,
       mode,
       difficulty,
@@ -1739,6 +1969,10 @@ export async function runImage(argv, options = {}) {
       logPath: logTarget,
       sleepImpl,
     });
+
+    // A MediaWiki `payload.error` (`cirrussearch-too-busy-error`) comes back as HTTP 200, so
+    // it is reported as a stderr warning rather than failing silently.
+    for (const warning of result.warnings) console.error(warning);
 
     result.calls.forEach((call, index) => {
       console.log(`call ${index + 1} (${call.title || 'image'}): ${formatUsageSummary(call.usage)}`);
@@ -1754,7 +1988,7 @@ export async function runImage(argv, options = {}) {
       console.log(`  dropped #${item.index + 1}${label ? ` ${label}` : ''}: ${item.reason}`);
     }
     if (result.budgetMessage) console.log(result.budgetMessage);
-    printUsageReport(result.usage, result.logPath ?? logTarget);
+    printUsageReport(sumCallUsage(result.calls), result.logPath ?? logTarget, 'run total:');
     return 0;
   } catch (error) {
     console.error(`questions:image failed: ${error.message}`);

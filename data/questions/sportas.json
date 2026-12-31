@@ -10467,6 +10467,266 @@
       "source": {
         "text": "Tarptautinė slidinėjimo federacija"
       }
+    },
+    {
+      "id": "sportas-601",
+      "category": "sportas",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Šis suoliukas stovi prie pėsčiųjų tako, o kurios šalies pavadinimas užrašytas ant jo atlošo?",
+      "answers": [
+        "Graikija"
+      ],
+      "choices": [
+        "Graikija",
+        "Italija",
+        "Vokietija",
+        "Ispanija"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Europa-Rundwanderweg_Dobel_-_Griechenland_02.jpg/1280px-Europa-Rundwanderweg_Dobel_-_Griechenland_02.jpg",
+        "alt": "Suoliukas su užrašu „Griechenland“ prie pėsčiųjų tako"
+      },
+      "source": {
+        "text": "H. Zell",
+        "url": "https://commons.wikimedia.org/wiki/File:Europa-Rundwanderweg_Dobel_-_Griechenland_02.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "sportas-602",
+      "category": "sportas",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Koks trofėjus pavaizduotas nuotraukoje?",
+      "answers": [
+        "FIFA pasaulio čempionato trofėjus"
+      ],
+      "choices": [
+        "FIFA pasaulio čempionato trofėjus",
+        "UEFA Europos čempionato trofėjus",
+        "Krepšinio Eurolygos trofėjus",
+        "Olimpinių žaidynių aukso medalis"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/c/ce/FIFA_World_Cup_Trophy_photo_by_Djuradj_Vujcic.jpg",
+        "alt": "Auksinis FIFA pasaulio čempionato trofėjus"
+      },
+      "source": {
+        "text": "Djuradj Vujcic",
+        "url": "https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_Trophy_photo_by_Djuradj_Vujcic.jpg",
+        "license": "CC BY 2.0"
+      }
+    },
+    {
+      "id": "sportas-603",
+      "category": "sportas",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kokių daugiadienių dviračių lenktynių logotipas pavaizduotas paveikslėlyje?",
+      "answers": [
+        "Tur de Fransas"
+      ],
+      "choices": [
+        "Tur de Fransas",
+        "Giro d'Italia",
+        "Vuelta a España",
+        "Pasaulio dviračių čempionatas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Tour_de_France_logo_%28black_background%29.svg/1280px-Tour_de_France_logo_%28black_background%29.svg.png",
+        "alt": "Dviračių lenktynių Tur de Fransas logotipas juodame fone"
+      },
+      "source": {
+        "text": "Tour de France",
+        "url": "https://commons.wikimedia.org/wiki/File:Tour_de_France_logo_(black_background).svg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "sportas-604",
+      "category": "sportas",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kuriai komandai atstovauja nuotraukoje įvartį pelnęs ledo ritulio žaidėjas?",
+      "answers": [
+        "Pittsburgh Penguins"
+      ],
+      "choices": [
+        "Pittsburgh Penguins",
+        "Washington Capitals",
+        "Philadelphia Flyers",
+        "New York Rangers"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Pittsburgh_Penguins%2C_Washington_Capitals%2C_Bryan_Rust_%2833744033514%29.jpg/1280px-Pittsburgh_Penguins%2C_Washington_Capitals%2C_Bryan_Rust_%2833744033514%29.jpg",
+        "alt": "Ledo ritulio žaidėjas pelno įvartį rungtynėse"
+      },
+      "source": {
+        "text": "Keith Allison from Hanover, MD, USA",
+        "url": "https://commons.wikimedia.org/wiki/File:Pittsburgh_Penguins,_Washington_Capitals,_Bryan_Rust_(33744033514).jpg",
+        "license": "CC BY-SA 2.0"
+      }
+    },
+    {
+      "id": "sportas-605",
+      "category": "sportas",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kokiai lenktynių komandai priklauso nuotraukoje matomas raudonas bolidas?",
+      "answers": [
+        "Ferrari"
+      ],
+      "choices": [
+        "Ferrari",
+        "McLaren",
+        "Williams",
+        "Renault"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/070616_Ferrari_F1_2007_01.JPG/1280px-070616_Ferrari_F1_2007_01.JPG",
+        "alt": "Raudonas Ferrari lenktyninis bolidas parodoje"
+      },
+      "source": {
+        "text": "Xavigivax",
+        "url": "https://commons.wikimedia.org/wiki/File:070616_Ferrari_F1_2007_01.JPG",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "sportas-606",
+      "category": "sportas",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Kokį įrankį rankoje laiko nuotraukoje matomas sportininkas?",
+      "answers": [
+        "Golfo lazdą"
+      ],
+      "choices": [
+        "Golfo lazdą",
+        "Teniso raketę",
+        "Beisbolo lazdą",
+        "Kriketo lazdą"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Golfer_swing.jpg/1280px-Golfer_swing.jpg",
+        "alt": "Golfo žaidėjas smūgiuoja kamuoliuką"
+      },
+      "source": {
+        "text": "Lilrizz",
+        "url": "https://commons.wikimedia.org/wiki/File:Golfer_swing.jpg",
+        "license": "CC0"
+      }
+    },
+    {
+      "id": "sportas-607",
+      "category": "sportas",
+      "difficulty": "easy",
+      "type": "fibbage",
+      "prompt": "Nuotraukoje vitrinoje eksponuojami ___ čempionų žiedai.",
+      "answers": [
+        "Super Bowl"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Super_Bowl_rings_on_display.jpg/1280px-Super_Bowl_rings_on_display.jpg",
+        "alt": "Vitrinoje eksponuojami Super Bowl čempionų žiedai"
+      },
+      "source": {
+        "text": "John Tornow",
+        "url": "https://commons.wikimedia.org/wiki/File:Super_Bowl_rings_on_display.jpg",
+        "license": "CC BY 2.0"
+      }
+    },
+    {
+      "id": "sportas-608",
+      "category": "sportas",
+      "difficulty": "hard",
+      "type": "fibbage",
+      "prompt": "Nuotraukoje iš oro matomas garsusis Marakanos stadionas, kuris stovi ___ mieste.",
+      "answers": [
+        "Rio de Žaneiras",
+        "Rio de Žaneire",
+        "Rio de Žaneiro"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Maracana_2022.jpg/1280px-Maracana_2022.jpg",
+        "alt": "Marakanos stadionas Rio de Žaneire iš oro"
+      },
+      "source": {
+        "text": "Arne Müseler",
+        "url": "https://commons.wikimedia.org/wiki/File:Maracana_2022.jpg",
+        "license": "CC BY-SA 3.0 de"
+      }
+    },
+    {
+      "id": "sportas-609",
+      "category": "sportas",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Pasirink, kokia sporto šaka žaidžiama nuotraukoje.",
+      "answers": [
+        "Regbis"
+      ],
+      "choices": [
+        "Regbis",
+        "Amerikietiškasis futbolas",
+        "Futbolas",
+        "Rankinis"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/2014_Women%27s_Six_Nations_Championship_-_France_Italy_%2851%29.jpg/1280px-2014_Women%27s_Six_Nations_Championship_-_France_Italy_%2851%29.jpg",
+        "alt": "Moterų regbio rungtynės stadione"
+      },
+      "source": {
+        "text": "Caroline Léna Becker",
+        "url": "https://commons.wikimedia.org/wiki/File:2014_Women%27s_Six_Nations_Championship_-_France_Italy_(51).jpg",
+        "license": "CC BY 3.0"
+      }
+    },
+    {
+      "id": "sportas-610",
+      "category": "sportas",
+      "difficulty": "medium",
+      "type": "fibbage",
+      "prompt": "Nuotraukoje matomas dviratininkas, kuris akmenų grindiniu važiuoja ___ dieną.",
+      "answers": [
+        "sniego",
+        "snieguotą"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Cycliste_%C3%A0_place_d%27Italie-Paris_crop.jpg/1280px-Cycliste_%C3%A0_place_d%27Italie-Paris_crop.jpg",
+        "alt": "Dviratininkas, važiuojantis akmenų grindiniu snieguotą dieną Paryžiaus aikštėje"
+      },
+      "source": {
+        "text": "This photo was taken by Roman Bonnefoy ( Romanceor [parlons-en] ) . Feel free to use my pictures, but please credit me as the author (as required by the license). An email or a message would be welcome. More free-licensed pictures on my french Wikipedia account . My website : www.romanceor.net . ; cropped by Beyond My Ken ( talk ) 01:26, 8 January 2016 (UTC)",
+        "url": "https://commons.wikimedia.org/wiki/File:Cycliste_%C3%A0_place_d%27Italie-Paris_crop.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "sportas-611",
+      "category": "sportas",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kokioje sporto šakoje nuotraukoje matomas žaidėjas atlieka padavimą?",
+      "answers": [
+        "Tenisas"
+      ],
+      "choices": [
+        "Tenisas",
+        "Badmintonas",
+        "Stalo tenisas",
+        "Skvošas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/2013_Australian_Open_-_Guillaume_Rufin.jpg/1280px-2013_Australian_Open_-_Guillaume_Rufin.jpg",
+        "alt": "Teniso žaidėjas aikštėje atlieka padavimą"
+      },
+      "source": {
+        "text": "Brendan Dennis",
+        "url": "https://commons.wikimedia.org/wiki/File:2013_Australian_Open_-_Guillaume_Rufin.jpg",
+        "license": "CC BY-SA 3.0"
+      }
     }
   ]
 }

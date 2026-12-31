@@ -10606,6 +10606,271 @@
         "url": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa,_Dubai,_United_Arab_Emirates_(Unsplash_FUWG3qZjQbI).jpg",
         "license": "CC0"
       }
+    },
+    {
+      "id": "geografija-607",
+      "category": "geografija",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kuris bokštas matomas nuotraukoje, kai į jį trenkia žaibas?",
+      "answers": [
+        "Eifelio bokštas"
+      ],
+      "choices": [
+        "Eifelio bokštas",
+        "Pizos bokštas",
+        "Big Beno bokštas",
+        "Laisvės statula"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Lightning_striking_the_Eiffel_Tower_-_NOAA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "alt": "Žaibas trenkia Eifelio bokštui Paryžiuje"
+      },
+      "source": {
+        "text": "Gabriel Loppé",
+        "url": "https://commons.wikimedia.org/wiki/File:Lightning_striking_the_Eiffel_Tower_-_NOAA.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "geografija-608",
+      "category": "geografija",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kuriame žemyne matomas šis miestas kalnuose?",
+      "answers": [
+        "Pietų Amerikoje"
+      ],
+      "choices": [
+        "Pietų Amerikoje",
+        "Šiaurės Amerikoje",
+        "Afrikoje",
+        "Azijoje"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/80_-_Machu_Picchu_-_Juin_2009_-_edit.jpg/1280px-80_-_Machu_Picchu_-_Juin_2009_-_edit.jpg",
+        "alt": "Machu Pikču griuvėsiai kalnuose Peru"
+      },
+      "source": {
+        "text": "Martin St-Amant ( S23678 )",
+        "url": "https://commons.wikimedia.org/wiki/File:80_-_Machu_Picchu_-_Juin_2009_-_edit.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "geografija-609",
+      "category": "geografija",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Koks statinys matomas nuotraukoje?",
+      "answers": [
+        "Koliziejus",
+        "Pizos bokštas",
+        "Eifelio bokštas",
+        "Tadž Mahalas"
+      ],
+      "choices": [
+        "Koliziejus",
+        "Pizos bokštas",
+        "Eifelio bokštas",
+        "Tadž Mahalas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Colosseum_in_Rome-April_2007-1-_copie_2B.jpg/1280px-Colosseum_in_Rome-April_2007-1-_copie_2B.jpg",
+        "alt": "Romoje prieblandoje stovintis Koliziejus"
+      },
+      "source": {
+        "text": "Diliff",
+        "url": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome-April_2007-1-_copie_2B.jpg",
+        "license": "CC BY-SA 2.5"
+      }
+    },
+    {
+      "id": "geografija-610",
+      "category": "geografija",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kokioje valstybėje yra šioje nuotraukoje matomas Didysis kanjonas?",
+      "answers": [
+        "Jungtinės Amerikos Valstijos"
+      ],
+      "choices": [
+        "Jungtinės Amerikos Valstijos",
+        "Kanada",
+        "Meksika",
+        "Brazilija"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Grand_Canyon_South_Rim_at_Sunset.jpg/1280px-Grand_Canyon_South_Rim_at_Sunset.jpg",
+        "alt": "Didysis kanjonas saulėlydyje nuo pietinio krašto"
+      },
+      "source": {
+        "text": "Mgimelfarb",
+        "url": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_South_Rim_at_Sunset.jpg",
+        "license": "CC0"
+      }
+    },
+    {
+      "id": "geografija-611",
+      "category": "geografija",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kuriame mieste stovi nuotraukoje matoma Laisvės statula?",
+      "answers": [
+        "Niujorkas"
+      ],
+      "choices": [
+        "Niujorkas",
+        "Čikaga",
+        "Bostonas",
+        "Vašingtonas"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/f/fd/National_Park_Service_9-11_Statue_of_Liberty_and_WTC_fire.jpg",
+        "alt": "Laisvės statula su degančiais Pasaulio prekybos centro bokštais Niujorke"
+      },
+      "source": {
+        "text": "National Park Service",
+        "url": "https://commons.wikimedia.org/wiki/File:National_Park_Service_9-11_Statue_of_Liberty_and_WTC_fire.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "geografija-612",
+      "category": "geografija",
+      "difficulty": "hard",
+      "type": "fibbage",
+      "prompt": "Šioje nuotraukoje matomas garsusis Australijos raudonasis monolitas, vadinamas ___.",
+      "answers": [
+        "Uluru",
+        "Ayers Rock",
+        "Eirso uola"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Petermann_Ranges_%28AU%29%2C_Uluru-Kata_Tjuta_National_Park%2C_Uluru%2C_Kuniya_Walk_--_2019_--_3636.jpg/1280px-Petermann_Ranges_%28AU%29%2C_Uluru-Kata_Tjuta_National_Park%2C_Uluru%2C_Kuniya_Walk_--_2019_--_3636.jpg",
+        "alt": "Raudonas Uluru monolitas prie Kuniya tako Australijoje"
+      },
+      "source": {
+        "text": "Dietmar Rabich",
+        "url": "https://commons.wikimedia.org/wiki/File:Petermann_Ranges_(AU),_Uluru-Kata_Tjuta_National_Park,_Uluru,_Kuniya_Walk_--_2019_--_3636.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "geografija-613",
+      "category": "geografija",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Koks garsus kalnas matomas nuotraukoje už skrendančių lėktuvų?",
+      "answers": [
+        "Fudžijama"
+      ],
+      "choices": [
+        "Fudžijama",
+        "Everestas",
+        "Monblanas",
+        "Kilimandžaras"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Grumman_E-2C_Hawkeyes_of_VAW-115_fly_past_Mount_Fuji_on_15_February_2007_%28070215-N-2604L-024%29.jpg/1280px-Grumman_E-2C_Hawkeyes_of_VAW-115_fly_past_Mount_Fuji_on_15_February_2007_%28070215-N-2604L-024%29.jpg",
+        "alt": "Du JAV karinio laivyno lėktuvai skrenda virš Japonijos, fone matomas Fudžijamos kalnas"
+      },
+      "source": {
+        "text": "U.S. Navy photo by Lt. j.g. Andrew Leatherwood",
+        "url": "https://commons.wikimedia.org/wiki/File:Grumman_E-2C_Hawkeyes_of_VAW-115_fly_past_Mount_Fuji_on_15_February_2007_(070215-N-2604L-024).jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "geografija-614",
+      "category": "geografija",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Koks garsus krioklys matomas nuotraukoje?",
+      "answers": [
+        "Viktorijos krioklys"
+      ],
+      "choices": [
+        "Viktorijos krioklys",
+        "Niagaros krioklys",
+        "Igvasu krioklys",
+        "Angelų krioklys"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Cataratas_Victoria%2C_Zambia-Zimbabue%2C_2018-07-27%2C_DD_05.jpg/1280px-Cataratas_Victoria%2C_Zambia-Zimbabue%2C_2018-07-27%2C_DD_05.jpg",
+        "alt": "Viktorijos krioklio Zambezės upėje vaizdas iš oro"
+      },
+      "source": {
+        "text": "Diego Delso",
+        "url": "https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_05.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "geografija-615",
+      "category": "geografija",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Kurios garsios bažnyčios apsidės išorė matoma nuotraukoje?",
+      "answers": [
+        "Sagrada Família"
+      ],
+      "choices": [
+        "Sagrada Família",
+        "Paryžiaus Notre Dame katedra",
+        "Milano katedra",
+        "Kelno katedra"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Barcelona_-_Exterior_of_the_Apse_of_the_Sagrada_Fam%C3%ADlia_-_Western_exposure.jpg/1280px-Barcelona_-_Exterior_of_the_Apse_of_the_Sagrada_Fam%C3%ADlia_-_Western_exposure.jpg",
+        "alt": "Sagrada Família bažnyčios apsidės išorė Barselonoje"
+      },
+      "source": {
+        "text": "Didier Descouens",
+        "url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Exterior_of_the_Apse_of_the_Sagrada_Fam%C3%ADlia_-_Western_exposure.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "geografija-616",
+      "category": "geografija",
+      "difficulty": "easy",
+      "type": "fibbage",
+      "prompt": "Nuotraukoje matomas aukščiausias pasaulio kalnas, vadinamas ___.",
+      "answers": [
+        "Everestas",
+        "Čomolungma",
+        "Sagarmatha"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Everest%2C_Himalayas.jpg/1280px-Everest%2C_Himalayas.jpg",
+        "alt": "Snieguota Everesto viršukalnė Himalajuose"
+      },
+      "source": {
+        "text": "Vyacheslav Argenberg",
+        "url": "https://commons.wikimedia.org/wiki/File:Everest,_Himalayas.jpg",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "geografija-617",
+      "category": "geografija",
+      "difficulty": "medium",
+      "type": "fibbage",
+      "prompt": "Nuotraukoje matomas medis, pasodintas ant druskos krūvos ___ jūroje.",
+      "answers": [
+        "Negyvojoje",
+        "Negyvojoje jūroje"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/%D7%A2%D7%A5_%D7%A2%D7%9C_%D7%90%D7%99_%D7%9E%D7%9C%D7%97_%D7%91%D7%90%D7%9E%D7%A6%D7%A2_%D7%99%D7%9D_%D7%94%D7%9E%D7%9C%D7%97.jpg/1280px-%D7%A2%D7%A5_%D7%A2%D7%9C_%D7%90%D7%99_%D7%9E%D7%9C%D7%97_%D7%91%D7%90%D7%9E%D7%A6%D7%A2_%D7%99%D7%9D_%D7%94%D7%9E%D7%9C%D7%97.jpg",
+        "alt": "Medis ant druskos krūvos Negyvojoje jūroje"
+      },
+      "source": {
+        "text": "ערן רזניק",
+        "url": "https://commons.wikimedia.org/wiki/File:%D7%A2%D7%A5_%D7%A2%D7%9C_%D7%90%D7%99_%D7%9E%D7%9C%D7%97_%D7%91%D7%90%D7%9E%D7%A6%D7%A2_%D7%99%D7%9D_%D7%94%D7%9E%D7%9C%D7%97.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     }
   ]
 }

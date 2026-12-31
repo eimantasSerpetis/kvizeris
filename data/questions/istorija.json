@@ -10476,6 +10476,264 @@
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, straipsnis „Barbarosa“"
       }
+    },
+    {
+      "id": "istorija-601",
+      "category": "istorija",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kuris garsus akmuo su trimis įrašais pavaizduotas nuotraukoje?",
+      "answers": [
+        "Rozetės akmuo"
+      ],
+      "choices": [
+        "Rozetės akmuo",
+        "Hamurabio stulpas",
+        "Gizos sfinksas",
+        "Milo Venera"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/1280px-Rosetta_Stone.JPG",
+        "alt": "Rozetės akmuo Britų muziejuje"
+      },
+      "source": {
+        "text": "Hans Hillewaert",
+        "url": "https://commons.wikimedia.org/wiki/File:Rosetta_Stone.JPG",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "istorija-602",
+      "category": "istorija",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kokį garsų Kinijos archeologinį radinį matai nuotraukoje?",
+      "answers": [
+        "Terakotinė armija"
+      ],
+      "choices": [
+        "Terakotinė armija",
+        "Didžioji kinų siena",
+        "Uždraustasis miestas",
+        "Šaolino vienuolynas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/51714-Terracota-Army.jpg/1280px-51714-Terracota-Army.jpg",
+        "alt": "Molio karių ir arklių skulptūros Kinijoje, Siano apylinkėse"
+      },
+      "source": {
+        "text": "xiquinhosilva",
+        "url": "https://commons.wikimedia.org/wiki/File:51714-Terracota-Army.jpg",
+        "license": "CC BY 2.0"
+      }
+    },
+    {
+      "id": "istorija-603",
+      "category": "istorija",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Koks garsus statinys pavaizduotas nuotraukoje?",
+      "answers": [
+        "Didžioji kinų siena"
+      ],
+      "choices": [
+        "Didžioji kinų siena",
+        "Adriano siena",
+        "Berlyno siena",
+        "Maginot linija"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/The_Great_Wall_of_China_at_Jinshanling-edit.jpg/1280px-The_Great_Wall_of_China_at_Jinshanling-edit.jpg",
+        "alt": "Didžioji kinų siena, besidriekianti kalvotu kraštovaizdžiu"
+      },
+      "source": {
+        "text": "Severin.stalder",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "istorija-604",
+      "category": "istorija",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kieno auksinė laidotuvių kaukė pavaizduota nuotraukoje?",
+      "answers": [
+        "Tutanchamono"
+      ],
+      "choices": [
+        "Tutanchamono",
+        "Ramzio II",
+        "Kleopatros",
+        "Cheopso"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/CairoEgMuseumTaaMaskMostlyPhotographed.jpg/1280px-CairoEgMuseumTaaMaskMostlyPhotographed.jpg",
+        "alt": "Auksinė faraono Tutanchamono laidotuvių kaukė Kairo Egipto muziejuje"
+      },
+      "source": {
+        "text": "Roland Unger",
+        "url": "https://commons.wikimedia.org/wiki/File:CairoEgMuseumTaaMaskMostlyPhotographed.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "istorija-605",
+      "category": "istorija",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kokioje saloje stovi nuotraukoje matoma akmeninių moai statulų eilė?",
+      "answers": [
+        "Velykų sala"
+      ],
+      "choices": [
+        "Velykų sala",
+        "Galapagų salos",
+        "Kreta",
+        "Sicilija"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/5/50/AhuTongariki.JPG",
+        "alt": "Ahu Tongariki – eilė akmeninių moai statulų Velykų saloje"
+      },
+      "source": {
+        "text": "Ian Sewell",
+        "url": "https://commons.wikimedia.org/wiki/File:AhuTongariki.JPG",
+        "license": "CC BY 2.5"
+      }
+    },
+    {
+      "id": "istorija-606",
+      "category": "istorija",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kokioje šalyje stovi nuotraukoje matomas garsusis akmenų ratas?",
+      "answers": [
+        "Didžiojoje Britanijoje"
+      ],
+      "choices": [
+        "Didžiojoje Britanijoje",
+        "Airijoje",
+        "Prancūzijoje",
+        "Danijoje"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/1280px-Stonehenge2007_07_30.jpg",
+        "alt": "Stonehenge – didžiulių akmenų ratas atviroje lygumoje"
+      },
+      "source": {
+        "text": "garethwiscombe",
+        "url": "https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg",
+        "license": "CC BY 2.0"
+      }
+    },
+    {
+      "id": "istorija-607",
+      "category": "istorija",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Kokio tipo laivas pavaizduotas nuotraukoje?",
+      "answers": [
+        "Vikingų ilgalaivis"
+      ],
+      "choices": [
+        "Vikingų ilgalaivis",
+        "Romėnų trirema",
+        "Graikų galera",
+        "Viduramžių kogė"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Moragsoorm.jpg",
+        "alt": "Vikingų ilgalaivis snekkar Morąg"
+      },
+      "source": {
+        "text": "Viking own archive, Jarmeryk (archiwum własne wikingów, Jarmeryk)",
+        "url": "https://commons.wikimedia.org/wiki/File:Moragsoorm.jpg",
+        "license": "Attribution"
+      }
+    },
+    {
+      "id": "istorija-608",
+      "category": "istorija",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Kuriame Jungtinių Amerikos Valstijų mieste eksponuojamas nuotraukoje matomas Laisvės varpas?",
+      "answers": [
+        "Filadelfijoje"
+      ],
+      "choices": [
+        "Filadelfijoje",
+        "Bostone",
+        "Niujorke",
+        "Vašingtone"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Liberty_Bell_2017a.jpg/1280px-Liberty_Bell_2017a.jpg",
+        "alt": "Laisvės varpas su įtrūkimu"
+      },
+      "source": {
+        "text": "William Zhang",
+        "url": "https://commons.wikimedia.org/wiki/File:Liberty_Bell_2017a.jpg",
+        "license": "CC BY 2.0"
+      }
+    },
+    {
+      "id": "istorija-609",
+      "category": "istorija",
+      "difficulty": "easy",
+      "type": "fibbage",
+      "prompt": "Nuotraukoje matomas senovės miestas, kurį sunaikino ___ ugnikalnio išsiveržimas.",
+      "answers": [
+        "Vezuvijaus"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Aerial_image_of_Pompeii_and_Mount_Vesuvius_%28view_from_the_southeast%29.jpg/1280px-Aerial_image_of_Pompeii_and_Mount_Vesuvius_%28view_from_the_southeast%29.jpg",
+        "alt": "Pompejų griuvėsiai ir Vezuvijaus ugnikalnis"
+      },
+      "source": {
+        "text": "Carsten Steger",
+        "url": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Pompeii_and_Mount_Vesuvius_(view_from_the_southeast).jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "istorija-610",
+      "category": "istorija",
+      "difficulty": "medium",
+      "type": "fibbage",
+      "prompt": "Nuotraukoje matomos senovės miesto, vadinamo ___, sienos Heisarlike Turkijoje.",
+      "answers": [
+        "Troja"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Walls_of_Troy_%282%29.jpg/1280px-Walls_of_Troy_%282%29.jpg",
+        "alt": "Senovės Trojos miesto akmeninės sienos Heisarlike"
+      },
+      "source": {
+        "text": "CherryX",
+        "url": "https://commons.wikimedia.org/wiki/File:Walls_of_Troy_(2).jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "istorija-611",
+      "category": "istorija",
+      "difficulty": "hard",
+      "type": "fibbage",
+      "prompt": "Senovės miestas, kurio griuvėsiuose nuotraukoje matomas kūginis akmenų bokštas, vadinasi ___.",
+      "answers": [
+        "Didžioji Zimbabvė",
+        "Zimbabvė"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Conical_Tower_-_Great_Enclosure_III_%2833736918448%29.jpg/1280px-Conical_Tower_-_Great_Enclosure_III_%2833736918448%29.jpg",
+        "alt": "Kūginis akmenų bokštas Didžiosios Zimbabvės Didžiajame aptvare"
+      },
+      "source": {
+        "text": "Andrew Moore from Johannesburg, South Africa",
+        "url": "https://commons.wikimedia.org/wiki/File:Conical_Tower_-_Great_Enclosure_III_(33736918448).jpg",
+        "license": "CC BY-SA 2.0"
+      }
     }
   ]
 }

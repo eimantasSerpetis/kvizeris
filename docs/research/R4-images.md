@@ -10,6 +10,20 @@ By known title: `https://commons.wikimedia.org/w/api.php?action=query&titles=Fil
   `extmetadata`: `LicenseShortName` ("CC BY-SA 3.0"), `LicenseUrl`, `Artist` (HTML link), `Credit`, `UsageTerms`,
   `License` (`cc-by-sa-3.0`), `AttributionRequired`. Adding `iiurlwidth=1280` also returns `thumburl`. [E]
 - Send a descriptive `User-Agent` (`<client>/<version> (<contact>)`); generic agents such as `curl` get 403. [E]
+- `generator=search` currently answers `{ "error": { "code": "cirrussearch-too-busy-error" } }`
+  for every query (HTTP 200, no `query.pages`), so the CLI's primary topic resolver is the
+  Wikipedia page-image API instead: `https://en.wikipedia.org/w/api.php?action=query&titles=<topic>&prop=pageimages&piprop=thumbnail|name&pithumbsize=1280&format=json&formatversion=2`
+  gives the page's lead image as `pageimage`, and that file's metadata is then read from
+  Commons by title (`action=query&titles=File:<pageimage>&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1280`).
+  The Commons search stays as the fallback when the page has no `pageimage` or its entry is
+  unusable, and its `error` body is surfaced as a warning rather than reported as zero hits.
+  [E live Wikipedia + Commons response for `--topic "Bengal tiger"`, fix batch 9]
+- Live responses now serve the `iiurlwidth=1280` `thumburl` from `https://thumb.wikimedia.org/...`
+  (not `upload.wikimedia.org`) and append tracking parameters (`utm_source`, `utm_campaign`,
+  `utm_content`) to `thumburl` and `descriptionurl`. The CLI therefore allows three https hosts —
+  `commons.wikimedia.org`, `upload.wikimedia.org` and `thumb.wikimedia.org` — and strips `utm_*`
+  parameters from both URLs before storing them in a question. [E live API response, S21 pilot
+  question `geografija-607`]
 - Limits: 10 req/min unidentified, 200 req/min with a compliant User-Agent; serial requests, concurrency ≤ 3, honour `Retry-After` on 429. [E]
 
 ## 2. Other sources [E]

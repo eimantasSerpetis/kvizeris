@@ -10481,6 +10481,265 @@
       "source": {
         "text": "Kew karališkojo botanikos sodo duomenys"
       }
+    },
+    {
+      "id": "gamta-601",
+      "category": "gamta",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Koks didžiausias koralinis rifas pasaulyje matomas šioje palydovinėje nuotraukoje?",
+      "answers": [
+        "Didysis Barjerinis rifas"
+      ],
+      "choices": [
+        "Didysis Barjerinis rifas",
+        "Belizo barjerinis rifas",
+        "Naujosios Kaledonijos rifas",
+        "Maldyvų atolai"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/1/1b/GreatBarrierReef-EO.JPG",
+        "alt": "Palydovinė Didžiojo Barjerinio rifo nuotrauka prie Australijos krantų"
+      },
+      "source": {
+        "text": "NASA, by MISR",
+        "url": "https://commons.wikimedia.org/wiki/File:GreatBarrierReef-EO.JPG",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "gamta-602",
+      "category": "gamta",
+      "difficulty": "easy",
+      "type": "fibbage",
+      "prompt": "Nuotraukoje matomas Tanzanijoje esantis garsus kalnas vadinamas ___.",
+      "answers": [
+        "Kilimandžaras",
+        "Kilimandžaro"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Mount_Kilimanjaro.jpg/1280px-Mount_Kilimanjaro.jpg",
+        "alt": "Plati Kilimandžaro kalno panorama su debesimis"
+      },
+      "source": {
+        "text": "Muhammad Mahdi Karim",
+        "url": "https://commons.wikimedia.org/wiki/File:Mount_Kilimanjaro.jpg",
+        "license": "GFDL 1.2"
+      }
+    },
+    {
+      "id": "gamta-603",
+      "category": "gamta",
+      "difficulty": "medium",
+      "type": "fibbage",
+      "prompt": "Nuotraukoje matomas ryškiaspalvis jūros gyvūnas su išsprogusiomis akimis priklauso ___ grupei.",
+      "answers": [
+        "vėžiagyvių",
+        "vėžiagyviai"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Curious_mantis_shrimp_from_Gilli_Banta_reef.JPG/1280px-Curious_mantis_shrimp_from_Gilli_Banta_reef.JPG",
+        "alt": "Ryškiaspalvis mantis krevetė prie Gili Banta rifo"
+      },
+      "source": {
+        "text": "Alexander Vasenin",
+        "url": "https://commons.wikimedia.org/wiki/File:Curious_mantis_shrimp_from_Gilli_Banta_reef.JPG",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "gamta-604",
+      "category": "gamta",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Koks gyvūnas pavaizduotas šioje nuotraukoje?",
+      "answers": [
+        "Didžioji panda"
+      ],
+      "choices": [
+        "Didžioji panda",
+        "Rudasis lokys",
+        "Meškėnas",
+        "Bengalijos tigras"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Lightmatter_panda.jpg",
+        "alt": "Juodai balta didžioji panda, sėdinti San Diego zoologijos sode"
+      },
+      "source": {
+        "text": "Aaron Logan",
+        "url": "https://commons.wikimedia.org/wiki/File:Lightmatter_panda.jpg",
+        "license": "CC BY 1.0"
+      }
+    },
+    {
+      "id": "gamta-605",
+      "category": "gamta",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kokio drugio vikšras pavaizduotas nuotraukoje?",
+      "answers": [
+        "Monarcho drugio"
+      ],
+      "choices": [
+        "Monarcho drugio",
+        "Kregždūnės drugio",
+        "Citrinukės drugio",
+        "Dilgėlinuko drugio"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Monarch_Butterfly_Danaus_plexippus_Vertical_Caterpillar_2000px.jpg/1280px-Monarch_Butterfly_Danaus_plexippus_Vertical_Caterpillar_2000px.jpg",
+        "alt": "Dryžuotas geltonas, juodas ir baltas monarcho drugio vikšras ant lapo"
+      },
+      "source": {
+        "text": "Photo (c)2007 Derek Ramsey ( Ram-Man )",
+        "url": "https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_Danaus_plexippus_Vertical_Caterpillar_2000px.jpg",
+        "license": "GFDL 1.2"
+      }
+    },
+    {
+      "id": "gamta-606",
+      "category": "gamta",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Koks gamtos reiškinys pavaizduotas paveiksle „Aurora Borealis“?",
+      "answers": [
+        "Poliarinė pašvaistė"
+      ],
+      "choices": [
+        "Poliarinė pašvaistė",
+        "Vaivorykštė",
+        "Saulės užtemimas",
+        "Vulkano išsiveržimas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Frederic_Edwin_Church_-_Aurora_Borealis_-_Google_Art_Project.jpg/1280px-Frederic_Edwin_Church_-_Aurora_Borealis_-_Google_Art_Project.jpg",
+        "alt": "Paveiksle virš tamsaus arktinio kraštovaizdžio ir ledo švyti žalsva rausva poliarinė pašvaistė"
+      },
+      "source": {
+        "text": "Frederic Edwin Church",
+        "url": "https://commons.wikimedia.org/wiki/File:Frederic_Edwin_Church_-_Aurora_Borealis_-_Google_Art_Project.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "gamta-607",
+      "category": "gamta",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Koks dryžuotas plėšrūnas matomas šioje nuotraukoje?",
+      "answers": [
+        "Tigras"
+      ],
+      "choices": [
+        "Tigras",
+        "Liūtas",
+        "Leopardas",
+        "Jaguaras"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg/1280px-Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg",
+        "alt": "Bengalinis tigras tigrų rezervate"
+      },
+      "source": {
+        "text": "Tisha Mukherjee",
+        "url": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "gamta-608",
+      "category": "gamta",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kiek suaugusių pingvinų matyti nuotraukoje?",
+      "answers": [
+        "Du"
+      ],
+      "choices": [
+        "Du",
+        "Vienas",
+        "Trys",
+        "Keturi"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Aptenodytes_forsteri_-Snow_Hill_Island%2C_Antarctica_-adults_and_juvenile-8.jpg",
+        "alt": "Du suaugę imperatoriškieji pingvinai ir jauniklis"
+      },
+      "source": {
+        "text": "Ian Duffy from UK",
+        "url": "https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg",
+        "license": "CC BY 2.0"
+      }
+    },
+    {
+      "id": "gamta-609",
+      "category": "gamta",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Koks vabzdžius gaudantis augalas pavaizduotas šioje nuotraukoje?",
+      "answers": [
+        "Veneros musgaudė"
+      ],
+      "choices": [
+        "Veneros musgaudė",
+        "Apvalialapis saulenis",
+        "Paprastasis skendenis",
+        "Miškinė žemuogė"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Venus_Flytrap_showing_trigger_hairs.jpg/1280px-Venus_Flytrap_showing_trigger_hairs.jpg",
+        "alt": "Veneros musgaudės spąstai su smulkiais jutimo plaukeliais"
+      },
+      "source": {
+        "text": "Noah Elhardt",
+        "url": "https://commons.wikimedia.org/wiki/File:Venus_Flytrap_showing_trigger_hairs.jpg",
+        "license": "CC BY-SA 2.5"
+      }
+    },
+    {
+      "id": "gamta-610",
+      "category": "gamta",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Koks storu kamienu garsus medis pavaizduotas šioje nuotraukoje?",
+      "answers": [
+        "Baobabas"
+      ],
+      "choices": [
+        "Baobabas",
+        "Ąžuolas",
+        "Eukaliptas",
+        "Platanas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Adansonia_grandidieri04.jpg/1280px-Adansonia_grandidieri04.jpg",
+        "alt": "Grandidier baobabas su storu kamienu netoli Morondavos, Madagaskaras"
+      },
+      "source": {
+        "text": "Bernard Gagnon",
+        "url": "https://commons.wikimedia.org/wiki/File:Adansonia_grandidieri04.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "gamta-611",
+      "category": "gamta",
+      "difficulty": "hard",
+      "type": "fibbage",
+      "prompt": "Nuotraukoje nuo ąsotėlio krašto nektarą geria ___.",
+      "answers": [
+        "skruzdėlė"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Nepenthes_rafflesiana_ant.jpg/1280px-Nepenthes_rafflesiana_ant.jpg",
+        "alt": "Skruzdėlė geria nektarą nuo ąsotėlio krašto"
+      },
+      "source": {
+        "text": "en:User:NepGrower",
+        "url": "https://commons.wikimedia.org/wiki/File:Nepenthes_rafflesiana_ant.jpg",
+        "license": "CC BY 2.5"
+      }
     }
   ]
 }

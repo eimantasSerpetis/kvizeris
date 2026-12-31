@@ -10453,6 +10453,273 @@
       "source": {
         "text": "Lietuvos Respublikos Konstitucija"
       }
+    },
+    {
+      "id": "lietuva-601",
+      "category": "lietuva",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kokia pilis pavaizduota nuotraukoje?",
+      "answers": [
+        "Trakų pilis",
+        "Kauno pilis",
+        "Vilniaus Gedimino pilis",
+        "Raudondvario pilis"
+      ],
+      "choices": [
+        "Trakų pilis",
+        "Kauno pilis",
+        "Vilniaus Gedimino pilis",
+        "Raudondvario pilis"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Traku_pilis_by_Augustas_Didzgalvis.jpg/1280px-Traku_pilis_by_Augustas_Didzgalvis.jpg",
+        "alt": "Trakų salos pilis tarp ežero vandenų"
+      },
+      "source": {
+        "text": "BigHead",
+        "url": "https://commons.wikimedia.org/wiki/File:Traku_pilis_by_Augustas_Didzgalvis.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "lietuva-602",
+      "category": "lietuva",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Koks objektas pavaizduotas nuotraukoje?",
+      "answers": [
+        "Kryžių kalnas"
+      ],
+      "choices": [
+        "Kryžių kalnas",
+        "Gedimino kalnas",
+        "Rambyno kalnas",
+        "Šatrijos kalnas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Kry%C5%BEi%C5%B3_kalnas_%28G%C3%B3ra_Krzy%C5%BCy%29.JPG/1280px-Kry%C5%BEi%C5%B3_kalnas_%28G%C3%B3ra_Krzy%C5%BCy%29.JPG",
+        "alt": "Kryžių kalnas – kalva, nusėta gausybe kryžių"
+      },
+      "source": {
+        "text": "Pudelek (Marcin Szala)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kry%C5%BEi%C5%B3_kalnas_(G%C3%B3ra_Krzy%C5%BCy).JPG",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "lietuva-603",
+      "category": "lietuva",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kokia katedra pavaizduota nuotraukoje?",
+      "answers": [
+        "Vilniaus katedra"
+      ],
+      "choices": [
+        "Vilniaus katedra",
+        "Kauno katedra",
+        "Šiaulių katedra",
+        "Panevėžio katedra"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Vilnius_Cathedral_Exterior_2%2C_Vilnius%2C_Lithuania_-_Diliff.jpg/1280px-Vilnius_Cathedral_Exterior_2%2C_Vilnius%2C_Lithuania_-_Diliff.jpg",
+        "alt": "Vilniaus katedros fasadas su varpine kairėje"
+      },
+      "source": {
+        "text": "Diliff",
+        "url": "https://commons.wikimedia.org/wiki/File:Vilnius_Cathedral_Exterior_2,_Vilnius,_Lithuania_-_Diliff.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "lietuva-604",
+      "category": "lietuva",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kuris Vilniaus bokštas stovi ant piliakalnio nuotraukoje?",
+      "answers": [
+        "Gedimino bokštas"
+      ],
+      "choices": [
+        "Gedimino bokštas",
+        "Vilniaus televizijos bokštas",
+        "Šventos Onos bažnyčios bokštas",
+        "Katedros varpinė"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Gedimino_pilis_by_Augustas_Didzgalvis.jpg/1280px-Gedimino_pilis_by_Augustas_Didzgalvis.jpg",
+        "alt": "Gedimino pilies bokštas ant piliakalnio Vilniuje"
+      },
+      "source": {
+        "text": "BigHead",
+        "url": "https://commons.wikimedia.org/wiki/File:Gedimino_pilis_by_Augustas_Didzgalvis.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "lietuva-605",
+      "category": "lietuva",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kokia Kuršių nerijos vieta pavaizduota nuotraukoje?",
+      "answers": [
+        "Mirties slėnis"
+      ],
+      "choices": [
+        "Mirties slėnis",
+        "Raganų kalnas",
+        "Ventės ragas",
+        "Naglių gamtinis rezervatas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Mirties_sl%C4%97nis_nuo_Parnid%C5%BEio_kopos.JPG/1280px-Mirties_sl%C4%97nis_nuo_Parnid%C5%BEio_kopos.JPG",
+        "alt": "Smėlingas slėnis su reta augmenija, matomas nuo Parnidžio kopos Neringoje"
+      },
+      "source": {
+        "text": "Hugo.arg ( talk )",
+        "url": "https://commons.wikimedia.org/wiki/File:Mirties_sl%C4%97nis_nuo_Parnid%C5%BEio_kopos.JPG",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "lietuva-606",
+      "category": "lietuva",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kokio miesto pilies mūrus ir bokštą matai nuotraukoje?",
+      "answers": [
+        "Kaunas",
+        "Trakai",
+        "Vilnius",
+        "Klaipėda"
+      ],
+      "choices": [
+        "Kaunas",
+        "Trakai",
+        "Vilnius",
+        "Klaipėda"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Kaunas_castle_20160603.jpg/1280px-Kaunas_castle_20160603.jpg",
+        "alt": "Kauno pilies mūrai ir bokštas"
+      },
+      "source": {
+        "text": "Skelanard",
+        "url": "https://commons.wikimedia.org/wiki/File:Kaunas_castle_20160603.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "lietuva-607",
+      "category": "lietuva",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Kokiam Lietuvos etnografiniam regionui priklauso nuotraukoje matoma Imbrado gyvenvietė?",
+      "answers": [
+        "Aukštaitijai"
+      ],
+      "choices": [
+        "Aukštaitijai",
+        "Žemaitijai",
+        "Dzūkijai",
+        "Suvalkijai"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Imbrado_sen.%2C_Lithuania_-_panoramio_%2865%29.jpg/1280px-Imbrado_sen.%2C_Lithuania_-_panoramio_%2865%29.jpg",
+        "alt": "Imbrado gyvenvietė Zarasų rajone"
+      },
+      "source": {
+        "text": "VietovesLt",
+        "url": "https://commons.wikimedia.org/wiki/File:Imbrado_sen.,_Lithuania_-_panoramio_(65).jpg",
+        "license": "CC BY 3.0"
+      }
+    },
+    {
+      "id": "lietuva-608",
+      "category": "lietuva",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Koks ežeras matomas nuotraukoje, darytoje Palūšėje?",
+      "answers": [
+        "Lūšiai"
+      ],
+      "choices": [
+        "Lūšiai",
+        "Asveja",
+        "Tauragnas",
+        "Platelių ežeras"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Paluse_Lusiai_lake.jpg/1280px-Paluse_Lusiai_lake.jpg",
+        "alt": "Lūšių ežeras Palūšėje"
+      },
+      "source": {
+        "text": "Wojsyl",
+        "url": "https://commons.wikimedia.org/wiki/File:Paluse_Lusiai_lake.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "lietuva-609",
+      "category": "lietuva",
+      "difficulty": "medium",
+      "type": "fibbage",
+      "prompt": "Nuotraukoje matomas Kernavės piliakalnių kraštovaizdis, o centre stūkso Lizdeikos ___.",
+      "answers": [
+        "kalnas",
+        "piliakalnis"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Kernave_mounds_20200926.jpg/1280px-Kernave_mounds_20200926.jpg",
+        "alt": "Kernavės piliakalnių kraštovaizdis su Lizdeikos kalnu centre"
+      },
+      "source": {
+        "text": "Mindaur",
+        "url": "https://commons.wikimedia.org/wiki/File:Kernave_mounds_20200926.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "lietuva-610",
+      "category": "lietuva",
+      "difficulty": "hard",
+      "type": "fibbage",
+      "prompt": "Nuotraukoje matomas logotipas su užrašu ___ parkas.",
+      "answers": [
+        "Grūto",
+        "Gruto",
+        "Grūto parkas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Gr%C5%ABto_parko_logo.svg/1280px-Gr%C5%ABto_parko_logo.svg.png",
+        "alt": "Grūto parko logotipas su užrašu Grūto parkas"
+      },
+      "source": {
+        "text": "SVG version by Blowwhite",
+        "url": "https://commons.wikimedia.org/wiki/File:Gr%C5%ABto_parko_logo.svg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "lietuva-611",
+      "category": "lietuva",
+      "difficulty": "easy",
+      "type": "fibbage",
+      "prompt": "Lietuvos sostinė, kurios senamiestis matomas nuotraukoje, yra ___.",
+      "answers": [
+        "Vilnius",
+        "Vilniaus"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Vilnius_old_town_by_Augustas_Didzgalvis.jpg/1280px-Vilnius_old_town_by_Augustas_Didzgalvis.jpg",
+        "alt": "Vilniaus senamiesčio panorama"
+      },
+      "source": {
+        "text": "BigHead",
+        "url": "https://commons.wikimedia.org/wiki/File:Vilnius_old_town_by_Augustas_Didzgalvis.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     }
   ]
 }

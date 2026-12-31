@@ -10488,6 +10488,269 @@
       "source": {
         "text": "Vikipedija, straipsnis „Kovalentinis ryšys“"
       }
+    },
+    {
+      "id": "mokslas-601",
+      "category": "mokslas",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Koks kosminis teleskopas matomas šioje nuotraukoje?",
+      "answers": [
+        "Hablo kosminis teleskopas"
+      ],
+      "choices": [
+        "Hablo kosminis teleskopas",
+        "Tarptautinė kosminė stotis",
+        "Keplerio kosminis teleskopas",
+        "Voyager 1"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Hubble_2009_close-up_2.jpg/1280px-Hubble_2009_close-up_2.jpg",
+        "alt": "Hablo kosminis teleskopas kosmose"
+      },
+      "source": {
+        "text": "NASA",
+        "url": "https://commons.wikimedia.org/wiki/File:Hubble_2009_close-up_2.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "mokslas-602",
+      "category": "mokslas",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kokios molekulės struktūra pavaizduota paveikslėlyje?",
+      "answers": [
+        "Deoksiribonukleorūgštis"
+      ],
+      "choices": [
+        "Deoksiribonukleorūgštis",
+        "Ribonukleorūgštis",
+        "Baltymas",
+        "Celiuliozė"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/DNA_Structure%2BKey%2BLabelled.pn_NoBB.png/1280px-DNA_Structure%2BKey%2BLabelled.pn_NoBB.png",
+        "alt": "DNR dviguba spiralė su keturiomis azotinėmis bazėmis"
+      },
+      "source": {
+        "text": "Zephyris",
+        "url": "https://commons.wikimedia.org/wiki/File:DNA_Structure%2BKey%2BLabelled.pn_NoBB.png",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "mokslas-603",
+      "category": "mokslas",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kokia lentelė pavaizduota paveikslėlyje?",
+      "answers": [
+        "Periodinė cheminių elementų lentelė"
+      ],
+      "choices": [
+        "Periodinė cheminių elementų lentelė",
+        "Tirpumo lentelė",
+        "Vienetų perskaičiavimo lentelė",
+        "Cheminių ryšių schema"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Colour_18-col_PT_with_labels.svg/1280px-Colour_18-col_PT_with_labels.svg.png",
+        "alt": "Spalvota periodinė cheminių elementų lentelė su elementų žymėjimais"
+      },
+      "source": {
+        "text": "Lekritz",
+        "url": "https://commons.wikimedia.org/wiki/File:Colour_18-col_PT_with_labels.svg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "mokslas-604",
+      "category": "mokslas",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kokį gamtos reiškinį imituoja nuotraukoje matomas prietaisas?",
+      "answers": [
+        "Žaibą"
+      ],
+      "choices": [
+        "Žaibą",
+        "Tornadą",
+        "Žemės drebėjimą",
+        "Ugnikalnio išsiveržimą"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Lightning_simulator_questacon02.jpg/1280px-Lightning_simulator_questacon02.jpg",
+        "alt": "Questacono mokslo muziejuje Kanberoje eksponuojamas žaibo simuliatorius"
+      },
+      "source": {
+        "text": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Tamron 28-75mm f/2.8",
+        "url": "https://commons.wikimedia.org/wiki/File:Lightning_simulator_questacon02.jpg",
+        "license": "GFDL 1.2"
+      }
+    },
+    {
+      "id": "mokslas-605",
+      "category": "mokslas",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kieno atvaizdas atsispindi astronauto šalmo vizjere šioje nuotraukoje?",
+      "answers": [
+        "Neilas Armstrongas"
+      ],
+      "choices": [
+        "Neilas Armstrongas",
+        "Maiklas Kolinsas",
+        "Jurijus Gagarinas",
+        "Džonas Kenedis"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/1280px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg",
+        "alt": "Astronautas Bazas Oldrinas Mėnulyje, jo šalmo vizjere atsispindi jį fotografuojantis Nilas Armstrongas ir Mėnulio modulis"
+      },
+      "source": {
+        "text": "Neil A. Armstrong",
+        "url": "https://commons.wikimedia.org/wiki/File:A_Man_on_the_Moon,_AS11-40-5903_(cropped).jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "mokslas-606",
+      "category": "mokslas",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kuris greitintuvas šiame infrastruktūros žemėlapyje pavaizduotas kaip didžiausias žiedas?",
+      "answers": [
+        "Didysis hadronų greitintuvas"
+      ],
+      "choices": [
+        "Didysis hadronų greitintuvas",
+        "Superprotonų sinchrotronas",
+        "Linearinis greitintuvas",
+        "Sinchrociklotronas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/CERN_LHC_map_en_AB.svg/1280px-CERN_LHC_map_en_AB.svg.png",
+        "alt": "Infrastruktūros schema Ženevos apylinkėse su dideliu greitintuvo žiedu ir kitais įrenginiais"
+      },
+      "source": {
+        "text": "Chepry 💬 ( Andrzej Barabasz ) 📷 🇵🇱",
+        "url": "https://commons.wikimedia.org/wiki/File:CERN_LHC_map_en_AB.svg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "mokslas-607",
+      "category": "mokslas",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Kokio tipo mikroskopas pavaizduotas šioje nuotraukoje?",
+      "answers": [
+        "Šviesinis mikroskopas",
+        "Elektroninis mikroskopas",
+        "Jonų mikroskopas",
+        "Rentgeno mikroskopas"
+      ],
+      "choices": [
+        "Šviesinis mikroskopas",
+        "Elektroninis mikroskopas",
+        "Jonų mikroskopas",
+        "Rentgeno mikroskopas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Ukrainian_microscope_%28cropped%29.jpg/1280px-Ukrainian_microscope_%28cropped%29.jpg",
+        "alt": "Senas optinis mikroskopas ukrainiečių klasėje"
+      },
+      "source": {
+        "text": "Ann 2000",
+        "url": "https://commons.wikimedia.org/wiki/File:Ukrainian_microscope_(cropped).jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "mokslas-608",
+      "category": "mokslas",
+      "difficulty": "hard",
+      "type": "image",
+      "prompt": "Koks gamtos reiškinys šioje naktinėje nuotraukoje apšviečia uostą ir švyturį?",
+      "answers": [
+        "Žaibas"
+      ],
+      "choices": [
+        "Žaibas",
+        "Poliarinė pašvaistė",
+        "Meteorų lietus",
+        "Smėlio audra"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg/1280px-Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg",
+        "alt": "Naktinis uostas ir švyturys per perkūniją su žaibu"
+      },
+      "source": {
+        "text": "Maxime Raynal from France",
+        "url": "https://commons.wikimedia.org/wiki/File:Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg",
+        "license": "CC BY 2.0"
+      }
+    },
+    {
+      "id": "mokslas-609",
+      "category": "mokslas",
+      "difficulty": "easy",
+      "type": "fibbage",
+      "prompt": "Nuotraukoje matomas Saturnas užstoja ___.",
+      "answers": [
+        "Saulę",
+        "saulę"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/PIA17172_Saturn_eclipse_mosaic_bright_crop.jpg/1280px-PIA17172_Saturn_eclipse_mosaic_bright_crop.jpg",
+        "alt": "Saturnas su žiedais, užstojęs Saulę"
+      },
+      "source": {
+        "text": "NASA / JPL-Caltech / Space Science Institute",
+        "url": "https://commons.wikimedia.org/wiki/File:PIA17172_Saturn_eclipse_mosaic_bright_crop.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "mokslas-610",
+      "category": "mokslas",
+      "difficulty": "medium",
+      "type": "fibbage",
+      "prompt": "Šioje Hablo teleskopo nuotraukoje iš galaktikos branduolio matyti ryškus dujų ___.",
+      "answers": [
+        "pliūpsnis",
+        "dujų pliūpsnis",
+        "reliatyvistinis pliūpsnis"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Messier_87_Hubble_WikiSky.jpg/1280px-Messier_87_Hubble_WikiSky.jpg",
+        "alt": "Hablo teleskopo nuotrauka, kurioje iš galaktikos branduolio matyti ryškus dujų pliūpsnis"
+      },
+      "source": {
+        "text": "en:NASA , en:STScI , en:WikiSky",
+        "url": "https://commons.wikimedia.org/wiki/File:Messier_87_Hubble_WikiSky.jpg",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "mokslas-611",
+      "category": "mokslas",
+      "difficulty": "hard",
+      "type": "fibbage",
+      "prompt": "Nuotraukoje prie tamsaus uolienos gabalo prilipęs neodimio ___.",
+      "answers": [
+        "magnetas"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Magnetite_sample_with_neodymium_magnet.jpg/1280px-Magnetite_sample_with_neodymium_magnet.jpg",
+        "alt": "Neodimio magnetas, prilipęs prie juodo magnetito gabalo"
+      },
+      "source": {
+        "text": "GOKLuLe 盧樂",
+        "url": "https://commons.wikimedia.org/wiki/File:Magnetite_sample_with_neodymium_magnet.jpg",
+        "license": "CC BY-SA 3.0"
+      }
     }
   ]
 }
