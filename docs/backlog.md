@@ -40,12 +40,13 @@ slice, or when the user asks. Move an item to "Done" with the slice that fixed i
 - [ ] B059 | S16 review | `README.md:44` and `docs/development.md:171-174` describe the pre-S16 lobby (no difficulty/count, S16 still "planned") | update the Lithuanian README and the development plan, including "a short pool still starts"
 - [ ] B060 | S16 review | the lobby panel now carries two extra selector rows and may scroll on a 1080p TV with many categories | glance during the manual test; shrink setting-row gap or button min-height if it overflows
 - [ ] B042 | S13 review | the image question layout (prompt + image + four tiles) was not checked on a real 1080p screen | check during the user's test and tune the CSS if it scrolls
-- [ ] B031 | S12 review | 122 prompt groups (~2% of 6000) repeat across two packs (e.g. geografija-001/lietuva-001, geografija-006/lietuva-005); harmless unless the host ticks both categories | when a pack is next touched, retire or reword one copy
-- [ ] B032 | S12 review | same fact asked twice inside one pack across classic types (lietuva-004 mc / lietuva-363 true_false; kinas-001 / kinas-361; geografija-008 / geografija-457) | replace one of the pair during the next content pass
-- [ ] B033 | S12 review | `source.text` style is inconsistent: kinas, lietuva, gamta prefix `Šaltinis: `, and every easy kinas item shares the blanket value `Šaltinis: IMDb` | drop the prefix and name the per-item source
-- [ ] B034 | S12 review | long template runs: geografija-498..512 all `Miestas, kuriame stovi X, yra ___.`, geografija-585..594 all highest-peak / biggest-lake templates | reword a third of each run
-- [ ] B035 | S12 review | difficulty labels are loose (geografija-439 medium, geografija-384/446 easy count trivia) | re-label during the next content pass
-- [ ] B036 | S12 review | `questions[]` key order is not uniform between questions (menas-001 vs menas-361, geografija-001 vs geografija-021) and geografija-007 mixes `Drūkšiai` with `Platelių ežeras` | normalise key order in the next touch and unify the lake choice naming
+- [ ] B098 | S22 review | the 1280 px thumbnail guard test covers only `geografija-602`; add a family-wide check that every `media.image` is either a `/thumb/.../1280px-...` URL or a direct original no wider than 1280 px | one test stops oversized originals regressing
+- [ ] B099 | S22 review | cross-pack same-fact questions with different surface text remain (lietuva-601 vs geografija-603 Trakai; lietuva-004 vs geografija-002 longest river; lietuva-363 vs geografija-006 Vilnius/Neris) | retire one copy per pair in a later content pass
+- [ ] B100 | S22 review | weak fibbage image prompts whose blank is stated in the prompt (kinas-608/609, istorija-609/610, gamta-602, kultura-609, sportas-610, pasaulis-607, lietuva-610) and off image difficulty labels (gamta-601 hard, geografija-610 medium, sportas-606 hard, pasaulis-604 medium; kinas and geografija have almost no hard image items) | fold into S23 fibbage tone / next content pass
+- [ ] B101 | S22 review | `questions:image` generator residuals: 429 `Retry-After` wait untested, `checkBudget` reserve never passed, bare `--mode`/`--difficulty` unguarded, fibbage mode does not require `media.image`, `usable.slice` does not retry a dropped image, budget stop exits 0, Commons description pasted into the prompt unquoted | fix S21 CLI nits in one pass
+- [ ] B102 | S22 review | B034 residual templates: geografija-498/500/501/502/503/505 still use `Miestas, kuriame stovi ..., yra ___.` and geografija-585..594 alternate only two phrasings | optional later reword
+- [ ] B103 | S22 review | `istorija-607` `source.license` is `Attribution`, Commons' vague template short name rather than a licence | verify or swap that image for one with a clear licence
+- [ ] B104 | S22 review | minor content nits: geografija-615 answer bare `Sagrada Família` vs descriptor distractors; sportas-603 answer `Tur de Fransas` vs original `Tour de France` (D047 call); spot-check items lietuva-610 SVG small print, gamta-608 penguin chick count, sportas-604 number 87, sportas-601 Olympic rings | small content pass
 
 
 ## Next-session map (planned in S14-S23)
@@ -55,6 +56,13 @@ slice, or when the user asks. Move an item to "Done" with the slice that fixed i
 - **S22** (image content + pack cleanup): B031, B032, B033, B034, B035, B036
 
 ## Done
+
+- [x] B036 | S22 | fixed key order is not uniform and geografija-007 mixed lake naming — S22: canonical key order on all 6116 questions; lake choices unified to `... ežeras` (geografija-007/353, lietuva-608)
+- [x] B035 | S22 | fixed loose difficulty labels — S22: geografija-439 medium->easy, geografija-384/446 easy/medium->medium, geografija balance unchanged
+- [x] B034 | S22 | fixed long template runs — S22: reworded geografija-499/501/504/509/511 and 586/589/592/594; residuals in B102
+- [x] B033 | S22 | fixed `source.text` prefix and blanket `IMDb` — S22: stripped `Šaltinis: ` in gamta/kinas/lietuva (136 values), 88 blanket kinas IMDb sources -> per-film entries, 11 `IMDb filmų duomenų bazė` -> per-film
+- [x] B032 | S22 | fixed same fact twice inside a pack — S22: replaced lietuva-363, kinas-361, geografija-457 with new facts, 60/60 Tiesa/Netiesa kept
+- [x] B031 | S22 | fixed cross-pack duplicate prompts — S22: 153 duplicate copies replaced across kultura/pasaulis/sportas/lietuva/mokslas/geografija/menas; 0 duplicate prompts or (prompt, answers) pairs remain; semantic overlaps tracked in B099
 
 - [x] B073 | S26 | fixed the countdown ring is easy to miss on the TV — S26: full-width timer bar
 - [x] B074 | S26 | fixed TV lobby player names wrap one character per line (vertical names) — S26: remove `overflow-wrap: anywhere` on `.player-name` and add truncation

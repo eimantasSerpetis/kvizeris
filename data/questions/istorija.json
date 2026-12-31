@@ -11,14 +11,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo pirmasis Lietuvos karalius?",
+      "answers": [
+        "Mindaugas"
+      ],
       "choices": [
         "Mindaugas",
         "Vytautas",
         "Gediminas",
         "Jogaila"
-      ],
-      "answers": [
-        "Mindaugas"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -30,14 +30,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vadovavo lietuvių kariuomenei Žalgirio mūšyje kartu su Jogaila?",
+      "answers": [
+        "Vytautas"
+      ],
       "choices": [
         "Vytautas",
         "Kęstutis",
         "Algirdas",
         "Švitrigaila"
-      ],
-      "answers": [
-        "Vytautas"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -49,14 +49,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kur įvyko Žalgirio mūšis?",
+      "answers": [
+        "Žalgirio lauke"
+      ],
       "choices": [
         "Žalgirio lauke",
         "Kruojos lauke",
         "Durbės lauke",
         "Širvintų lauke"
-      ],
-      "answers": [
-        "Žalgirio lauke"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -68,14 +68,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas tapo Lenkijos karaliumi pagal Krėvos sutartį?",
+      "answers": [
+        "Jogaila"
+      ],
       "choices": [
         "Jogaila",
         "Vytautas",
         "Kazimieras",
         "Aleksandras"
-      ],
-      "answers": [
-        "Jogaila"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -87,14 +87,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas parašė pirmąją lietuvišką knygą?",
+      "answers": [
+        "Martynas Mažvydas"
+      ],
       "choices": [
         "Martynas Mažvydas",
         "Kristijonas Donelaitis",
         "Mikalojus Daukša",
         "Jonas Bretkūnas"
-      ],
-      "answers": [
-        "Martynas Mažvydas"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -106,14 +106,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kaip vadinasi pirmoji lietuviška knyga?",
+      "answers": [
+        "Katekizmas"
+      ],
       "choices": [
         "Katekizmas",
         "Metai",
         "Biblija",
         "Žemaitijos istorija"
-      ],
-      "answers": [
-        "Katekizmas"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -125,14 +125,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas įkūrė Vilniaus universitetą?",
+      "answers": [
+        "Steponas Batoras"
+      ],
       "choices": [
         "Steponas Batoras",
         "Jogaila",
         "Vytautas",
         "Zigmantas Vaza"
-      ],
-      "answers": [
-        "Steponas Batoras"
       ],
       "source": {
         "text": "Vilniaus universiteto istorija"
@@ -144,14 +144,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kaip vadinasi Homero poema apie Odisėjo klajones?",
+      "answers": [
+        "Odyssey"
+      ],
       "choices": [
         "Odyssey",
         "Iliad",
         "Aeneid",
         "Metamorphoses"
-      ],
-      "answers": [
-        "Odyssey"
       ],
       "source": {
         "text": "Enciklopedija Britannica, Homeras"
@@ -163,14 +163,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri imperija buvo vadinama ta, kurioje niekada nenusileidžia saulė?",
+      "answers": [
+        "Didžioji Britanija"
+      ],
       "choices": [
         "Didžioji Britanija",
         "Prancūzija",
         "Ispanija",
         "Rusija"
-      ],
-      "answers": [
-        "Didžioji Britanija"
       ],
       "source": {
         "text": "Britų imperijos istorija"
@@ -182,14 +182,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia diena minima vasario šešioliktąją?",
+      "answers": [
+        "Lietuvos valstybės atkūrimo diena"
+      ],
       "choices": [
         "Lietuvos valstybės atkūrimo diena",
         "Lietuvos nepriklausomybės atkūrimo diena",
         "Laisvės gynėjų diena",
         "Tarptautinė darbo diena"
-      ],
-      "answers": [
-        "Lietuvos valstybės atkūrimo diena"
       ],
       "source": {
         "text": "Lietuvos Respublikos Seimo istorinė medžiaga"
@@ -201,14 +201,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia diena minima kovo vienuoliktąją?",
+      "answers": [
+        "Lietuvos nepriklausomybės atkūrimo diena"
+      ],
       "choices": [
         "Lietuvos nepriklausomybės atkūrimo diena",
         "Lietuvos valstybės atkūrimo diena",
         "Laisvės gynėjų diena",
         "Tarptautinė darbo diena"
-      ],
-      "answers": [
-        "Lietuvos nepriklausomybės atkūrimo diena"
       ],
       "source": {
         "text": "Lietuvos Respublikos Seimo istorinė medžiaga"
@@ -220,14 +220,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia diena minima sausio tryliktąją?",
+      "answers": [
+        "Laisvės gynėjų diena"
+      ],
       "choices": [
         "Laisvės gynėjų diena",
         "Lietuvos valstybės atkūrimo diena",
         "Lietuvos nepriklausomybės atkūrimo diena",
         "Kalėdos"
-      ],
-      "answers": [
-        "Laisvės gynėjų diena"
       ],
       "source": {
         "text": "Lietuvos Respublikos Seimo istorinė medžiaga"
@@ -239,14 +239,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo pirmasis Lietuvos Respublikos prezidentas?",
+      "answers": [
+        "Antanas Smetona"
+      ],
       "choices": [
         "Antanas Smetona",
         "Aleksandras Stulginskis",
         "Kazys Grinius",
         "Jonas Žemaitis"
-      ],
-      "answers": [
-        "Antanas Smetona"
       ],
       "source": {
         "text": "Lietuvos Respublikos prezidentūros istorija"
@@ -258,14 +258,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris miestas buvo Lietuvos laikinoji sostinė tarpukariu?",
+      "answers": [
+        "Kaunas"
+      ],
       "choices": [
         "Kaunas",
         "Vilnius",
         "Klaipėda",
         "Panevėžys"
-      ],
-      "answers": [
-        "Kaunas"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -277,14 +277,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia organizacija įkurta tūkstantis devyni šimtai aštuoniasdešimt aštuntaisiais metais siekė Lietuvos nepriklausomybės?",
+      "answers": [
+        "Sąjūdis"
+      ],
       "choices": [
         "Sąjūdis",
         "Lietuvos laisvės lyga",
         "Krikščionių demokratų sąjunga",
         "Tautininkų sąjunga"
-      ],
-      "answers": [
-        "Sąjūdis"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -296,14 +296,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kaip vadinasi tūkstantis devyni šimtai aštuoniasdešimt devintųjų metų akcija, kai žmonės susikibo rankomis per Baltijos šalis?",
+      "answers": [
+        "Baltijos kelias"
+      ],
       "choices": [
         "Baltijos kelias",
         "Laisvės kelias",
         "Vienybės kelias",
         "Taikos kelias"
-      ],
-      "answers": [
-        "Baltijos kelias"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -315,14 +315,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris Lietuvos didysis kunigaikštis laikomas Vilniaus įkūrėju?",
+      "answers": [
+        "Gediminas"
+      ],
       "choices": [
         "Gediminas",
         "Vytautas",
         "Mindaugas",
         "Algirdas"
-      ],
-      "answers": [
-        "Gediminas"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -334,14 +334,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris miestas buvo Antikos mokslo centras su garsiąja biblioteka?",
+      "answers": [
+        "Aleksandrija"
+      ],
       "choices": [
         "Aleksandrija",
         "Atėnai",
         "Roma",
         "Babilonas"
-      ],
-      "answers": [
-        "Aleksandrija"
       ],
       "source": {
         "text": "Senovės pasaulio istorija"
@@ -353,14 +353,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri valstybė buvo atkurta po Pirmojo pasaulinio karo?",
+      "answers": [
+        "Lenkija"
+      ],
       "choices": [
         "Lenkija",
         "Italija",
         "Vokietija",
         "Ispanija"
-      ],
-      "answers": [
-        "Lenkija"
       ],
       "source": {
         "text": "Pirmojo pasaulinio karo padariniai"
@@ -372,14 +372,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks Lietuvos miestas garsus salos pilimi?",
+      "answers": [
+        "Trakai"
+      ],
       "choices": [
         "Trakai",
         "Kaunas",
         "Klaipėda",
         "Biržai"
-      ],
-      "answers": [
-        "Trakai"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -391,14 +391,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokie metai laikomi Lietuvos valstybės atkūrimo metais?",
+      "answers": [
+        "Tūkstantis devyni šimtai aštuonioliktieji"
+      ],
       "choices": [
         "Tūkstantis devyni šimtai aštuonioliktieji",
         "Tūkstantis devyni šimtai dvidešimtieji",
         "Tūkstantis devyni šimtai keturiasdešimtieji",
         "Tūkstantis devyni šimtai devyniasdešimtieji"
-      ],
-      "answers": [
-        "Tūkstantis devyni šimtai aštuonioliktieji"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -410,14 +410,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokie metai laikomi Lietuvos nepriklausomybės atkūrimo metais?",
+      "answers": [
+        "Tūkstantis devyni šimtai devyniasdešimtieji"
+      ],
       "choices": [
         "Tūkstantis devyni šimtai devyniasdešimtieji",
         "Tūkstantis devyni šimtai aštuonioliktieji",
         "Tūkstantis devyni šimtai keturiasdešimtieji",
         "Tūkstantis devyni šimtai devyniasdešimt devintieji"
-      ],
-      "answers": [
-        "Tūkstantis devyni šimtai devyniasdešimtieji"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -429,14 +429,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriais metais Lietuva tapo Europos Sąjungos nare?",
+      "answers": [
+        "Tūkstantis du tūkstančiai ketvirtaisiais metais"
+      ],
       "choices": [
         "Tūkstantis du tūkstančiai ketvirtaisiais metais",
         "Tūkstantis devyni šimtai devyniasdešimt devintaisiais metais",
         "Tūkstantis du tūkstančiai pirmtaisiais metais",
         "Tūkstantis du tūkstančiai aštuntaisiais metais"
-      ],
-      "answers": [
-        "Tūkstantis du tūkstančiai ketvirtaisiais metais"
       ],
       "source": {
         "text": "Europos Sąjungos plėtros istorija"
@@ -448,14 +448,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri šalis įsiveržė į Lenkiją tūkstantis devyni šimtai trisdešimt devintaisiais metais?",
+      "answers": [
+        "Vokietija"
+      ],
       "choices": [
         "Vokietija",
         "Sovietų Sąjunga",
         "Prancūzija",
         "Didžioji Britanija"
-      ],
-      "answers": [
-        "Vokietija"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -467,14 +467,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vadovavo Sovietų Sąjungai Antrojo pasaulinio karo metu?",
+      "answers": [
+        "Josifas Stalinas"
+      ],
       "choices": [
         "Josifas Stalinas",
         "Vladimiras Leninas",
         "Nikita Chruščiovas",
         "Michailas Gorbačiovas"
-      ],
-      "answers": [
-        "Josifas Stalinas"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -486,14 +486,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vadovavo Vokietijai Antrojo pasaulinio karo metu?",
+      "answers": [
+        "Adolfas Hitleris"
+      ],
       "choices": [
         "Adolfas Hitleris",
         "Oto fon Bismarkas",
         "Vilhelmas antrasis",
         "Paulius fon Hindenburgas"
-      ],
-      "answers": [
-        "Adolfas Hitleris"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -505,14 +505,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri šalis pirmoji panaudojo atominę bombą kare?",
+      "answers": [
+        "Jungtinės Amerikos Valstijos"
+      ],
       "choices": [
         "Jungtinės Amerikos Valstijos",
         "Sovietų Sąjunga",
         "Vokietija",
         "Japonija"
-      ],
-      "answers": [
-        "Jungtinės Amerikos Valstijos"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -524,14 +524,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas atrado Ameriką tūkstantis keturi šimtai devyniasdešimt antraisiais metais?",
+      "answers": [
+        "Kristupas Kolumbas"
+      ],
       "choices": [
         "Kristupas Kolumbas",
         "Fernandas Magelanas",
         "Vasco da Gama",
         "Džeimsas Kukas"
-      ],
-      "answers": [
-        "Kristupas Kolumbas"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -543,14 +543,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kieno ekspedicija pirmoji apiplaukė pasaulį?",
+      "answers": [
+        "Fernando Magelano"
+      ],
       "choices": [
         "Fernando Magelano",
         "Kristupo Kolumbo",
         "Vasco da Gamos",
         "Džeimso Kuko"
-      ],
-      "answers": [
-        "Fernando Magelano"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -562,14 +562,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje prasidėjo Renesansas?",
+      "answers": [
+        "Italija"
+      ],
       "choices": [
         "Italija",
         "Prancūzija",
         "Vokietija",
         "Ispanija"
-      ],
-      "answers": [
-        "Italija"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -581,14 +581,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje pastatytos garsiosios piramidės?",
+      "answers": [
+        "Egiptas"
+      ],
       "choices": [
         "Egiptas",
         "Graikija",
         "Turkija",
         "Ispanija"
-      ],
-      "answers": [
-        "Egiptas"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -600,14 +600,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris miestas laikomas demokratijos lopšiu?",
+      "answers": [
+        "Atėnai"
+      ],
       "choices": [
         "Atėnai",
         "Roma",
         "Sparta",
         "Korintas"
-      ],
-      "answers": [
-        "Atėnai"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -619,14 +619,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kur vyko pirmosios olimpinės žaidynės?",
+      "answers": [
+        "Olimpija"
+      ],
       "choices": [
         "Olimpija",
         "Atėnai",
         "Sparta",
         "Delfai"
-      ],
-      "answers": [
-        "Olimpija"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -638,14 +638,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo pirmasis Romos imperatorius?",
+      "answers": [
+        "Augustas"
+      ],
       "choices": [
         "Augustas",
         "Julijus Cezaris",
         "Neronas",
         "Trajanas"
-      ],
-      "answers": [
-        "Augustas"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -657,14 +657,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia kalba buvo kalbama Senovės Romoje?",
+      "answers": [
+        "Lotynų"
+      ],
       "choices": [
         "Lotynų",
         "Graikų",
         "Italų",
         "Prancūzų"
-      ],
-      "answers": [
-        "Lotynų"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -676,14 +676,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri upė teka per Egiptą?",
+      "answers": [
+        "Nilas"
+      ],
       "choices": [
         "Nilas",
         "Eufratas",
         "Tigras",
         "Jordanas"
-      ],
-      "answers": [
-        "Nilas"
       ],
       "source": {
         "text": "Pasaulio geografijos enciklopedija"
@@ -695,14 +695,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo faraonas?",
+      "answers": [
+        "Senovės Egipto valdovas"
+      ],
       "choices": [
         "Senovės Egipto valdovas",
         "Senovės Graikijos valdovas",
         "Romos imperatorius",
         "Babilono karys"
-      ],
-      "answers": [
-        "Senovės Egipto valdovas"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -714,14 +714,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris kraštas garsėjo kabantiaisiais sodais?",
+      "answers": [
+        "Babilonas"
+      ],
       "choices": [
         "Babilonas",
         "Egiptas",
         "Graikija",
         "Persija"
-      ],
-      "answers": [
-        "Babilonas"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -733,14 +733,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas pastatė Partenoną?",
+      "answers": [
+        "Atėniečiai"
+      ],
       "choices": [
         "Atėniečiai",
         "Romėnai",
         "Spartiečiai",
         "Persai"
-      ],
-      "answers": [
-        "Atėniečiai"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -752,14 +752,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks kelias jungė Kiniją su Europa?",
+      "answers": [
+        "Šilko kelias"
+      ],
       "choices": [
         "Šilko kelias",
         "Prieskonių kelias",
         "Karalių kelias",
         "Akmens kelias"
-      ],
-      "answers": [
-        "Šilko kelias"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -771,14 +771,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri šalis padovanojo Jungtinėms Amerikos Valstijoms Laisvės statulą?",
+      "answers": [
+        "Prancūzija"
+      ],
       "choices": [
         "Prancūzija",
         "Didžioji Britanija",
         "Ispanija",
         "Italija"
-      ],
-      "answers": [
-        "Prancūzija"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -790,14 +790,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris miestas buvo senovės graikų miestas-valstybė, garsėjęs griežta tvarka?",
+      "answers": [
+        "Sparta"
+      ],
       "choices": [
         "Sparta",
         "Atėnai",
         "Teba",
         "Korintas"
-      ],
-      "answers": [
-        "Sparta"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -809,14 +809,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks statinys buvo skirtas Romos gladiatorių kovoms?",
+      "answers": [
+        "Koliziejus"
+      ],
       "choices": [
         "Koliziejus",
         "Partenonas",
         "Piramidė",
         "Akropolis"
-      ],
-      "answers": [
-        "Koliziejus"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -828,14 +828,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo gladiatorius?",
+      "answers": [
+        "Romos arenos kovotojas"
+      ],
       "choices": [
         "Romos arenos kovotojas",
         "Graikijos filosofas",
         "Egipto kunigas",
         "Persijos karalius"
-      ],
-      "answers": [
-        "Romos arenos kovotojas"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -847,14 +847,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris išradimas padėjo spausdinti knygas?",
+      "answers": [
+        "Spaustuvė"
+      ],
       "choices": [
         "Spaustuvė",
         "Telefonas",
         "Kompiuteris",
         "Telegrafas"
-      ],
-      "answers": [
-        "Spaustuvė"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -866,14 +866,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas pradėjo reformaciją Vokietijoje?",
+      "answers": [
+        "Martynas Liuteris"
+      ],
       "choices": [
         "Martynas Liuteris",
         "Jonas Husas",
         "Erazmas Roterdamietis",
         "Tomas Moras"
-      ],
-      "answers": [
-        "Martynas Liuteris"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -885,14 +885,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokie metai laikomi Pirmojo pasaulinio karo pradžios metais?",
+      "answers": [
+        "Tūkstantis devyni šimtai keturioliktieji"
+      ],
       "choices": [
         "Tūkstantis devyni šimtai keturioliktieji",
         "Tūkstantis devyni šimtai aštuonioliktieji",
         "Tūkstantis devyni šimtai trisdešimt devintieji",
         "Tūkstantis devyni šimtai penkioliktieji"
-      ],
-      "answers": [
-        "Tūkstantis devyni šimtai keturioliktieji"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -904,14 +904,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri piramidė Egipte yra didžiausia?",
+      "answers": [
+        "Cheopso piramidė"
+      ],
       "choices": [
         "Cheopso piramidė",
         "Chafrės piramidė",
         "Menkaurės piramidė",
         "Džoserio piramidė"
-      ],
-      "answers": [
-        "Cheopso piramidė"
       ],
       "source": {
         "text": "Enciklopedija Britannica, Giza"
@@ -1094,14 +1094,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje pirmiausia prasidėjo pramonės perversmas?",
+      "answers": [
+        "Didžiojoje Britanijoje"
+      ],
       "choices": [
         "Didžiojoje Britanijoje",
         "Prancūzijoje",
         "Vokietijoje",
         "Ispanijoje"
-      ],
-      "answers": [
-        "Didžiojoje Britanijoje"
       ],
       "source": {
         "text": "Enciklopedija Britannica, pramonės perversmas"
@@ -1170,14 +1170,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame žemyne prasidėjo Pirmasis pasaulinis karas?",
+      "answers": [
+        "Europoje"
+      ],
       "choices": [
         "Europoje",
         "Azijoje",
         "Afrikoje",
         "Amerikoje"
-      ],
-      "answers": [
-        "Europoje"
       ],
       "source": {
         "text": "Pasaulio istorijos enciklopedija"
@@ -1588,14 +1588,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris romėnų dievas buvo karo dievas?",
+      "answers": [
+        "Marsas"
+      ],
       "choices": [
         "Marsas",
         "Jupiteris",
         "Neptūnas",
         "Merkurijus"
-      ],
-      "answers": [
-        "Marsas"
       ],
       "source": {
         "text": "Enciklopedija Britannica, Marsas"
@@ -1607,14 +1607,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste buvo senovės Persijos imperijos sostinė?",
+      "answers": [
+        "Persepolyje"
+      ],
       "choices": [
         "Persepolyje",
         "Babilone",
         "Ninevijoje",
         "Memfyje"
-      ],
-      "answers": [
-        "Persepolyje"
       ],
       "source": {
         "text": "Enciklopedija Britannica, Persepolis"
@@ -1626,14 +1626,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo Jungtinių Amerikos Valstijų prezidentas Pirmojo pasaulinio karo metais?",
+      "answers": [
+        "Vudras Vilsonas"
+      ],
       "choices": [
         "Vudras Vilsonas",
         "Teodoras Ruzveltas",
         "Abraomas Linkolnas",
         "Herbertas Huveris"
-      ],
-      "answers": [
-        "Vudras Vilsonas"
       ],
       "source": {
         "text": "Jungtinių Amerikos Valstijų prezidentų istorija"
@@ -1721,14 +1721,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri imperija buvo Sovietų Sąjungos pirmtakė?",
+      "answers": [
+        "Rusijos imperija"
+      ],
       "choices": [
         "Rusijos imperija",
         "Vokietijos imperija",
         "Osmanų imperija",
         "Austrijos-Vengrijos imperija"
-      ],
-      "answers": [
-        "Rusijos imperija"
       ],
       "source": {
         "text": "Rusijos istorijos apžvalga"
@@ -1835,14 +1835,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame žemyne yra senovės Egiptas?",
+      "answers": [
+        "Afrika"
+      ],
       "choices": [
         "Afrika",
         "Azija",
         "Europa",
         "Australija"
-      ],
-      "answers": [
-        "Afrika"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -1854,14 +1854,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia upė teka per Romos miestą?",
+      "answers": [
+        "Tibras"
+      ],
       "choices": [
         "Tibras",
         "Nilas",
         "Dunojus",
         "Temzė"
-      ],
-      "answers": [
-        "Tibras"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -1873,14 +1873,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kaip vadinasi senovės egiptiečių karalių kapai?",
+      "answers": [
+        "Piramidės"
+      ],
       "choices": [
         "Piramidės",
         "Katedros",
         "Pilys",
         "Akropoliai"
-      ],
-      "answers": [
-        "Piramidės"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -1892,14 +1892,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia medžiaga senovės egiptiečiai naudojo raštui?",
+      "answers": [
+        "Papirusas"
+      ],
       "choices": [
         "Papirusas",
         "Pergamentas",
         "Popierius",
         "Molio lentelės"
-      ],
-      "answers": [
-        "Papirusas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -1911,14 +1911,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuo buvo vadinamas senovės Egipto valdovas?",
+      "answers": [
+        "Faraonu"
+      ],
       "choices": [
         "Faraonu",
         "Cezariu",
         "Imperatoriumi",
         "Satrapu"
-      ],
-      "answers": [
-        "Faraonu"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -1930,14 +1930,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia šalis yra senovės graikų civilizacijos namai?",
+      "answers": [
+        "Graikija"
+      ],
       "choices": [
         "Graikija",
         "Italija",
         "Egiptas",
         "Turkija"
-      ],
-      "answers": [
-        "Graikija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -1949,14 +1949,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuo buvo Olimpo kalnas senovės graikams?",
+      "answers": [
+        "Dievų buveinė"
+      ],
       "choices": [
         "Dievų buveinė",
         "Karo laukas",
         "Prekybos centras",
         "Kapinės"
-      ],
-      "answers": [
-        "Dievų buveinė"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -1968,14 +1968,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo senovės graikų didvyris, grįžęs iš Trojos karo?",
+      "answers": [
+        "Odisėjas"
+      ],
       "choices": [
         "Odisėjas",
         "Achilas",
         "Herkulis",
         "Periklis"
-      ],
-      "answers": [
-        "Odisėjas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -1987,14 +1987,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Ką senovės graikai statė savo dievams?",
+      "answers": [
+        "Šventyklas"
+      ],
       "choices": [
         "Šventyklas",
         "Pilkapius",
         "Tiltus",
         "Akvedukus"
-      ],
-      "answers": [
-        "Šventyklas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2006,14 +2006,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo Partenonas?",
+      "answers": [
+        "Graikų šventykla"
+      ],
       "choices": [
         "Graikų šventykla",
         "Romos arena",
         "Egipto kapas",
         "Viduramžių pilis"
-      ],
-      "answers": [
-        "Graikų šventykla"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2025,14 +2025,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia kalba kalbėjo senovės graikai?",
+      "answers": [
+        "Graikų"
+      ],
       "choices": [
         "Graikų",
         "Lotynų",
         "Egiptiečių",
         "Persų"
-      ],
-      "answers": [
-        "Graikų"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2044,14 +2044,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris miestas buvo Romos imperijos sostinė?",
+      "answers": [
+        "Roma"
+      ],
       "choices": [
         "Roma",
         "Atėnai",
         "Aleksandrija",
         "Memfis"
-      ],
-      "answers": [
-        "Roma"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2063,14 +2063,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks statinys romėnams tiekė vandenį?",
+      "answers": [
+        "Akvedukas"
+      ],
       "choices": [
         "Akvedukas",
         "Forumas",
         "Koliziejus",
         "Termos"
-      ],
-      "answers": [
-        "Akvedukas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2082,14 +2082,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuo buvo vadinami romėnų kariai?",
+      "answers": [
+        "Legionieriais"
+      ],
       "choices": [
         "Legionieriais",
         "Hoplitais",
         "Samurajais",
         "Riteriais"
-      ],
-      "answers": [
-        "Legionieriais"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2101,14 +2101,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuo buvo vadinamas vienvaldis Romos imperijos valdovas?",
+      "answers": [
+        "Imperatoriumi"
+      ],
       "choices": [
         "Imperatoriumi",
         "Prezidentu",
         "Karaliumi",
         "Konsulu"
-      ],
-      "answers": [
-        "Imperatoriumi"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2120,14 +2120,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo viduramžių riteris?",
+      "answers": [
+        "Šarvuotas karys"
+      ],
       "choices": [
         "Šarvuotas karys",
         "Mokslininkas",
         "Pirklis",
         "Jūreivis"
-      ],
-      "answers": [
-        "Šarvuotas karys"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2139,14 +2139,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kur viduramžiais gyveno feodalai?",
+      "answers": [
+        "Pilyse"
+      ],
       "choices": [
         "Pilyse",
         "Olose",
         "Laivuose",
         "Urvuose"
-      ],
-      "answers": [
-        "Pilyse"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2158,14 +2158,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo vikingai?",
+      "answers": [
+        "Skandinavų jūrininkai"
+      ],
       "choices": [
         "Skandinavų jūrininkai",
         "Romėnų kariai",
         "Egipto kunigai",
         "Graikų filosofai"
-      ],
-      "answers": [
-        "Skandinavų jūrininkai"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2177,14 +2177,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokį laikotarpį vadina viduramžiais?",
+      "answers": [
+        "Tarp senovės ir naujųjų laikų"
+      ],
       "choices": [
         "Tarp senovės ir naujųjų laikų",
         "Priešistorę",
         "Ateitį",
         "Tik dvidešimtą amžių"
-      ],
-      "answers": [
-        "Tarp senovės ir naujųjų laikų"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2196,14 +2196,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo kryžiuočiai?",
+      "answers": [
+        "Riterių ordino nariai"
+      ],
       "choices": [
         "Riterių ordino nariai",
         "Pirkliai",
         "Jūreiviai",
         "Mokslininkai"
-      ],
-      "answers": [
-        "Riterių ordino nariai"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -2215,14 +2215,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia tvirtovė saugojo viduramžių miestą?",
+      "answers": [
+        "Pilis"
+      ],
       "choices": [
         "Pilis",
         "Turgus",
         "Bažnyčia",
         "Mokykla"
-      ],
-      "answers": [
-        "Pilis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2234,14 +2234,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo raštininkas viduramžiais?",
+      "answers": [
+        "Žmogus, rašęs dokumentus"
+      ],
       "choices": [
         "Žmogus, rašęs dokumentus",
         "Karys",
         "Pirklis",
         "Valstietis"
-      ],
-      "answers": [
-        "Žmogus, rašęs dokumentus"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2253,14 +2253,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokios buvo viduramžių katedros?",
+      "answers": [
+        "Didelės bažnyčios"
+      ],
       "choices": [
         "Didelės bažnyčios",
         "Tvirtovės",
         "Tiltai",
         "Sandėliai"
-      ],
-      "answers": [
-        "Didelės bažnyčios"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2272,14 +2272,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiam tikslui buvo pastatytas Tadž Mahalas?",
+      "answers": [
+        "Mauzoliejui"
+      ],
       "choices": [
         "Mauzoliejui",
         "Arenai",
         "Piliai",
         "Tiltui"
-      ],
-      "answers": [
-        "Mauzoliejui"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2291,14 +2291,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokius du garsius išradimus sukūrė senovės kinai?",
+      "answers": [
+        "Popierius ir parakas"
+      ],
       "choices": [
         "Popierius ir parakas",
         "Aliuminis ir plastikas",
         "Telefonas ir radijas",
         "Garlaivis ir lėktuvas"
-      ],
-      "answers": [
-        "Popierius ir parakas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2310,14 +2310,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo samurajus?",
+      "answers": [
+        "Japonijos karys"
+      ],
       "choices": [
         "Japonijos karys",
         "Kinijos imperatorius",
         "Indijos išminčius",
         "Persijos pirklis"
-      ],
-      "answers": [
-        "Japonijos karys"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2329,14 +2329,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia šalis yra samurajų kraštas?",
+      "answers": [
+        "Japonija"
+      ],
       "choices": [
         "Japonija",
         "Kinija",
         "Indija",
         "Korėja"
-      ],
-      "answers": [
-        "Japonija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2348,14 +2348,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia religija buvo paplitusi viduramžių Europoje?",
+      "answers": [
+        "Krikščionybė"
+      ],
       "choices": [
         "Krikščionybė",
         "Budizmas",
         "Hinduizmas",
         "Šintoizmas"
-      ],
-      "answers": [
-        "Krikščionybė"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2367,14 +2367,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo popiežius?",
+      "answers": [
+        "Romos katalikų bažnyčios vadovas"
+      ],
       "choices": [
         "Romos katalikų bažnyčios vadovas",
         "Karalius",
         "Imperatorius",
         "Vyskupas"
-      ],
-      "answers": [
-        "Romos katalikų bažnyčios vadovas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2386,14 +2386,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks pastatas buvo vienuolių namai?",
+      "answers": [
+        "Vienuolynas"
+      ],
       "choices": [
         "Vienuolynas",
         "Pilis",
         "Turgus",
         "Uostas"
-      ],
-      "answers": [
-        "Vienuolynas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2405,14 +2405,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo vienuolis?",
+      "answers": [
+        "Atsiskyręs religinis žmogus"
+      ],
       "choices": [
         "Atsiskyręs religinis žmogus",
         "Karys",
         "Pirklis",
         "Valstietis"
-      ],
-      "answers": [
-        "Atsiskyręs religinis žmogus"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2424,14 +2424,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokį darbą dirbo viduramžių valstietis?",
+      "answers": [
+        "Dirbo žemę"
+      ],
       "choices": [
         "Dirbo žemę",
         "Statė laivus",
         "Prekiavo prieskoniais",
         "Rašė knygas"
-      ],
-      "answers": [
-        "Dirbo žemę"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2443,14 +2443,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiais metais įvyko Žalgirio mūšis?",
+      "answers": [
+        "Tūkstantis keturi šimtai dešimtaisiais"
+      ],
       "choices": [
         "Tūkstantis keturi šimtai dešimtaisiais",
         "Tūkstantis du šimtai trisdešimt šeštaisiais",
         "Tūkstantis penki šimtai dešimtaisiais",
         "Tūkstantis devyni šimtai aštuonioliktaisiais"
-      ],
-      "answers": [
-        "Tūkstantis keturi šimtai dešimtaisiais"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -2462,14 +2462,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo pirmasis Lietuvos didysis kunigaikštis?",
+      "answers": [
+        "Mindaugas"
+      ],
       "choices": [
         "Mindaugas",
         "Vytenis",
         "Gediminas",
         "Kęstutis"
-      ],
-      "answers": [
-        "Mindaugas"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -2481,14 +2481,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiais metais Lietuva priėmė krikščionybę?",
+      "answers": [
+        "Tūkstantis trys šimtai aštuoniasdešimt septintaisiais"
+      ],
       "choices": [
         "Tūkstantis trys šimtai aštuoniasdešimt septintaisiais",
         "Tūkstantis keturi šimtai dešimtaisiais",
         "Tūkstantis devyni šimtai aštuonioliktaisiais",
         "Tūkstantis penki šimtai trisdešimt trečiaisiais"
-      ],
-      "answers": [
-        "Tūkstantis trys šimtai aštuoniasdešimt septintaisiais"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -2500,14 +2500,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas pakrikštijo Lietuvą?",
+      "answers": [
+        "Jogaila"
+      ],
       "choices": [
         "Jogaila",
         "Vytautas",
         "Gediminas",
         "Mindaugas"
-      ],
-      "answers": [
-        "Jogaila"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -2519,14 +2519,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia pilis stovi Trakų ežero saloje?",
+      "answers": [
+        "Trakų salos pilis"
+      ],
       "choices": [
         "Trakų salos pilis",
         "Gedimino pilis",
         "Kauno pilis",
         "Medininkų pilis"
-      ],
-      "answers": [
-        "Trakų salos pilis"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -2538,14 +2538,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia buvo Lietuvos Didžiosios Kunigaikštystės valdymo forma?",
+      "answers": [
+        "Monarchija"
+      ],
       "choices": [
         "Monarchija",
         "Respublika",
         "Diktatūra",
         "Federacija"
-      ],
-      "answers": [
-        "Monarchija"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -2557,14 +2557,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuo buvo vadinamas Lietuvos Didžiosios Kunigaikštystės valdovas?",
+      "answers": [
+        "Didžiuoju kunigaikščiu"
+      ],
       "choices": [
         "Didžiuoju kunigaikščiu",
         "Prezidentu",
         "Cezariu",
         "Faraonu"
-      ],
-      "answers": [
-        "Didžiuoju kunigaikščiu"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -2576,14 +2576,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo Žalgirio mūšio nugalėtojai?",
+      "answers": [
+        "Lietuviai ir lenkai"
+      ],
       "choices": [
         "Lietuviai ir lenkai",
         "Kryžiuočiai",
         "Rusai",
         "Švedai"
-      ],
-      "answers": [
-        "Lietuviai ir lenkai"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -2595,14 +2595,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia valstybė kovojo prieš Lietuvą Žalgirio mūšyje?",
+      "answers": [
+        "Kryžiuočių ordinas"
+      ],
       "choices": [
         "Kryžiuočių ordinas",
         "Osmanų imperija",
         "Prancūzija",
         "Švedija"
-      ],
-      "answers": [
-        "Kryžiuočių ordinas"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -2614,14 +2614,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kaip senovės graikai vadino miestą-valstybę?",
+      "answers": [
+        "Poliu"
+      ],
       "choices": [
         "Poliu",
         "Forumu",
         "Piramide",
         "Pilimi"
-      ],
-      "answers": [
-        "Poliu"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2633,14 +2633,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas buvo antikos olimpinės žaidynės?",
+      "answers": [
+        "Sporto varžybos"
+      ],
       "choices": [
         "Sporto varžybos",
         "Prekybos mugė",
         "Karinės pratybos",
         "Religinė procesija"
-      ],
-      "answers": [
-        "Sporto varžybos"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2652,14 +2652,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste stovi Laisvės statula?",
+      "answers": [
+        "Niujorke"
+      ],
       "choices": [
         "Niujorke",
         "Vašingtone",
         "Bostone",
         "Čikagoje"
-      ],
-      "answers": [
-        "Niujorke"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2671,14 +2671,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris miestas buvo Renesanso menų centras ir garsėjo Medičių šeima?",
+      "answers": [
+        "Florencija"
+      ],
       "choices": [
         "Florencija",
         "Venecija",
         "Piza",
         "Roma"
-      ],
-      "answers": [
-        "Florencija"
       ],
       "source": {
         "text": "Enciklopedija Britannica, Florencija"
@@ -2690,14 +2690,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia didžiulė skulptūra stovi prie Gizos piramidžių?",
+      "answers": [
+        "Sfinksas"
+      ],
       "choices": [
         "Sfinksas",
         "Dovydas",
         "Atlantas",
         "Zeusas"
-      ],
-      "answers": [
-        "Sfinksas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2709,14 +2709,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokią imperiją sukūrė Aleksandras Makedonietis?",
+      "answers": [
+        "Makedonijos imperiją"
+      ],
       "choices": [
         "Makedonijos imperiją",
         "Romos imperiją",
         "Persijos imperiją",
         "Osmanų imperiją"
-      ],
-      "answers": [
-        "Makedonijos imperiją"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2728,14 +2728,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia garsioji siena skiria Kiniją nuo stepių?",
+      "answers": [
+        "Didžioji kinų siena"
+      ],
       "choices": [
         "Didžioji kinų siena",
         "Adriano siena",
         "Berlyno siena",
         "Maginoto linija"
-      ],
-      "answers": [
-        "Didžioji kinų siena"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4552,14 +4552,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuris miestas buvo Prūsijos karalystės sostinė?",
+      "answers": [
+        "Berlynas"
+      ],
       "choices": [
         "Berlynas",
         "Karaliaučius",
         "Miunchenas",
         "Viena"
-      ],
-      "answers": [
-        "Berlynas"
       ],
       "source": {
         "text": "Prūsijos karalystės istorija"
@@ -4571,14 +4571,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas buvo Kęstučio brolis?",
+      "answers": [
+        "Algirdas"
+      ],
       "choices": [
         "Algirdas",
         "Vytenis",
         "Švitrigaila",
         "Traidenis"
-      ],
-      "answers": [
-        "Algirdas"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4590,14 +4590,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokį vardą Jogaila gavo priėmęs krikštą?",
+      "answers": [
+        "Vladislovas"
+      ],
       "choices": [
         "Vladislovas",
         "Kazimieras",
         "Vytautas",
         "Aleksandras"
-      ],
-      "answers": [
-        "Vladislovas"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4609,14 +4609,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas buvo Vytauto Didžiojo tėvas?",
+      "answers": [
+        "Kęstutis"
+      ],
       "choices": [
         "Kęstutis",
         "Gediminas",
         "Algirdas",
         "Jogaila"
-      ],
-      "answers": [
-        "Kęstutis"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, Vytautas"
@@ -4628,14 +4628,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas buvo paskutinis Lietuvos didysis kunigaikštis iš Jogailaičių dinastijos?",
+      "answers": [
+        "Žygimantas Augustas"
+      ],
       "choices": [
         "Žygimantas Augustas",
         "Žygimantas Senasis",
         "Aleksandras",
         "Kazimieras"
-      ],
-      "answers": [
-        "Žygimantas Augustas"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4647,14 +4647,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste stovi Gedimino bokštas?",
+      "answers": [
+        "Vilniuje"
+      ],
       "choices": [
         "Vilniuje",
         "Kaune",
         "Trakai",
         "Kernavėje"
-      ],
-      "answers": [
-        "Vilniuje"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4666,14 +4666,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas vainikavo Karolį Didįjį imperatoriumi?",
+      "answers": [
+        "Leonas Trečiasis"
+      ],
       "choices": [
         "Leonas Trečiasis",
         "Urbonas Antrasis",
         "Inocentas Trečiasis",
         "Grigalius Septintasis"
-      ],
-      "answers": [
-        "Leonas Trečiasis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4685,14 +4685,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas vadovavo Lietuvos kariuomenei Klaipėdos sukilime?",
+      "answers": [
+        "Jonas Polovinskas-Budrys"
+      ],
       "choices": [
         "Jonas Polovinskas-Budrys",
         "Silvestras Žukauskas",
         "Kazys Ladiga",
         "Mykolas Velykis"
-      ],
-      "answers": [
-        "Jonas Polovinskas-Budrys"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4704,14 +4704,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri organizacija paskelbė Lietuvos nepriklausomybę vasario šešioliktąją?",
+      "answers": [
+        "Lietuvos Taryba"
+      ],
       "choices": [
         "Lietuvos Taryba",
         "Seimas",
         "Sąjūdis",
         "Laikinoji vyriausybė"
-      ],
-      "answers": [
-        "Lietuvos Taryba"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4723,14 +4723,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas kaip Lietuvos Tarybos pirmininkas pasirašė Vasario šešioliktosios aktą?",
+      "answers": [
+        "Antanas Smetona"
+      ],
       "choices": [
         "Antanas Smetona",
         "Aleksandras Stulginskis",
         "Jonas Basanavičius",
         "Mykolas Sleževičius"
-      ],
-      "answers": [
-        "Antanas Smetona"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4742,14 +4742,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriais metais buvo priimtas pirmasis Lietuvos Statutas?",
+      "answers": [
+        "Tūkstantis penki šimtai dvidešimt devintaisiais metais"
+      ],
       "choices": [
         "Tūkstantis penki šimtai dvidešimt devintaisiais metais",
         "Tūkstantis penki šimtai šešiasdešimt šeštaisiais metais",
         "Tūkstantis penki šimtai aštuonioliktaisiais metais",
         "Tūkstantis šeši šimtai keturiasdešimt aštuntaisiais metais"
-      ],
-      "answers": [
-        "Tūkstantis penki šimtai dvidešimt devintaisiais metais"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4761,14 +4761,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas buvo Lietuvos didysis kunigaikštis, priėmęs pirmąjį Lietuvos Statutą?",
+      "answers": [
+        "Žygimantas Senasis"
+      ],
       "choices": [
         "Žygimantas Senasis",
         "Žygimantas Augustas",
         "Aleksandras",
         "Kazimieras"
-      ],
-      "answers": [
-        "Žygimantas Senasis"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4780,14 +4780,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste buvo sudaryta Liublino unija?",
+      "answers": [
+        "Liubline"
+      ],
       "choices": [
         "Liubline",
         "Krokuvoje",
         "Varšuvoje",
         "Vilniuje"
-      ],
-      "answers": [
-        "Liubline"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4799,14 +4799,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste buvo išspausdinta pirmoji lietuviška knyga?",
+      "answers": [
+        "Karaliaučiuje"
+      ],
       "choices": [
         "Karaliaučiuje",
         "Vilniuje",
         "Tilžėje",
         "Ragainėje"
-      ],
-      "answers": [
-        "Karaliaučiuje"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4818,14 +4818,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kur Kristijonas Donelaitis dirbo kunigu?",
+      "answers": [
+        "Tolminkiemyje"
+      ],
       "choices": [
         "Tolminkiemyje",
         "Karaliaučiuje",
         "Tilžėje",
         "Ragainėje"
-      ],
-      "answers": [
-        "Tolminkiemyje"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4837,14 +4837,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokiu slapyvardžiu rašė Julija Žymantienė?",
+      "answers": [
+        "Žemaitė"
+      ],
       "choices": [
         "Žemaitė",
         "Vaižgantas",
         "Lazdynų Pelėda",
         "Gabrielė Petkevičaitė-Bitė"
-      ],
-      "answers": [
-        "Žemaitė"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4856,14 +4856,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokiu slapyvardžiu rašė Juozas Tumas?",
+      "answers": [
+        "Vaižgantas"
+      ],
       "choices": [
         "Vaižgantas",
         "Žemaitė",
         "Jonas Biliūnas",
         "Antanas Vienuolis"
-      ],
-      "answers": [
-        "Vaižgantas"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4875,14 +4875,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuris popiežius paskelbė pirmąjį kryžiaus žygį?",
+      "answers": [
+        "Urbonas Antrasis"
+      ],
       "choices": [
         "Urbonas Antrasis",
         "Leonas Trečiasis",
         "Inocentas Trečiasis",
         "Grigalius Septintasis"
-      ],
-      "answers": [
-        "Urbonas Antrasis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4894,14 +4894,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas vadovavo normanų užkariavimui Anglijoje?",
+      "answers": [
+        "Viljamas Užkariautojas"
+      ],
       "choices": [
         "Viljamas Užkariautojas",
         "Haraldas Hardrada",
         "Karolis Didysis",
         "Ričardas Liūtaširdis"
-      ],
-      "answers": [
-        "Viljamas Užkariautojas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4913,14 +4913,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas buvo pirmasis Romanovų dinastijos caras?",
+      "answers": [
+        "Michailas Romanovas"
+      ],
       "choices": [
         "Michailas Romanovas",
         "Petras Didysis",
         "Ivanas Rūstusis",
         "Borisas Godunovas"
-      ],
-      "answers": [
-        "Michailas Romanovas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4932,14 +4932,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas buvo paskutinis Prancūzijos karalius prieš Didžiąją revoliuciją?",
+      "answers": [
+        "Liudvikas Šešioliktasis"
+      ],
       "choices": [
         "Liudvikas Šešioliktasis",
         "Liudvikas Ketvirtasis",
         "Liudvikas Penkioliktasis",
         "Karolis Dešimtasis"
-      ],
-      "answers": [
-        "Liudvikas Šešioliktasis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4951,14 +4951,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri dinastija valdė Prancūziją iki Didžiosios revoliucijos?",
+      "answers": [
+        "Burbonai"
+      ],
       "choices": [
         "Burbonai",
         "Kapetingai",
         "Valua",
         "Merovingai"
-      ],
-      "answers": [
-        "Burbonai"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4970,14 +4970,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas buvo pirmasis Rusijos imperatorius?",
+      "answers": [
+        "Petras Didysis"
+      ],
       "choices": [
         "Petras Didysis",
         "Ivanas Rūstusis",
         "Aleksandras Pirmasis",
         "Nikolajus Pirmasis"
-      ],
-      "answers": [
-        "Petras Didysis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4989,14 +4989,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas buvo pirmasis Kinijos imperatorius?",
+      "answers": [
+        "Čin Ši Huangdi"
+      ],
       "choices": [
         "Čin Ši Huangdi",
         "Han Vudi",
         "Sun Jatsenas",
         "Konfucijus"
-      ],
-      "answers": [
-        "Čin Ši Huangdi"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5008,14 +5008,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas suvienijo mongolų gentis?",
+      "answers": [
+        "Čingischanas"
+      ],
       "choices": [
         "Čingischanas",
         "Kublajchanas",
         "Tamerlanas",
         "Atila"
-      ],
-      "answers": [
-        "Čingischanas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5027,14 +5027,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas liepė pastatyti Tadž Mahalą?",
+      "answers": [
+        "Šachas Džahanas"
+      ],
       "choices": [
         "Šachas Džahanas",
         "Akbaras",
         "Babūras",
         "Aurangzebas"
-      ],
-      "answers": [
-        "Šachas Džahanas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5046,14 +5046,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri imperija valdė Indiją iki britų valdymo?",
+      "answers": [
+        "Mogolų imperija"
+      ],
       "choices": [
         "Mogolų imperija",
         "Osmanų imperija",
         "Persų imperija",
         "Bizantijos imperija"
-      ],
-      "answers": [
-        "Mogolų imperija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5065,14 +5065,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas aprašė savo kelionę į Kiniją ir jos turtus?",
+      "answers": [
+        "Markas Polas"
+      ],
       "choices": [
         "Markas Polas",
         "Kristupas Kolumbas",
         "Vaskas da Gama",
         "Ferdinandas Magelanas"
-      ],
-      "answers": [
-        "Markas Polas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5084,14 +5084,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas buvo pirmasis Osmanų imperijos valdovas?",
+      "answers": [
+        "Osmanas Pirmasis"
+      ],
       "choices": [
         "Osmanas Pirmasis",
         "Orhanas",
         "Muradas Pirmasis",
         "Suleimanas Didysis"
-      ],
-      "answers": [
-        "Osmanas Pirmasis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5103,14 +5103,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuris Osmanų imperijos sultonas valdė XVI amžiuje jos klestėjimo laikais?",
+      "answers": [
+        "Suleimanas Didysis"
+      ],
       "choices": [
         "Suleimanas Didysis",
         "Mehmedas Užkariautojas",
         "Bajazidas Pirmasis",
         "Orhanas"
-      ],
-      "answers": [
-        "Suleimanas Didysis"
       ],
       "source": {
         "text": "Enciklopedija Britannica, Suleimanas Didysis"
@@ -5122,14 +5122,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas Atėnuose įvedė reformas, sumažinusias skolas ir sustiprinusias demokratiją?",
+      "answers": [
+        "Solonas"
+      ],
       "choices": [
         "Solonas",
         "Periklis",
         "Drakonas",
         "Kleistenas"
-      ],
-      "answers": [
-        "Solonas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5141,14 +5141,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas buvo legendinis Romos įkūrėjas?",
+      "answers": [
+        "Romulas"
+      ],
       "choices": [
         "Romulas",
         "Remas",
         "Eneas",
         "Cezaris"
-      ],
-      "answers": [
-        "Romulas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5160,14 +5160,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas buvo paskutinis Romos karalius?",
+      "answers": [
+        "Tarkvinijus Išdidusis"
+      ],
       "choices": [
         "Tarkvinijus Išdidusis",
         "Romulas",
         "Numa Pompilijus",
         "Servijus Tulijus"
-      ],
-      "answers": [
-        "Tarkvinijus Išdidusis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5179,14 +5179,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuris imperatorius paskelbė Milano ediktą?",
+      "answers": [
+        "Konstantinas Didysis"
+      ],
       "choices": [
         "Konstantinas Didysis",
         "Diokletianas",
         "Julijus Cezaris",
         "Teodosijus Didysis"
-      ],
-      "answers": [
-        "Konstantinas Didysis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5198,14 +5198,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia kalba buvo vartojama Bizantijos imperijoje?",
+      "answers": [
+        "Graikų"
+      ],
       "choices": [
         "Graikų",
         "Lotynų",
         "Turkų",
         "Arabų"
-      ],
-      "answers": [
-        "Graikų"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5217,14 +5217,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas atrado Floridą?",
+      "answers": [
+        "Chuanas Ponsė de Leonas"
+      ],
       "choices": [
         "Chuanas Ponsė de Leonas",
         "Hernanas Kortesas",
         "Fransiskas Pisaras",
         "Kristupas Kolumbas"
-      ],
-      "answers": [
-        "Chuanas Ponsė de Leonas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5236,14 +5236,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas užkariavo actekų imperiją?",
+      "answers": [
+        "Hernanas Kortesas"
+      ],
       "choices": [
         "Hernanas Kortesas",
         "Fransiskas Pisaras",
         "Kristupas Kolumbas",
         "Fernandas Magelanas"
-      ],
-      "answers": [
-        "Hernanas Kortesas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5255,14 +5255,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas užkariavo inkų imperiją?",
+      "answers": [
+        "Fransiskas Pisaras"
+      ],
       "choices": [
         "Fransiskas Pisaras",
         "Hernanas Kortesas",
         "Vaskas da Gama",
         "Džeimsas Kukas"
-      ],
-      "answers": [
-        "Fransiskas Pisaras"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5274,14 +5274,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas pirmasis iš europiečių pasiekė Australijos rytinę pakrantę?",
+      "answers": [
+        "Džeimsas Kukas"
+      ],
       "choices": [
         "Džeimsas Kukas",
         "Abelis Tasmanas",
         "Frensis Dreikas",
         "Vaskas da Gama"
-      ],
-      "answers": [
-        "Džeimsas Kukas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5293,14 +5293,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas vedė prancūzų ekspedicijas į Kanadą?",
+      "answers": [
+        "Žakas Kartjė"
+      ],
       "choices": [
         "Žakas Kartjė",
         "Markas Polas",
         "Vaskas da Gama",
         "Džeimsas Kukas"
-      ],
-      "answers": [
-        "Žakas Kartjė"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5312,14 +5312,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas buvo pirmasis anglų keliautojas, apiplaukęs pasaulį?",
+      "answers": [
+        "Frensis Dreikas"
+      ],
       "choices": [
         "Frensis Dreikas",
         "Džeimsas Kukas",
         "Volteris Rolis",
         "Henris Hadsonas"
-      ],
-      "answers": [
-        "Frensis Dreikas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5331,14 +5331,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas pirmasis europiečių keliautojas pasiekė Naująją Zelandiją?",
+      "answers": [
+        "Abelis Tasmanas"
+      ],
       "choices": [
         "Abelis Tasmanas",
         "Džeimsas Kukas",
         "Frensis Dreikas",
         "Fernandas Magelanas"
-      ],
-      "answers": [
-        "Abelis Tasmanas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5350,14 +5350,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas vadovavo Prancūzijos revoliucijos jakobinams?",
+      "answers": [
+        "Maksimiljanas Robespjeras"
+      ],
       "choices": [
         "Maksimiljanas Robespjeras",
         "Napoleonas Bonapartas",
         "Liudvikas Šešioliktasis",
         "Žoržas Dantonas"
-      ],
-      "answers": [
-        "Maksimiljanas Robespjeras"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5369,14 +5369,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė Jungtinių Amerikos Valstijų nepriklausomybės deklaraciją?",
+      "answers": [
+        "Tomas Džefersonas"
+      ],
       "choices": [
         "Tomas Džefersonas",
         "Džordžas Vašingtonas",
         "Abraomas Linkolnas",
         "Benjaminas Franklinas"
-      ],
-      "answers": [
-        "Tomas Džefersonas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5388,14 +5388,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas buvo pirmasis Vokietijos imperatorius?",
+      "answers": [
+        "Vilhelmas Pirmasis"
+      ],
       "choices": [
         "Vilhelmas Pirmasis",
         "Vilhelmas Antrasis",
         "Otas fon Bismarkas",
         "Frydrichas Didysis"
-      ],
-      "answers": [
-        "Vilhelmas Pirmasis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5407,14 +5407,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas buvo paskutinis Vokietijos imperatorius?",
+      "answers": [
+        "Vilhelmas Antrasis"
+      ],
       "choices": [
         "Vilhelmas Antrasis",
         "Vilhelmas Pirmasis",
         "Frydrichas Trečiasis",
         "Otas fon Bismarkas"
-      ],
-      "answers": [
-        "Vilhelmas Antrasis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5426,14 +5426,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas vadovavo Sovietų Sąjungai po Stalino?",
+      "answers": [
+        "Nikita Chruščiovas"
+      ],
       "choices": [
         "Nikita Chruščiovas",
         "Leonidas Brežnevas",
         "Michailas Gorbačiovas",
         "Jurijus Andropovas"
-      ],
-      "answers": [
-        "Nikita Chruščiovas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5445,14 +5445,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas pradėjo Sovietų Sąjungoje pertvarką?",
+      "answers": [
+        "Michailas Gorbačiovas"
+      ],
       "choices": [
         "Michailas Gorbačiovas",
         "Leonidas Brežnevas",
         "Nikita Chruščiovas",
         "Borisas Jelcinas"
-      ],
-      "answers": [
-        "Michailas Gorbačiovas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5464,14 +5464,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas buvo pirmoji moteris kosmose?",
+      "answers": [
+        "Valentina Tereškova"
+      ],
       "choices": [
         "Valentina Tereškova",
         "Sally Ride",
         "Mae Jemison",
         "Svetlana Savickaja"
-      ],
-      "answers": [
-        "Valentina Tereškova"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -5635,14 +5635,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kuri dinastija Vokietijoje valdė po Otonų dinastijos?",
+      "answers": [
+        "Salijų dinastija"
+      ],
       "choices": [
         "Salijų dinastija",
         "Hohenštaufenų dinastija",
         "Habsburgų dinastija",
         "Liuksemburgų dinastija"
-      ],
-      "answers": [
-        "Salijų dinastija"
       ],
       "source": {
         "text": "Šventosios Romos imperijos istorija"
@@ -6395,14 +6395,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kuriais metais buvo pasirašyta Horodlės unija?",
+      "answers": [
+        "1413"
+      ],
       "choices": [
         "1413",
         "1385",
         "1401",
         "1569"
-      ],
-      "answers": [
-        "1413"
       ],
       "source": {
         "text": "Lietuvos ir Lenkijos unijų istorija"
@@ -6452,14 +6452,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kuriais metais įvyko Durbės mūšis?",
+      "answers": [
+        "1260"
+      ],
       "choices": [
         "1260",
         "1236",
         "1410",
         "1385"
-      ],
-      "answers": [
-        "1260"
       ],
       "source": {
         "text": "Lietuvos istorijos enciklopedija"
@@ -7667,11 +7667,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Mindaugas buvo vainikuotas Lietuvos karaliumi 1323 metais.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7684,11 +7684,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Vytautas Didysis buvo karūnuotas Lietuvos karaliumi.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7701,12 +7701,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Jogaila tapo Lenkijos karaliumi ir įkūrė Jogailaičių dinastiją.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Jogailaičių dinastija"
@@ -7718,11 +7718,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Lietuvos Statutai buvo rašyti lotynų kalba.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7735,11 +7735,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Barbora Radvilaitė buvo Vytauto Didžiojo žmona.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7752,12 +7752,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Žygimantas Augustas buvo paskutinis Jogailaičių dinastijos valdovas.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Jogailaičių dinastija"
@@ -7769,12 +7769,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Bresto bažnytinė unija įvyko 1596 metais.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Bresto bažnytinė unija"
@@ -7786,11 +7786,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Vilniaus universitetas buvo įkurtas 1773 metais.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7803,12 +7803,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Edukacinė komisija buvo įkurta 1773 metais.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Edukacinė komisija"
@@ -7820,12 +7820,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Tadas Kosciuška vadovavo 1794 metų sukilimui.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Tado Kosciuškos sukilimas"
@@ -7837,11 +7837,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1863 metų sukilimui Lietuvoje vadovavo Tadas Kosciuška.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7854,12 +7854,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Lietuviškos spaudos draudimas buvo panaikintas 1904 metais.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Lietuviškos spaudos draudimas"
@@ -7871,12 +7871,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Knygnešiai gabeno lietuviškas knygas iš Mažosios Lietuvos.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Knygnešių istorija"
@@ -7888,11 +7888,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Laikraštį Varpas redagavo Jonas Basanavičius.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7905,12 +7905,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Jonas Basanavičius buvo vienas Vasario šešioliktosios akto signatarų.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Lietuvos Tarybos signatarai"
@@ -7922,11 +7922,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Vasario šešioliktosios aktą pasirašė Lietuvos Respublikos Seimas.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7939,12 +7939,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1920 metais Lietuva pasirašė taikos sutartį su Sovietų Rusija.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Lietuvos ir Sovietų Rusijos taikos sutartis"
@@ -7956,11 +7956,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1926 metų perversmas nuvertė Lietuvos dešiniųjų vyriausybę.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7973,12 +7973,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Antanas Smetona po 1926 metų perversmo tapo Lietuvos prezidentu.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Antano Smetonos biografija"
@@ -7990,11 +7990,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Tarpukariu Vilnius priklausė Lietuvai.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8007,11 +8007,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1939 metų kovą Lietuva perdavė Klaipėdos kraštą Lenkijai.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8024,12 +8024,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1940 metais Lietuvoje buvo suformuota Liaudies vyriausybė.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Lietuvos okupacija 1940 metais"
@@ -8041,12 +8041,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1941 metų birželio sukilimas prasidėjo Kaune.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Birželio sukilimas"
@@ -8058,11 +8058,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Holokaustas Lietuvoje nusinešė mažiau nei dešimt procentų žydų.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8075,12 +8075,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1944 metais Sovietų kariuomenė antrą kartą okupavo Lietuvą.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Lietuvos okupacijų istorija"
@@ -8092,11 +8092,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1949 metų kovo vienuoliktąją partizanai priėmė deklaraciją.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8109,12 +8109,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1987 metų rugpjūčio dvidešimt trečiąją prie Adomo Mickevičiaus paminklo įvyko mitingas.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Lietuvos laisvės lygos istorija"
@@ -8126,11 +8126,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1989 metais įkurtas Sąjūdis.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8143,12 +8143,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Baltijos kelias įvyko 1989 metų rugpjūčio dvidešimt trečiąją.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Baltijos kelias"
@@ -8160,11 +8160,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1990 metų vasario šešioliktąją priimtas Aktas dėl Lietuvos nepriklausomybės atkūrimo.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8177,12 +8177,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1991 metų sausio tryliktąją Sovietų kariuomenė užėmė Vilniaus televizijos bokštą.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Sausio tryliktosios įvykiai"
@@ -8194,12 +8194,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Islandija pirmoji pripažino Lietuvos nepriklausomybę.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Lietuvos diplomatinis pripažinimas"
@@ -8211,11 +8211,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1999 metais Lietuva įstojo į NATO.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8228,12 +8228,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1066 metais Vilhelmas Užkariautojas užkariavo Angliją.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Normanų užkariavimas"
@@ -8245,11 +8245,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1215 metais Didžioji laisvės chartija buvo pasirašyta Prancūzijoje.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8262,12 +8262,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1453 metais osmanai užėmė Konstantinopolį.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Konstantinopolio užėmimas"
@@ -8279,11 +8279,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Fernandas Magelanas pats apiplaukė pasaulį aplink.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8296,11 +8296,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1517 metais Martynas Liuteris paskelbė 95 tezes Romoje.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8313,12 +8313,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1543 metais Kopernikas paskelbė, kad Žemė sukasi apie Saulę.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Mikalojaus Koperniko biografija"
@@ -8330,11 +8330,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1600 metais Giordano Bruno buvo sudegintas ant laužo Ispanijoje.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8347,12 +8347,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1687 metais Izaokas Niutonas paskelbė visuotinės traukos dėsnį.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Izaoko Niutono biografija"
@@ -8364,11 +8364,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1815 metais Vienos kongresas pertvarkė Afrikos žemyną.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8381,12 +8381,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1861 metais Rusijoje buvo panaikinta baudžiava.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Baudžiavos panaikinimas Rusijoje"
@@ -8398,11 +8398,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1871 metais buvo paskelbta Prancūzijos imperija.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8415,12 +8415,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1917 metais Rusijoje įvyko Spalio revoliucija.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Spalio revoliucija"
@@ -8432,11 +8432,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1945 metais atominės bombos buvo numestos ant Tokijo ir Osakos.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8449,12 +8449,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1955 metais įkurta Varšuvos sutartis.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Varšuvos sutartis"
@@ -8466,11 +8466,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "1989 metais Sovietų Sąjunga iširo.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -10644,10 +10644,10 @@
       ],
       "media": {
         "image": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Moragsoorm.jpg",
-        "alt": "Vikingų ilgalaivis snekkar Morąg"
+        "alt": "Vikingų ilgalaivis su bure ir irklais plaukia upe"
       },
       "source": {
-        "text": "Viking own archive, Jarmeryk (archiwum własne wikingów, Jarmeryk)",
+        "text": "Jarmeryk",
         "url": "https://commons.wikimedia.org/wiki/File:Moragsoorm.jpg",
         "license": "Attribution"
       }
@@ -10701,7 +10701,7 @@
       "category": "istorija",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Nuotraukoje matomos senovės miesto, vadinamo ___, sienos Heisarlike Turkijoje.",
+      "prompt": "Nuotraukoje matomos senovės miesto, vadinamo ___, sienos Turkijoje.",
       "answers": [
         "Troja"
       ],

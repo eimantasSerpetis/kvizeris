@@ -11,14 +11,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek žaidėjų vienos komandos futbolo rungtynėse būna aikštėje?",
+      "answers": [
+        "Vienuolika"
+      ],
       "choices": [
         "Vienuolika",
         "Devyni",
         "Dešimt",
         "Dvylika"
-      ],
-      "answers": [
-        "Vienuolika"
       ],
       "source": {
         "text": "Tarptautinės futbolo asociacijų federacijos žaidimo taisyklės"
@@ -30,14 +30,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek žaidėjų vienos komandos krepšinio rungtynėse būna aikštėje?",
+      "answers": [
+        "Penki"
+      ],
       "choices": [
         "Penki",
         "Šeši",
         "Septyni",
         "Keturi"
-      ],
-      "answers": [
-        "Penki"
       ],
       "source": {
         "text": "Tarptautinės krepšinio federacijos oficialios taisyklės"
@@ -49,14 +49,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek taškų komanda pelno pataikiusi metimą iš už trijų taškų linijos?",
+      "answers": [
+        "Trys"
+      ],
       "choices": [
         "Trys",
         "Du",
         "Vienas",
         "Keturi"
-      ],
-      "answers": [
-        "Trys"
       ],
       "source": {
         "text": "Tarptautinės krepšinio federacijos oficialios taisyklės"
@@ -68,14 +68,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje žaidėjai muša plunksninuką per tinklą raketėmis?",
+      "answers": [
+        "Badmintonas"
+      ],
       "choices": [
         "Badmintonas",
         "Tenisas",
         "Stalo tenisas",
         "Skvošas"
-      ],
-      "answers": [
-        "Badmintonas"
       ],
       "source": {
         "text": "Pasaulio badmintono federacijos taisyklės"
@@ -87,14 +87,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri šalis laimėjo 2022 metų pasaulio futbolo čempionatą?",
+      "answers": [
+        "Argentina"
+      ],
       "choices": [
         "Argentina",
         "Prancūzija",
         "Brazilija",
         "Vokietija"
-      ],
-      "answers": [
-        "Argentina"
       ],
       "source": {
         "text": "Tarptautinės futbolo asociacijų federacijos čempionato rezultatai"
@@ -106,14 +106,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek žiedų pavaizduota olimpinėje vėliavoje?",
+      "answers": [
+        "Penki"
+      ],
       "choices": [
         "Penki",
         "Keturi",
         "Šeši",
         "Trys"
-      ],
-      "answers": [
-        "Penki"
       ],
       "source": {
         "text": "Tarptautinio olimpinio komiteto olimpinė chartija"
@@ -125,14 +125,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje vyko pirmosios šiuolaikinės olimpinės žaidynės?",
+      "answers": [
+        "Graikija"
+      ],
       "choices": [
         "Graikija",
         "Prancūzija",
         "Italija",
         "Jungtinė Karalystė"
-      ],
-      "answers": [
-        "Graikija"
       ],
       "source": {
         "text": "Tarptautinio olimpinio komiteto žaidynių archyvas"
@@ -144,14 +144,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek minučių trunka vienas futbolo rungtynių kėlinys?",
+      "answers": [
+        "Keturiasdešimt penkias"
+      ],
       "choices": [
         "Keturiasdešimt penkias",
         "Trisdešimt",
         "Šešiasdešimt",
         "Keturiasdešimt"
-      ],
-      "answers": [
-        "Keturiasdešimt penkias"
       ],
       "source": {
         "text": "Tarptautinės futbolo asociacijų federacijos žaidimo taisyklės"
@@ -163,14 +163,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek žaidėjų vienos komandos tinklinio rungtynėse būna aikštėje?",
+      "answers": [
+        "Šeši"
+      ],
       "choices": [
         "Šeši",
         "Penki",
         "Septyni",
         "Aštuoni"
-      ],
-      "answers": [
-        "Šeši"
       ],
       "source": {
         "text": "Tarptautinės tinklinio federacijos oficialios taisyklės"
@@ -182,14 +182,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje žaidžiama lazdomis ir rituliu ant ledo?",
+      "answers": [
+        "Ledinis ritulys"
+      ],
       "choices": [
         "Ledinis ritulys",
         "Žolės ritulys",
         "Kerlingas",
         "Dailusis čiuožimas"
-      ],
-      "answers": [
-        "Ledinis ritulys"
       ],
       "source": {
         "text": "Tarptautinės ledo ritulio federacijos taisyklės"
@@ -201,14 +201,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek geimų paprastai reikia laimėti, kad būtų laimėtas teniso setas?",
+      "answers": [
+        "Šešis"
+      ],
       "choices": [
         "Šešis",
         "Keturi",
         "Penkis",
         "Septynis"
-      ],
-      "answers": [
-        "Šešis"
       ],
       "source": {
         "text": "Tarptautinės teniso federacijos oficialios taisyklės"
@@ -220,14 +220,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris bėgikas laikomas greičiausiu žmogumi istorijoje?",
+      "answers": [
+        "Useinas Boltas"
+      ],
       "choices": [
         "Useinas Boltas",
         "Karlas Luisas",
         "Džesis Ovensas",
         "Mo Farahas"
-      ],
-      "answers": [
-        "Useinas Boltas"
       ],
       "source": {
         "text": "Pasaulio lengvosios atletikos rekordų sąrašas"
@@ -239,14 +239,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris plaukikas iškovojo daugiausia olimpinių medalių istorijoje?",
+      "answers": [
+        "Maiklas Felpsas"
+      ],
       "choices": [
         "Maiklas Felpsas",
         "Useinas Boltas",
         "Lionelis Mesi",
         "Rodžeris Federeris"
-      ],
-      "answers": [
-        "Maiklas Felpsas"
       ],
       "source": {
         "text": "Tarptautinio olimpinio komiteto sportininkų statistika"
@@ -258,14 +258,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame aikštės paviršiuje žaidžiamas Vimbldono teniso turnyras?",
+      "answers": [
+        "Žolė"
+      ],
       "choices": [
         "Žolė",
         "Gruntas",
         "Kieta danga",
         "Kilimas"
-      ],
-      "answers": [
-        "Žolė"
       ],
       "source": {
         "text": "Vimbldono turnyro oficiali informacija"
@@ -277,14 +277,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokią kortelę futbolo teisėjas parodo pašalindamas žaidėją iš aikštės?",
+      "answers": [
+        "Raudona"
+      ],
       "choices": [
         "Raudona",
         "Geltona",
         "Žalia",
         "Mėlyna"
-      ],
-      "answers": [
-        "Raudona"
       ],
       "source": {
         "text": "Tarptautinės futbolo asociacijų federacijos žaidimo taisyklės"
@@ -296,14 +296,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Iš kokio atstumo futbolo rungtynėse mušamas baudinys?",
+      "answers": [
+        "Vienuolikos metrų"
+      ],
       "choices": [
         "Vienuolikos metrų",
         "Devynių metrų",
         "Dvylikos metrų",
         "Dešimties metrų"
-      ],
-      "answers": [
-        "Vienuolikos metrų"
       ],
       "source": {
         "text": "Tarptautinės futbolo asociacijų federacijos žaidimo taisyklės"
@@ -315,14 +315,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri šalis yra laimėjusi daugiausia pasaulio futbolo čempionatų?",
+      "answers": [
+        "Brazilija"
+      ],
       "choices": [
         "Brazilija",
         "Vokietija",
         "Italija",
         "Argentina"
-      ],
-      "answers": [
-        "Brazilija"
       ],
       "source": {
         "text": "Tarptautinės futbolo asociacijų federacijos čempionatų statistika"
@@ -334,14 +334,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek kėlinių žaidžiama Nacionalinės krepšinio asociacijos rungtynėse?",
+      "answers": [
+        "Keturi"
+      ],
       "choices": [
         "Keturi",
         "Du",
         "Trys",
         "Penki"
-      ],
-      "answers": [
-        "Keturi"
       ],
       "source": {
         "text": "Nacionalinės krepšinio asociacijos oficialios taisyklės"
@@ -353,14 +353,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek taškų vertas baudos metimas krepšinyje?",
+      "answers": [
+        "Vienas"
+      ],
       "choices": [
         "Vienas",
         "Du",
         "Trys",
         "Keturi"
-      ],
-      "answers": [
-        "Vienas"
       ],
       "source": {
         "text": "Tarptautinės krepšinio federacijos oficialios taisyklės"
@@ -372,14 +372,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas išrado krepšinio žaidimą?",
+      "answers": [
+        "Džeimsas Neismitas"
+      ],
       "choices": [
         "Džeimsas Neismitas",
         "Bilas Raselas",
         "Maiklas Džordanas",
         "Viljamas Morganas"
-      ],
-      "answers": [
-        "Džeimsas Neismitas"
       ],
       "source": {
         "text": "Krepšinio istorijos apžvalga, Tarptautinė krepšinio federacija"
@@ -391,14 +391,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek plaukikų plaukia vienoje plaukimo estafetės komandoje?",
+      "answers": [
+        "Keturi"
+      ],
       "choices": [
         "Keturi",
         "Trys",
         "Penki",
         "Šeši"
-      ],
-      "answers": [
-        "Keturi"
       ],
       "source": {
         "text": "Tarptautinės plaukimo federacijos varžybų taisyklės"
@@ -410,14 +410,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek metrų ilgio yra olimpinis plaukimo baseinas?",
+      "answers": [
+        "Penkiasdešimt"
+      ],
       "choices": [
         "Penkiasdešimt",
         "Dvidešimt penki",
         "Šimtas",
         "Šešiasdešimt"
-      ],
-      "answers": [
-        "Penkiasdešimt"
       ],
       "source": {
         "text": "Tarptautinės plaukimo federacijos baseinų reikalavimai"
@@ -429,14 +429,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek kilometrų apytiksliai yra klasikinio maratono distancija?",
+      "answers": [
+        "Keturiasdešimt du"
+      ],
       "choices": [
         "Keturiasdešimt du",
         "Trisdešimt",
         "Penkiasdešimt",
         "Dvidešimt vienas"
-      ],
-      "answers": [
-        "Keturiasdešimt du"
       ],
       "source": {
         "text": "Pasaulio lengvosios atletikos federacijos distancijų sąrašas"
@@ -448,14 +448,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek metrų bėga sprinteriai trumpiausioje olimpinėje bėgimo rungtyje?",
+      "answers": [
+        "Šimtą"
+      ],
       "choices": [
         "Šimtą",
         "Du šimtus",
         "Penkiasdešimt",
         "Keturi šimtus"
-      ],
-      "answers": [
-        "Šimtą"
       ],
       "source": {
         "text": "Tarptautinio olimpinio komiteto lengvosios atletikos rungčių sąrašas"
@@ -467,14 +467,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek minučių trunka vienas bokso raundas?",
+      "answers": [
+        "Tris"
+      ],
       "choices": [
         "Tris",
         "Dvi",
         "Keturi",
         "Penkias"
-      ],
-      "answers": [
-        "Tris"
       ],
       "source": {
         "text": "Tarptautinės bokso asociacijos varžybų taisyklės"
@@ -486,14 +486,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje naudojamas terminas nokautas?",
+      "answers": [
+        "Boksas"
+      ],
       "choices": [
         "Boksas",
         "Imtynės",
         "Dziudo",
         "Tenisas"
-      ],
-      "answers": [
-        "Boksas"
       ],
       "source": {
         "text": "Tarptautinės bokso asociacijos varžybų taisyklės"
@@ -505,14 +505,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai varžosi su slidėmis ir šautuvu?",
+      "answers": [
+        "Biatlonas"
+      ],
       "choices": [
         "Biatlonas",
         "Slidinėjimas",
         "Šaudymas",
         "Šiaurės dvikovė"
-      ],
-      "answers": [
-        "Biatlonas"
       ],
       "source": {
         "text": "Tarptautinės biatlono sąjungos varžybų aprašas"
@@ -524,14 +524,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje ant ledo stumiamos šluotelės link taikinio?",
+      "answers": [
+        "Kerlingas"
+      ],
       "choices": [
         "Kerlingas",
         "Ledinis ritulys",
         "Dailusis čiuožimas",
         "Greitasis čiuožimas"
-      ],
-      "answers": [
-        "Kerlingas"
       ],
       "source": {
         "text": "Pasaulio kerlingo federacijos taisyklės"
@@ -543,14 +543,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek žaidėjų vienos komandos regbio rungtynėse būna aikštėje?",
+      "answers": [
+        "Penkiolika"
+      ],
       "choices": [
         "Penkiolika",
         "Vienuolika",
         "Septyni",
         "Devyni"
-      ],
-      "answers": [
-        "Penkiolika"
       ],
       "source": {
         "text": "Pasaulio regbio organizacijos žaidimo taisyklės"
@@ -562,14 +562,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek žaidėjų vienos komandos beisbolo rungtynėse būna aikštėje?",
+      "answers": [
+        "Devyni"
+      ],
       "choices": [
         "Devyni",
         "Dešimt",
         "Aštuoni",
         "Vienuolika"
-      ],
-      "answers": [
-        "Devyni"
       ],
       "source": {
         "text": "Tarptautinės beisbolo federacijos žaidimo taisyklės"
@@ -581,14 +581,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek žaidėjų vienos komandos rankinio rungtynėse būna aikštėje?",
+      "answers": [
+        "Septyni"
+      ],
       "choices": [
         "Septyni",
         "Šeši",
         "Penki",
         "Aštuoni"
-      ],
-      "answers": [
-        "Septyni"
       ],
       "source": {
         "text": "Tarptautinės rankinio federacijos žaidimo taisyklės"
@@ -600,14 +600,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek žaidėjų vienos komandos ledinio ritulio rungtynėse būna lede?",
+      "answers": [
+        "Šeši"
+      ],
       "choices": [
         "Šeši",
         "Penki",
         "Septyni",
         "Aštuoni"
-      ],
-      "answers": [
-        "Šeši"
       ],
       "source": {
         "text": "Tarptautinės ledo ritulio federacijos taisyklės"
@@ -619,14 +619,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri Lietuvos sportininkė tapo olimpine čempione plaukime 2012 metais?",
+      "answers": [
+        "Rūta Meilutytė"
+      ],
       "choices": [
         "Rūta Meilutytė",
         "Laura Asadauskaitė",
         "Daina Gudzinevičiūtė",
         "Austra Skujytė"
-      ],
-      "answers": [
-        "Rūta Meilutytė"
       ],
       "source": {
         "text": "Tarptautinio olimpinio komiteto Londono žaidynių rezultatai"
@@ -638,14 +638,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris Lietuvos lengvaatletis du kartus tapo olimpiniu čempionu disko metime?",
+      "answers": [
+        "Virgilijus Alekna"
+      ],
       "choices": [
         "Virgilijus Alekna",
         "Romas Ubartas",
         "Aleksandras Antipovas",
         "Rytis Sakalauskas"
-      ],
-      "answers": [
-        "Virgilijus Alekna"
       ],
       "source": {
         "text": "Tarptautinio olimpinio komiteto sportininkų statistika"
@@ -657,14 +657,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurio miesto komandai Nacionalinėje krepšinio asociacijoje atstovavo Arvydas Sabonis?",
+      "answers": [
+        "Portlandas"
+      ],
       "choices": [
         "Portlandas",
         "Čikaga",
         "Los Andželas",
         "Bostonas"
-      ],
-      "answers": [
-        "Portlandas"
       ],
       "source": {
         "text": "Nacionalinės krepšinio asociacijos žaidėjų statistika"
@@ -676,14 +676,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokios sporto šakos garsiausios daugiadienės lenktynės vadinamos Tur de Fransu?",
+      "answers": [
+        "Dviračių sportas"
+      ],
       "choices": [
         "Dviračių sportas",
         "Bėgimas",
         "Slidinėjimas",
         "Plaukimas"
-      ],
-      "answers": [
-        "Dviračių sportas"
       ],
       "source": {
         "text": "Tur de Franso lenktynių oficiali informacija"
@@ -695,14 +695,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje šalyje vyksta Tur de Franso dviračių lenktynės?",
+      "answers": [
+        "Prancūzija"
+      ],
       "choices": [
         "Prancūzija",
         "Belgija",
         "Italija",
         "Ispanija"
-      ],
-      "answers": [
-        "Prancūzija"
       ],
       "source": {
         "text": "Tur de Franso lenktynių oficiali informacija"
@@ -714,14 +714,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek langelių yra šachmatų lentoje?",
+      "answers": [
+        "Šešiasdešimt keturi"
+      ],
       "choices": [
         "Šešiasdešimt keturi",
         "Šešiasdešimt",
         "Penkiasdešimt šeši",
         "Šimtas"
-      ],
-      "answers": [
-        "Šešiasdešimt keturi"
       ],
       "source": {
         "text": "Tarptautinės šachmatų federacijos žaidimo taisyklės"
@@ -733,14 +733,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek figūrų kiekvienas žaidėjas turi šachmatų partijos pradžioje?",
+      "answers": [
+        "Šešiolika"
+      ],
       "choices": [
         "Šešiolika",
         "Dvylika",
         "Aštuonias",
         "Dvidešimt"
-      ],
-      "answers": [
-        "Šešiolika"
       ],
       "source": {
         "text": "Tarptautinės šachmatų federacijos žaidimo taisyklės"
@@ -752,14 +752,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje ridinėjamas sunkus rutulys į kėglius?",
+      "answers": [
+        "Boulingas"
+      ],
       "choices": [
         "Boulingas",
         "Biliardas",
         "Smiginis",
         "Kriketas"
-      ],
-      "answers": [
-        "Boulingas"
       ],
       "source": {
         "text": "Pasaulio boulingo federacijos taisyklės"
@@ -771,14 +771,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje taikomasi smigėmis į apvalų taikinį?",
+      "answers": [
+        "Smiginis"
+      ],
       "choices": [
         "Smiginis",
         "Boulingas",
         "Šaudymas",
         "Lanko šaudymas"
-      ],
-      "answers": [
-        "Smiginis"
       ],
       "source": {
         "text": "Pasaulio smiginio federacijos varžybų taisyklės"
@@ -790,14 +790,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai vilki kimono ir rišasi diržą?",
+      "answers": [
+        "Dziudo"
+      ],
       "choices": [
         "Dziudo",
         "Boksas",
         "Kikboksas",
         "Laisvosios imtynės"
-      ],
-      "answers": [
-        "Dziudo"
       ],
       "source": {
         "text": "Tarptautinės dziudo federacijos varžybų taisyklės"
@@ -809,14 +809,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek žaidėjų vienos komandos vandensvydžio rungtynėse būna baseine?",
+      "answers": [
+        "Septyni"
+      ],
       "choices": [
         "Septyni",
         "Šeši",
         "Penki",
         "Aštuoni"
-      ],
-      "answers": [
-        "Septyni"
       ],
       "source": {
         "text": "Tarptautinės plaukimo federacijos vandensvydžio taisyklės"
@@ -828,14 +828,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek kamuolio lietimų tinklinio komandai leidžiama prieš grąžinant jį per tinklą?",
+      "answers": [
+        "Tris"
+      ],
       "choices": [
         "Tris",
         "Du",
         "Keturi",
         "Vieną"
-      ],
-      "answers": [
-        "Tris"
       ],
       "source": {
         "text": "Tarptautinės tinklinio federacijos oficialios taisyklės"
@@ -847,14 +847,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje vyks 2028 metų vasaros olimpinės žaidynės?",
+      "answers": [
+        "Jungtinės Amerikos Valstijos"
+      ],
       "choices": [
         "Jungtinės Amerikos Valstijos",
         "Prancūzija",
         "Australija",
         "Japonija"
-      ],
-      "answers": [
-        "Jungtinės Amerikos Valstijos"
       ],
       "source": {
         "text": "Tarptautinio olimpinio komiteto pranešimas apie 2028 metų žaidynes"
@@ -866,14 +866,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje garsėjo Maiklas Džordanas?",
+      "answers": [
+        "Krepšinis"
+      ],
       "choices": [
         "Krepšinis",
         "Beisbolas",
         "Futbolas",
         "Tenisas"
-      ],
-      "answers": [
-        "Krepšinis"
       ],
       "source": {
         "text": "Nacionalinės krepšinio asociacijos žaidėjų statistika"
@@ -885,14 +885,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri Lietuvos sportininkė tapo olimpine čempione šiuolaikinėje penkiakovėje?",
+      "answers": [
+        "Laura Asadauskaitė"
+      ],
       "choices": [
         "Laura Asadauskaitė",
         "Rūta Meilutytė",
         "Austra Skujytė",
         "Diana Žiliūtė"
-      ],
-      "answers": [
-        "Laura Asadauskaitė"
       ],
       "source": {
         "text": "Tarptautinio olimpinio komiteto Londono žaidynių rezultatai"
@@ -904,14 +904,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje su pačiūžomis ledu atliekami šuoliai ir sukimai?",
+      "answers": [
+        "Dailusis čiuožimas"
+      ],
       "choices": [
         "Dailusis čiuožimas",
         "Greitasis čiuožimas",
         "Ledinis ritulys",
         "Kerlingas"
-      ],
-      "answers": [
-        "Dailusis čiuožimas"
       ],
       "source": {
         "text": "Tarptautinės čiuožimo sąjungos varžybų taisyklės"
@@ -1835,14 +1835,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje kamuolys įvaromas į varžovų vartus?",
+      "answers": [
+        "Futbolas"
+      ],
       "choices": [
         "Futbolas",
         "Krepšinis",
         "Tenisas",
         "Golfas"
-      ],
-      "answers": [
-        "Futbolas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -1854,14 +1854,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje kamuolys metamas į krepšį?",
+      "answers": [
+        "Krepšinis"
+      ],
       "choices": [
         "Krepšinis",
         "Futbolas",
         "Tinklinis",
         "Ledo ritulys"
-      ],
-      "answers": [
-        "Krepšinis"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -1873,14 +1873,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje naudojama raketė ir kamuoliukas?",
+      "answers": [
+        "Tenisas"
+      ],
       "choices": [
         "Tenisas",
         "Futbolas",
         "Krepšinis",
         "Plaukimas"
-      ],
-      "answers": [
-        "Tenisas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -1892,14 +1892,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje bėgama stadiono taku?",
+      "answers": [
+        "Lengvoji atletika"
+      ],
       "choices": [
         "Lengvoji atletika",
         "Plaukimas",
         "Dviračių sportas",
         "Šachmatai"
-      ],
-      "answers": [
-        "Lengvoji atletika"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -1911,14 +1911,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai plaukia baseine?",
+      "answers": [
+        "Plaukimas"
+      ],
       "choices": [
         "Plaukimas",
         "Bėgimas",
         "Futbolas",
         "Tenisas"
-      ],
-      "answers": [
-        "Plaukimas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -1930,14 +1930,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai lenktyniauja dviračiais?",
+      "answers": [
+        "Dviračių sportas"
+      ],
       "choices": [
         "Dviračių sportas",
         "Plaukimas",
         "Futbolas",
         "Krepšinis"
-      ],
-      "answers": [
-        "Dviračių sportas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -1949,14 +1949,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai plaukia sinchroniškai pagal muziką?",
+      "answers": [
+        "Dailusis plaukimas"
+      ],
       "choices": [
         "Dailusis plaukimas",
         "Plaukimas",
         "Šuoliai į vandenį",
         "Vandensvydis"
-      ],
-      "answers": [
-        "Dailusis plaukimas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -1968,14 +1968,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai irkluoja baidare?",
+      "answers": [
+        "Baidarių irklavimas"
+      ],
       "choices": [
         "Baidarių irklavimas",
         "Buriavimas",
         "Irklavimas",
         "Nardymas"
-      ],
-      "answers": [
-        "Baidarių irklavimas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -1987,14 +1987,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai važiuoja slidėmis?",
+      "answers": [
+        "Slidinėjimas"
+      ],
       "choices": [
         "Slidinėjimas",
         "Čiuožimas",
         "Plaukimas",
         "Bėgimas"
-      ],
-      "answers": [
-        "Slidinėjimas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2006,14 +2006,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai čiuožia ledu?",
+      "answers": [
+        "Čiuožimas"
+      ],
       "choices": [
         "Čiuožimas",
         "Slidinėjimas",
         "Plaukimas",
         "Bėgimas"
-      ],
-      "answers": [
-        "Čiuožimas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2025,14 +2025,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai varžosi ant sniego lentos?",
+      "answers": [
+        "Snieglenčių sportas"
+      ],
       "choices": [
         "Snieglenčių sportas",
         "Slidinėjimas",
         "Čiuožimas",
         "Dviračių sportas"
-      ],
-      "answers": [
-        "Snieglenčių sportas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2044,14 +2044,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai muša kamuolį galva?",
+      "answers": [
+        "Futbolas"
+      ],
       "choices": [
         "Futbolas",
         "Krepšinis",
         "Tenisas",
         "Tinklinis"
-      ],
-      "answers": [
-        "Futbolas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2063,14 +2063,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai žaidžia komandomis per tinklą?",
+      "answers": [
+        "Tinklinis"
+      ],
       "choices": [
         "Tinklinis",
         "Futbolas",
         "Krepšinis",
         "Golfas"
-      ],
-      "answers": [
-        "Tinklinis"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2082,14 +2082,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai naudoja lazdą ir mažą kamuoliuką?",
+      "answers": [
+        "Golfas"
+      ],
       "choices": [
         "Golfas",
         "Futbolas",
         "Krepšinis",
         "Tenisas"
-      ],
-      "answers": [
-        "Golfas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2101,14 +2101,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai žaidžia prie stalo su raketėle?",
+      "answers": [
+        "Stalo tenisas"
+      ],
       "choices": [
         "Stalo tenisas",
         "Tenisas",
         "Badmintonas",
         "Golfas"
-      ],
-      "answers": [
-        "Stalo tenisas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2120,14 +2120,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai dėvi pirštines ir muša varžovą?",
+      "answers": [
+        "Boksas"
+      ],
       "choices": [
         "Boksas",
         "Futbolas",
         "Tenisas",
         "Plaukimas"
-      ],
-      "answers": [
-        "Boksas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2139,14 +2139,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai žaidžia ant languotos lentos?",
+      "answers": [
+        "Šachmatai"
+      ],
       "choices": [
         "Šachmatai",
         "Futbolas",
         "Krepšinis",
         "Tenisas"
-      ],
-      "answers": [
-        "Šachmatai"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2158,14 +2158,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai joja arkliais?",
+      "answers": [
+        "Jojimas"
+      ],
       "choices": [
         "Jojimas",
         "Plaukimas",
         "Futbolas",
         "Krepšinis"
-      ],
-      "answers": [
-        "Jojimas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2177,14 +2177,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai šaudo į taikinį?",
+      "answers": [
+        "Šaudymas"
+      ],
       "choices": [
         "Šaudymas",
         "Futbolas",
         "Krepšinis",
         "Tenisas"
-      ],
-      "answers": [
-        "Šaudymas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2196,14 +2196,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai lenktyniauja automobiliais?",
+      "answers": [
+        "Autosportas"
+      ],
       "choices": [
         "Autosportas",
         "Plaukimas",
         "Futbolas",
         "Tenisas"
-      ],
-      "answers": [
-        "Autosportas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2215,14 +2215,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai lenktyniauja motociklais?",
+      "answers": [
+        "Motosportas"
+      ],
       "choices": [
         "Motosportas",
         "Plaukimas",
         "Futbolas",
         "Krepšinis"
-      ],
-      "answers": [
-        "Motosportas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2234,14 +2234,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai laipioja kalnais?",
+      "answers": [
+        "Alpinizmas"
+      ],
       "choices": [
         "Alpinizmas",
         "Plaukimas",
         "Futbolas",
         "Tenisas"
-      ],
-      "answers": [
-        "Alpinizmas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2253,14 +2253,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai leidžiasi kalnų upe irkluodami?",
+      "answers": [
+        "Raftingas"
+      ],
       "choices": [
         "Raftingas",
         "Buriavimas",
         "Irklavimas",
         "Plaukimas"
-      ],
-      "answers": [
-        "Raftingas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2272,14 +2272,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai žaidžia smėlyje per tinklą?",
+      "answers": [
+        "Paplūdimio tinklinis"
+      ],
       "choices": [
         "Paplūdimio tinklinis",
         "Futbolas",
         "Krepšinis",
         "Plaukimas"
-      ],
-      "answers": [
-        "Paplūdimio tinklinis"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2291,14 +2291,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai važinėja riedučiais?",
+      "answers": [
+        "Riedučių sportas"
+      ],
       "choices": [
         "Riedučių sportas",
         "Plaukimas",
         "Futbolas",
         "Krepšinis"
-      ],
-      "answers": [
-        "Riedučių sportas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2310,14 +2310,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai šoka su parašiutu?",
+      "answers": [
+        "Parašiutizmas"
+      ],
       "choices": [
         "Parašiutizmas",
         "Plaukimas",
         "Futbolas",
         "Krepšinis"
-      ],
-      "answers": [
-        "Parašiutizmas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2329,14 +2329,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai atlieka pratimus ant kilimo?",
+      "answers": [
+        "Gimnastika"
+      ],
       "choices": [
         "Gimnastika",
         "Futbolas",
         "Krepšinis",
         "Tenisas"
-      ],
-      "answers": [
-        "Gimnastika"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2348,14 +2348,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai varžosi poromis pagal muziką?",
+      "answers": [
+        "Šokiai"
+      ],
       "choices": [
         "Šokiai",
         "Futbolas",
         "Krepšinis",
         "Plaukimas"
-      ],
-      "answers": [
-        "Šokiai"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2367,14 +2367,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje naudojama geltona kortelė?",
+      "answers": [
+        "Futbolas"
+      ],
       "choices": [
         "Futbolas",
         "Krepšinis",
         "Tenisas",
         "Plaukimas"
-      ],
-      "answers": [
-        "Futbolas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2386,14 +2386,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek komandų dalyvauja futbolo rungtynėse?",
+      "answers": [
+        "Dvi"
+      ],
       "choices": [
         "Dvi",
         "Trys",
         "Keturi",
         "Viena"
-      ],
-      "answers": [
-        "Dvi"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2405,14 +2405,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek komandų dalyvauja krepšinio rungtynėse?",
+      "answers": [
+        "Dvi"
+      ],
       "choices": [
         "Dvi",
         "Trys",
         "Keturi",
         "Viena"
-      ],
-      "answers": [
-        "Dvi"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2424,14 +2424,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek krepšinio aikštėje yra krepšių?",
+      "answers": [
+        "Du"
+      ],
       "choices": [
         "Du",
         "Trys",
         "Vienas",
         "Keturi"
-      ],
-      "answers": [
-        "Du"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2443,14 +2443,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek vartų yra futbolo aikštėje?",
+      "answers": [
+        "Du"
+      ],
       "choices": [
         "Du",
         "Vienas",
         "Trys",
         "Keturi"
-      ],
-      "answers": [
-        "Du"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2462,14 +2462,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek komandų dalyvauja tinklinio rungtynėse?",
+      "answers": [
+        "Dvi"
+      ],
       "choices": [
         "Dvi",
         "Trys",
         "Keturi",
         "Viena"
-      ],
-      "answers": [
-        "Dvi"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2481,14 +2481,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek žaidėjų vienoje pusėje žaidžia vienetų teniso rungtynėse?",
+      "answers": [
+        "Vienas"
+      ],
       "choices": [
         "Vienas",
         "Du",
         "Trys",
         "Keturi"
-      ],
-      "answers": [
-        "Vienas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2500,14 +2500,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek žaidėjų vienoje pusėje žaidžia dvejetų teniso rungtynėse?",
+      "answers": [
+        "Du"
+      ],
       "choices": [
         "Du",
         "Vienas",
         "Trys",
         "Keturi"
-      ],
-      "answers": [
-        "Du"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2519,14 +2519,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia sporto šaka laikoma populiariausia pasaulyje?",
+      "answers": [
+        "Futbolas"
+      ],
       "choices": [
         "Futbolas",
         "Krepšinis",
         "Tenisas",
         "Plaukimas"
-      ],
-      "answers": [
-        "Futbolas"
       ],
       "source": {
         "text": "Sporto enciklopedija"
@@ -2538,14 +2538,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai meta kamuolį rankomis į vartus?",
+      "answers": [
+        "Rankinis"
+      ],
       "choices": [
         "Rankinis",
         "Futbolas",
         "Krepšinis",
         "Tenisas"
-      ],
-      "answers": [
-        "Rankinis"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2557,14 +2557,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai šokinėja per virvę?",
+      "answers": [
+        "Šokinėjimas per virvę"
+      ],
       "choices": [
         "Šokinėjimas per virvę",
         "Plaukimas",
         "Futbolas",
         "Krepšinis"
-      ],
-      "answers": [
-        "Šokinėjimas per virvę"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2576,14 +2576,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai plaukia po vandeniu?",
+      "answers": [
+        "Nardymas"
+      ],
       "choices": [
         "Nardymas",
         "Futbolas",
         "Krepšinis",
         "Tenisas"
-      ],
-      "answers": [
-        "Nardymas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2595,14 +2595,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai atlieka šuolius ant batuto?",
+      "answers": [
+        "Batuto sportas"
+      ],
       "choices": [
         "Batuto sportas",
         "Plaukimas",
         "Futbolas",
         "Krepšinis"
-      ],
-      "answers": [
-        "Batuto sportas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2614,14 +2614,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai muša kamuolį lazda ir bėga aplink bazes?",
+      "answers": [
+        "Beisbolas"
+      ],
       "choices": [
         "Beisbolas",
         "Futbolas",
         "Krepšinis",
         "Tenisas"
-      ],
-      "answers": [
-        "Beisbolas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2633,14 +2633,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje skiriamas baudos smūgis?",
+      "answers": [
+        "Futbolas"
+      ],
       "choices": [
         "Futbolas",
         "Krepšinis",
         "Tenisas",
         "Plaukimas"
-      ],
-      "answers": [
-        "Futbolas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2652,14 +2652,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai žaidžia su kamuoliu ir vartais baseine?",
+      "answers": [
+        "Vandensvydis"
+      ],
       "choices": [
         "Vandensvydis",
         "Futbolas",
         "Krepšinis",
         "Tenisas"
-      ],
-      "answers": [
-        "Vandensvydis"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2671,14 +2671,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai žaidžia su kamuoliu ir vartais ant ledo?",
+      "answers": [
+        "Ledo ritulys"
+      ],
       "choices": [
         "Ledo ritulys",
         "Futbolas",
         "Krepšinis",
         "Tenisas"
-      ],
-      "answers": [
-        "Ledo ritulys"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -2690,14 +2690,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje sportininkai žaidžia su kamuoliu ir vartais ant smėlio?",
+      "answers": [
+        "Paplūdimio futbolas"
+      ],
       "choices": [
         "Paplūdimio futbolas",
         "Futbolas",
         "Krepšinis",
         "Tenisas"
-      ],
-      "answers": [
-        "Paplūdimio futbolas"
       ],
       "source": {
         "text": "Sporto taisyklės"
@@ -4247,18 +4247,18 @@
       "category": "sportas",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kuriame mieste vyko 2011 metų Europos krepšinio čempionato finalas?",
+      "prompt": "Kuri šalis laimėjo 2004 metų Europos futbolo čempionatą?",
       "answers": [
-        "Kaune"
+        "Graikija"
       ],
       "choices": [
-        "Kaune",
-        "Vilniuje",
-        "Klaipėdoje",
-        "Šiauliuose"
+        "Graikija",
+        "Portugalija",
+        "Ispanija",
+        "Italija"
       ],
       "source": {
-        "text": "Tarptautinė krepšinio federacija"
+        "text": "Europos futbolo asociacijų sąjunga"
       }
     },
     {
@@ -4571,14 +4571,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek minučių trunka vienas krepšinio rungtynių kėlinys Nacionalinėje krepšinio asociacijoje?",
+      "answers": [
+        "Dvylika minučių"
+      ],
       "choices": [
         "Dešimt minučių",
         "Dvylika minučių",
         "Aštuonios minutės",
         "Penkiolika minučių"
-      ],
-      "answers": [
-        "Dvylika minučių"
       ],
       "source": {
         "text": "Nacionalinės krepšinio asociacijos oficialios taisyklės"
@@ -4590,14 +4590,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokioje šalyje vyko 2014 metų pasaulio futbolo čempionatas?",
+      "answers": [
+        "Brazilijoje"
+      ],
       "choices": [
         "Brazilijoje",
         "Vokietijoje",
         "Pietų Afrikoje",
         "Rusijoje"
-      ],
-      "answers": [
-        "Brazilijoje"
       ],
       "source": {
         "text": "Tarptautinė futbolo federacija (FIFA)"
@@ -4609,14 +4609,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri šalis laimėjo 2014 metų pasaulio futbolo čempionatą?",
+      "answers": [
+        "Vokietija"
+      ],
       "choices": [
         "Vokietija",
         "Argentina",
         "Brazilija",
         "Ispanija"
-      ],
-      "answers": [
-        "Vokietija"
       ],
       "source": {
         "text": "Tarptautinė futbolo federacija (FIFA)"
@@ -4628,14 +4628,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek kartų Vokietijos vyrų futbolo rinktinė yra laimėjusi pasaulio čempionatą?",
+      "answers": [
+        "Keturis kartus"
+      ],
       "choices": [
         "Du kartus",
         "Tris kartus",
         "Keturis kartus",
         "Penkis kartus"
-      ],
-      "answers": [
-        "Keturis kartus"
       ],
       "source": {
         "text": "Tarptautinė futbolo federacija (FIFA)"
@@ -4647,14 +4647,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuris tenisininkas laimėjo daugiausia Vimbldono turnyro vyrų vienetų titulų?",
+      "answers": [
+        "Rodžeris Federeris"
+      ],
       "choices": [
         "Rodžeris Federeris",
         "Novakas Džokovičius",
         "Rafaelis Nadalis",
         "Pitas Samprasas"
-      ],
-      "answers": [
-        "Rodžeris Federeris"
       ],
       "source": {
         "text": "Vimbldono turnyro oficiali informacija"
@@ -4666,14 +4666,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek setų reikia laimėti moterų teniso rungtynėse Didžiojo kirčio turnyre?",
+      "answers": [
+        "Du setus"
+      ],
       "choices": [
         "Vieną setą",
         "Du setus",
         "Tris setus",
         "Keturi setus"
-      ],
-      "answers": [
-        "Du setus"
       ],
       "source": {
         "text": "Tarptautinė teniso federacija"
@@ -4685,14 +4685,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokioje lengvosios atletikos rungtyje sportininkai šoka su kartimi?",
+      "answers": [
+        "Šuoliuose su kartimi"
+      ],
       "choices": [
         "Šuoliuose į aukštį",
         "Šuoliuose su kartimi",
         "Šuoliuose į tolį",
         "Trišuolyje"
-      ],
-      "answers": [
-        "Šuoliuose su kartimi"
       ],
       "source": {
         "text": "Pasaulio lengvosios atletikos federacija"
@@ -4704,14 +4704,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek kilogramų sveria vyrų disko metimo įrankis?",
+      "answers": [
+        "Du kilogramus"
+      ],
       "choices": [
         "Vieną kilogramą",
         "Pusantro kilogramo",
         "Du kilogramus",
         "Tris kilogramus"
-      ],
-      "answers": [
-        "Du kilogramus"
       ],
       "source": {
         "text": "Pasaulio lengvosios atletikos federacija"
@@ -4723,14 +4723,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek kilogramų sveria moterų rutulio stūmimo įrankis?",
+      "answers": [
+        "Keturis kilogramus"
+      ],
       "choices": [
         "Tris kilogramus",
         "Keturis kilogramus",
         "Penkis kilogramus",
         "Šešis kilogramus"
-      ],
-      "answers": [
-        "Keturis kilogramus"
       ],
       "source": {
         "text": "Pasaulio lengvosios atletikos federacija"
@@ -4742,14 +4742,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri šalis laimėjo 2019 metų pasaulio krepšinio čempionatą?",
+      "answers": [
+        "Ispanija"
+      ],
       "choices": [
         "Ispanija",
         "Argentina",
         "Serbija",
         "Jungtinės Amerikos Valstijos"
-      ],
-      "answers": [
-        "Ispanija"
       ],
       "source": {
         "text": "Tarptautinė krepšinio federacija (FIBA)"
@@ -4761,14 +4761,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri šalis laimėjo 2023 metų pasaulio krepšinio čempionatą?",
+      "answers": [
+        "Vokietija"
+      ],
       "choices": [
         "Vokietija",
         "Serbija",
         "Jungtinės Amerikos Valstijos",
         "Kanada"
-      ],
-      "answers": [
-        "Vokietija"
       ],
       "source": {
         "text": "Tarptautinė krepšinio federacija (FIBA)"
@@ -4780,14 +4780,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuris krepšininkas yra visų laikų rezultatyviausias Nacionalinės krepšinio asociacijos istorijoje?",
+      "answers": [
+        "LeBronas Jamesas"
+      ],
       "choices": [
         "Michaelas Jordanas",
         "Kareemas Abdulas Džabaras",
         "LeBronas Jamesas",
         "Kobe Bryantas"
-      ],
-      "answers": [
-        "LeBronas Jamesas"
       ],
       "source": {
         "text": "Nacionalinės krepšinio asociacijos statistika"
@@ -4799,14 +4799,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek rungtynių komandos žaidžia Nacionalinės krepšinio asociacijos reguliariajame sezone?",
+      "answers": [
+        "Aštuoniasdešimt dvi"
+      ],
       "choices": [
         "Septyniasdešimt dvi",
         "Septyniasdešimt aštuonias",
         "Aštuoniasdešimt dvi",
         "Devyniasdešimt"
-      ],
-      "answers": [
-        "Aštuoniasdešimt dvi"
       ],
       "source": {
         "text": "Nacionalinės krepšinio asociacijos oficialios taisyklės"
@@ -4818,14 +4818,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuris lenktynininkas yra laimėjęs daugiausia Formulės 1 lenktynių?",
+      "answers": [
+        "Lewisas Hamiltonas"
+      ],
       "choices": [
         "Lewisas Hamiltonas",
         "Michaelis Šumacheris",
         "Maxas Verstappenas",
         "Sebastianas Fetelis"
-      ],
-      "answers": [
-        "Lewisas Hamiltonas"
       ],
       "source": {
         "text": "Formulės 1 oficiali statistika"
@@ -4837,14 +4837,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek čempiono titulų yra iškovojęs Lewisas Hamiltonas?",
+      "answers": [
+        "Septynis"
+      ],
       "choices": [
         "Penkis",
         "Šešis",
         "Septynis",
         "Aštuonis"
-      ],
-      "answers": [
-        "Septynis"
       ],
       "source": {
         "text": "Formulės 1 oficiali statistika"
@@ -4856,14 +4856,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste vyksta kasmetinės Monako didžiojo prizo lenktynės?",
+      "answers": [
+        "Monte Karle"
+      ],
       "choices": [
         "Monte Karle",
         "Nicoje",
         "Marselyje",
         "Tulone"
-      ],
-      "answers": [
-        "Monte Karle"
       ],
       "source": {
         "text": "Formulės 1 oficiali informacija"
@@ -4875,14 +4875,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokioje šalyje vyksta Vimbldono teniso turnyras?",
+      "answers": [
+        "Jungtinėje Karalystėje"
+      ],
       "choices": [
         "Jungtinėje Karalystėje",
         "Jungtinėse Amerikos Valstijose",
         "Australijoje",
         "Prancūzijoje"
-      ],
-      "answers": [
-        "Jungtinėje Karalystėje"
       ],
       "source": {
         "text": "Vimbldono turnyro oficiali informacija"
@@ -4894,14 +4894,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek žaidėjų vienos komandos regbio septynetų rungtynėse būna aikštėje?",
+      "answers": [
+        "Septyni"
+      ],
       "choices": [
         "Penki",
         "Septyni",
         "Devyni",
         "Vienuolika"
-      ],
-      "answers": [
-        "Septyni"
       ],
       "source": {
         "text": "Tarptautinė regbio sąjunga"
@@ -4913,14 +4913,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek minučių trunka vienas regbio septynetų rungtynių kėlinys?",
+      "answers": [
+        "Septynias minutes"
+      ],
       "choices": [
         "Penkias minutes",
         "Septynias minutes",
         "Dešimt minučių",
         "Penkiolika minučių"
-      ],
-      "answers": [
-        "Septynias minutes"
       ],
       "source": {
         "text": "Tarptautinė regbio sąjunga"
@@ -4932,14 +4932,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kurios šalies sportininkai pelnė daugiausia medalių 2024 metų vasaros olimpinėse žaidynėse?",
+      "answers": [
+        "Jungtinės Amerikos Valstijos"
+      ],
       "choices": [
         "Jungtinės Amerikos Valstijos",
         "Kinija",
         "Prancūzija",
         "Japonija"
-      ],
-      "answers": [
-        "Jungtinės Amerikos Valstijos"
       ],
       "source": {
         "text": "Tarptautinė olimpinė komisija"
@@ -4951,14 +4951,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek kilometrų apytiksliai yra pusmaratonio distancija?",
+      "answers": [
+        "Dvidešimt vienas kilometras"
+      ],
       "choices": [
         "Dešimt kilometrų",
         "Penkiolika kilometrų",
         "Dvidešimt vienas kilometras",
         "Dvidešimt penki kilometrai"
-      ],
-      "answers": [
-        "Dvidešimt vienas kilometras"
       ],
       "source": {
         "text": "Pasaulio lengvosios atletikos federacija"
@@ -4970,14 +4970,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek metrų yra vienas ratas standartiniame lengvosios atletikos stadione?",
+      "answers": [
+        "Keturi šimtai metrų"
+      ],
       "choices": [
         "Du šimtai metrų",
         "Trys šimtai metrų",
         "Keturi šimtai metrų",
         "Penki šimtai metrų"
-      ],
-      "answers": [
-        "Keturi šimtai metrų"
       ],
       "source": {
         "text": "Pasaulio lengvosios atletikos federacija"
@@ -4989,14 +4989,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek sprinterių dalyvauja vienoje lengvosios atletikos estafetės komandoje?",
+      "answers": [
+        "Keturi"
+      ],
       "choices": [
         "Du",
         "Trys",
         "Keturi",
         "Penki"
-      ],
-      "answers": [
-        "Keturi"
       ],
       "source": {
         "text": "Pasaulio lengvosios atletikos federacija"
@@ -5008,14 +5008,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokioje lengvosios atletikos rungtyje sportininkas atlieka tris šuolius?",
+      "answers": [
+        "Trišuolyje"
+      ],
       "choices": [
         "Šuoliuose į tolį",
         "Trišuolyje",
         "Šuoliuose į aukštį",
         "Šuoliuose su kartimi"
-      ],
-      "answers": [
-        "Trišuolyje"
       ],
       "source": {
         "text": "Pasaulio lengvosios atletikos federacija"
@@ -5027,14 +5027,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek prietaisų yra moterų sportinės gimnastikos daugiakovėje?",
+      "answers": [
+        "Keturi"
+      ],
       "choices": [
         "Trys",
         "Keturi",
         "Penki",
         "Šeši"
-      ],
-      "answers": [
-        "Keturi"
       ],
       "source": {
         "text": "Tarptautinė gimnastikos federacija"
@@ -5046,14 +5046,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks yra tinklinio tinklo aukštis vyrų varžybose?",
+      "answers": [
+        "Du metrai keturiasdešimt trys centimetrai"
+      ],
       "choices": [
         "Du metrai keturiasdešimt trys centimetrai",
         "Du metrai dvidešimt keturi centimetrai",
         "Du metrai septyniasdešimt centimetrų",
         "Trys metrai"
-      ],
-      "answers": [
-        "Du metrai keturiasdešimt trys centimetrai"
       ],
       "source": {
         "text": "Tarptautinė tinklinio federacija"
@@ -5065,14 +5065,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje atsirado šachmatai?",
+      "answers": [
+        "Indijoje"
+      ],
       "choices": [
         "Indijoje",
         "Kinijoje",
         "Graikijoje",
         "Persijoje"
-      ],
-      "answers": [
-        "Indijoje"
       ],
       "source": {
         "text": "Tarptautinė šachmatų federacija"
@@ -5084,14 +5084,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuris šachmatininkas tapo jauniausiu pasaulio čempionu istorijoje?",
+      "answers": [
+        "Garis Kasparovas"
+      ],
       "choices": [
         "Garis Kasparovas",
         "Borisas Spaskis",
         "Magnusas Karlsenas",
         "Robertas Fišeris"
-      ],
-      "answers": [
-        "Garis Kasparovas"
       ],
       "source": {
         "text": "Tarptautinė šachmatų federacija"
@@ -5103,14 +5103,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje atsirado stalo tenisas?",
+      "answers": [
+        "Anglijoje"
+      ],
       "choices": [
         "Anglijoje",
         "Kinijoje",
         "Japonijoje",
         "Vokietijoje"
-      ],
-      "answers": [
-        "Anglijoje"
       ],
       "source": {
         "text": "Tarptautinė stalo teniso federacija"
@@ -5122,14 +5122,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje atsirado tinklinis?",
+      "answers": [
+        "Jungtinėse Amerikos Valstijose"
+      ],
       "choices": [
         "Jungtinėse Amerikos Valstijose",
         "Brazilijoje",
         "Japonijoje",
         "Italijoje"
-      ],
-      "answers": [
-        "Jungtinėse Amerikos Valstijose"
       ],
       "source": {
         "text": "Tarptautinė tinklinio federacija"
@@ -5141,14 +5141,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas išrado tinklinį?",
+      "answers": [
+        "Viljamas Morganas"
+      ],
       "choices": [
         "Džeimsas Naismitas",
         "Viljamas Morganas",
         "Pjeras de Kubertenas",
         "Abneris Dabldėjus"
-      ],
-      "answers": [
-        "Viljamas Morganas"
       ],
       "source": {
         "text": "Tarptautinė tinklinio federacija"
@@ -5160,14 +5160,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje susiformavo šiuolaikinis beisbolas?",
+      "answers": [
+        "Jungtinėse Amerikos Valstijose"
+      ],
       "choices": [
         "Jungtinėse Amerikos Valstijose",
         "Anglijoje",
         "Kuboje",
         "Japonijoje"
-      ],
-      "answers": [
-        "Jungtinėse Amerikos Valstijose"
       ],
       "source": {
         "text": "Pasaulio beisbolo ir softbolo konfederacija"
@@ -5179,14 +5179,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje atsirado kriketas?",
+      "answers": [
+        "Anglijoje"
+      ],
       "choices": [
         "Anglijoje",
         "Indijoje",
         "Australijoje",
         "Pietų Afrikoje"
-      ],
-      "answers": [
-        "Anglijoje"
       ],
       "source": {
         "text": "Tarptautinė kriketo taryba"
@@ -5198,14 +5198,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek taškų snukerio partijoje vertas raudonas rutuliukas?",
+      "answers": [
+        "Vieną"
+      ],
       "choices": [
         "Vieną",
         "Du",
         "Tris",
         "Septynis"
-      ],
-      "answers": [
-        "Vieną"
       ],
       "source": {
         "text": "Pasaulio snukerio ir biliardo asociacija"
@@ -5217,14 +5217,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek taškų snukerio partijoje vertas juodasis rutuliukas?",
+      "answers": [
+        "Septynis"
+      ],
       "choices": [
         "Penkis",
         "Šešis",
         "Septynis",
         "Aštuonis"
-      ],
-      "answers": [
-        "Septynis"
       ],
       "source": {
         "text": "Pasaulio snukerio ir biliardo asociacija"
@@ -5236,14 +5236,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste vyko 2004 metų vasaros olimpinės žaidynės?",
+      "answers": [
+        "Atėnuose"
+      ],
       "choices": [
         "Atėnuose",
         "Barselonoje",
         "Sidnėjuje",
         "Pekine"
-      ],
-      "answers": [
-        "Atėnuose"
       ],
       "source": {
         "text": "Tarptautinė olimpinė komisija"
@@ -5255,14 +5255,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste vyko 1992 metų vasaros olimpinės žaidynės?",
+      "answers": [
+        "Barselonoje"
+      ],
       "choices": [
         "Barselonoje",
         "Atėnuose",
         "Los Andžele",
         "Seule"
-      ],
-      "answers": [
-        "Barselonoje"
       ],
       "source": {
         "text": "Tarptautinė olimpinė komisija"
@@ -5274,14 +5274,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje vyko 1992 metų žiemos olimpinės žaidynės?",
+      "answers": [
+        "Prancūzijoje"
+      ],
       "choices": [
         "Prancūzijoje",
         "Italijoje",
         "Norvegijoje",
         "Japonijoje"
-      ],
-      "answers": [
-        "Prancūzijoje"
       ],
       "source": {
         "text": "Tarptautinė olimpinė komisija"
@@ -5293,14 +5293,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje vyko 2018 metų žiemos olimpinės žaidynės?",
+      "answers": [
+        "Pietų Korėjoje"
+      ],
       "choices": [
         "Pietų Korėjoje",
         "Japonijoje",
         "Kinijoje",
         "Kanadoje"
-      ],
-      "answers": [
-        "Pietų Korėjoje"
       ],
       "source": {
         "text": "Tarptautinė olimpinė komisija"
@@ -5312,14 +5312,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuris sportininkas vienose olimpinėse žaidynėse iškovojo aštuonis aukso medalius?",
+      "answers": [
+        "Michaelas Phelpsas"
+      ],
       "choices": [
         "Michaelas Phelpsas",
         "Usainas Boltas",
         "Karlas Lyuisas",
         "Markas Spicas"
-      ],
-      "answers": [
-        "Michaelas Phelpsas"
       ],
       "source": {
         "text": "Tarptautinė olimpinė komisija"
@@ -5331,14 +5331,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuris lengvaatletis 1936 metų olimpinėse žaidynėse iškovojo keturis aukso medalius?",
+      "answers": [
+        "Džesis Ovensas"
+      ],
       "choices": [
         "Džesis Ovensas",
         "Karlas Lyuisas",
         "Paavas Nurmis",
         "Emilis Zatopekas"
-      ],
-      "answers": [
-        "Džesis Ovensas"
       ],
       "source": {
         "text": "Tarptautinė olimpinė komisija"
@@ -5350,14 +5350,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste vyks 2032 metų vasaros olimpinės žaidynės?",
+      "answers": [
+        "Brisbane"
+      ],
       "choices": [
         "Brisbane",
         "Los Andžele",
         "Paryžiuje",
         "Tokijuje"
-      ],
-      "answers": [
-        "Brisbane"
       ],
       "source": {
         "text": "Tarptautinė olimpinė komisija"
@@ -5369,14 +5369,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek komandų patenka į Nacionalinės krepšinio asociacijos atkrintamąsias varžybas?",
+      "answers": [
+        "Šešiolika"
+      ],
       "choices": [
         "Aštuonios",
         "Dvylika",
         "Šešiolika",
         "Dvidešimt"
-      ],
-      "answers": [
-        "Šešiolika"
       ],
       "source": {
         "text": "Nacionalinės krepšinio asociacijos oficialios taisyklės"
@@ -5388,14 +5388,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje vyko pirmasis pasaulio krepšinio čempionatas?",
+      "answers": [
+        "Argentinoje"
+      ],
       "choices": [
         "Argentinoje",
         "Jungtinėse Amerikos Valstijose",
         "Brazilijoje",
         "Urugvajuje"
-      ],
-      "answers": [
-        "Argentinoje"
       ],
       "source": {
         "text": "Tarptautinė krepšinio federacija (FIBA)"
@@ -5407,14 +5407,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuris krepšininkas yra laimėjęs daugiausia Nacionalinės krepšinio asociacijos čempiono titulų?",
+      "answers": [
+        "Billas Russellas"
+      ],
       "choices": [
         "Michaelas Jordanas",
         "Billas Russellas",
         "Kareemas Abdulas Džabaras",
         "LeBronas Jamesas"
-      ],
-      "answers": [
-        "Billas Russellas"
       ],
       "source": {
         "text": "Nacionalinės krepšinio asociacijos statistika"
@@ -5426,14 +5426,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek Nacionalinės krepšinio asociacijos čempiono titulų yra laimėjęs Michaelas Jordanas?",
+      "answers": [
+        "Šeši"
+      ],
       "choices": [
         "Keturi",
         "Penki",
         "Šeši",
         "Septyni"
-      ],
-      "answers": [
-        "Šeši"
       ],
       "source": {
         "text": "Nacionalinės krepšinio asociacijos statistika"
@@ -5445,14 +5445,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri šalis laimėjo 2024 metų Europos futbolo čempionatą?",
+      "answers": [
+        "Ispanija"
+      ],
       "choices": [
         "Ispanija",
         "Anglija",
         "Prancūzija",
         "Vokietija"
-      ],
-      "answers": [
-        "Ispanija"
       ],
       "source": {
         "text": "UEFA oficiali informacija"
@@ -5464,14 +5464,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste vyko 2024 metų Europos futbolo čempionato finalas?",
+      "answers": [
+        "Berlyne"
+      ],
       "choices": [
         "Berlyne",
         "Miunchene",
         "Dortmunde",
         "Hamburge"
-      ],
-      "answers": [
-        "Berlyne"
       ],
       "source": {
         "text": "UEFA oficiali informacija"
@@ -7667,11 +7667,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Olimpiniai žiedai simbolizuoja septynis žemynus.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7684,12 +7684,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Pirmosios žiemos olimpinės žaidynės vyko Prancūzijoje.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Tarptautinė olimpinė komisija"
@@ -7701,11 +7701,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Krepšinio komanda turi tris sekundes kamuoliui pervesti į priekinę aikštės pusę.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7718,11 +7718,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Vimbldono teniso turnyras vyksta ant grunto kortų.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7735,12 +7735,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Futbolo įvartis įskaitomas, kai kamuolys visas peržengia vartų liniją.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "FIFA"
@@ -7752,11 +7752,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Tinklinio rungtynėse komandai pakanka laimėti du setus.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7769,11 +7769,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Ledo ritulio rungtynėse komanda gali turėti aštuonis žaidėjus lede vienu metu.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7786,11 +7786,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Regbio rungtynėse kamuolys gali būti perduodamas į priekį rankomis.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7803,12 +7803,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Beisbolo mušėjas pašalinamas po trijų streikų.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Major League Baseball"
@@ -7820,12 +7820,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Kriketo rungtynėse komanda pelno taškus bėgdama tarp vartų.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Marylebone Cricket Club"
@@ -7837,12 +7837,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Šachmatuose negalima palikti savo karaliaus po šachu.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Tarptautinė šachmatų federacija"
@@ -7854,11 +7854,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Šachmatuose pėstininkas, pasiekęs paskutinę liniją, gali virsti tik bokštu.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7871,12 +7871,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Tur de Franso lyderis vilki geltonais marškinėliais.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Amaury Sport Organisation"
@@ -7888,11 +7888,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Formulės vienas lenktynėse bolide naudojamas dyzelinis variklis.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7905,11 +7905,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Olimpinėse žaidynėse aukso medalis skiriamas antrosios vietos laimėtojui.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7922,12 +7922,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Pirmasis modernus maratonas buvo nubėgtas Atėnų olimpinėse žaidynėse.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Tarptautinė olimpinė komisija"
@@ -7939,12 +7939,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Krepšinyje pagal Tarptautinės krepšinio federacijos taisykles žaidėjas pašalinamas po penkių asmeninių pražangų.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Tarptautinė krepšinio federacija"
@@ -7956,12 +7956,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Krepšinyje pagal Nacionalinės krepšinio asociacijos taisykles žaidėjas pašalinamas po šešių asmeninių pražangų.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Nacionalinė krepšinio asociacija"
@@ -7973,11 +7973,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Tenise rezultatas, kai abu žaidėjai yra surinkę po keturiasdešimt taškų, vadinamas pranašumu.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7990,12 +7990,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Tenise padavimas, kai kamuoliukas paliečia tinklą ir nukrenta į varžovo pusę, vadinamas letu.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Tarptautinė teniso federacija"
@@ -8007,12 +8007,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Stalo tenise kamuoliukas turi būti paduodamas iš atviro delno.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Tarptautinė stalo teniso federacija"
@@ -8024,11 +8024,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Badmintone geimas žaidžiamas iki vienuolikos taškų.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8041,11 +8041,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Paplūdimio tinklinyje komanda turi tris žaidėjus.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8058,11 +8058,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Vandensvydyje žaidėjas gali liesti kamuolį abiem rankomis.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8075,12 +8075,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Rankinio rungtynėse kamuolys metamas į vartus, o ne į krepšį.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Tarptautinė rankinio federacija"
@@ -8092,12 +8092,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Riedulio rungtynėse žaidžiama su lazda ir kamuoliuku.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Tarptautinė riedulio federacija"
@@ -8109,11 +8109,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Golfo turnyruose didesnis smūgių skaičius reiškia geresnį rezultatą.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8126,12 +8126,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Golfo aikštyne par reiškia numatytą smūgių skaičių duobutėje.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "The R&A"
@@ -8143,12 +8143,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Bokso rungtynėse nokautas skaičiuojamas kaip pergalė.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Pasaulio bokso asociacija"
@@ -8160,11 +8160,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Dziudo varžybose leidžiama smūgiuoti į galvą.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8177,12 +8177,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Tekvondo varžybose smūgiai į galvą leidžiami.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Pasaulio tekvondo federacija"
@@ -8194,11 +8194,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Fechtavimo varžybose špaga yra vienintelė ginklų rūšis.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8211,11 +8211,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Šaudymo iš lanko olimpinėse žaidynėse taikinys yra septynių metrų atstumu.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8228,12 +8228,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Šiuolaikinė penkiakovė apima plaukimą, fechtavimą, jojimą, bėgimą ir šaudymą.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Tarptautinė šiuolaikinės penkiakovės federacija"
@@ -8245,11 +8245,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Triatlono olimpinėse varžybose bėgimas yra keturiasdešimt du kilometrai.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8262,11 +8262,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Triatlono olimpinėse varžybose plaukiama du kilometrai.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8279,11 +8279,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Sunkiosios atletikos varžybose yra tik vienas kėlimo būdas.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8296,12 +8296,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Gimnastikos varžybose sportininkai vertinami už techniką ir sudėtingumą.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Tarptautinė gimnastikos federacija"
@@ -8313,11 +8313,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Dailiojo čiuožimo varžybose sportininkai vertinami tik už šuolių aukštį.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8330,12 +8330,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Slidinėjimo lenktynėse sportininkai naudoja slides ir lazdeles.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Tarptautinė slidinėjimo federacija"
@@ -8347,12 +8347,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Biatlono varžybose sportininkai bėga su slidėmis ir šaudo.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Tarptautinė biatlono federacija"
@@ -8364,11 +8364,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Snukerio partijoje žaidėjai naudoja tik juodus ir baltus rutuliukus.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8381,12 +8381,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Olimpinė ugnis į žaidynių stadioną neša estafetės bėgikai.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Tarptautinė olimpinė komisija"
@@ -8398,12 +8398,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Pasaulio lengvosios atletikos čempionatas rengiamas kas dvejus metus.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Pasaulio lengvosios atletikos asociacija"
@@ -8415,12 +8415,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Vyrų šimto metrų bėgimo pasaulio rekordas priklauso Usainui Boltui.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Pasaulio lengvosios atletikos asociacija"
@@ -8432,11 +8432,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Usainas Boltas yra laimėjęs tris olimpinius aukso medalius.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8449,12 +8449,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Maiklas Džordanas yra laimėjęs šešis Nacionalinės krepšinio asociacijos čempiono titulus.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Nacionalinė krepšinio asociacija"
@@ -8466,11 +8466,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Arvydas Sabonis yra laimėjęs Nacionalinės krepšinio asociacijos čempiono titulą.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -10473,19 +10473,19 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Šis suoliukas stovi prie pėsčiųjų tako, o kurios šalies pavadinimas užrašytas ant jo atlošo?",
+      "prompt": "Koks simbolis pavaizduotas ant suoliuko atlošo?",
       "answers": [
-        "Graikija"
+        "Olimpiniai žiedai"
       ],
       "choices": [
-        "Graikija",
-        "Italija",
-        "Vokietija",
-        "Ispanija"
+        "Olimpiniai žiedai",
+        "Paralimpinių žaidynių simbolis",
+        "Pasaulio futbolo čempionato emblema",
+        "Europos čempionato logotipas"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Europa-Rundwanderweg_Dobel_-_Griechenland_02.jpg/1280px-Europa-Rundwanderweg_Dobel_-_Griechenland_02.jpg",
-        "alt": "Suoliukas su užrašu „Griechenland“ prie pėsčiųjų tako"
+        "alt": "Suoliukas, kurio atlošas papuoštas olimpiniais žiedais, prie pėsčiųjų tako"
       },
       "source": {
         "text": "H. Zell",
@@ -10498,7 +10498,7 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Koks trofėjus pavaizduotas nuotraukoje?",
+      "prompt": "Koks trofėjus matomas nuotraukoje?",
       "answers": [
         "FIFA pasaulio čempionato trofėjus"
       ],
@@ -10523,7 +10523,7 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Kokių daugiadienių dviračių lenktynių logotipas pavaizduotas paveikslėlyje?",
+      "prompt": "Kokių lenktynių logotipas matomas paveikslėlyje?",
       "answers": [
         "Tur de Fransas"
       ],
@@ -10535,7 +10535,7 @@
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Tour_de_France_logo_%28black_background%29.svg/1280px-Tour_de_France_logo_%28black_background%29.svg.png",
-        "alt": "Dviračių lenktynių Tur de Fransas logotipas juodame fone"
+        "alt": "Dviračių lenktynių „Tour de France“ logotipas"
       },
       "source": {
         "text": "Tour de France",
@@ -10548,7 +10548,7 @@
       "category": "sportas",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Kuriai komandai atstovauja nuotraukoje įvartį pelnęs ledo ritulio žaidėjas?",
+      "prompt": "Kuriai komandai priklauso nuotraukoje matomas 87 numeriu pažymėtas ledo ritulio žaidėjas?",
       "answers": [
         "Pittsburgh Penguins"
       ],
@@ -10560,7 +10560,7 @@
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Pittsburgh_Penguins%2C_Washington_Capitals%2C_Bryan_Rust_%2833744033514%29.jpg/1280px-Pittsburgh_Penguins%2C_Washington_Capitals%2C_Bryan_Rust_%2833744033514%29.jpg",
-        "alt": "Ledo ritulio žaidėjas pelno įvartį rungtynėse"
+        "alt": "Ledo ritulio rungtynės: 87 numeriu pažymėtas žaidėjas prie varžovų vartų"
       },
       "source": {
         "text": "Keith Allison from Hanover, MD, USA",
@@ -10573,7 +10573,7 @@
       "category": "sportas",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Kokiai lenktynių komandai priklauso nuotraukoje matomas raudonas bolidas?",
+      "prompt": "Kokiai Formulės 1 komandai priklauso nuotraukoje matomas raudonas bolidas?",
       "answers": [
         "Ferrari"
       ],
@@ -10598,7 +10598,7 @@
       "category": "sportas",
       "difficulty": "hard",
       "type": "image",
-      "prompt": "Kokį įrankį rankoje laiko nuotraukoje matomas sportininkas?",
+      "prompt": "Kokį įrankį laiko nuotraukoje matomas sportininkas?",
       "answers": [
         "Golfo lazdą"
       ],
@@ -10642,11 +10642,11 @@
       "category": "sportas",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Nuotraukoje iš oro matomas garsusis Marakanos stadionas, kuris stovi ___ mieste.",
+      "prompt": "Iš oro matomas garsusis Rio de Žaneiro stadionas ___.",
       "answers": [
-        "Rio de Žaneiras",
-        "Rio de Žaneire",
-        "Rio de Žaneiro"
+        "Marakana",
+        "Marakanos",
+        "Maracanã"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Maracana_2022.jpg/1280px-Maracana_2022.jpg",
@@ -10663,7 +10663,7 @@
       "category": "sportas",
       "difficulty": "hard",
       "type": "image",
-      "prompt": "Pasirink, kokia sporto šaka žaidžiama nuotraukoje.",
+      "prompt": "Kokia sporto šaka žaidžiama nuotraukoje?",
       "answers": [
         "Regbis"
       ],
@@ -10688,17 +10688,16 @@
       "category": "sportas",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Nuotraukoje matomas dviratininkas, kuris akmenų grindiniu važiuoja ___ dieną.",
+      "prompt": "Nuotraukoje akmenų grindiniu dviračiu važiuoja žmogus, o prie tvoros matyti neištirpęs ___.",
       "answers": [
-        "sniego",
-        "snieguotą"
+        "sniegas"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Cycliste_%C3%A0_place_d%27Italie-Paris_crop.jpg/1280px-Cycliste_%C3%A0_place_d%27Italie-Paris_crop.jpg",
-        "alt": "Dviratininkas, važiuojantis akmenų grindiniu snieguotą dieną Paryžiaus aikštėje"
+        "alt": "Dviratininkas, važiuojantis akmenų grindiniu žiemos dieną, prie tvoros matyti sniegas"
       },
       "source": {
-        "text": "This photo was taken by Roman Bonnefoy ( Romanceor [parlons-en] ) . Feel free to use my pictures, but please credit me as the author (as required by the license). An email or a message would be welcome. More free-licensed pictures on my french Wikipedia account . My website : www.romanceor.net . ; cropped by Beyond My Ken ( talk ) 01:26, 8 January 2016 (UTC)",
+        "text": "Roman Bonnefoy (Romanceor), cropped by Beyond My Ken",
         "url": "https://commons.wikimedia.org/wiki/File:Cycliste_%C3%A0_place_d%27Italie-Paris_crop.jpg",
         "license": "CC BY-SA 4.0"
       }
@@ -10708,7 +10707,7 @@
       "category": "sportas",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Kokioje sporto šakoje nuotraukoje matomas žaidėjas atlieka padavimą?",
+      "prompt": "Nuotraukoje žaidėjas atlieka padavimą. Kokia tai sporto šaka?",
       "answers": [
         "Tenisas"
       ],

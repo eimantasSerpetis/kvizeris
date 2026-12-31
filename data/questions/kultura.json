@@ -390,18 +390,18 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia gėlė laikoma Lietuvos nacionaline gėle?",
+      "prompt": "Kurioje šalyje gimė dailininkas Pablas Pikasas?",
       "answers": [
-        "Rūta"
+        "Ispanija"
       ],
       "choices": [
-        "Rūta",
-        "Ramunė",
-        "Vijoklis",
-        "Rugiagėlė"
+        "Ispanija",
+        "Prancūzija",
+        "Italija",
+        "Portugalija"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, straipsnis apie rūtą"
+        "text": "Enciklopedija Britannica, Pablas Pikasas"
       }
     },
     {
@@ -542,18 +542,18 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „Mona Lisa“?",
+      "prompt": "Kas parašė knygą „The Jungle Book“?",
       "answers": [
-        "Leonardas da Vinčis"
+        "Rudjardas Kiplingas"
       ],
       "choices": [
-        "Leonardas da Vinčis",
-        "Mikelandželas",
-        "Rafaėlis",
-        "Vincentas van Gogas"
+        "Rudjardas Kiplingas",
+        "Markas Tvenas",
+        "Žiulis Vernas",
+        "Čarlzas Dikensas"
       ],
       "source": {
-        "text": "Britannica enciklopedija, straipsnis apie „Mona Lisa“"
+        "text": "Enciklopedija Britannica, „The Jungle Book“"
       }
     },
     {
@@ -1816,14 +1816,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas parašė apsakymą Kliudžiau?",
+      "answers": [
+        "Jonas Biliūnas"
+      ],
       "choices": [
         "Jonas Biliūnas",
         "Žemaitė",
         "Antanas Vienuolis",
         "Ignas Šeinius"
-      ],
-      "answers": [
-        "Jonas Biliūnas"
       ],
       "source": {
         "text": "Lietuvių literatūros enciklopedija"
@@ -1835,14 +1835,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks yra Lietuvos valstybinis herbas?",
+      "answers": [
+        "Vytis"
+      ],
       "choices": [
         "Vytis",
         "Trispalvė",
         "Gedimino pilis",
         "Kanklės"
-      ],
-      "answers": [
-        "Vytis"
       ],
       "source": {
         "text": "Lietuvos Respublikos valstybės herbo įstatymas"
@@ -1854,14 +1854,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia yra Lietuvos valstybinė kalba?",
+      "answers": [
+        "Lietuvių"
+      ],
       "choices": [
         "Lietuvių",
         "Latvių",
         "Lenkų",
         "Rusų"
-      ],
-      "answers": [
-        "Lietuvių"
       ],
       "source": {
         "text": "Lietuvos Respublikos Konstitucija"
@@ -1873,14 +1873,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste stovi Šventosios Onos bažnyčia?",
+      "answers": [
+        "Vilnius"
+      ],
       "choices": [
         "Vilnius",
         "Kaunas",
         "Klaipėda",
         "Panevėžys"
-      ],
-      "answers": [
-        "Vilnius"
       ],
       "source": {
         "text": "Lietuvos architektūros istorija"
@@ -1892,14 +1892,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste stovi Trakų pilis?",
+      "answers": [
+        "Trakai"
+      ],
       "choices": [
         "Trakai",
         "Vilnius",
         "Kaunas",
         "Alytus"
-      ],
-      "answers": [
-        "Trakai"
       ],
       "source": {
         "text": "Trakų istorinis nacionalinis parkas"
@@ -1911,14 +1911,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia šventė švenčiama gruodžio dvidešimt penktąją?",
+      "answers": [
+        "Kalėdos"
+      ],
       "choices": [
         "Kalėdos",
         "Velykos",
         "Joninės",
         "Kūčios"
-      ],
-      "answers": [
-        "Kalėdos"
       ],
       "source": {
         "text": "Katalikų bažnyčios liturginis kalendorius"
@@ -1930,14 +1930,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia šventė švenčiama sausio pirmąją?",
+      "answers": [
+        "Naujieji metai"
+      ],
       "choices": [
         "Naujieji metai",
         "Kalėdos",
         "Užgavėnės",
         "Žolinė"
-      ],
-      "answers": [
-        "Naujieji metai"
       ],
       "source": {
         "text": "Visuotinis švenčių kalendorius"
@@ -1949,14 +1949,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia šventė minima rugpjūčio penkioliktąją?",
+      "answers": [
+        "Žolinė"
+      ],
       "choices": [
         "Žolinė",
         "Joninės",
         "Kūčios",
         "Velykos"
-      ],
-      "answers": [
-        "Žolinė"
       ],
       "source": {
         "text": "Katalikų bažnyčios liturginis kalendorius"
@@ -1968,14 +1968,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia šventė minima lapkričio pirmąją?",
+      "answers": [
+        "Visų Šventųjų diena"
+      ],
       "choices": [
         "Visų Šventųjų diena",
         "Kalėdos",
         "Žolinė",
         "Užgavėnės"
-      ],
-      "answers": [
-        "Visų Šventųjų diena"
       ],
       "source": {
         "text": "Katalikų bažnyčios liturginis kalendorius"
@@ -1987,14 +1987,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks tradicinis lietuviškas patiekalas kepamas iš tarkuotų bulvių?",
+      "answers": [
+        "Kugelis"
+      ],
       "choices": [
         "Kugelis",
         "Šaltibarščiai",
         "Gira",
         "Šakotis"
-      ],
-      "answers": [
-        "Kugelis"
       ],
       "source": {
         "text": "Lietuvių kulinarijos paveldas"
@@ -2006,14 +2006,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas tradicinis lietuviškas medinis namas?",
+      "answers": [
+        "Pirkia"
+      ],
       "choices": [
         "Pirkia",
         "Klėtis",
         "Pirtis",
         "Tvora"
-      ],
-      "answers": [
-        "Pirkia"
       ],
       "source": {
         "text": "Lietuvos etnologijos ir antropologijos enciklopedija"
@@ -2025,14 +2025,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas tradicinis lietuviškas šiaudinis kalėdinis papuošalas?",
+      "answers": [
+        "Šiaudų sodas"
+      ],
       "choices": [
         "Šiaudų sodas",
         "Margutis",
         "Vainikas",
         "Žvakė"
-      ],
-      "answers": [
-        "Šiaudų sodas"
       ],
       "source": {
         "text": "Lietuvos etnologijos ir antropologijos enciklopedija"
@@ -2044,14 +2044,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia statula stovi Niujorko uoste?",
+      "answers": [
+        "Laisvės statula"
+      ],
       "choices": [
         "Laisvės statula",
         "Kristus Atpirkėjas",
         "The Thinker",
         "David"
-      ],
-      "answers": [
-        "Laisvės statula"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2063,14 +2063,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste stovi Sagrada Familia bazilika?",
+      "answers": [
+        "Barselona"
+      ],
       "choices": [
         "Barselona",
         "Madridas",
         "Roma",
         "Paryžius"
-      ],
-      "answers": [
-        "Barselona"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2082,14 +2082,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas sukūrė skulptūrą „The Thinker“?",
+      "answers": [
+        "Rodinas"
+      ],
       "choices": [
         "Rodinas",
         "Mikelandželas",
         "Pikaso",
         "Leonardas da Vinčis"
-      ],
-      "answers": [
-        "Rodinas"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2101,14 +2101,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „Guernica“?",
+      "answers": [
+        "Pikaso"
+      ],
       "choices": [
         "Pikaso",
         "Van Gogas",
         "Monė",
         "Dali"
-      ],
-      "answers": [
-        "Pikaso"
       ],
       "source": {
         "text": "Museo Reina Sofía"
@@ -2120,14 +2120,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „The Night Café“?",
+      "answers": [
+        "Van Gogas"
+      ],
       "choices": [
         "Van Gogas",
         "Pikaso",
         "Leonardas da Vinčis",
         "Rembrandtas"
-      ],
-      "answers": [
-        "Van Gogas"
       ],
       "source": {
         "text": "Kröller-Müller muziejus"
@@ -2139,14 +2139,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „Girl with a Pearl Earring“?",
+      "answers": [
+        "Vermeras"
+      ],
       "choices": [
         "Vermeras",
         "Rembrandtas",
         "Monė",
         "Mikelandželas"
-      ],
-      "answers": [
-        "Vermeras"
       ],
       "source": {
         "text": "Mauritshuis muziejus"
@@ -2158,14 +2158,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas sukūrė „Eine kleine Nachtmusik“?",
+      "answers": [
+        "Mocartas"
+      ],
       "choices": [
         "Mocartas",
         "Bethovenas",
         "Šopenas",
         "Vivaldis"
-      ],
-      "answers": [
-        "Mocartas"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2177,14 +2177,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks instrumentas turi dumples ir klavišus?",
+      "answers": [
+        "Akordeonas"
+      ],
       "choices": [
         "Akordeonas",
         "Smuikas",
         "Fleita",
         "Gitara"
-      ],
-      "answers": [
-        "Akordeonas"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2196,14 +2196,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas parašė knygą „The Hobbit“?",
+      "answers": [
+        "Tolkinas"
+      ],
       "choices": [
         "Tolkinas",
         "Luisas",
         "Rouling",
         "Tvenas"
-      ],
-      "answers": [
-        "Tolkinas"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2215,14 +2215,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas parašė knygų seriją „The Chronicles of Narnia“?",
+      "answers": [
+        "Luisas"
+      ],
       "choices": [
         "Luisas",
         "Tolkinas",
         "Rouling",
         "Travers"
-      ],
-      "answers": [
-        "Luisas"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2234,14 +2234,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas parašė pasaką „Pinocchio“?",
+      "answers": [
+        "Karlas Kolodis"
+      ],
       "choices": [
         "Karlas Kolodis",
         "Hansas Kristianas Andersenas",
         "Broliai Grimai",
         "Šarlis Pero"
-      ],
-      "answers": [
-        "Karlas Kolodis"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2253,14 +2253,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas parašė pasaką „Alice's Adventures in Wonderland“?",
+      "answers": [
+        "Kerolas"
+      ],
       "choices": [
         "Kerolas",
         "Tvenas",
         "Dikensas",
         "Vaildas"
-      ],
-      "answers": [
-        "Kerolas"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2272,14 +2272,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas parašė apysaką „A Christmas Carol“?",
+      "answers": [
+        "Dikensas"
+      ],
       "choices": [
         "Dikensas",
         "Tvenas",
         "Hugo",
         "Hemingvėjus"
-      ],
-      "answers": [
-        "Dikensas"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2291,14 +2291,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Britų muziejus?",
+      "answers": [
+        "Londonas"
+      ],
       "choices": [
         "Londonas",
         "Paryžius",
         "Berlynas",
         "Roma"
-      ],
-      "answers": [
-        "Londonas"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2310,14 +2310,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Orsė muziejus?",
+      "answers": [
+        "Paryžius"
+      ],
       "choices": [
         "Paryžius",
         "Londonas",
         "Madridas",
         "Viena"
-      ],
-      "answers": [
-        "Paryžius"
       ],
       "source": {
         "text": "Orsė muziejus"
@@ -2329,14 +2329,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje valstybėje yra Vatikano muziejai?",
+      "answers": [
+        "Vatikanas"
+      ],
       "choices": [
         "Vatikanas",
         "Italija",
         "San Marinas",
         "Monakas"
-      ],
-      "answers": [
-        "Vatikanas"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2348,14 +2348,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste stovi Šventojo Petro bazilika?",
+      "answers": [
+        "Roma"
+      ],
       "choices": [
         "Roma",
         "Paryžius",
         "Londonas",
         "Madridas"
-      ],
-      "answers": [
-        "Roma"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2367,14 +2367,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje yra Mikelandželo skulptūra „David“?",
+      "answers": [
+        "Italija"
+      ],
       "choices": [
         "Italija",
         "Graikija",
         "Prancūzija",
         "Ispanija"
-      ],
-      "answers": [
-        "Italija"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2386,14 +2386,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „The Night Watch“?",
+      "answers": [
+        "Rembrandtas"
+      ],
       "choices": [
         "Rembrandtas",
         "Van Gogas",
         "Pikaso",
         "Monė"
-      ],
-      "answers": [
-        "Rembrandtas"
       ],
       "source": {
         "text": "Rijksmuseum"
@@ -2405,14 +2405,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „Water Lilies“?",
+      "answers": [
+        "Monė"
+      ],
       "choices": [
         "Monė",
         "Van Gogas",
         "Pikaso",
         "Leonardas da Vinčis"
-      ],
-      "answers": [
-        "Monė"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2424,14 +2424,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste stovi Lietuvos nacionalinis operos ir baleto teatras?",
+      "answers": [
+        "Vilnius"
+      ],
       "choices": [
         "Vilnius",
         "Kaunas",
         "Klaipėda",
         "Šiauliai"
-      ],
-      "answers": [
-        "Vilnius"
       ],
       "source": {
         "text": "Lietuvos nacionalinis operos ir baleto teatras"
@@ -2443,14 +2443,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste veikia Nacionalinė dailės galerija?",
+      "answers": [
+        "Vilnius"
+      ],
       "choices": [
         "Vilnius",
         "Kaunas",
         "Klaipėda",
         "Panevėžys"
-      ],
-      "answers": [
-        "Vilnius"
       ],
       "source": {
         "text": "Nacionalinė dailės galerija"
@@ -2462,14 +2462,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Lietuvos nacionalinis muziejus?",
+      "answers": [
+        "Vilnius"
+      ],
       "choices": [
         "Vilnius",
         "Kaunas",
         "Klaipėda",
         "Šiauliai"
-      ],
-      "answers": [
-        "Vilnius"
       ],
       "source": {
         "text": "Lietuvos nacionalinis muziejus"
@@ -2481,14 +2481,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste vyksta pagrindiniai Lietuvos dainų šventės renginiai?",
+      "answers": [
+        "Vilnius"
+      ],
       "choices": [
         "Vilnius",
         "Kaunas",
         "Klaipėda",
         "Šiauliai"
-      ],
-      "answers": [
-        "Vilnius"
       ],
       "source": {
         "text": "Lietuvos dainų šventės organizatoriai"
@@ -2500,14 +2500,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kaip vadinama daina, giedama vaikui užmigdyti?",
+      "answers": [
+        "Lopšinė"
+      ],
       "choices": [
         "Lopšinė",
         "Marsas",
         "Polka",
         "Suktinis"
-      ],
-      "answers": [
-        "Lopšinė"
       ],
       "source": {
         "text": "Lietuvių tautosaka"
@@ -2519,14 +2519,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas trumpas liaudies posakis, perteikiantis išmintį?",
+      "answers": [
+        "Patarlė"
+      ],
       "choices": [
         "Patarlė",
         "Mįslė",
         "Pasaka",
         "Daina"
-      ],
-      "answers": [
-        "Patarlė"
       ],
       "source": {
         "text": "Lietuvių tautosaka"
@@ -2538,14 +2538,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks lietuvių liaudies pučiamasis instrumentas gaminamas iš šiaudo?",
+      "answers": [
+        "Skudutis"
+      ],
       "choices": [
         "Skudutis",
         "Birbynė",
         "Kanklės",
         "Dūda"
-      ],
-      "answers": [
-        "Skudutis"
       ],
       "source": {
         "text": "Lietuvių liaudies instrumentų sąvadas"
@@ -2557,14 +2557,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas parašė romaną „Oliver Twist“?",
+      "answers": [
+        "Dikensas"
+      ],
       "choices": [
         "Dikensas",
         "Tvenas",
         "Hugo",
         "Vernas"
-      ],
-      "answers": [
-        "Dikensas"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2576,14 +2576,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas parašė romaną „Around the World in Eighty Days“?",
+      "answers": [
+        "Vernas"
+      ],
       "choices": [
         "Vernas",
         "Velsas",
         "Tvenas",
         "Diuma"
-      ],
-      "answers": [
-        "Vernas"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2595,14 +2595,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas parašė romaną „Les Misérables“?",
+      "answers": [
+        "Hugo"
+      ],
       "choices": [
         "Hugo",
         "Dikensas",
         "Hemingvėjus",
         "Tolstojus"
-      ],
-      "answers": [
-        "Hugo"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2614,14 +2614,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas parašė romaną „The Old Man and the Sea“?",
+      "answers": [
+        "Hemingvėjus"
+      ],
       "choices": [
         "Hemingvėjus",
         "Tvenas",
         "Londonas",
         "Ficdžeraldas"
-      ],
-      "answers": [
-        "Hemingvėjus"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2633,14 +2633,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas parašė romaną „White Fang“?",
+      "answers": [
+        "Londonas"
+      ],
       "choices": [
         "Londonas",
         "Tvenas",
         "Vernas",
         "Hemingvėjus"
-      ],
-      "answers": [
-        "Londonas"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2652,14 +2652,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris dailininkas yra garsus ispanų siurrealistas?",
+      "answers": [
+        "Dali"
+      ],
       "choices": [
         "Dali",
         "Pikaso",
         "Monė",
         "Rembrandtas"
-      ],
-      "answers": [
-        "Dali"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -2671,14 +2671,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste stovi Kauno pilis?",
+      "answers": [
+        "Kaunas"
+      ],
       "choices": [
         "Kaunas",
         "Vilnius",
         "Klaipėda",
         "Šiauliai"
-      ],
-      "answers": [
-        "Kaunas"
       ],
       "source": {
         "text": "Kauno miesto muziejus"
@@ -2690,14 +2690,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste stovi Tadž Mahalas?",
+      "answers": [
+        "Agra"
+      ],
       "choices": [
         "Agra",
         "Delis",
         "Mumbajus",
         "Jaipuras"
-      ],
-      "answers": [
-        "Agra"
       ],
       "source": {
         "text": "UNESCO Pasaulio paveldo centras"
@@ -2709,14 +2709,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas parašė romaną „Treasure Island“?",
+      "answers": [
+        "Stivensonas"
+      ],
       "choices": [
         "Stivensonas",
         "Vernas",
         "Tvenas",
         "Dikensas"
-      ],
-      "answers": [
-        "Stivensonas"
       ],
       "source": {
         "text": "Britannica enciklopedija"
@@ -4893,7 +4893,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė garsiuosius popmeno portretus su Merlina Monro?",
+      "prompt": "Kas sukūrė garsiuosius popmeno portretus su Merilina Monro?",
       "answers": [
         "Endis Varholas"
       ],
@@ -5216,18 +5216,18 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas režisavo filmą „The Godfather“?",
+      "prompt": "Kuris Lietuvos miestas 2022 metais buvo Europos kultūros sostinė?",
       "answers": [
-        "Fransisas Fordas Kopola"
+        "Kaunas"
       ],
       "choices": [
-        "Fransisas Fordas Kopola",
-        "Martinas Skorsezė",
-        "Stivenas Spilbergas",
-        "Brajanas de Palma"
+        "Kaunas",
+        "Vilnius",
+        "Klaipėda",
+        "Šiauliai"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, The Godfather"
+        "text": "Enciklopedija Britannica, Kaunas"
       }
     },
     {
@@ -10481,7 +10481,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Paveikslėlyje sujungti du rašto ženklai žymi chado, arbatos kelią. Kurios šalies tai tradicija?",
+      "prompt": "Kurios šalies tradicinė arbatos ceremonija matoma nuotraukoje?",
       "answers": [
         "Japonijos"
       ],
@@ -10492,13 +10492,13 @@
         "Korėjos"
       ],
       "media": {
-        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Chado.svg/1280px-Chado.svg.png",
-        "alt": "Sujungti du japonų rašto ženklai, reiškiantys arbatos kelią"
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/A_Japanese_Tea_Ceremony%27s_Host_Preparing_Tea_-_Kyoto%2C_2023.jpg/1280px-A_Japanese_Tea_Ceremony%27s_Host_Preparing_Tea_-_Kyoto%2C_2023.jpg",
+        "alt": "Kimono vilkinti moteris ant tatami kilimėlio ruošia arbatą japoniškoje salėje"
       },
       "source": {
-        "text": "CheChe",
-        "url": "https://commons.wikimedia.org/wiki/File:Chado.svg",
-        "license": "CC0"
+        "text": "Atticus nguyen",
+        "url": "https://commons.wikimedia.org/wiki/File:A_Japanese_Tea_Ceremony's_Host_Preparing_Tea_-_Kyoto,_2023.jpg",
+        "license": "CC BY-SA 4.0"
       }
     },
     {
@@ -10506,15 +10506,15 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Pažiūrėk į paveikslą ir pasakyk, kokios šalies šokėją jame nutapė dailininkas.",
+      "prompt": "Kokios šalies šokėją nutapė dailininkas šiame paveiksle?",
       "answers": [
-        "Ispanų šokėją"
+        "Ispanijos šokėją"
       ],
       "choices": [
-        "Ispanų šokėją",
-        "Prancūzų šokėją",
-        "Italų šokėją",
-        "Rusų šokėją"
+        "Ispanijos šokėją",
+        "Prancūzijos šokėją",
+        "Italijos šokėją",
+        "Rusijos šokėją"
       ],
       "media": {
         "image": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Sargent_John_Singer_Spanish_Dancer.jpg",
@@ -10531,7 +10531,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Pažiūrėk į paveikslėlį ir pasakyk, kurios šalies tradicinis pučiamasis instrumentas didžeridas jame pavaizduotas.",
+      "prompt": "Kurios šalies tradicinis pučiamasis instrumentas pavaizduotas nuotraukoje?",
       "answers": [
         "Australijos"
       ],
@@ -10556,7 +10556,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Pažiūrėk į paveikslą ir pasakyk, kokios šalies tradicinis suvenyras jame pavaizduotas.",
+      "prompt": "Kurios šalies tradicinis suvenyras – lizdinės lėlės – pavaizduotas nuotraukoje?",
       "answers": [
         "Rusijos"
       ],
@@ -10571,7 +10571,7 @@
         "alt": "Ryškiomis spalvomis dažytos medinės lizdinės lėlės"
       },
       "source": {
-        "text": "No machine-readable author provided. Fanghong assumed (based on copyright claims).",
+        "text": "Fanghong",
         "url": "https://commons.wikimedia.org/wiki/File:Russian-Matroshka.jpg",
         "license": "CC BY-SA 3.0"
       }
@@ -10581,19 +10581,19 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Pažiūrėk į paveikslėlį ir pasakyk, kurios šalies tradicinis skeletų damos personažas jame pavaizduotas.",
+      "prompt": "Kurios šalies Mirties dienos personažas Katrina pavaizduotas nuotraukoje?",
       "answers": [
-        "Meksika"
+        "Meksikos"
       ],
       "choices": [
-        "Meksika",
-        "Ispanija",
-        "Brazilija",
-        "Portugalija"
+        "Meksikos",
+        "Ispanijos",
+        "Brazilijos",
+        "Portugalijos"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Catrina_3.jpg/1280px-Catrina_3.jpg",
-        "alt": "Meksikietiška skeletų dama Katrina su plačia skrybėle"
+        "alt": "Katrina – Mirties dienos skeletų dama su plačia skrybėle"
       },
       "source": {
         "text": "Paolaricaurte",
@@ -10606,15 +10606,15 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "image",
-      "prompt": "Pažiūrėk į nuotrauką ir pasakyk, kokioje šalyje vyksta joje pavaizduota Holi šventė.",
+      "prompt": "Kurios šalies šventė Holi pavaizduota nuotraukoje?",
       "answers": [
-        "Indija"
+        "Indijos"
       ],
       "choices": [
-        "Indija",
-        "Nepalas",
-        "Šri Lanka",
-        "Mianmaras"
+        "Indijos",
+        "Nepalo",
+        "Šri Lankos",
+        "Mianmaro"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Lathmar_Holi_2022_in_Nandgaon%2C_Uttar_Pradesh_%28edited%29.jpg/1280px-Lathmar_Holi_2022_in_Nandgaon%2C_Uttar_Pradesh_%28edited%29.jpg",
@@ -10659,8 +10659,7 @@
       "prompt": "Nuotraukoje pavaizduotas tradicinis kinų ___.",
       "answers": [
         "liūtų šokis",
-        "liūto šokis",
-        "liūtų šokiai"
+        "liūto šokis"
       ],
       "media": {
         "image": "https://upload.wikimedia.org/wikipedia/commons/d/d8/A_lion_dance_competition_in_Dallas%2C_Texas.jpg",
@@ -10677,19 +10676,18 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Pažiūrėk į nuotrauką ir įrašyk joje matomos grupės pavadinimą ___.",
+      "prompt": "Nuotraukoje matomas tradicinis japoniškas drabužis, vadinamas ___.",
       "answers": [
-        "Originais do Samba",
-        "Os Originais do Samba"
+        "kimono"
       ],
       "media": {
-        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Originais_do_Samba.tif/lossy-page1-1280px-Originais_do_Samba.tif.jpg",
-        "alt": "Juodai balta nuotrauka su grupės narių būriu"
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Two_young_maiko_in_Seirai-in_Temple_02.jpg/1280px-Two_young_maiko_in_Seirai-in_Temple_02.jpg",
+        "alt": "Dvi moterys raštuotais kimono ir gėlėmis plaukuose"
       },
       "source": {
-        "text": "Unknown Unknown",
-        "url": "https://commons.wikimedia.org/wiki/File:Originais_do_Samba.tif",
-        "license": "Public domain"
+        "text": "Takaaki Kawai",
+        "url": "https://commons.wikimedia.org/wiki/File:Two_young_maiko_in_Seirai-in_Temple_02.jpg",
+        "license": "CC BY-SA 2.0"
       }
     },
     {
@@ -10707,7 +10705,7 @@
         "alt": "Šventinė minia Miuncheno alaus festivalyje"
       },
       "source": {
-        "text": "Heribert Pohl --- Thanks for half a million clicks! from Germering bei München, Bayern",
+        "text": "Heribert Pohl",
         "url": "https://commons.wikimedia.org/wiki/File:O%27zapft_is!_M%C3%BCnchens_5_Jahreszeit_hat_begonnen_-_O%27zapft_is!_Munich_5_season,_the_Oktoberfest_has_begun_(9855483374).jpg",
         "license": "CC BY-SA 2.0"
       }

@@ -143,18 +143,18 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kiek stygų turi klasikinė gitara?",
+      "prompt": "Kaip vadinamas ilgas vieno veikėjo tekstas spektaklyje?",
       "answers": [
-        "Šešios"
+        "Monologas"
       ],
       "choices": [
-        "Šešios",
-        "Keturios",
-        "Penkios",
-        "Septynios"
+        "Monologas",
+        "Dialogas",
+        "Libretas",
+        "Uvertiūra"
       ],
       "source": {
-        "text": "Muzikos instrumentų enciklopedija, straipsnis apie gitarą"
+        "text": "Teatro terminų žinynas"
       }
     },
     {
@@ -238,18 +238,18 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „Girl with a Pearl Earring“?",
+      "prompt": "Kas yra kaskadininkas?",
       "answers": [
-        "Janas Vermėras"
+        "Aktorius, atliekantis pavojingus triukus filmuose"
       ],
       "choices": [
-        "Janas Vermėras",
-        "Rembrantas",
-        "Piteris Paulius Rubensas",
-        "Fransas Halsas"
+        "Aktorius, atliekantis pavojingus triukus filmuose",
+        "Aktorius, kuris vaidina tik teatre",
+        "Dailininkas, kuriantis filmo dekoracijas",
+        "Muzikantas, įrašantis filmo muziką"
       ],
       "source": {
-        "text": "Hagos karališkosios galerijos fondas, Vermėjo kūrinio aprašymas"
+        "text": "Kino terminų žinynas"
       }
     },
     {
@@ -276,18 +276,18 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „The Scream“?",
+      "prompt": "Kiek pagrindinių natų yra vienoje oktavoje?",
       "answers": [
-        "Edvardas Munkas"
+        "Septynios"
       ],
       "choices": [
-        "Edvardas Munkas",
-        "Gustavas Klimtas",
-        "Anri Matisas",
-        "Pablas Pikaso"
+        "Septynios",
+        "Penkios",
+        "Aštuonios",
+        "Dvylika"
       ],
       "source": {
-        "text": "Oslo nacionalinio muziejaus fondas, Munkų skyrius"
+        "text": "Muzikos teorijos pagrindai"
       }
     },
     {
@@ -295,18 +295,18 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė skulptūrą „The Thinker“?",
+      "prompt": "Kokios šalies kompozitorius buvo Antonijus Vivaldis?",
       "answers": [
-        "Ogiustas Rodenas"
+        "Italijos"
       ],
       "choices": [
-        "Ogiustas Rodenas",
-        "Mikelandželas",
-        "Donatelas",
-        "Bertelis Torvaldsenas"
+        "Italijos",
+        "Austrijos",
+        "Vokietijos",
+        "Prancūzijos"
       ],
       "source": {
-        "text": "Paryžiaus Rodeno muziejaus fondas, skulptūros aprašymas"
+        "text": "Enciklopedija Britannica, straipsnis apie Antonijų Vivaldį"
       }
     },
     {
@@ -314,18 +314,18 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „Guernica“?",
+      "prompt": "Kokios šalies dailininkas buvo Albrechtas Diureris?",
       "answers": [
-        "Pablas Pikaso"
+        "Vokietijos"
       ],
       "choices": [
-        "Pablas Pikaso",
-        "Salvadoras Dali",
-        "Chuanas Miró",
-        "Pjetas Mondrianas"
+        "Vokietijos",
+        "Nyderlandų",
+        "Šveicarijos",
+        "Čekijos"
       ],
       "source": {
-        "text": "Madrido karalienės Sofijos meno muziejaus katalogas"
+        "text": "Enciklopedija Britannica, straipsnis apie Albrechtą Diurerį"
       }
     },
     {
@@ -371,18 +371,18 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kiek stygų turi smuikas?",
+      "prompt": "Kas yra premjera?",
       "answers": [
-        "Keturios"
+        "Pirmasis spektaklio ar filmo parodymas"
       ],
       "choices": [
-        "Keturios",
-        "Dvi",
-        "Šešios",
-        "Aštuonios"
+        "Pirmasis spektaklio ar filmo parodymas",
+        "Paskutinis spektaklio parodymas",
+        "Pertrauka tarp spektaklio dalių",
+        "Aktorių repeticija prieš spektaklį"
       ],
       "source": {
-        "text": "Muzikos instrumentų enciklopedija, straipsnis apie smuiką"
+        "text": "Teatro terminų žinynas"
       }
     },
     {
@@ -1131,18 +1131,18 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė Siksto koplyčios lubas?",
+      "prompt": "Kas nutapė paveikslą „The Potato Eaters“?",
       "answers": [
-        "Mikelandželas"
+        "Vincentas van Gogas"
       ],
       "choices": [
-        "Mikelandželas",
-        "Rafaelis",
-        "Leonardas da Vinčis",
-        "Sandras Botičelis"
+        "Vincentas van Gogas",
+        "Klodas Monė",
+        "Polis Sezanas",
+        "Eduardas Manė"
       ],
       "source": {
-        "text": "Vikipedija, straipsnis „Siksto koplyčia“"
+        "text": "Van Gogo muziejaus Amsterdame kolekcija"
       }
     },
     {
@@ -1169,18 +1169,18 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „The Birth of Venus“?",
+      "prompt": "Kiek linijų turi muzikos penklinė?",
       "answers": [
-        "Sandras Botičelis"
+        "Penkias"
       ],
       "choices": [
-        "Sandras Botičelis",
-        "Rafaelis",
-        "Mikelandželas",
-        "Leonardas da Vinčis"
+        "Penkias",
+        "Keturias",
+        "Šešias",
+        "Septynias"
       ],
       "source": {
-        "text": "Vikipedija, straipsnis „The Birth of Venus“"
+        "text": "Muzikos teorijos pagrindai"
       }
     },
     {
@@ -1188,18 +1188,18 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „Primavera“?",
+      "prompt": "Kurioje šalyje yra garsioji Borobuduro šventykla?",
       "answers": [
-        "Sandras Botičelis"
+        "Indonezijoje"
       ],
       "choices": [
-        "Sandras Botičelis",
-        "Ticianas",
-        "Karavadžas",
-        "Džotas"
+        "Indonezijoje",
+        "Indijoje",
+        "Malaizijoje",
+        "Kambodžoje"
       ],
       "source": {
-        "text": "Vikipedija, straipsnis „Primavera“"
+        "text": "Enciklopedija Britannica, straipsnis apie Borobudurą"
       }
     },
     {
@@ -1207,18 +1207,18 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „The Starry Night“?",
+      "prompt": "Kokios šalies kompozitorius buvo Ričardas Vagneris?",
       "answers": [
-        "Vincentas van Gogas"
+        "Vokietijos"
       ],
       "choices": [
-        "Vincentas van Gogas",
-        "Klodas Monė",
-        "Polis Sezanas",
-        "Eduardas Manė"
+        "Vokietijos",
+        "Austrijos",
+        "Italijos",
+        "Vengrijos"
       ],
       "source": {
-        "text": "Vikipedija, straipsnis „The Starry Night“"
+        "text": "Enciklopedija Britannica, straipsnis apie Ričardą Vagnerį"
       }
     },
     {
@@ -1226,18 +1226,18 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „Impression, Sunrise“?",
+      "prompt": "Koks šokis kilo iš Italijos?",
       "answers": [
-        "Klodas Monė"
+        "Tarantela"
       ],
       "choices": [
-        "Klodas Monė",
-        "Vincentas van Gogas",
-        "Edgaras Degass",
-        "Pjeras Ogiustas Renuaras"
+        "Tarantela",
+        "Čardašas",
+        "Polonezas",
+        "Valsas"
       ],
       "source": {
-        "text": "Vikipedija, straipsnis „Impression, Sunrise“"
+        "text": "Šokių istorijos apžvalga"
       }
     },
     {
@@ -1929,18 +1929,18 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kiek stygų turi violončelė?",
+      "prompt": "Koks šokis kilo iš Vengrijos?",
       "answers": [
-        "Keturias"
+        "Čardašas"
       ],
       "choices": [
-        "Keturias",
-        "Tris",
-        "Šešias",
-        "Penkias"
+        "Čardašas",
+        "Polka",
+        "Menuetas",
+        "Samba"
       ],
       "source": {
-        "text": "Enciklopedija Britannica, straipsnis apie violončelę"
+        "text": "Šokių istorijos apžvalga"
       }
     },
     {
@@ -2157,18 +2157,18 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė skulptūrą „Pietà“?",
+      "prompt": "Kas parašė garsųjį valsą „The Blue Danube“?",
       "answers": [
-        "Mikelandželas"
+        "Johanas Štrausas"
       ],
       "choices": [
-        "Mikelandželas",
-        "Rafaelis",
-        "Donatelas",
-        "Berninis"
+        "Johanas Štrausas",
+        "Frederikas Šopenas",
+        "Francas Listas",
+        "Johanas Sebastianas Bachas"
       ],
       "source": {
-        "text": "Enciklopedija Britannica, straipsnis apie Mikelandželą"
+        "text": "Enciklopedija Britannica, straipsnis apie Johaną Štrausą"
       }
     },
     {
@@ -2366,18 +2366,18 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kurioje šalyje yra Tadž Mahalas?",
+      "prompt": "Kurioje šalyje atsirado opera?",
       "answers": [
-        "Indijoje"
+        "Italijoje"
       ],
       "choices": [
-        "Indijoje",
-        "Persijoje",
-        "Turkijoje",
-        "Egipte"
+        "Italijoje",
+        "Prancūzijoje",
+        "Vokietijoje",
+        "Austrijoje"
       ],
       "source": {
-        "text": "Enciklopedija Britannica, straipsnis apie Tadž Mahalą"
+        "text": "Enciklopedija Britannica, straipsnis apie operą"
       }
     },
     {
@@ -2385,18 +2385,18 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kurioje šalyje yra Pizos bokštas?",
+      "prompt": "Kas yra sufleris?",
       "answers": [
-        "Italijoje"
+        "Žmogus, kuris spektaklio metu tyliai primena aktoriams tekstą"
       ],
       "choices": [
-        "Italijoje",
-        "Graikijoje",
-        "Ispanijoje",
-        "Prancūzijoje"
+        "Žmogus, kuris spektaklio metu tyliai primena aktoriams tekstą",
+        "Žmogus, kuris stato spektaklį",
+        "Žmogus, kuris rašo pjeses",
+        "Žmogus, kuris vadovauja orkestrui"
       ],
       "source": {
-        "text": "Enciklopedija Britannica, straipsnis apie Pizos bokštą"
+        "text": "Teatro terminų žinynas"
       }
     },
     {
@@ -2746,18 +2746,18 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „The Night Watch“?",
+      "prompt": "Kas parašė pjesę „Antigone“?",
       "answers": [
-        "Rembrandtas"
+        "Sofoklis"
       ],
       "choices": [
-        "Rembrandtas",
-        "Rubensas",
-        "Van Deikas",
-        "Ticianas"
+        "Sofoklis",
+        "Euripidas",
+        "Aischilas",
+        "Aristofanas"
       ],
       "source": {
-        "text": "Rijksmuseum Amsterdamo kolekcija"
+        "text": "Enciklopedija Britannica, straipsnis apie Sofoklį"
       }
     },
     {
@@ -2765,18 +2765,18 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „Le Déjeuner sur l'herbe“?",
+      "prompt": "Kokie instrumentai sudaro styginių kvartetą?",
       "answers": [
-        "Eduardas Manė"
+        "Du smuikai, altas ir violončelė"
       ],
       "choices": [
-        "Eduardas Manė",
-        "Klodas Monė",
-        "Pjeras Ogiustas Renuaras",
-        "Edgaras Degas"
+        "Du smuikai, altas ir violončelė",
+        "Smuikas, altas, violončelė ir kontrabosas",
+        "Du smuikai, altas ir arfa",
+        "Smuikas, klarnetas, altas ir violončelė"
       ],
       "source": {
-        "text": "Orsė muziejaus kolekcija"
+        "text": "Muzikos enciklopedija, straipsnis apie styginių kvartetą"
       }
     },
     {
@@ -2803,18 +2803,18 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „Liberty Leading the People“?",
+      "prompt": "Kas sukūrė skulptūrą „The Burghers of Calais“?",
       "answers": [
-        "Eženas Delakrua"
+        "Ogiustas Rodenas"
       ],
       "choices": [
-        "Eženas Delakrua",
-        "Teodoras Žeriko",
-        "Gustavas Kurbė",
-        "Žakas Luji Davydas"
+        "Ogiustas Rodenas",
+        "Mikelandželas",
+        "Benvenuto Čelinis",
+        "Džovanis Lorencas Berninis"
       ],
       "source": {
-        "text": "Luvro muziejaus kolekcija"
+        "text": "Paryžiaus Rodeno muziejaus fondas, skulptūros aprašymas"
       }
     },
     {
@@ -3012,18 +3012,18 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas suprojektavo Brandenburgo vartus Berlyne?",
+      "prompt": "Kas parašė „The Entertainer“?",
       "answers": [
-        "Karlas Gotardas Langhansas"
+        "Skotas Džoplinas"
       ],
       "choices": [
-        "Karlas Gotardas Langhansas",
-        "Filipas Bruneleskis",
-        "Andrea Paladijas",
-        "Balthazaras Neumannas"
+        "Skotas Džoplinas",
+        "Džordžas Gershvinas",
+        "Antoninas Dvoržakas",
+        "Frederikas Šopenas"
       ],
       "source": {
-        "text": "Berlyno paminklų apsaugos archyvas"
+        "text": "Encyclopaedia Britannica, straipsnis apie Skotą Džopliną"
       }
     },
     {
@@ -3107,18 +3107,18 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kuriame mieste stovi Brandenburgo vartai?",
+      "prompt": "Kas parašė pjesę „The Importance of Being Earnest“?",
       "answers": [
-        "Berlyne"
+        "Oskaras Vaildas"
       ],
       "choices": [
-        "Berlyne",
-        "Miunchene",
-        "Hamburge",
-        "Drezdene"
+        "Oskaras Vaildas",
+        "Bernardas Šo",
+        "Henrikas Ibsenas",
+        "Tenesis Viljamsas"
       ],
       "source": {
-        "text": "Berlyno miesto paminklų aprašymas"
+        "text": "Enciklopedija Britannica, straipsnis apie Oskarą Vaildą"
       }
     },
     {
@@ -3544,18 +3544,18 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pjesę „Hamlet“?",
+      "prompt": "Kas parašė pjesę „Waiting for Godot“?",
       "answers": [
-        "Viljamas Šekspyras"
+        "Samuelis Beketas"
       ],
       "choices": [
-        "Viljamas Šekspyras",
-        "Gotoldas Lesingas",
-        "Moljeras",
-        "Henrikas Ibsenas"
+        "Samuelis Beketas",
+        "Eugenas Jonesko",
+        "Bertoltas Brechtas",
+        "Tenesis Viljamsas"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, Hamlet"
+        "text": "Enciklopedija Britannica, straipsnis apie Samuelį Beketą"
       }
     },
     {
@@ -3563,18 +3563,18 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pjesę „The Cherry Orchard“?",
+      "prompt": "Kas suprojektavo garsiuosius Paryžiaus operos rūmus?",
       "answers": [
-        "Antonas Čechovas"
+        "Šarlis Garnjė"
       ],
       "choices": [
-        "Antonas Čechovas",
-        "Maksimas Gorkis",
-        "Levas Tolstojus",
-        "Nikolajus Gogolis"
+        "Šarlis Garnjė",
+        "Gustavas Eifelis",
+        "Eženas Viole le Diukas",
+        "Le Korbiuzjė"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, The Cherry Orchard"
+        "text": "Enciklopedija Britannica, straipsnis apie Šarlį Garnjė"
       }
     },
     {
@@ -3582,18 +3582,18 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pjesę „The Government Inspector“?",
+      "prompt": "Kas parašė „Rhapsody in Blue“?",
       "answers": [
-        "Nikolajus Gogolis"
+        "Džordžas Gershvinas"
       ],
       "choices": [
-        "Nikolajus Gogolis",
-        "Antonas Čechovas",
-        "Aleksandras Ostrovskis",
-        "Maksimas Gorkis"
+        "Džordžas Gershvinas",
+        "Skotas Džoplinas",
+        "Džonas Keidžas",
+        "Leonardas Bernšteinas"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, The Government Inspector"
+        "text": "Enciklopedija Britannica, straipsnis apie Džordžą Gershviną"
       }
     },
     {
@@ -3659,14 +3659,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas nutapė garsųjį triptiką „The Garden of Earthly Delights“?",
+      "answers": [
+        "Hieronymas Boschas"
+      ],
       "choices": [
         "Hieronymas Boschas",
         "Pieteris Breigelis vyresnysis",
         "Janas van Eikas",
         "Albrechtas Diureris"
-      ],
-      "answers": [
-        "Hieronymas Boschas"
       ],
       "source": {
         "text": "Pasaulio dailės enciklopedija"
@@ -3678,14 +3678,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „The Persistence of Memory“, kuriame vaizduojami tirpstantys laikrodžiai?",
+      "answers": [
+        "Salvadoras Dali"
+      ],
       "choices": [
         "Salvadoras Dali",
         "Renė Magritas",
         "Pablas Pikasas",
         "Markas Šagalas"
-      ],
-      "answers": [
-        "Salvadoras Dali"
       ],
       "source": {
         "text": "Pasaulio dailės enciklopedija"
@@ -3697,14 +3697,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „The Kiss“, kuriame auksiniais raštais puošta pora?",
+      "answers": [
+        "Gustavas Klimtas"
+      ],
       "choices": [
         "Gustavas Klimtas",
         "Edvardas Munkas",
         "Oskaras Kokoška",
         "Amedėjas Modiljanis"
-      ],
-      "answers": [
-        "Gustavas Klimtas"
       ],
       "source": {
         "text": "Pasaulio dailės enciklopedija"
@@ -3716,14 +3716,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „The Two Fridas“?",
+      "answers": [
+        "Frida Kalo"
+      ],
       "choices": [
         "Frida Kalo",
         "Džordžija O'Kif",
         "Bertė Morizo",
         "Merė Kasat"
-      ],
-      "answers": [
-        "Frida Kalo"
       ],
       "source": {
         "text": "Pasaulio dailės enciklopedija"
@@ -3735,14 +3735,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas sukūrė popmeno paveikslų ciklą su „Campbell“ sriubos skardinėmis?",
+      "answers": [
+        "Endis Varholas"
+      ],
       "choices": [
         "Endis Varholas",
         "Rojus Lihtenšteinas",
         "Džeksonas Polokas",
         "Marks Rotko"
-      ],
-      "answers": [
-        "Endis Varholas"
       ],
       "source": {
         "text": "Pasaulio dailės enciklopedija"
@@ -3754,14 +3754,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „Composition with Red, Blue and Yellow“?",
+      "answers": [
+        "Pjetas Mondrianas"
+      ],
       "choices": [
         "Pjetas Mondrianas",
         "Vasilijus Kandinskis",
         "Kazimieras Malevičius",
         "Paulius Kle"
-      ],
-      "answers": [
-        "Pjetas Mondrianas"
       ],
       "source": {
         "text": "Pasaulio dailės enciklopedija"
@@ -3773,14 +3773,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriai meno krypčiai priklausė Pikasas ir Brakas?",
+      "answers": [
+        "Kubizmas"
+      ],
       "choices": [
         "Kubizmas",
         "Siurrealizmas",
         "Impresionizmas",
         "Ekspresionizmas"
-      ],
-      "answers": [
-        "Kubizmas"
       ],
       "source": {
         "text": "Pasaulio dailės enciklopedija"
@@ -3792,14 +3792,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas suprojektavo Guggenheimo muziejų Bilbao mieste?",
+      "answers": [
+        "Frankas Geris"
+      ],
       "choices": [
         "Frankas Geris",
         "Zaha Hadid",
         "Normanas Fosteris",
         "Renzo Pjanas"
-      ],
-      "answers": [
-        "Frankas Geris"
       ],
       "source": {
         "text": "Šiuolaikinės architektūros enciklopedija"
@@ -3811,14 +3811,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas suprojektavo Sidnėjaus operos namus?",
+      "answers": [
+        "Jornas Utzonas"
+      ],
       "choices": [
         "Jornas Utzonas",
         "Frankas Geris",
         "Le Korbizjė",
         "Antonis Gaudi"
-      ],
-      "answers": [
-        "Jornas Utzonas"
       ],
       "source": {
         "text": "Šiuolaikinės architektūros enciklopedija"
@@ -3830,14 +3830,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kieno vardu pavadintas Paryžiaus Eifelio bokštas?",
+      "answers": [
+        "Gustavas Eifelis"
+      ],
       "choices": [
         "Gustavas Eifelis",
         "Le Korbizjė",
         "Žanas Nuvelis",
         "Ieoh Mingas Pei"
-      ],
-      "answers": [
-        "Gustavas Eifelis"
       ],
       "source": {
         "text": "Šiuolaikinės architektūros enciklopedija"
@@ -3848,18 +3848,18 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kuriame mieste veikia Mikalojaus Konstantino Čiurlionio dailės muziejus?",
-      "choices": [
-        "Kaunas",
-        "Vilnius",
-        "Klaipėda",
-        "Šiauliai"
-      ],
+      "prompt": "Kas nutapė paveikslą „The Third of May 1808“?",
       "answers": [
-        "Kaunas"
+        "Fransiskas Goya"
+      ],
+      "choices": [
+        "Fransiskas Goya",
+        "Diegas Velaskesas",
+        "El Grekas",
+        "Eženas Delakrua"
       ],
       "source": {
-        "text": "Lietuvos muziejų asociacijos informacija"
+        "text": "Prado muziejus"
       }
     },
     {
@@ -3868,14 +3868,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinama tapybos technika, kai dažai tepami mažais taškais?",
+      "answers": [
+        "Puantilizmas"
+      ],
       "choices": [
         "Puantilizmas",
         "Impresionizmas",
         "Akvarelė",
         "Freska"
-      ],
-      "answers": [
-        "Puantilizmas"
       ],
       "source": {
         "text": "Dailės terminų žodynas"
@@ -3887,14 +3887,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas trijų dalių tapybos kūrinys?",
+      "answers": [
+        "Triptikas"
+      ],
       "choices": [
         "Triptikas",
         "Diptikas",
         "Poliptikas",
         "Vitražas"
-      ],
-      "answers": [
-        "Triptikas"
       ],
       "source": {
         "text": "Dailės terminų žodynas"
@@ -3906,14 +3906,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas menas gražiai rašyti raidėmis?",
+      "answers": [
+        "Kaligrafija"
+      ],
       "choices": [
         "Kaligrafija",
         "Tipografija",
         "Grafika",
         "Origami"
-      ],
-      "answers": [
-        "Kaligrafija"
       ],
       "source": {
         "text": "Dailės terminų žodynas"
@@ -3925,14 +3925,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas japoniškas menas lankstyti popierių?",
+      "answers": [
+        "Origami"
+      ],
       "choices": [
         "Origami",
         "Ikebana",
         "Kaligrafija",
         "Batika"
-      ],
-      "answers": [
-        "Origami"
       ],
       "source": {
         "text": "Dailės terminų žodynas"
@@ -3944,14 +3944,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas japoniškas gėlių komponavimo menas?",
+      "answers": [
+        "Ikebana"
+      ],
       "choices": [
         "Ikebana",
         "Origami",
         "Kaligrafija",
         "Bonsai"
-      ],
-      "answers": [
-        "Ikebana"
       ],
       "source": {
         "text": "Dailės terminų žodynas"
@@ -3963,14 +3963,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas audinys, kuriame vaizdas išaudžiamas spalvotais siūlais?",
+      "answers": [
+        "Gobelenas"
+      ],
       "choices": [
         "Gobelenas",
         "Vitražas",
         "Mozaika",
         "Freska"
-      ],
-      "answers": [
-        "Gobelenas"
       ],
       "source": {
         "text": "Dailės terminų žodynas"
@@ -3982,14 +3982,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinama tapybos technika, kai dažai maišomi su vašku?",
+      "answers": [
+        "Enkaustika"
+      ],
       "choices": [
         "Enkaustika",
         "Akvarelė",
         "Guašas",
         "Pastelė"
-      ],
-      "answers": [
-        "Enkaustika"
       ],
       "source": {
         "text": "Dailės terminų žodynas"
@@ -4001,14 +4001,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas solo numeris operoje?",
+      "answers": [
+        "Arija"
+      ],
       "choices": [
         "Arija",
         "Uvertiūra",
         "Rečitatyvas",
         "Finalas"
-      ],
-      "answers": [
-        "Arija"
       ],
       "source": {
         "text": "Muzikos enciklopedija"
@@ -4020,14 +4020,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas įžanginis orkestrinis numeris operoje ar balete?",
+      "answers": [
+        "Uvertiūra"
+      ],
       "choices": [
         "Uvertiūra",
         "Arija",
         "Interliudas",
         "Finalas"
-      ],
-      "answers": [
-        "Uvertiūra"
       ],
       "source": {
         "text": "Muzikos enciklopedija"
@@ -4039,14 +4039,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks yra aukščiausias moteriškas balsas?",
+      "answers": [
+        "Sopranas"
+      ],
       "choices": [
         "Sopranas",
         "Altas",
         "Mecosopranas",
         "Tenoras"
-      ],
-      "answers": [
-        "Sopranas"
       ],
       "source": {
         "text": "Muzikos enciklopedija"
@@ -4058,14 +4058,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks yra žemiausias vyriškas balsas?",
+      "answers": [
+        "Bosas"
+      ],
       "choices": [
         "Bosas",
         "Baritonas",
         "Tenoras",
         "Kontratenoras"
-      ],
-      "answers": [
-        "Bosas"
       ],
       "source": {
         "text": "Muzikos enciklopedija"
@@ -4077,14 +4077,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas ansamblis iš penkių atlikėjų?",
+      "answers": [
+        "Kvintetas"
+      ],
       "choices": [
         "Kvintetas",
         "Kvartetas",
         "Trio",
         "Sekstetas"
-      ],
-      "answers": [
-        "Kvintetas"
       ],
       "source": {
         "text": "Muzikos enciklopedija"
@@ -4096,14 +4096,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė baletą „Romeo and Juliet“?",
+      "answers": [
+        "Sergejus Prokofjevas"
+      ],
       "choices": [
         "Sergejus Prokofjevas",
         "Piotras Čaikovskis",
         "Igoris Stravinskis",
         "Dmitrijus Šostakovičius"
-      ],
-      "answers": [
-        "Sergejus Prokofjevas"
       ],
       "source": {
         "text": "Muzikos enciklopedija"
@@ -4115,14 +4115,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė oratoriją „Messiah“?",
+      "answers": [
+        "Georgas Frydrichas Hendelis"
+      ],
       "choices": [
         "Georgas Frydrichas Hendelis",
         "Johanas Sebastianas Bachas",
         "Volfgangas Amadėjus Mocartas",
         "Francas Jozefas Haidnas"
-      ],
-      "answers": [
-        "Georgas Frydrichas Hendelis"
       ],
       "source": {
         "text": "Muzikos enciklopedija"
@@ -4134,14 +4134,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė fortepijoninę sonatą „Appassionata“?",
+      "answers": [
+        "Liudvigas van Bethovenas"
+      ],
       "choices": [
         "Liudvigas van Bethovenas",
         "Frederikas Šopenas",
         "Francas Listas",
         "Robertas Šumanas"
-      ],
-      "answers": [
-        "Liudvigas van Bethovenas"
       ],
       "source": {
         "text": "Muzikos enciklopedija"
@@ -4153,14 +4153,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė „Hungarian Rhapsody“?",
+      "answers": [
+        "Francas Listas"
+      ],
       "choices": [
         "Francas Listas",
         "Frederikas Šopenas",
         "Johanesas Brahmsas",
         "Antoninas Dvoržakas"
-      ],
-      "answers": [
-        "Francas Listas"
       ],
       "source": {
         "text": "Muzikos enciklopedija"
@@ -4172,14 +4172,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas estampas, spausdinamas iš linoleumo plokštės?",
+      "answers": [
+        "Linoraižinys"
+      ],
       "choices": [
         "Linoraižinys",
         "Ofortas",
         "Medžio raižinys",
         "Litografija"
-      ],
-      "answers": [
-        "Linoraižinys"
       ],
       "source": {
         "text": "Dailės terminų žodynas"
@@ -4191,14 +4191,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas greitas, nedidelis piešinys, skirtas vaizdui užfiksuoti?",
+      "answers": [
+        "Eskizas"
+      ],
       "choices": [
         "Eskizas",
         "Freska",
         "Estampas",
         "Plakatas"
-      ],
-      "answers": [
-        "Eskizas"
       ],
       "source": {
         "text": "Dailės terminų žodynas"
@@ -4210,14 +4210,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas tapybos darbas, kuriame vaizduojama jūra ir laivai?",
+      "answers": [
+        "Marina"
+      ],
       "choices": [
         "Marina",
         "Veduta",
         "Natiurmortas",
         "Portretas"
-      ],
-      "answers": [
-        "Marina"
       ],
       "source": {
         "text": "Dailės terminų žodynas"
@@ -4229,14 +4229,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas tapybos darbas, kuriame vaizduojamas mūšis?",
+      "answers": [
+        "Batalinė tapyba"
+      ],
       "choices": [
         "Batalinė tapyba",
         "Marina",
         "Natiurmortas",
         "Freska"
-      ],
-      "answers": [
-        "Batalinė tapyba"
       ],
       "source": {
         "text": "Dailės terminų žodynas"
@@ -4248,14 +4248,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas tapybos darbas, kuriame vaizduojamas miestas?",
+      "answers": [
+        "Veduta"
+      ],
       "choices": [
         "Veduta",
         "Marina",
         "Natiurmortas",
         "Portretas"
-      ],
-      "answers": [
-        "Veduta"
       ],
       "source": {
         "text": "Dailės terminų žodynas"
@@ -4267,14 +4267,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokiam architektūros stiliui priklauso Panteonas Romoje?",
+      "answers": [
+        "Antika"
+      ],
       "choices": [
         "Antika",
         "Gotika",
         "Barokas",
         "Klasicizmas"
-      ],
-      "answers": [
-        "Antika"
       ],
       "source": {
         "text": "Architektūros enciklopedija"
@@ -4286,14 +4286,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokiam architektūros stiliui priklauso Versalio rūmai?",
+      "answers": [
+        "Barokas"
+      ],
       "choices": [
         "Barokas",
         "Gotika",
         "Antika",
         "Renesansas"
-      ],
-      "answers": [
-        "Barokas"
       ],
       "source": {
         "text": "Architektūros enciklopedija"
@@ -4305,14 +4305,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas sukūrė skulptūrą „The Little Mermaid“ Kopenhagoje?",
+      "answers": [
+        "Edvardas Eriksenas"
+      ],
       "choices": [
         "Edvardas Eriksenas",
         "Bertelis Torvaldsenas",
         "Ogiustas Rodenas",
         "Mikelandželas"
-      ],
-      "answers": [
-        "Edvardas Eriksenas"
       ],
       "source": {
         "text": "Skulptūros enciklopedija"
@@ -4324,14 +4324,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas sukūrė Laisvės statulą Niujorke?",
+      "answers": [
+        "Frederikas Augustas Bartoldis"
+      ],
       "choices": [
         "Frederikas Augustas Bartoldis",
         "Gustavas Eifelis",
         "Ogiustas Rodenas",
         "Antonis Gaudi"
-      ],
-      "answers": [
-        "Frederikas Augustas Bartoldis"
       ],
       "source": {
         "text": "Skulptūros enciklopedija"
@@ -4342,18 +4342,18 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas režisavo filmą „Psycho“?",
-      "choices": [
-        "Alfredas Hičkokas",
-        "Orsonas Velsas",
-        "Frenkas Kapra",
-        "Stivenas Spilbergas"
-      ],
+      "prompt": "Kas nutapė paveikslą „The Hay Wain“?",
       "answers": [
-        "Alfredas Hičkokas"
+        "Džonas Konsteblas"
+      ],
+      "choices": [
+        "Džonas Konsteblas",
+        "Džozefas Malordas Viljamas Terneris",
+        "Džošua Reinoldsas",
+        "Tomas Geinsboras"
       ],
       "source": {
-        "text": "Kino enciklopedija"
+        "text": "Nacionalinė Londono galerija"
       }
     },
     {
@@ -4362,14 +4362,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokiam architektūros stiliui priklauso Londono Vestminsterio abatija?",
+      "answers": [
+        "Gotikai"
+      ],
       "choices": [
         "Gotikai",
         "Romanikai",
         "Barokui",
         "Klasicizmui"
-      ],
-      "answers": [
-        "Gotikai"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Vestminsterio abatija“"
@@ -4381,14 +4381,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „White on White“?",
+      "answers": [
+        "Kazimieras Malevičius"
+      ],
       "choices": [
         "Kazimieras Malevičius",
         "Vasilijus Kandinskis",
         "Pjetas Mondrianas",
         "Markas Rotko"
-      ],
-      "answers": [
-        "Kazimieras Malevičius"
       ],
       "source": {
         "text": "Niujorko modernaus meno muziejaus kolekcija"
@@ -4400,14 +4400,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste kasmet vyksta tarptautinis kino festivalis, įteikiantis Auksinę palmę?",
+      "answers": [
+        "Kanai"
+      ],
       "choices": [
         "Kanai",
         "Venecija",
         "Berlynas",
         "Lokarnas"
-      ],
-      "answers": [
-        "Kanai"
       ],
       "source": {
         "text": "Kino enciklopedija"
@@ -4419,14 +4419,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia statulėlė įteikiama už geriausią filmą JAV kino akademijos apdovanojimuose?",
+      "answers": [
+        "Oskaras"
+      ],
       "choices": [
         "Oskaras",
         "Auksinė palmė",
         "Auksinis lokys",
         "Auksinis gaublys"
-      ],
-      "answers": [
-        "Oskaras"
       ],
       "source": {
         "text": "Kino enciklopedija"
@@ -4438,14 +4438,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia spalva yra papildoma raudonai?",
+      "answers": [
+        "Žalia"
+      ],
       "choices": [
         "Žalia",
         "Mėlyna",
         "Geltona",
         "Violetinė"
-      ],
-      "answers": [
-        "Žalia"
       ],
       "source": {
         "text": "Dailės terminų žodynas"
@@ -4457,14 +4457,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas vaizdavimo būdas, kai tolimesni daiktai atrodo mažesni?",
+      "answers": [
+        "Perspektyva"
+      ],
       "choices": [
         "Perspektyva",
         "Simetrija",
         "Proporcija",
         "Kompozicija"
-      ],
-      "answers": [
-        "Perspektyva"
       ],
       "source": {
         "text": "Dailės terminų žodynas"
@@ -4476,14 +4476,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas laikomas linijinės perspektyvos atradėju renesanso architektūroje?",
+      "answers": [
+        "Filipas Bruneleskis"
+      ],
       "choices": [
         "Filipas Bruneleskis",
         "Mikelandželas",
         "Leonas Batista Alberti",
         "Andrea Paladijus"
-      ],
-      "answers": [
-        "Filipas Bruneleskis"
       ],
       "source": {
         "text": "Renesanso meno istorija"
@@ -4495,14 +4495,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokiam menui priklauso Leonardo da Vinčio „Mona Lisa“?",
+      "answers": [
+        "Renesansas"
+      ],
       "choices": [
         "Renesansas",
         "Barokas",
         "Impresionizmas",
         "Kubizmas"
-      ],
-      "answers": [
-        "Renesansas"
       ],
       "source": {
         "text": "Pasaulio dailės enciklopedija"
@@ -4514,14 +4514,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokiam menui priklauso Vincento van Gogo „The Starry Night“?",
+      "answers": [
+        "Postimpresionizmas"
+      ],
       "choices": [
         "Postimpresionizmas",
         "Renesansas",
         "Barokas",
         "Kubizmas"
-      ],
-      "answers": [
-        "Postimpresionizmas"
       ],
       "source": {
         "text": "Pasaulio dailės enciklopedija"
@@ -4533,14 +4533,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas menininko sukurtas grafikos atspaudas?",
+      "answers": [
+        "Estampas"
+      ],
       "choices": [
         "Estampas",
         "Eskizas",
         "Freska",
         "Vitražas"
-      ],
-      "answers": [
-        "Estampas"
       ],
       "source": {
         "text": "Dailės terminų žodynas"
@@ -4552,14 +4552,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas tapybos žanras, kuriame vaizduojamos kasdienio gyvenimo scenos?",
+      "answers": [
+        "Buitinis žanras"
+      ],
       "choices": [
         "Buitinis žanras",
         "Marina",
         "Natiurmortas",
         "Veduta"
-      ],
-      "answers": [
-        "Buitinis žanras"
       ],
       "source": {
         "text": "Dailės terminų žodynas"
@@ -4571,14 +4571,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „Morning in a Pine Forest“?",
+      "answers": [
+        "Ivanas Šiškinas"
+      ],
       "choices": [
         "Ivanas Šiškinas",
         "Ilja Repinas",
         "Vasilijus Surikovas",
         "Karlas Briulovas"
-      ],
-      "answers": [
-        "Ivanas Šiškinas"
       ],
       "source": {
         "text": "Valstybinė Tretjakovo galerija, Maskva"
@@ -4590,14 +4590,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje gimė dailininkas Rembrandtas?",
+      "answers": [
+        "Nyderlanduose"
+      ],
       "choices": [
         "Nyderlanduose",
         "Belgijoje",
         "Vokietijoje",
         "Prancūzijoje"
-      ],
-      "answers": [
-        "Nyderlanduose"
       ],
       "source": {
         "text": "Rijksmuseum, Amsterdamas"
@@ -4609,14 +4609,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „The Ninth Wave“?",
+      "answers": [
+        "Ivanas Aivazovskis"
+      ],
       "choices": [
         "Ivanas Aivazovskis",
         "Ivanas Šiškinas",
         "Arkadijus Kuindži",
         "Vasilijus Surikovas"
-      ],
-      "answers": [
-        "Ivanas Aivazovskis"
       ],
       "source": {
         "text": "Valstybinis Rusijos muziejus, Sankt Peterburgas"
@@ -4628,14 +4628,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „Girl with Peaches“?",
+      "answers": [
+        "Valentinas Serovas"
+      ],
       "choices": [
         "Valentinas Serovas",
         "Ilja Repinas",
         "Karlas Briulovas",
         "Pavelas Čistakovas"
-      ],
-      "answers": [
-        "Valentinas Serovas"
       ],
       "source": {
         "text": "Valstybinė Tretjakovo galerija, Maskva"
@@ -4647,14 +4647,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „Reply of the Zaporozhian Cossacks“?",
+      "answers": [
+        "Ilja Repinas"
+      ],
       "choices": [
         "Ilja Repinas",
         "Ivanas Kramskojus",
         "Vasilijus Perovas",
         "Valentinas Serovas"
-      ],
-      "answers": [
-        "Ilja Repinas"
       ],
       "source": {
         "text": "Valstybinis Rusijos muziejus, Sankt Peterburgas"
@@ -4666,14 +4666,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „Evening in Ukraine“?",
+      "answers": [
+        "Arkadijus Kuindži"
+      ],
       "choices": [
         "Arkadijus Kuindži",
         "Ivanas Aivazovskis",
         "Ivanas Šiškinas",
         "Aleksejus Savrasovas"
-      ],
-      "answers": [
-        "Arkadijus Kuindži"
       ],
       "source": {
         "text": "Valstybinis Rusijos muziejus, Sankt Peterburgas"
@@ -4685,14 +4685,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas sukūrė skulptūrą „Discobolus“?",
+      "answers": [
+        "Mironas"
+      ],
       "choices": [
         "Mironas",
         "Fidijas",
         "Praksitelis",
         "Polikletas"
-      ],
-      "answers": [
-        "Mironas"
       ],
       "source": {
         "text": "Britų muziejus, Londonas"
@@ -4704,14 +4704,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas sukūrė skulptūrų grupę „Laocoön and His Sons“?",
+      "answers": [
+        "Agesandras"
+      ],
       "choices": [
         "Agesandras",
         "Fidijas",
         "Praksitelis",
         "Lizipas"
-      ],
-      "answers": [
-        "Agesandras"
       ],
       "source": {
         "text": "Vatikano muziejai"
@@ -4723,14 +4723,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas suprojektavo Vilniaus arkikatedros bazilikos klasicistinį variantą?",
+      "answers": [
+        "Laurynas Gucevičius"
+      ],
       "choices": [
         "Laurynas Gucevičius",
         "Antanas Vivulskis",
         "Mikalojus Konstantinas Čiurlionis",
         "Jonas Basanavičius"
-      ],
-      "answers": [
-        "Laurynas Gucevičius"
       ],
       "source": {
         "text": "Vilniaus arkikatedra bazilika"
@@ -4742,14 +4742,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas suprojektavo Tadž Mahalą?",
+      "answers": [
+        "Ustadas Ahmadas Lahoris"
+      ],
       "choices": [
         "Ustadas Ahmadas Lahoris",
         "Šachas Džahanas",
         "Akbaras",
         "Nadiras Šachas"
-      ],
-      "answers": [
-        "Ustadas Ahmadas Lahoris"
       ],
       "source": {
         "text": "UNESCO Pasaulio paveldo sąrašas"
@@ -4761,14 +4761,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokiam architektūros stiliui priklauso Koliziejus?",
+      "answers": [
+        "Antikinei Romos architektūrai"
+      ],
       "choices": [
         "Antikinei Romos architektūrai",
         "Gotikai",
         "Barokui",
         "Klasicizmui"
-      ],
-      "answers": [
-        "Antikinei Romos architektūrai"
       ],
       "source": {
         "text": "UNESCO Pasaulio paveldo sąrašas"
@@ -4780,14 +4780,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokiame mieste yra Rijksmuseum?",
+      "answers": [
+        "Amsterdame"
+      ],
       "choices": [
         "Amsterdame",
         "Roterdame",
         "Hagoje",
         "Utrechte"
-      ],
-      "answers": [
-        "Amsterdame"
       ],
       "source": {
         "text": "Rijksmuseum, Amsterdamas"
@@ -4799,14 +4799,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks medinis pučiamasis instrumentas turi dvigubą mentelę?",
+      "answers": [
+        "Obojus"
+      ],
       "choices": [
         "Obojus",
         "Fleita",
         "Klarnetas",
         "Saksofonas"
-      ],
-      "answers": [
-        "Obojus"
       ],
       "source": {
         "text": "Britų enciklopedija, straipsnis apie obojų"
@@ -4818,14 +4818,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks varinis pučiamasis instrumentas turi slankiklį?",
+      "answers": [
+        "Trombonas"
+      ],
       "choices": [
         "Trombonas",
         "Truba",
         "Valtorna",
         "Tuba"
-      ],
-      "answers": [
-        "Trombonas"
       ],
       "source": {
         "text": "Britų enciklopedija, straipsnis apie tromboną"
@@ -4837,14 +4837,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek stygų turi kontrabosas?",
+      "answers": [
+        "Keturias"
+      ],
       "choices": [
         "Keturias",
         "Tris",
         "Penkias",
         "Šešias"
-      ],
-      "answers": [
-        "Keturias"
       ],
       "source": {
         "text": "Britų enciklopedija, straipsnis apie kontrabosą"
@@ -4856,14 +4856,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė operą „Lohengrin“?",
+      "answers": [
+        "Ričardas Vagneris"
+      ],
       "choices": [
         "Ričardas Vagneris",
         "Džiuzepė Verdis",
         "Džakomas Pučinis",
         "Žoržas Bizė"
-      ],
-      "answers": [
-        "Ričardas Vagneris"
       ],
       "source": {
         "text": "Britų enciklopedija, straipsnis apie Richardą Vagnerį"
@@ -4875,14 +4875,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė operą „Madama Butterfly“?",
+      "answers": [
+        "Džakomas Pučinis"
+      ],
       "choices": [
         "Džakomas Pučinis",
         "Džiuzepė Verdis",
         "Volfgangas Amadėjus Mocartas",
         "Džoakinas Rosinis"
-      ],
-      "answers": [
-        "Džakomas Pučinis"
       ],
       "source": {
         "text": "Britų enciklopedija, straipsnis apie Džakomą Pučinį"
@@ -4894,14 +4894,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė operą „Norma“?",
+      "answers": [
+        "Vinčencas Belinis"
+      ],
       "choices": [
         "Vinčencas Belinis",
         "Džiuzepė Verdis",
         "Gėtanas Donicetis",
         "Džoakinas Rosinis"
-      ],
-      "answers": [
-        "Vinčencas Belinis"
       ],
       "source": {
         "text": "Britų enciklopedija, straipsnis apie Vinčencą Belinį"
@@ -4913,14 +4913,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė oratoriją „The Creation“?",
+      "answers": [
+        "Francas Jozefas Haidnas"
+      ],
       "choices": [
         "Francas Jozefas Haidnas",
         "Johanas Sebastianas Bachas",
         "Georgas Frydrichas Hendelis",
         "Volfgangas Amadėjus Mocartas"
-      ],
-      "answers": [
-        "Francas Jozefas Haidnas"
       ],
       "source": {
         "text": "Britų enciklopedija, straipsnis apie Jozefą Haidną"
@@ -4932,14 +4932,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė „Boléro“?",
+      "answers": [
+        "Morisas Ravelis"
+      ],
       "choices": [
         "Morisas Ravelis",
         "Klodas Debiusi",
         "Kamilis Sen Sansas",
         "Erikas Satie"
-      ],
-      "answers": [
-        "Morisas Ravelis"
       ],
       "source": {
         "text": "Britų enciklopedija, straipsnis apie Morisą Ravelį"
@@ -4951,14 +4951,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokios šalies kompozitorius buvo Džiuzepė Verdis?",
+      "answers": [
+        "Italijos"
+      ],
       "choices": [
         "Italijos",
         "Prancūzijos",
         "Vokietijos",
         "Ispanijos"
-      ],
-      "answers": [
-        "Italijos"
       ],
       "source": {
         "text": "Britų enciklopedija, straipsnis apie Džiuzepę Verdi"
@@ -4970,14 +4970,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokios šalies kompozitorius buvo Piotras Čaikovskis?",
+      "answers": [
+        "Rusijos"
+      ],
       "choices": [
         "Rusijos",
         "Lenkijos",
         "Čekijos",
         "Austrijos"
-      ],
-      "answers": [
-        "Rusijos"
       ],
       "source": {
         "text": "Britų enciklopedija, straipsnis apie Piotrą Čaikovskį"
@@ -4989,14 +4989,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokios šalies kompozitorius buvo Edvardas Grygas?",
+      "answers": [
+        "Norvegijos"
+      ],
       "choices": [
         "Norvegijos",
         "Švedijos",
         "Danijos",
         "Suomijos"
-      ],
-      "answers": [
-        "Norvegijos"
       ],
       "source": {
         "text": "Britų enciklopedija, straipsnis apie Edvardą Grygą"
@@ -5008,14 +5008,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokios šalies kompozitorius buvo Antoninas Dvoržakas?",
+      "answers": [
+        "Čekijos"
+      ],
       "choices": [
         "Čekijos",
         "Slovakijos",
         "Vengrijos",
         "Lenkijos"
-      ],
-      "answers": [
-        "Čekijos"
       ],
       "source": {
         "text": "Britų enciklopedija, straipsnis apie Antoniną Dvoržaką"
@@ -5027,14 +5027,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokios šalies kompozitorius buvo Klodas Debiusi?",
+      "answers": [
+        "Prancūzijos"
+      ],
       "choices": [
         "Prancūzijos",
         "Belgijos",
         "Italijos",
         "Ispanijos"
-      ],
-      "answers": [
-        "Prancūzijos"
       ],
       "source": {
         "text": "Britų enciklopedija, straipsnis apie Klodą Debiusi"
@@ -5046,14 +5046,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokios šalies kompozitorius buvo Francas Listas?",
+      "answers": [
+        "Vengrijos"
+      ],
       "choices": [
         "Vengrijos",
         "Austrijos",
         "Vokietijos",
         "Čekijos"
-      ],
-      "answers": [
-        "Vengrijos"
       ],
       "source": {
         "text": "Britų enciklopedija, straipsnis apie Fransį Listą"
@@ -5065,14 +5065,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė pjesę „Macbeth“?",
+      "answers": [
+        "Viljamas Šekspyras"
+      ],
       "choices": [
         "Viljamas Šekspyras",
         "Kristupas Marlo",
         "Bernardas Šo",
         "Henrikas Ibsenas"
-      ],
-      "answers": [
-        "Viljamas Šekspyras"
       ],
       "source": {
         "text": "Britų enciklopedija, straipsnis apie Viljamą Šekspyrą"
@@ -5083,18 +5083,18 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pjesę „A Doll's House“?",
-      "choices": [
-        "Henrikas Ibsenas",
-        "Antonas Čechovas",
-        "Bernardas Šo",
-        "Oskaras Vaildas"
-      ],
+      "prompt": "Kas parašė pjesę „The Lower Depths“?",
       "answers": [
-        "Henrikas Ibsenas"
+        "Maksimas Gorkis"
+      ],
+      "choices": [
+        "Maksimas Gorkis",
+        "Antonas Čechovas",
+        "Nikolajus Gogolis",
+        "Levas Tolstojus"
       ],
       "source": {
-        "text": "Britų enciklopedija, straipsnis apie Henriką Ibseną"
+        "text": "Enciklopedija Britannica, straipsnis apie Maksimą Gorkį"
       }
     },
     {
@@ -5103,14 +5103,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė baletą „The Sleeping Beauty“?",
+      "answers": [
+        "Piotras Čaikovskis"
+      ],
       "choices": [
         "Piotras Čaikovskis",
         "Sergejus Prokofjevas",
         "Igoris Stravinskis",
         "Aleksandras Glazunovas"
-      ],
-      "answers": [
-        "Piotras Čaikovskis"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „The Sleeping Beauty“"
@@ -5122,14 +5122,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „The Great Dictator“?",
+      "answers": [
+        "Čarlis Čaplinas"
+      ],
       "choices": [
         "Čarlis Čaplinas",
         "Busteris Kytonas",
         "Orsonas Velsas",
         "Alfredas Hičkokas"
-      ],
-      "answers": [
-        "Čarlis Čaplinas"
       ],
       "source": {
         "text": "Britų enciklopedija, straipsnis apie Čarlį Čapliną"
@@ -5140,18 +5140,18 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas režisavo filmą „Taxi Driver“?",
-      "choices": [
-        "Martinas Skorsezė",
-        "Frensis Fordas Kopola",
-        "Stivenas Spilbergas",
-        "Kventinas Tarantino"
-      ],
+      "prompt": "Kas nutapė paveikslą „Olympia“?",
       "answers": [
-        "Martinas Skorsezė"
+        "Eduardas Manė"
+      ],
+      "choices": [
+        "Eduardas Manė",
+        "Klodas Monė",
+        "Edgaras Degas",
+        "Pjeras Ogiustas Renuaras"
       ],
       "source": {
-        "text": "Britų enciklopedija, straipsnis apie Martiną Skorsezę"
+        "text": "Orsė muziejaus kolekcija"
       }
     },
     {
@@ -5160,14 +5160,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas didelis kūrinys chorui, solistams ir orkestrui, dažnai paremtas bibline tema?",
+      "answers": [
+        "Oratorija"
+      ],
       "choices": [
         "Oratorija",
         "Kantata",
         "Opera",
         "Siuita"
-      ],
-      "answers": [
-        "Oratorija"
       ],
       "source": {
         "text": "Muzikos formų vadovas, oratorijos skyrius"
@@ -5179,14 +5179,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė oratoriją „Christmas Oratorio“?",
+      "answers": [
+        "Johanas Sebastianas Bachas"
+      ],
       "choices": [
         "Johanas Sebastianas Bachas",
         "Georgas Frydrichas Hendelis",
         "Francas Jozefas Haidnas",
         "Volfgangas Amadėjus Mocartas"
-      ],
-      "answers": [
-        "Johanas Sebastianas Bachas"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Christmas Oratorio“"
@@ -5198,14 +5198,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė simfoniją „Symphonie fantastique“?",
+      "answers": [
+        "Hektoras Berliozas"
+      ],
       "choices": [
         "Hektoras Berliozas",
         "Klodas Debiusi",
         "Francas Listas",
         "Ričardas Vagneris"
-      ],
-      "answers": [
-        "Hektoras Berliozas"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Symphonie fantastique“"
@@ -5217,14 +5217,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas aukštas vyriškas balsas?",
+      "answers": [
+        "Tenoras"
+      ],
       "choices": [
         "Tenoras",
         "Baritonas",
         "Bosas",
         "Altas"
-      ],
-      "answers": [
-        "Tenoras"
       ],
       "source": {
         "text": "Muzikos terminų žodynas, vokalinių balsų skyrius"
@@ -5235,18 +5235,18 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „Sistine Madonna“?",
-      "choices": [
-        "Rafaelis",
-        "Mikelandželas",
-        "Leonardas da Vinčis",
-        "Ticianas"
-      ],
+      "prompt": "Kaip vadinamas chorinis dainavimas be instrumentų pritarimo?",
       "answers": [
-        "Rafaelis"
+        "A cappella"
+      ],
+      "choices": [
+        "A cappella",
+        "Libretas",
+        "Uvertiūra",
+        "Akordas"
       ],
       "source": {
-        "text": "Senųjų meistrų galerija, Dresdenas"
+        "text": "Muzikos enciklopedija, straipsnis apie chorinį dainavimą"
       }
     },
     {
@@ -5255,14 +5255,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „Lady with an Ermine“?",
+      "answers": [
+        "Leonardas da Vinčis"
+      ],
       "choices": [
         "Leonardas da Vinčis",
         "Rafaelis",
         "Sandro Botičelis",
         "Ticianas"
-      ],
-      "answers": [
-        "Leonardas da Vinčis"
       ],
       "source": {
         "text": "Čartoriskų muziejus, Krokuva"
@@ -5274,14 +5274,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslų ciklą „Water Lilies“?",
+      "answers": [
+        "Klodas Monė"
+      ],
       "choices": [
         "Klodas Monė",
         "Eduardas Manė",
         "Pjeras Ogiustas Renuaras",
         "Polis Sezanas"
-      ],
-      "answers": [
-        "Klodas Monė"
       ],
       "source": {
         "text": "Orsė muziejus, Paryžius"
@@ -5292,18 +5292,18 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „The Dance“?",
-      "choices": [
-        "Anri Matisas",
-        "Pablas Pikasas",
-        "Andrė Derenas",
-        "Eduardas Manė"
-      ],
+      "prompt": "Kas parašė garsųjį „Wedding March“?",
       "answers": [
-        "Anri Matisas"
+        "Feliksas Mendelsonas"
+      ],
+      "choices": [
+        "Feliksas Mendelsonas",
+        "Johanas Štrausas",
+        "Francas Šubertas",
+        "Johanas Sebastianas Bachas"
       ],
       "source": {
-        "text": "Ermitažas, Sankt Peterburgas"
+        "text": "Enciklopedija Britannica, straipsnis apie Feliksą Mendelsoną"
       }
     },
     {
@@ -5312,14 +5312,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „Boy with a Basket of Fruit“?",
+      "answers": [
+        "Karavadžas"
+      ],
       "choices": [
         "Karavadžas",
         "Ticianas",
         "Rembrandtas",
         "Rubensas"
-      ],
-      "answers": [
-        "Karavadžas"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Karavadžas“"
@@ -5331,14 +5331,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „Žalgirio mūšis“?",
+      "answers": [
+        "Janas Mateika"
+      ],
       "choices": [
         "Janas Mateika",
         "Ilja Repinas",
         "Vasilijus Surikovas",
         "Henrikas Semiradskis"
-      ],
-      "answers": [
-        "Janas Mateika"
       ],
       "source": {
         "text": "Nacionalinis muziejus, Varšuva"
@@ -5350,14 +5350,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė pirmąją lietuvišką operą „Birutė“?",
+      "answers": [
+        "Mikas Petrauskas"
+      ],
       "choices": [
         "Mikas Petrauskas",
         "Juozas Naujalis",
         "Konstantinas Sasnauskas",
         "Mikalojus Konstantinas Čiurlionis"
-      ],
-      "answers": [
-        "Mikas Petrauskas"
       ],
       "source": {
         "text": "Lietuvos muzikos enciklopedija"
@@ -5369,14 +5369,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje yra Petros uolų miestas?",
+      "answers": [
+        "Jordanijoje"
+      ],
       "choices": [
         "Jordanijoje",
         "Egipte",
         "Izraelyje",
         "Turkijoje"
-      ],
-      "answers": [
-        "Jordanijoje"
       ],
       "source": {
         "text": "UNESCO Pasaulio paveldo sąrašas"
@@ -5388,14 +5388,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje yra Maču Pikču?",
+      "answers": [
+        "Peru"
+      ],
       "choices": [
         "Peru",
         "Meksikoje",
         "Brazilijoje",
         "Bolivijoje"
-      ],
-      "answers": [
-        "Peru"
       ],
       "source": {
         "text": "UNESCO Pasaulio paveldo sąrašas"
@@ -5407,14 +5407,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokiame mieste yra Pergamono muziejus?",
+      "answers": [
+        "Berlyne"
+      ],
       "choices": [
         "Berlyne",
         "Miunchene",
         "Vienoje",
         "Drezdene"
-      ],
-      "answers": [
-        "Berlyne"
       ],
       "source": {
         "text": "Pergamono muziejus, Berlynas"
@@ -5426,14 +5426,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokiame mieste yra Naujoji pinakoteka?",
+      "answers": [
+        "Miunchene"
+      ],
       "choices": [
         "Miunchene",
         "Berlyne",
         "Vienoje",
         "Drezdene"
-      ],
-      "answers": [
-        "Miunchene"
       ],
       "source": {
         "text": "Naujoji pinakoteka, Miunchenas"
@@ -5445,14 +5445,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Nacionalinė dailės galerija?",
+      "answers": [
+        "Vilniuje"
+      ],
       "choices": [
         "Vilniuje",
         "Kaune",
         "Klaipėdoje",
         "Šiauliuose"
-      ],
-      "answers": [
-        "Vilniuje"
       ],
       "source": {
         "text": "Nacionalinė dailės galerija, Vilnius"
@@ -5464,14 +5464,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje yra El Džemo amfiteatras?",
+      "answers": [
+        "Tunise"
+      ],
       "choices": [
         "Tunise",
         "Alžyre",
         "Maroke",
         "Egipte"
-      ],
-      "answers": [
-        "Tunise"
       ],
       "source": {
         "text": "UNESCO Pasaulio paveldo sąrašas"
@@ -5483,14 +5483,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas suprojektavo Luvro stiklinę piramidę Paryžiuje?",
+      "answers": [
+        "Ieoh Mingas Pėjus"
+      ],
       "choices": [
         "Ieoh Mingas Pėjus",
         "Normanas Fosteris",
         "Renzo Pjanas",
         "Frankas Geris"
-      ],
-      "answers": [
-        "Ieoh Mingas Pėjus"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Luvro piramidę"
@@ -5502,14 +5502,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas suprojektavo Šventojo Petro bazilikos kupolą Vatikane?",
+      "answers": [
+        "Mikelandželas"
+      ],
       "choices": [
         "Mikelandželas",
         "Berninis",
         "Bramantė",
         "Rafaelis"
-      ],
-      "answers": [
-        "Mikelandželas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Šventojo Petro baziliką"
@@ -5521,14 +5521,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas suprojektavo Londono Šventojo Pauliaus katedrą?",
+      "answers": [
+        "Kristupas Renas"
+      ],
       "choices": [
         "Kristupas Renas",
         "Inigo Džounsas",
         "Džonas Nasas",
         "Robertas Smitsonas"
-      ],
-      "answers": [
-        "Kristupas Renas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Šventojo Pauliaus katedrą"
@@ -5540,14 +5540,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas suprojektavo Parką Güell Barselonoje?",
+      "answers": [
+        "Antonis Gaudi"
+      ],
       "choices": [
         "Antonis Gaudi",
         "Lluisas Domènechas",
         "Josepas Puigas",
         "Enrikas Mirallesas"
-      ],
-      "answers": [
-        "Antonis Gaudi"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Parką Güell"
@@ -5559,14 +5559,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas suprojektavo Rietveldo Šrioderio namą Utrechte?",
+      "answers": [
+        "Geritas Rietveltas"
+      ],
       "choices": [
         "Geritas Rietveltas",
         "Valteris Gropijus",
         "Le Korbizjė",
         "Liudvigas Mysas van der Rohe"
-      ],
-      "answers": [
-        "Geritas Rietveltas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Rietveldo Šrioderio namą"
@@ -5578,14 +5578,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas suprojektavo namą „Krioklys“ Pensilvanijoje?",
+      "answers": [
+        "Frankas Loidas Raitas"
+      ],
       "choices": [
         "Frankas Loidas Raitas",
         "Liudvigas Mysas van der Rohe",
         "Valteris Gropijus",
         "Filipas Džonsas"
-      ],
-      "answers": [
-        "Frankas Loidas Raitas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie namą „Krioklys“"
@@ -5597,14 +5597,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „Snow Storm: Steam-Boat off a Harbour's Mouth“?",
+      "answers": [
+        "Džozefas Malordas Viljamas Terneris"
+      ],
       "choices": [
         "Džozefas Malordas Viljamas Terneris",
         "Džonas Konsteblis",
         "Eženas Delakrua",
         "Kasparas Davydas Frydrichas"
-      ],
-      "answers": [
-        "Džozefas Malordas Viljamas Terneris"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Viljamą Ternerį"
@@ -5616,14 +5616,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „The Wedding at Cana“?",
+      "answers": [
+        "Paolas Veronezė"
+      ],
       "choices": [
         "Paolas Veronezė",
         "Ticianas",
         "Jakobas Tintoretas",
         "Andrea Paladijus"
-      ],
-      "answers": [
-        "Paolas Veronezė"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Paolą Veronezę"
@@ -5635,14 +5635,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „Virgin of the Rocks“?",
+      "answers": [
+        "Leonardas da Vinčis"
+      ],
       "choices": [
         "Leonardas da Vinčis",
         "Rafaelis",
         "Mikelandželas",
         "Sandro Botičelis"
-      ],
-      "answers": [
-        "Leonardas da Vinčis"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Leonardą da Vinčį"
@@ -5654,14 +5654,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „Nighthawks“?",
+      "answers": [
+        "Edvardas Hoperis"
+      ],
       "choices": [
         "Edvardas Hoperis",
         "Grantas Vudas",
         "Normanas Rokvelas",
         "Džordžas Belousas"
-      ],
-      "answers": [
-        "Edvardas Hoperis"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Edvardą Hoperį"
@@ -5673,14 +5673,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „The Ballet Class“?",
+      "answers": [
+        "Edgaras Degas"
+      ],
       "choices": [
         "Edgaras Degas",
         "Eduardas Manė",
         "Klodas Monė",
         "Pjeras Ogiustas Renuaras"
-      ],
-      "answers": [
-        "Edgaras Degas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Edgarą Degą"
@@ -5692,14 +5692,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „The Card Players“?",
+      "answers": [
+        "Polis Sezanas"
+      ],
       "choices": [
         "Polis Sezanas",
         "Vincentas van Gogas",
         "Polis Goguenas",
         "Žoržas Sera"
-      ],
-      "answers": [
-        "Polis Sezanas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Polį Sezaną"
@@ -5711,14 +5711,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „A Sunday Afternoon on the Island of La Grande Jatte“?",
+      "answers": [
+        "Žoržas Sera"
+      ],
       "choices": [
         "Žoržas Sera",
         "Polis Sinjakas",
         "Kamijas Pisaras",
         "Eduardas Manė"
-      ],
-      "answers": [
-        "Žoržas Sera"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Žoržą Serą"
@@ -5730,14 +5730,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „The Yellow Christ“?",
+      "answers": [
+        "Polis Goguenas"
+      ],
       "choices": [
         "Polis Goguenas",
         "Polis Sezanas",
         "Anri Ruso",
         "Morisas Denis"
-      ],
-      "answers": [
-        "Polis Goguenas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Polį Gogueną"
@@ -5748,18 +5748,18 @@
       "category": "menas",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „Black Square“?",
-      "choices": [
-        "Kazimieras Malevičius",
-        "Vasilijus Kandinskis",
-        "Pjetas Mondrianas",
-        "El Lisickis"
-      ],
+      "prompt": "Kas parašė pjesę „Six Characters in Search of an Author“?",
       "answers": [
-        "Kazimieras Malevičius"
+        "Luidžis Pirandelas"
+      ],
+      "choices": [
+        "Luidžis Pirandelas",
+        "Džordžas Bernardas Šo",
+        "Tenesis Viljamsas",
+        "Bertoltas Brechtas"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, straipsnis apie Kazimierą Malevičių"
+        "text": "Enciklopedija Britannica, straipsnis apie Luidžį Pirandelą"
       }
     },
     {
@@ -5767,18 +5767,18 @@
       "category": "menas",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „American Gothic“?",
-      "choices": [
-        "Grantas Vudas",
-        "Normanas Rokvelas",
-        "Edvardas Hoperis",
-        "Tomas Hartas Bentonas"
-      ],
+      "prompt": "Kas nutapė paveikslą „Luncheon of the Boating Party“?",
       "answers": [
-        "Grantas Vudas"
+        "Pjeras Ogiustas Renuaras"
+      ],
+      "choices": [
+        "Pjeras Ogiustas Renuaras",
+        "Klodas Monė",
+        "Edgaras Degas",
+        "Eduardas Manė"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, straipsnis apie Grantą Vudą"
+        "text": "Filipo kolekcijos muziejus Vašingtone"
       }
     },
     {
@@ -5787,14 +5787,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas nutapė paveikslą „Madonna of the Meadow“?",
+      "answers": [
+        "Džovanis Belinis"
+      ],
       "choices": [
         "Džovanis Belinis",
         "Džotas",
         "Andrea Mantenja",
         "Ticianas"
-      ],
-      "answers": [
-        "Džovanis Belinis"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Džovanį Belinį"
@@ -5806,14 +5806,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas sukūrė skulptūrą „Fountain“, kuri buvo eksponuota kaip paruoštas kasdienis daiktas?",
+      "answers": [
+        "Marselis Diušanas"
+      ],
       "choices": [
         "Marselis Diušanas",
         "Man Rėjus",
         "Maksas Ernstas",
         "Francis Pikabija"
-      ],
-      "answers": [
-        "Marselis Diušanas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Marselį Diušaną"
@@ -5825,14 +5825,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas sukūrė skulptūrą „The Ecstasy of Saint Teresa“?",
+      "answers": [
+        "Džovanis Lorencas Berninis"
+      ],
       "choices": [
         "Džovanis Lorencas Berninis",
         "Mikelandželas",
         "Frančesko Borominis",
         "Andrea del Verokjas"
-      ],
-      "answers": [
-        "Džovanis Lorencas Berninis"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Džovanį Lorencą Berninį"
@@ -5844,14 +5844,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas sukūrė skulptūrą „Walking Man“?",
+      "answers": [
+        "Albertas Džakometis"
+      ],
       "choices": [
         "Albertas Džakometis",
         "Anri Muras",
         "Marselis Diušanas",
         "Aleksandras Archipenka"
-      ],
-      "answers": [
-        "Albertas Džakometis"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Albertą Džakometį"
@@ -5863,14 +5863,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas sukūrė skulptūrą „The Bronze Horseman“ Sankt Peterburge?",
+      "answers": [
+        "Etjenas Morisas Falkonė"
+      ],
       "choices": [
         "Etjenas Morisas Falkonė",
         "Augustas Monferanas",
         "Karlas Briulovas",
         "Klodas Ledu"
-      ],
-      "answers": [
-        "Etjenas Morisas Falkonė"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie „The Bronze Horseman“"
@@ -5882,14 +5882,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas sukūrė Čikagos skulptūrą „Cloud Gate“?",
+      "answers": [
+        "Anišas Kapūras"
+      ],
       "choices": [
         "Anišas Kapūras",
         "Džefas Konsas",
         "Ričardas Sera",
         "Klyfordas Stillas"
-      ],
-      "answers": [
-        "Anišas Kapūras"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie „Cloud Gate“"
@@ -5901,14 +5901,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė operą „Wozzeck“?",
+      "answers": [
+        "Albanas Bergas"
+      ],
       "choices": [
         "Albanas Bergas",
         "Arnoldas Šionbergas",
         "Antonas Vėbernas",
         "Ričardas Štrausas"
-      ],
-      "answers": [
-        "Albanas Bergas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Albaną Bergą"
@@ -5920,14 +5920,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė operą „Salome“?",
+      "answers": [
+        "Ričardas Štrausas"
+      ],
       "choices": [
         "Ričardas Štrausas",
         "Ričardas Vagneris",
         "Gustavas Maleris",
         "Paulas Hindenmitas"
-      ],
-      "answers": [
-        "Ričardas Štrausas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Ričardą Štrausą"
@@ -5939,14 +5939,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė operą „The Queen of Spades“?",
+      "answers": [
+        "Piotras Čaikovskis"
+      ],
       "choices": [
         "Piotras Čaikovskis",
         "Sergejus Rachmaninovas",
         "Modestas Musorgskis",
         "Nikolajus Rimskis-Korsakovas"
-      ],
-      "answers": [
-        "Piotras Čaikovskis"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Piotrą Čaikovskį"
@@ -5958,14 +5958,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė baletą „The Rite of Spring“?",
+      "answers": [
+        "Igoris Stravinskis"
+      ],
       "choices": [
         "Igoris Stravinskis",
         "Sergejus Prokofjevas",
         "Dmitrijus Šostakovičius",
         "Nikolajus Rimskis-Korsakovas"
-      ],
-      "answers": [
-        "Igoris Stravinskis"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Igorį Stravinskį"
@@ -5977,14 +5977,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė simfoniją „From the New World“?",
+      "answers": [
+        "Antoninas Dvoržakas"
+      ],
       "choices": [
         "Antoninas Dvoržakas",
         "Bedržichas Smetana",
         "Gustavas Maleris",
         "Johanesas Brahmsas"
-      ],
-      "answers": [
-        "Antoninas Dvoržakas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Antoniną Dvoržaką"
@@ -5996,14 +5996,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė Pirmąją simfoniją „Titan“?",
+      "answers": [
+        "Gustavas Maleris"
+      ],
       "choices": [
         "Gustavas Maleris",
         "Antonas Brukneris",
         "Ričardas Štrausas",
         "Johanesas Brahmsas"
-      ],
-      "answers": [
-        "Gustavas Maleris"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Gustavą Malerį"
@@ -6015,14 +6015,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė dainų ciklą „Winterreise“?",
+      "answers": [
+        "Francas Šubertas"
+      ],
       "choices": [
         "Francas Šubertas",
         "Robertas Šumanas",
         "Hugo Volfas",
         "Johanesas Brahmsas"
-      ],
-      "answers": [
-        "Francas Šubertas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Francą Šubertą"
@@ -6034,14 +6034,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė simfoninių poemų ciklą „Má vlast“?",
+      "answers": [
+        "Bedržichas Smetana"
+      ],
       "choices": [
         "Bedržichas Smetana",
         "Antoninas Dvoržakas",
         "Leošas Janačekas",
         "Bohuslavas Martinu"
-      ],
-      "answers": [
-        "Bedržichas Smetana"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Bedržichą Smetaną"
@@ -6053,14 +6053,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė simfoninę poemą „La mer“?",
+      "answers": [
+        "Klodas Debiusi"
+      ],
       "choices": [
         "Klodas Debiusi",
         "Morisas Ravelis",
         "Erikas Satie",
         "Fransis Pulankas"
-      ],
-      "answers": [
-        "Klodas Debiusi"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Klodą Debiusi"
@@ -6072,14 +6072,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė operą „War and Peace“?",
+      "answers": [
+        "Sergejus Prokofjevas"
+      ],
       "choices": [
         "Sergejus Prokofjevas",
         "Dmitrijus Šostakovičius",
         "Igoris Stravinskis",
         "Nikolajus Rimskis-Korsakovas"
-      ],
-      "answers": [
-        "Sergejus Prokofjevas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Sergejų Prokofjevą"
@@ -6091,14 +6091,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė pjesę „The Good Person of Szechwan“?",
+      "answers": [
+        "Bertoltas Brechtas"
+      ],
       "choices": [
         "Bertoltas Brechtas",
         "Frydrichas Diurenmatas",
         "Tenesis Viljamsas",
         "Arturas Mileris"
-      ],
-      "answers": [
-        "Bertoltas Brechtas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Bertoltą Brechtą"
@@ -6110,14 +6110,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė pjesę „Caligula“?",
+      "answers": [
+        "Alberas Kamiu"
+      ],
       "choices": [
         "Alberas Kamiu",
         "Žanas Polis Sartras",
         "Eženas Jonesko",
         "Semuelis Beketas"
-      ],
-      "answers": [
-        "Alberas Kamiu"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Alberą Kamiu"
@@ -6129,14 +6129,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė pjesę „Three Sisters“?",
+      "answers": [
+        "Antonas Čechovas"
+      ],
       "choices": [
         "Antonas Čechovas",
         "Maksimas Gorkis",
         "Nikolajus Gogolis",
         "Ivanas Turgenevas"
-      ],
-      "answers": [
-        "Antonas Čechovas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Antoną Čechovą"
@@ -6148,14 +6148,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė pjesę „A Streetcar Named Desire“?",
+      "answers": [
+        "Tenesis Viljamsas"
+      ],
       "choices": [
         "Tenesis Viljamsas",
         "Arturas Mileris",
         "Judžinas O Nilas",
         "Edvardas Albė"
-      ],
-      "answers": [
-        "Tenesis Viljamsas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Tenesį Viljamsą"
@@ -6167,14 +6167,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „Metropolis“?",
+      "answers": [
+        "Fricas Langas"
+      ],
       "choices": [
         "Fricas Langas",
         "Frydrichas Murnau",
         "Robertas Vynė",
         "Erichas fon Stroheimas"
-      ],
-      "answers": [
-        "Fricas Langas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Fricą Langą"
@@ -6186,14 +6186,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė simfoninę poemą „Don Juan“?",
+      "answers": [
+        "Ričardas Štrausas"
+      ],
       "choices": [
         "Ričardas Štrausas",
         "Ričardas Vagneris",
         "Gustavas Maleris",
         "Antonas Brukneris"
-      ],
-      "answers": [
-        "Ričardas Štrausas"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Ričardas Štrausas“"
@@ -6204,18 +6204,18 @@
       "category": "menas",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas režisavo filmą „Bicycle Thieves“?",
-      "choices": [
-        "Vitorijas De Sika",
-        "Federikas Felinis",
-        "Roberto Roselinis",
-        "Mikelandželas Antonionis"
-      ],
+      "prompt": "Kas nutapė paveikslą „The Treachery of Images“, kuriame pavaizduota pypkė?",
       "answers": [
-        "Vitorijas De Sika"
+        "Rene Magritas"
+      ],
+      "choices": [
+        "Rene Magritas",
+        "Salvadoras Dali",
+        "Pablas Pikaso",
+        "Marselis Diušampas"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, straipsnis apie Vitoriją De Siką"
+        "text": "Los Andželo apygardos meno muziejaus kolekcija"
       }
     },
     {
@@ -6224,14 +6224,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė baletą „Daphnis et Chloé“?",
+      "answers": [
+        "Morisas Ravelis"
+      ],
       "choices": [
         "Morisas Ravelis",
         "Klodas Debiusi",
         "Igoris Stravinskis",
         "Erikas Satie"
-      ],
-      "answers": [
-        "Morisas Ravelis"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Daphnis et Chloé“"
@@ -6243,14 +6243,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „Rashomon“?",
+      "answers": [
+        "Akira Kurosava"
+      ],
       "choices": [
         "Akira Kurosava",
         "Jasučiro Ozu",
         "Masakis Kobajašis",
         "Hiroši Inagakis"
-      ],
-      "answers": [
-        "Akira Kurosava"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Akirą Kurosavą"
@@ -6262,14 +6262,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas įkūrė Rusijos baleto trupę Paryžiuje?",
+      "answers": [
+        "Sergejus Diagilevas"
+      ],
       "choices": [
         "Sergejus Diagilevas",
         "Vaclavas Nijinskis",
         "Michailas Fokinas",
         "Marius Petipa"
-      ],
-      "answers": [
-        "Sergejus Diagilevas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Sergejų Diagilevą"
@@ -6281,14 +6281,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas sukūrė choreografiją baletui „The Rite of Spring“?",
+      "answers": [
+        "Vaclavas Nijinskis"
+      ],
       "choices": [
         "Vaclavas Nijinskis",
         "Michailas Fokinas",
         "Marius Petipa",
         "Džordžas Balančinas"
-      ],
-      "answers": [
-        "Vaclavas Nijinskis"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Vaclavą Nijinskį"
@@ -6300,14 +6300,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas parašė biografijų rinkinį „Lives of the Most Excellent Painters, Sculptors, and Architects“?",
+      "answers": [
+        "Džordžas Vazaris"
+      ],
       "choices": [
         "Džordžas Vazaris",
         "Plinijus Vyresnysis",
         "Johanas Vinkelmanas",
         "Džonas Raskinas"
-      ],
-      "answers": [
-        "Džordžas Vazaris"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Džordžą Vazarį"
@@ -6319,14 +6319,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas įkūrė Bauhaus mokyklą Vokietijoje?",
+      "answers": [
+        "Valteris Gropijus"
+      ],
       "choices": [
         "Valteris Gropijus",
         "Hansas Holainas",
         "Liudvigas Mysas van der Rohe",
         "Marcelis Brojeris"
-      ],
-      "answers": [
-        "Valteris Gropijus"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Bauhaus"
@@ -6338,14 +6338,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kaip vadinama meno kryptis, kuriai priklausė Pjetas Mondrianas?",
+      "answers": [
+        "De Stijl"
+      ],
       "choices": [
         "De Stijl",
         "Bauhaus",
         "Konstruktyvizmas",
         "Suprematizmas"
-      ],
-      "answers": [
-        "De Stijl"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie De Stijl"
@@ -6357,14 +6357,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kuriai meno krypčiai priklausė Gustavas Moro?",
+      "answers": [
+        "Simbolizmas"
+      ],
       "choices": [
         "Simbolizmas",
         "Realizmas",
         "Rokokas",
         "Futurizmas"
-      ],
-      "answers": [
-        "Simbolizmas"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie Gustavą Moro"
@@ -6376,14 +6376,14 @@
       "difficulty": "hard",
       "type": "multiple_choice",
       "prompt": "Kas išrado daguerotipą?",
+      "answers": [
+        "Lui Dagueras"
+      ],
       "choices": [
         "Lui Dagueras",
         "Žozefas Niseforas Njepsas",
         "Viljamas Talbotas",
         "Džordžas Istmanas"
-      ],
-      "answers": [
-        "Lui Dagueras"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis apie daguerotipą"
@@ -6394,18 +6394,18 @@
       "category": "menas",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „Las Meninas“?",
+      "prompt": "Kas suprojektavo Vienos Secesijos rūmus?",
       "answers": [
-        "Diegas Velaskesas"
+        "Otas Vagneris"
       ],
       "choices": [
-        "Diegas Velaskesas",
-        "Fransiskas Goya",
-        "El Grekas",
-        "Bartolomė Estebanas Muriljas"
+        "Otas Vagneris",
+        "Adolfas Loosas",
+        "Valteris Gropijus",
+        "Le Korbiuzjė"
       ],
       "source": {
-        "text": "Prado muziejus"
+        "text": "Enciklopedija Britannica, straipsnis apie Otą Vagnerį"
       }
     },
     {
@@ -6660,18 +6660,18 @@
       "category": "menas",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas režisavo filmą „12 Angry Men“?",
+      "prompt": "Kas nutapė paveikslą „The Great Wave off Kanagawa“?",
       "answers": [
-        "Sidnis Liumetas"
+        "Kacušika Hokusajus"
       ],
       "choices": [
-        "Sidnis Liumetas",
-        "Elia Kazanas",
-        "Džonas Fordas",
-        "Orsonas Velsas"
+        "Kacušika Hokusajus",
+        "Utagava Hirošigė",
+        "Ogata Korinas",
+        "Hasegava Tohaku"
       ],
       "source": {
-        "text": "Britų enciklopedija"
+        "text": "Metropoliteno meno muziejaus kolekcija"
       }
     },
     {
@@ -6831,18 +6831,18 @@
       "category": "menas",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą „The Milkmaid“?",
+      "prompt": "Kas parašė simfoninę siuitą „Scheherazade“?",
       "answers": [
-        "Janas Vermėras"
+        "Nikolajus Rimskis-Korsakovas"
       ],
       "choices": [
-        "Janas Vermėras",
-        "Rembrantas",
-        "Piteris de Hochas",
-        "Gerardas Terborchas"
+        "Nikolajus Rimskis-Korsakovas",
+        "Modestas Musorgskis",
+        "Aleksandras Borodinas",
+        "Piotras Čaikovskis"
       ],
       "source": {
-        "text": "Rijksmuseum"
+        "text": "Enciklopedija Britannica, straipsnis apie Nikolajų Rimskį-Korsakovą"
       }
     },
     {
@@ -6851,12 +6851,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Paveikslas „Mona Lisa“ nutapytas ant medinės plokštės, o ne ant drobės.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Luvro muziejus, paveikslo „Mona Lisa“ aprašas"
@@ -6868,11 +6868,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Smuikas priklauso variniams pučiamiesiems instrumentams.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -6885,12 +6885,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Fleita yra pučiamasis instrumentas.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, fleitos straipsnis"
@@ -6902,12 +6902,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Tūba yra varinis pučiamasis instrumentas.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, tuba"
@@ -6919,12 +6919,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Ksilofonas priklauso mušamiesiems instrumentams.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, ksilofono straipsnis"
@@ -6936,11 +6936,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Kontrabosas priklauso mušamiesiems instrumentams.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -6953,12 +6953,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Balalaika yra styginis instrumentas.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, balalaikos straipsnis"
@@ -6970,12 +6970,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Dūdelė yra pučiamasis instrumentas.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, dūdelės straipsnis"
@@ -6987,11 +6987,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Gitara yra pučiamasis instrumentas.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7004,12 +7004,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Būgnas priklauso mušamiesiems instrumentams.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, būgno straipsnis"
@@ -7021,11 +7021,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Valsas yra dviejų ketvirčių metro šokis.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7038,12 +7038,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Tango dažniausiai šokamas poromis.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, tango"
@@ -7055,11 +7055,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Rokas yra klasikinės muzikos žanras.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7072,11 +7072,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Džiazas atsirado Vokietijoje.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7089,12 +7089,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Operoje vietoj kalbos dažniausiai dainuojama.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, operos straipsnis"
@@ -7106,12 +7106,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Pianinas ir fortepijonas yra tas pats instrumentas.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, fortepijono straipsnis"
@@ -7123,12 +7123,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Himnas yra iškilminga daina, siejama su valstybe ar bendruomene.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, himno straipsnis"
@@ -7140,12 +7140,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Choro dainininkai dainuoja pagal dirigento mostus.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, choro straipsnis"
@@ -7157,12 +7157,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Smuiko smičius tradiciškai gaminamas iš arklio ašutų.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, bow"
@@ -7174,12 +7174,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Baleto šokėjai dažnai šoka ant pirštų galiukų specialiais bateliais.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, ballet"
@@ -7191,11 +7191,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Estampas gaunamas liejant skystą metalą į formą.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7208,12 +7208,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Guašas yra nepermatomi vandeniniai dažai.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, guašo straipsnis"
@@ -7225,11 +7225,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Pastelė yra skysti dažai, parduodami stikliniuose buteliukuose.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7242,12 +7242,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Molbertas yra stovas, ant kurio statomas tapomas paveikslas.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, molberto straipsnis"
@@ -7259,12 +7259,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Paletė naudojama dažams maišyti ir laikyti.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, paletės straipsnis"
@@ -7276,12 +7276,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Eskizas yra išankstinis būsimo kūrinio piešinys.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, eskizo straipsnis"
@@ -7293,12 +7293,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Drobė dažnai naudojama kaip aliejinės tapybos pagrindas.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, painting"
@@ -7310,12 +7310,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Vitražai dažniausiai įstatomi į bažnyčių langus.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, vitražo straipsnis"
@@ -7327,12 +7327,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Reljefas yra skulptūros rūšis, kurioje vaizdas iškilęs virš plokštumos.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija, reljefo straipsnis"
@@ -7344,12 +7344,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Bronza dažnai naudojama skulptūroms lieti.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, bronze sculpture"
@@ -7361,11 +7361,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Skulptūros kuriamos tik iš popieriaus.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7378,12 +7378,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Klodas Monė savo sodo lelijas tapė Živerni mieste.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Musée Marmottan Monet, Claude Monet biografija"
@@ -7395,12 +7395,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Frida Kalo buvo meksikiečių dailininkė.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, Frida Kahlo"
@@ -7412,11 +7412,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Edvardas Munchas buvo švedų dailininkas.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7429,11 +7429,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Pablas Pikasas gimė Madride.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7446,11 +7446,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Rafaelis buvo olandų renesanso dailininkas.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7463,12 +7463,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Mikelandželas buvo italų skulptorius ir tapytojas.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, Michelangelo"
@@ -7480,11 +7480,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Eifelio bokštas pastatytas Berlyne.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7497,11 +7497,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Sagrada Familia bazilika stovi Madride.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7514,12 +7514,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Tadž Mahalas yra mauzoliejus.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "UNESCO Pasaulio paveldo centras, Taj Mahal"
@@ -7531,12 +7531,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Baroko architektūrai būdinga gausi puošyba ir vidaus dekoro gausa.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, Baroque architecture"
@@ -7548,11 +7548,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Orsė muziejus įsikūręs buvusioje Paryžiaus oro uosto angare.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7565,11 +7565,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Nebyliajame kine visą filmą girdisi aktorių dialogai.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7582,11 +7582,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Dokumentinis filmas vaizduoja išgalvotus personažus ir fiktyvius įvykius.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7599,12 +7599,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Animaciniame filme judesys sukuriamas keičiant atskirus kadrus.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, animation"
@@ -7616,12 +7616,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Kino filmas susideda iš daugybės atskirų kadrų.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, cinematography"
@@ -7633,11 +7633,11 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Luvro muziejus įsikūręs buvusiuose Prancūzijos prezidentų rūmuose.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7650,12 +7650,12 @@
       "difficulty": "easy",
       "type": "true_false",
       "prompt": "Vaivorykštėje žalia spalva yra tarp geltonos ir mėlynos.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, rainbow"
@@ -8483,11 +8483,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Fovizmo pavadinimas kilęs iš prancūzų kalbos žodžio, reiškiančio „tylus“.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8500,12 +8500,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Dailininkas Anri Matisas buvo vienas fovizmo pradininkų ir šios krypties lyderių.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis „Henri Matisse“."
@@ -8517,11 +8517,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Pieteris Breigelis vyresnysis visą gyvenimą kūrė Florencijoje.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8534,12 +8534,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Dailininkas Fransas Halsas garsėjo laisvais, drąsiais potėpiais ir grupinių portretų kompozicijomis.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis „Frans Hals“."
@@ -8551,11 +8551,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Teodoro Žeriko paveikslas „The Raft of the Medusa“ laikomas impresionizmo tapybos pavyzdžiu.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8568,11 +8568,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Eduardas Manė aktyviai dalyvavo pirmojoje impresionistų parodoje Paryžiuje.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8585,12 +8585,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Paveikslas „Impression, Sunrise“ tapo impresionizmo judėjimo pavadinimo šaltiniu.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis „Impressionism“."
@@ -8602,11 +8602,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Žoržas Sera dažus tepė plačiais vientisais štrichais ir kaip tik vengė smulkių taškelių.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8619,12 +8619,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Polis Sežanas dažnai laikomas postimpresizmo ir kubizmo pirmtaku.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis „Paul Cézanne“."
@@ -8636,11 +8636,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Meno judėjimas „De Stijl“ rėmėsi tik lenktomis linijomis ir švelniais natūraliais atspalviais.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8653,11 +8653,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Kazimieras Malevičius savo paveikslą „Black Square“ pirmą kartą eksponavo Paryžiaus Luvro muziejuje.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8670,11 +8670,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Siurrealistai atmetė sapnų vaizdinius ir rėmėsi vien griežta logika.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8687,11 +8687,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Dadaizmo menininkai vertino griežtą logiką ir klasikinę harmoniją.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8704,12 +8704,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Barselonos Šventosios Šeimos bazilikos statyba pradėta devynioliktame amžiuje, o Antonijus Gaudi netrukus tapo jos architektu.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis „Sagrada Família“."
@@ -8721,12 +8721,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Romoje esantis Panteonas pastatytas imperatoriaus Adriano laikais, o ne laikais Augusto.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis „Pantheon, Rome“."
@@ -8738,12 +8738,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Pizos bokštas pradėtas statyti dvyliktame amžiuje ir jau statybų metu pradėjo svyruoti.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis „Leaning Tower of Pisa“."
@@ -8755,11 +8755,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Venecijos Dožų rūmai pastatyti pagal griežtą klasicistinį projektą, be gotikinių arkų.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8772,11 +8772,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Johanas Sebastianas Bachas didžiąją gyvenimo dalį dirbo Venecijoje, Šventojo Morkaus bažnyčios kantoriumi.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8789,11 +8789,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Volfgangas Amadėjus Mocartas „Requiem“ visiškai užbaigė dar likus metams iki mirties.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8806,12 +8806,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Džiuzepė Verdis operą „Aida“ iš pradžių sukūrė Kairo operos namams.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis „Aida“."
@@ -8823,12 +8823,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Mikalojus Konstantinas Čiurlionis baigė ir muzikos, ir dailės studijas.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis „Mikalojus Konstantinas Čiurlionis“."
@@ -8840,12 +8840,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Baleto „Petrushka“ veiksmas vyksta Sankt Peterburgo mugėje.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, straipsnis „Petrushka“."
@@ -8857,11 +8857,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Pjesę „The Seagull“ parašė Aleksandras Puškinas.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8874,11 +8874,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Bertoltas Brechtas sukūrė klasicistinio teatro koncepciją, grįstą antikos taisyklėmis.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -9218,12 +9218,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Operos „La traviata“ veiksmas vyksta ___ mieste.",
+      "prompt": "Dailininko dirbtuvė, kurioje jis tapo paveikslus, vadinama ___.",
       "answers": [
-        "Paryžiuje"
+        "ateljė",
+        "studija"
       ],
       "source": {
-        "text": "Operos „La traviata“ siužeto aprašas"
+        "text": "Dailės terminų žodynas"
       }
     },
     {
@@ -9465,12 +9466,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kompozitorius Volfgangas Amadėjus Mocartas gimė ___ mieste.",
+      "prompt": "Kompozitorius Georgas Frydrichas Hendelis didžiąją gyvenimo dalį praleido ___ mieste.",
       "answers": [
-        "Zalcburge"
+        "Londone"
       ],
       "source": {
-        "text": "Zalcburgo Mocarto muziejaus biografinė medžiaga"
+        "text": "Enciklopedija Britannica, straipsnis apie Georgą Frydrichą Hendelį"
       }
     },
     {
@@ -9478,12 +9479,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kompozitorius Liudvigas van Bethovenas gimė ___ mieste.",
+      "prompt": "Paryžiaus Dievo Motinos katedra pradėta statyti ___ amžiuje.",
       "answers": [
-        "Bonoje"
+        "dvyliktame"
       ],
       "source": {
-        "text": "Beethoven-Haus biografinė medžiaga"
+        "text": "Paryžiaus Dievo Motinos katedros istorijos aprašas"
       }
     },
     {
@@ -10297,12 +10298,13 @@
       "category": "menas",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Pizos bokštas iš tikrųjų yra Pizos katedros ___.",
+      "prompt": "Italų renesanso dailininkas Rafaelis gimė ___ mieste.",
       "answers": [
-        "varpinė"
+        "Urbone",
+        "Urbino"
       ],
       "source": {
-        "text": "Italijos kultūros paveldo aprašymas"
+        "text": "Enciklopedija Britannica, straipsnis apie Rafaelį"
       }
     },
     {
@@ -10505,7 +10507,7 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Koks garsus paveikslas pavaizduotas šioje nuotraukoje?",
+      "prompt": "Koks paveikslas matomas nuotraukoje?",
       "answers": [
         "Mona Lisa"
       ],
@@ -10530,7 +10532,7 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Kokios šalies dailininkas nutapė šioje nuotraukoje matomą paveikslą „The Scream“?",
+      "prompt": "Kokios šalies dailininkas nutapė nuotraukoje matomą paveikslą „The Scream“?",
       "answers": [
         "Norvegijos"
       ],
@@ -10555,7 +10557,7 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Kas ryškiai šviečia virš kaimelio šioje nuotraukoje matomame paveiksle?",
+      "prompt": "Kas ryškiai šviečia naktiniame danguje virš kaimelio?",
       "answers": [
         "Žvaigždės ir mėnulis"
       ],
@@ -10563,7 +10565,7 @@
         "Žvaigždės ir mėnulis",
         "Saulė ir vaivorykštė",
         "Tik pilki debesys",
-        "Mėnulis ir vaivorykštė"
+        "Meteorų lietus"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/VanGogh-starry_night_ballance1.jpg/1280px-VanGogh-starry_night_ballance1.jpg",
@@ -10580,7 +10582,7 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Ką mergina, pavaizduota šioje nuotraukoje matomame paveiksle, nešioja ausyje?",
+      "prompt": "Ką nuotraukoje matomo paveikslo mergina nešioja ausyje?",
       "answers": [
         "Perlo auskarą"
       ],
@@ -10605,7 +10607,7 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Koks yra šioje nuotraukoje matomo paveikslo pavadinimas?",
+      "prompt": "Koks nuotraukoje matomo paveikslo pavadinimas?",
       "answers": [
         "The Last Supper"
       ],
@@ -10630,7 +10632,7 @@
       "category": "menas",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Kuri garsi skulptūra matoma šioje nuotraukoje?",
+      "prompt": "Kuri skulptūra matoma nuotraukoje?",
       "answers": [
         "Mikelandželo „David“"
       ],
@@ -10655,18 +10657,15 @@
       "category": "menas",
       "difficulty": "hard",
       "type": "image",
-      "prompt": "Kokią poziciją užima šioje nuotraukoje matomoje skulptūroje vaizduojamas žmogus?",
+      "prompt": "Kaip nuotraukoje matomoje skulptūroje sėdi vaizduojamas vyras?",
       "answers": [
-        "Sėdi pasviręs į priekį, smakrą remdamasis ranka",
-        "Stovi ištiesęs abi rankas į viršų",
-        "Guli ant šono, galvą padėjęs ant rankos",
-        "Sėdi tiesiai, rankas sudėjęs ant kelių"
+        "Pasviręs į priekį, smakrą remdamasis ranka"
       ],
       "choices": [
-        "Sėdi pasviręs į priekį, smakrą remdamasis ranka",
-        "Stovi ištiesęs abi rankas į viršų",
-        "Guli ant šono, galvą padėjęs ant rankos",
-        "Sėdi tiesiai, rankas sudėjęs ant kelių"
+        "Pasviręs į priekį, smakrą remdamasis ranka",
+        "Tiesiai, rankas sudėjęs ant kelių",
+        "Atsilošęs, rankas už galvos",
+        "Guli ant šono, galvą padėjęs ant rankos"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Le_Penseur_by_Rodin_%28Kunsthalle_Bielefeld%29_2014-04-10.JPG/1280px-Le_Penseur_by_Rodin_%28Kunsthalle_Bielefeld%29_2014-04-10.JPG",
@@ -10683,20 +10682,18 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šioje schemoje parodyti du galimi magnetinės burbulų atminties ___ išdėstymo variantai.",
+      "prompt": "Leonardo da Vinčio piešinyje „Vitruvian Man“ žmogaus figūra įbrėžta į apskritimą ir ___.",
       "answers": [
-        "kreipiamųjų elementų",
-        "kreipiamųjų dalių",
-        "kreipimo elementų"
+        "kvadratą"
       ],
       "media": {
-        "image": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Bubble_memory_guide_patterns.png",
-        "alt": "Dvi magnetinės burbulų atminties kreipiamųjų elementų išdėstymo schemos"
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Da_Vinci_Vitruve_Luc_Viatour.jpg/1280px-Da_Vinci_Vitruve_Luc_Viatour.jpg",
+        "alt": "Leonardo da Vinčio piešinys „Vitruvian Man“: vyro figūra, įbrėžta į apskritimą ir kvadratą"
       },
       "source": {
-        "text": "Søren Peo Pedersen",
-        "url": "https://commons.wikimedia.org/wiki/File:Bubble_memory_guide_patterns.png",
-        "license": "CC BY-SA 3.0"
+        "text": "Leonardo da Vinci",
+        "url": "https://commons.wikimedia.org/wiki/File:Da_Vinci_Vitruve_Luc_Viatour.jpg",
+        "license": "Public domain"
       }
     },
     {
@@ -10745,7 +10742,7 @@
       "category": "menas",
       "difficulty": "hard",
       "type": "image",
-      "prompt": "Koks medis matomas šioje nuotraukoje, laikomas Gernikos miesto simboliu?",
+      "prompt": "Koks medis, laikomas Gernikos miesto simboliu, matomas nuotraukoje?",
       "answers": [
         "Ąžuolas"
       ],

@@ -11,17 +11,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „Titanic“?",
+      "answers": [
+        "Džeimsas Kameronas"
+      ],
       "choices": [
         "Džeimsas Kameronas",
         "Stivenas Spilbergas",
         "Ridlis Skotas",
         "Martinas Skorsezė"
       ],
-      "answers": [
-        "Džeimsas Kameronas"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Titanic“ įrašas"
       }
     },
     {
@@ -30,17 +30,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Džeką filme „Titanic“?",
+      "answers": [
+        "Leonardas Di Kaprio"
+      ],
       "choices": [
         "Leonardas Di Kaprio",
         "Bradas Pitas",
         "Džonis Depas",
         "Tomas Kruzas"
       ],
-      "answers": [
-        "Leonardas Di Kaprio"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Titanic“ įrašas"
       }
     },
     {
@@ -49,17 +49,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „Avatar“?",
+      "answers": [
+        "Džeimsas Kameronas"
+      ],
       "choices": [
         "Džeimsas Kameronas",
         "Piteris Džeksonas",
         "Kristoferis Nolanas",
         "Džordžas Lukasas"
       ],
-      "answers": [
-        "Džeimsas Kameronas"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Avatar“ įrašas"
       }
     },
     {
@@ -68,17 +68,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Harį Poterį filmų serijoje?",
+      "answers": [
+        "Danielis Redklifas"
+      ],
       "choices": [
         "Danielis Redklifas",
         "Rupertas Grintas",
         "Elajahas Vudas",
         "Tomas Halandas"
       ],
-      "answers": [
-        "Danielis Redklifas"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmų serijos apie Harį Poterį įrašai"
       }
     },
     {
@@ -87,17 +87,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia studija sukūrė filmą „Toy Story“?",
+      "answers": [
+        "Pixar"
+      ],
       "choices": [
         "Pixar",
         "DreamWorks",
         "Warner Bros",
         "Universal"
       ],
-      "answers": [
-        "Pixar"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Toy Story“ įrašas"
       }
     },
     {
@@ -106,17 +106,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „Star Wars“?",
+      "answers": [
+        "Džordžas Lukasas"
+      ],
       "choices": [
         "Džordžas Lukasas",
         "Stivenas Spilbergas",
         "Džeimsas Kameronas",
         "Ridlis Skotas"
       ],
-      "answers": [
-        "Džordžas Lukasas"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Star Wars“ įrašas"
       }
     },
     {
@@ -125,17 +125,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Haną Solo filme „Star Wars“?",
+      "answers": [
+        "Harisonas Fordas"
+      ],
       "choices": [
         "Harisonas Fordas",
         "Markas Hamilas",
         "Keris Fišeris",
         "Džordžas Lukasas"
       ],
-      "answers": [
-        "Harisonas Fordas"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Star Wars“ įrašas"
       }
     },
     {
@@ -144,17 +144,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „The Godfather“?",
+      "answers": [
+        "Frensis Fordas Kopola"
+      ],
       "choices": [
         "Frensis Fordas Kopola",
         "Martinas Skorsezė",
         "Stivenas Spilbergas",
         "Džeimsas Kameronas"
       ],
-      "answers": [
-        "Frensis Fordas Kopola"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „The Godfather“ įrašas"
       }
     },
     {
@@ -163,17 +163,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Doną Vito Korleoną filme „The Godfather“?",
+      "answers": [
+        "Marlonas Brando"
+      ],
       "choices": [
         "Marlonas Brando",
         "Al Pačino",
         "Robertas De Niro",
         "Džekas Nikolsonas"
       ],
-      "answers": [
-        "Marlonas Brando"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „The Godfather“ įrašas"
       }
     },
     {
@@ -182,17 +182,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „Taxi Driver“?",
+      "answers": [
+        "Martinas Skorsezė"
+      ],
       "choices": [
         "Martinas Skorsezė",
         "Frensis Fordas Kopola",
         "Stivenas Spilbergas",
         "Kristoferis Nolanas"
       ],
-      "answers": [
-        "Martinas Skorsezė"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Taxi Driver“ įrašas"
       }
     },
     {
@@ -201,17 +201,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Džokerį filme „The Dark Knight“?",
+      "answers": [
+        "Hitas Ledžeris"
+      ],
       "choices": [
         "Hitas Ledžeris",
         "Džekas Nikolsonas",
         "Džaredas Letas",
         "Tomis Ly Džounsas"
       ],
-      "answers": [
-        "Hitas Ledžeris"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „The Dark Knight“ įrašas"
       }
     },
     {
@@ -220,17 +220,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „Inception“?",
+      "answers": [
+        "Kristoferis Nolanas"
+      ],
       "choices": [
         "Kristoferis Nolanas",
         "Džeimsas Kameronas",
         "Stivenas Spilbergas",
         "Ridlis Skotas"
       ],
-      "answers": [
-        "Kristoferis Nolanas"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Inception“ įrašas"
       }
     },
     {
@@ -239,17 +239,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „Jurassic Park“?",
+      "answers": [
+        "Stivenas Spilbergas"
+      ],
       "choices": [
         "Stivenas Spilbergas",
         "Džeimsas Kameronas",
         "Ridlis Skotas",
         "Kristoferis Nolanas"
       ],
-      "answers": [
-        "Stivenas Spilbergas"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Jurassic Park“ įrašas"
       }
     },
     {
@@ -258,17 +258,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia studija sukūrė filmą „The Lion King“?",
+      "answers": [
+        "Disney"
+      ],
       "choices": [
         "Disney",
         "Pixar",
         "DreamWorks",
         "Warner Bros"
       ],
-      "answers": [
-        "Disney"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „The Lion King“ įrašas"
       }
     },
     {
@@ -277,17 +277,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Džeką Sparou filme „Pirates of the Caribbean“?",
+      "answers": [
+        "Džonis Depas"
+      ],
       "choices": [
         "Džonis Depas",
         "Orlandas Blumas",
         "Džefris Rašas",
         "Bradas Pitas"
       ],
-      "answers": [
-        "Džonis Depas"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Pirates of the Caribbean“ įrašas"
       }
     },
     {
@@ -296,17 +296,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „Die Hard“?",
+      "answers": [
+        "Džonas MakTiernas"
+      ],
       "choices": [
         "Džonas MakTiernas",
         "Ridlis Skotas",
         "Džeimsas Kameronas",
         "Stivenas Spilbergas"
       ],
-      "answers": [
-        "Džonas MakTiernas"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Die Hard“ įrašas"
       }
     },
     {
@@ -315,17 +315,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Džoną MakKlaną filme „Die Hard“?",
+      "answers": [
+        "Brūsas Vilisas"
+      ],
       "choices": [
         "Brūsas Vilisas",
         "Arnoldas Švarcenegeris",
         "Silvesteris Stalonė",
         "Džekis Čanas"
       ],
-      "answers": [
-        "Brūsas Vilisas"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Die Hard“ įrašas"
       }
     },
     {
@@ -334,17 +334,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „The Terminator“?",
+      "answers": [
+        "Džeimsas Kameronas"
+      ],
       "choices": [
         "Džeimsas Kameronas",
         "Stivenas Spilbergas",
         "Ridlis Skotas",
         "Džonas MakTiernas"
       ],
-      "answers": [
-        "Džeimsas Kameronas"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „The Terminator“ įrašas"
       }
     },
     {
@@ -353,17 +353,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Terminatorių filme „The Terminator“?",
+      "answers": [
+        "Arnoldas Švarcenegeris"
+      ],
       "choices": [
         "Arnoldas Švarcenegeris",
         "Silvesteris Stalonė",
         "Brūsas Vilisas",
         "Džekis Čanas"
       ],
-      "answers": [
-        "Arnoldas Švarcenegeris"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „The Terminator“ įrašas"
       }
     },
     {
@@ -372,17 +372,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „Forrest Gump“?",
+      "answers": [
+        "Robertas Zemekis"
+      ],
       "choices": [
         "Robertas Zemekis",
         "Stivenas Spilbergas",
         "Džeimsas Kameronas",
         "Martinas Skorsezė"
       ],
-      "answers": [
-        "Robertas Zemekis"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Forrest Gump“ įrašas"
       }
     },
     {
@@ -391,17 +391,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Forestą Gampą filme „Forrest Gump“?",
+      "answers": [
+        "Tomas Hanksas"
+      ],
       "choices": [
         "Tomas Hanksas",
         "Bradas Pitas",
         "Tomas Kruzas",
         "Džonas Travolta"
       ],
-      "answers": [
-        "Tomas Hanksas"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Forrest Gump“ įrašas"
       }
     },
     {
@@ -410,17 +410,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „Psycho“?",
+      "answers": [
+        "Alfredas Hičkokas"
+      ],
       "choices": [
         "Alfredas Hičkokas",
         "Stivenas Spilbergas",
         "Ridlis Skotas",
         "Martinas Skorsezė"
       ],
-      "answers": [
-        "Alfredas Hičkokas"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Psycho“ įrašas"
       }
     },
     {
@@ -429,17 +429,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „The Birds“?",
+      "answers": [
+        "Alfredas Hičkokas"
+      ],
       "choices": [
         "Alfredas Hičkokas",
         "Stivenas Spilbergas",
         "Ridlis Skotas",
         "Džeimsas Kameronas"
       ],
-      "answers": [
-        "Alfredas Hičkokas"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „The Birds“ įrašas"
       }
     },
     {
@@ -448,17 +448,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Džeimsą Bondą filme „Dr. No“?",
+      "answers": [
+        "Šonas Koneris"
+      ],
       "choices": [
         "Šonas Koneris",
         "Rodžeris Muras",
         "Pirsas Brosnanas",
         "Danielis Kreigas"
       ],
-      "answers": [
-        "Šonas Koneris"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Dr. No“ įrašas"
       }
     },
     {
@@ -467,17 +467,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia studija sukūrė filmą „Shrek“?",
+      "answers": [
+        "DreamWorks"
+      ],
       "choices": [
         "DreamWorks",
         "Pixar",
         "Disney",
         "Warner Bros"
       ],
-      "answers": [
-        "DreamWorks"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Shrek“ įrašas"
       }
     },
     {
@@ -486,17 +486,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas įgarsino Šreką originaliame filme?",
+      "answers": [
+        "Maikas Majersas"
+      ],
       "choices": [
         "Maikas Majersas",
         "Edis Merfis",
         "Kameron Diaza",
         "Džonas Litgou"
       ],
-      "answers": [
-        "Maikas Majersas"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Shrek“ įrašas"
       }
     },
     {
@@ -505,17 +505,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokio filmo herojus yra žuvytė Nemo?",
+      "answers": [
+        "Finding Nemo"
+      ],
       "choices": [
         "Finding Nemo",
         "Toy Story",
         "The Lion King",
         "Cars"
       ],
-      "answers": [
-        "Finding Nemo"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Finding Nemo“ įrašas"
       }
     },
     {
@@ -524,17 +524,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia studija sukūrė filmą „Finding Nemo“?",
+      "answers": [
+        "Pixar"
+      ],
       "choices": [
         "Pixar",
         "DreamWorks",
         "Disney",
         "Warner Bros"
       ],
-      "answers": [
-        "Pixar"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Finding Nemo“ įrašas"
       }
     },
     {
@@ -543,17 +543,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokio filmo herojus yra automobilis Žaibas Makvynas?",
+      "answers": [
+        "Cars"
+      ],
       "choices": [
         "Cars",
         "Toy Story",
         "Finding Nemo",
         "The Lion King"
       ],
-      "answers": [
-        "Cars"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Cars“ įrašas"
       }
     },
     {
@@ -562,17 +562,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia studija sukūrė filmą „Cars“?",
+      "answers": [
+        "Pixar"
+      ],
       "choices": [
         "Pixar",
         "DreamWorks",
         "Disney",
         "Universal"
       ],
-      "answers": [
-        "Pixar"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Cars“ įrašas"
       }
     },
     {
@@ -581,17 +581,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokio filmo herojai yra žaislai Vudis ir Bazas?",
+      "answers": [
+        "Toy Story"
+      ],
       "choices": [
         "Toy Story",
         "Cars",
         "Finding Nemo",
         "The Lion King"
       ],
-      "answers": [
-        "Toy Story"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Toy Story“ įrašas"
       }
     },
     {
@@ -600,17 +600,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokio filmo herojus yra Klarkas Kentas?",
+      "answers": [
+        "Superman"
+      ],
       "choices": [
         "Superman",
         "Batman",
         "Spider-Man",
         "Iron Man"
       ],
-      "answers": [
-        "Superman"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Superman“ įrašas"
       }
     },
     {
@@ -619,17 +619,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokio filmo herojus yra Brūsas Veinas?",
+      "answers": [
+        "Batman"
+      ],
       "choices": [
         "Batman",
         "Superman",
         "Spider-Man",
         "Iron Man"
       ],
-      "answers": [
-        "Batman"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Batman“ įrašas"
       }
     },
     {
@@ -638,17 +638,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokio filmo herojus yra Piteris Parkeris?",
+      "answers": [
+        "Spider-Man"
+      ],
       "choices": [
         "Spider-Man",
         "Batman",
         "Superman",
         "Iron Man"
       ],
-      "answers": [
-        "Spider-Man"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Spider-Man“ įrašas"
       }
     },
     {
@@ -657,17 +657,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokio filmo herojus yra Tonis Starkas?",
+      "answers": [
+        "Iron Man"
+      ],
       "choices": [
         "Iron Man",
         "Batman",
         "Superman",
         "Spider-Man"
       ],
-      "answers": [
-        "Iron Man"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Iron Man“ įrašas"
       }
     },
     {
@@ -676,17 +676,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokio filmo herojus yra Stivas Rodžersas?",
+      "answers": [
+        "Captain America"
+      ],
       "choices": [
         "Captain America",
         "Iron Man",
         "Superman",
         "Batman"
       ],
-      "answers": [
-        "Captain America"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Captain America“ įrašas"
       }
     },
     {
@@ -695,17 +695,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia studija sukūrė filmus „The Avengers“?",
+      "answers": [
+        "Marvel Studios"
+      ],
       "choices": [
         "Marvel Studios",
         "Pixar",
         "DreamWorks",
         "Warner Bros"
       ],
-      "answers": [
-        "Marvel Studios"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „The Avengers“ įrašas"
       }
     },
     {
@@ -714,17 +714,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „Tadas Blinda. Pradžia“?",
+      "answers": [
+        "Donatas Ulvydas"
+      ],
       "choices": [
         "Donatas Ulvydas",
         "Emilis Vėlyvis",
         "Mantas Jankavičius",
         "Andrejus Tarkovskis"
       ],
-      "answers": [
-        "Donatas Ulvydas"
-      ],
       "source": {
-        "text": "Šaltinis: Lietuvos filmų centras"
+        "text": "Lietuvos filmų centras"
       }
     },
     {
@@ -733,17 +733,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Tadą Blindą filme „Tadas Blinda. Pradžia“?",
+      "answers": [
+        "Mantas Jankavičius"
+      ],
       "choices": [
         "Mantas Jankavičius",
         "Donatas Ulvydas",
         "Emilis Vėlyvis",
         "Donatas Banionis"
       ],
-      "answers": [
-        "Mantas Jankavičius"
-      ],
       "source": {
-        "text": "Šaltinis: Lietuvos filmų centras"
+        "text": "Lietuvos filmų centras"
       }
     },
     {
@@ -752,17 +752,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „Zero 3“?",
+      "answers": [
+        "Emilis Vėlyvis"
+      ],
       "choices": [
         "Emilis Vėlyvis",
         "Donatas Ulvydas",
         "Mantas Jankavičius",
         "Andrejus Tarkovskis"
       ],
-      "answers": [
-        "Emilis Vėlyvis"
-      ],
       "source": {
-        "text": "Šaltinis: Lietuvos filmų centras"
+        "text": "Lietuvos filmų centras"
       }
     },
     {
@@ -771,17 +771,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „Solaris“?",
+      "answers": [
+        "Andrejus Tarkovskis"
+      ],
       "choices": [
         "Andrejus Tarkovskis",
         "Donatas Ulvydas",
         "Emilis Vėlyvis",
         "Stivenas Spilbergas"
       ],
-      "answers": [
-        "Andrejus Tarkovskis"
-      ],
       "source": {
-        "text": "Šaltinis: Lietuvos filmų centras"
+        "text": "Lietuvos filmų centras"
       }
     },
     {
@@ -790,17 +790,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Krisą Kelviną filme „Solaris“?",
+      "answers": [
+        "Donatas Banionis"
+      ],
       "choices": [
         "Donatas Banionis",
         "Mantas Jankavičius",
         "Donatas Ulvydas",
         "Emilis Vėlyvis"
       ],
-      "answers": [
-        "Donatas Banionis"
-      ],
       "source": {
-        "text": "Šaltinis: Lietuvos filmų centras"
+        "text": "Lietuvos filmų centras"
       }
     },
     {
@@ -809,17 +809,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas režisavo filmą „Nereikalingi žmonės“?",
+      "answers": [
+        "Maris Martinsons"
+      ],
       "choices": [
         "Maris Martinsons",
         "Donatas Ulvydas",
         "Emilis Vėlyvis",
         "Andrejus Tarkovskis"
       ],
-      "answers": [
-        "Maris Martinsons"
-      ],
       "source": {
-        "text": "Šaltinis: Lietuvos filmų centras"
+        "text": "Lietuvos filmų centras"
       }
     },
     {
@@ -828,14 +828,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks yra pirmasis filmas apie Harį Poterį?",
+      "answers": [
+        "Harry Potter and the Philosopher's Stone"
+      ],
       "choices": [
         "Harry Potter and the Philosopher's Stone",
         "Harry Potter and the Chamber of Secrets",
         "Harry Potter and the Prisoner of Azkaban",
         "Harry Potter and the Goblet of Fire"
-      ],
-      "answers": [
-        "Harry Potter and the Philosopher's Stone"
       ],
       "source": {
         "text": "IMDb filmų serijos apie Harį Poterį įrašai"
@@ -847,17 +847,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokio filmo herojus yra archeologas Indiana Džounsas?",
+      "answers": [
+        "Indiana Jones"
+      ],
       "choices": [
         "Indiana Jones",
         "The Godfather",
         "Titanic",
         "Avatar"
       ],
-      "answers": [
-        "Indiana Jones"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Indiana Jones“ įrašas"
       }
     },
     {
@@ -866,17 +866,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme vaikai padeda draugiškam ateiviui grįžti namo?",
+      "answers": [
+        "E.T."
+      ],
       "choices": [
         "E.T.",
         "Gremlins",
         "Star Wars",
         "Avatar"
       ],
-      "answers": [
-        "E.T."
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „E.T.“ įrašas"
       }
     },
     {
@@ -885,17 +885,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia studija sukūrė filmus „Harry Potter“?",
+      "answers": [
+        "Warner Bros"
+      ],
       "choices": [
         "Warner Bros",
         "Pixar",
         "DreamWorks",
         "Universal"
       ],
-      "answers": [
-        "Warner Bros"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „Harry Potter“ įrašas"
       }
     },
     {
@@ -904,17 +904,17 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia studija sukūrė filmus „The Lord of the Rings“?",
+      "answers": [
+        "New Line Cinema"
+      ],
       "choices": [
         "New Line Cinema",
         "Warner Bros",
         "Pixar",
         "Universal"
       ],
-      "answers": [
-        "New Line Cinema"
-      ],
       "source": {
-        "text": "Šaltinis: IMDb"
+        "text": "IMDb filmo „The Lord of the Rings“ įrašas"
       }
     },
     {
@@ -923,14 +923,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme gyvena žaliasis ogras Šrekas?",
+      "answers": [
+        "Shrek"
+      ],
       "choices": [
         "Shrek",
         "Madagascar",
         "Ice Age",
         "Kung Fu Panda"
-      ],
-      "answers": [
-        "Shrek"
       ],
       "source": {
         "text": "DreamWorks Animation filmas „Shrek“ (2001)."
@@ -942,14 +942,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme berniukas Hikapas draugauja su drakonu?",
+      "answers": [
+        "How to Train Your Dragon"
+      ],
       "choices": [
         "How to Train Your Dragon",
         "Shrek",
         "Ice Age",
         "Kung Fu Panda"
-      ],
-      "answers": [
-        "How to Train Your Dragon"
       ],
       "source": {
         "text": "DreamWorks Animation filmas „How to Train Your Dragon“ (2010)."
@@ -961,14 +961,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme liūtas Simba tampa karaliumi?",
+      "answers": [
+        "The Lion King"
+      ],
       "choices": [
         "The Lion King",
         "Madagascar",
         "Bambi",
         "The Jungle Book"
-      ],
-      "answers": [
-        "The Lion King"
       ],
       "source": {
         "text": "Disney filmas „The Lion King“ (1994)."
@@ -980,14 +980,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame animaciniame filme panda Po mokosi kung fu?",
+      "answers": [
+        "Kung Fu Panda"
+      ],
       "choices": [
         "Kung Fu Panda",
         "Shrek",
         "Cars",
         "Ice Age"
-      ],
-      "answers": [
-        "Kung Fu Panda"
       ],
       "source": {
         "text": "DreamWorks Animation filmas „Kung Fu Panda“ (2008)."
@@ -999,14 +999,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame animaciniame filme mamutas Mendis ieško draugų?",
+      "answers": [
+        "Ice Age"
+      ],
       "choices": [
         "Ice Age",
         "Madagascar",
         "Shrek",
         "Kung Fu Panda"
-      ],
-      "answers": [
-        "Ice Age"
       ],
       "source": {
         "text": "Blue Sky Studios filmas „Ice Age“ (2002)."
@@ -1018,14 +1018,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame animaciniame filme zebras Martis pabėga iš zoologijos sodo?",
+      "answers": [
+        "Madagascar"
+      ],
       "choices": [
         "Madagascar",
         "Ice Age",
         "The Lion King",
         "Kung Fu Panda"
-      ],
-      "answers": [
-        "Madagascar"
       ],
       "source": {
         "text": "DreamWorks Animation filmas „Madagascar“ (2005)."
@@ -1037,14 +1037,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks superherojus gali pavirsti didžiuliu žaliu milžinu?",
+      "answers": [
+        "Hulkas"
+      ],
       "choices": [
         "Hulkas",
         "Toras",
         "Betmenas",
         "Supermenas"
-      ],
-      "answers": [
-        "Hulkas"
       ],
       "source": {
         "text": "Marvel Comics veikėjas Hulkas."
@@ -1056,14 +1056,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia superherojų komanda kovoja su Tanosu Marvelo filmuose?",
+      "answers": [
+        "Keršytojai"
+      ],
       "choices": [
         "Keršytojai",
         "X žmonės",
         "Žiedų valdovų brolija",
         "Žvaigždžių karų sukilėliai"
-      ],
-      "answers": [
-        "Keršytojai"
       ],
       "source": {
         "text": "Marvel Studios filmai apie Keršytojus."
@@ -1075,14 +1075,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia aktorė vaidino Rouz filme „Titanic“?",
+      "answers": [
+        "Kate Winslet"
+      ],
       "choices": [
         "Kate Winslet",
         "Angelina Jolie",
         "Julia Roberts",
         "Scarlett Johansson"
-      ],
-      "answers": [
-        "Kate Winslet"
       ],
       "source": {
         "text": "Paramount Pictures ir Dvidešimtojo amžiaus Fox filmas „Titanic“ (1997)."
@@ -1094,14 +1094,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia aktorė vaidino Hermionę filmuose apie Harį Poterį?",
+      "answers": [
+        "Emma Watson"
+      ],
       "choices": [
         "Emma Watson",
         "Emma Stone",
         "Jennifer Lawrence",
         "Natalie Portman"
-      ],
-      "answers": [
-        "Emma Watson"
       ],
       "source": {
         "text": "Warner Brothers filmų serija apie Harį Poterį."
@@ -1113,14 +1113,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks aktorius vaidino Ronį Veislį filmuose apie Harį Poterį?",
+      "answers": [
+        "Rupert Grint"
+      ],
       "choices": [
         "Rupert Grint",
         "Daniel Radcliffe",
         "Tom Felton",
         "Eddie Redmayne"
-      ],
-      "answers": [
-        "Rupert Grint"
       ],
       "source": {
         "text": "Warner Brothers filmų serija apie Harį Poterį."
@@ -1132,14 +1132,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Frodą filmų serijoje „The Lord of the Rings“?",
+      "answers": [
+        "Elijah Wood"
+      ],
       "choices": [
         "Elijah Wood",
         "Sean Astin",
         "Orlando Bloom",
         "Ian McKellen"
-      ],
-      "answers": [
-        "Elijah Wood"
       ],
       "source": {
         "text": "New Line Cinema filmų serija „The Lord of the Rings“."
@@ -1151,14 +1151,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Gendalfą filmų serijoje „The Lord of the Rings“?",
+      "answers": [
+        "Ian McKellen"
+      ],
       "choices": [
         "Ian McKellen",
         "Christopher Lee",
         "Sean Connery",
         "Michael Gambon"
-      ],
-      "answers": [
-        "Ian McKellen"
       ],
       "source": {
         "text": "New Line Cinema filmų serija „The Lord of the Rings“."
@@ -1170,14 +1170,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Legolasą filmų serijoje „The Lord of the Rings“?",
+      "answers": [
+        "Orlando Bloom"
+      ],
       "choices": [
         "Orlando Bloom",
         "Elijah Wood",
         "Viggo Mortensen",
         "Johnny Depp"
-      ],
-      "answers": [
-        "Orlando Bloom"
       ],
       "source": {
         "text": "New Line Cinema filmų serija „The Lord of the Rings“."
@@ -1189,14 +1189,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Aragorną filmų serijoje „The Lord of the Rings“?",
+      "answers": [
+        "Viggo Mortensen"
+      ],
       "choices": [
         "Viggo Mortensen",
         "Sean Bean",
         "Hugh Jackman",
         "Russell Crowe"
-      ],
-      "answers": [
-        "Viggo Mortensen"
       ],
       "source": {
         "text": "New Line Cinema filmų serija „The Lord of the Rings“."
@@ -1208,14 +1208,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia aktorė vaidino princesę Lėją filme „Star Wars“?",
+      "answers": [
+        "Carrie Fisher"
+      ],
       "choices": [
         "Carrie Fisher",
         "Natalie Portman",
         "Daisy Ridley",
         "Sigourney Weaver"
-      ],
-      "answers": [
-        "Carrie Fisher"
       ],
       "source": {
         "text": "Lucasfilm filmas „Star Wars“ (1977)."
@@ -1227,14 +1227,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Luką Skajvolkerį filme „Star Wars“?",
+      "answers": [
+        "Mark Hamill"
+      ],
       "choices": [
         "Mark Hamill",
         "Harrison Ford",
         "Alec Guinness",
         "Ewan McGregor"
-      ],
-      "answers": [
-        "Mark Hamill"
       ],
       "source": {
         "text": "Lucasfilm filmas „Star Wars“ (1977)."
@@ -1246,14 +1246,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino boksininką Rokį Balboą filme „Rocky“?",
+      "answers": [
+        "Sylvester Stallone"
+      ],
       "choices": [
         "Sylvester Stallone",
         "Arnold Schwarzenegger",
         "Dwayne Johnson",
         "Bruce Willis"
-      ],
-      "answers": [
-        "Sylvester Stallone"
       ],
       "source": {
         "text": "United Artists filmas „Rocky“ (1976)."
@@ -1265,14 +1265,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Džoną Rambą filme „First Blood“?",
+      "answers": [
+        "Sylvester Stallone"
+      ],
       "choices": [
         "Sylvester Stallone",
         "Arnold Schwarzenegger",
         "Chuck Norris",
         "Bruce Willis"
-      ],
-      "answers": [
-        "Sylvester Stallone"
       ],
       "source": {
         "text": "Orion Pictures filmas „First Blood“ (1982)."
@@ -1284,14 +1284,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia aktorė vaidino Juodąją našlę Marvelo filmuose?",
+      "answers": [
+        "Scarlett Johansson"
+      ],
       "choices": [
         "Scarlett Johansson",
         "Natalie Portman",
         "Brie Larson",
         "Emma Watson"
-      ],
-      "answers": [
-        "Scarlett Johansson"
       ],
       "source": {
         "text": "Marvel Studios filmai apie Keršytojus."
@@ -1303,14 +1303,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia aktorė įgarsino Elzą animaciniame filme „Frozen“?",
+      "answers": [
+        "Idina Menzel"
+      ],
       "choices": [
         "Idina Menzel",
         "Kristen Bell",
         "Demi Lovato",
         "Taylor Swift"
-      ],
-      "answers": [
-        "Idina Menzel"
       ],
       "source": {
         "text": "Disney filmas „Frozen“ (2013)."
@@ -1322,14 +1322,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia studija sukūrė filmą „Star Wars“?",
+      "answers": [
+        "Lucasfilm"
+      ],
       "choices": [
         "Lucasfilm",
         "Warner Brothers",
         "Paramount Pictures",
         "Universal Pictures"
-      ],
-      "answers": [
-        "Lucasfilm"
       ],
       "source": {
         "text": "Lucasfilm filmas „Star Wars“ (1977)."
@@ -1341,14 +1341,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia studija sukūrė filmą „Forrest Gump“?",
+      "answers": [
+        "Paramount Pictures"
+      ],
       "choices": [
         "Paramount Pictures",
         "Warner Brothers",
         "Universal Pictures",
         "Walt Disney Pictures"
-      ],
-      "answers": [
-        "Paramount Pictures"
       ],
       "source": {
         "text": "Paramount Pictures filmas „Forrest Gump“ (1994)."
@@ -1360,14 +1360,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia studija sukūrė filmą „The Godfather“?",
+      "answers": [
+        "Paramount Pictures"
+      ],
       "choices": [
         "Paramount Pictures",
         "Warner Brothers",
         "Universal Pictures",
         "Walt Disney Pictures"
-      ],
-      "answers": [
-        "Paramount Pictures"
       ],
       "source": {
         "text": "Paramount Pictures filmas „The Godfather“ (1972)."
@@ -1379,14 +1379,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia studija sukūrė filmą „Die Hard“?",
+      "answers": [
+        "Dvidešimtojo amžiaus Foksas"
+      ],
       "choices": [
         "Dvidešimtojo amžiaus Foksas",
         "Paramount Pictures",
         "Warner Brothers",
         "Universal Pictures"
-      ],
-      "answers": [
-        "Dvidešimtojo amžiaus Foksas"
       ],
       "source": {
         "text": "Dvidešimtojo amžiaus Fox filmas „Die Hard“ (1988)."
@@ -1398,14 +1398,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia studija sukūrė filmą „Inception“?",
+      "answers": [
+        "Warner Brothers"
+      ],
       "choices": [
         "Warner Brothers",
         "Paramount Pictures",
         "Universal Pictures",
         "Walt Disney Pictures"
-      ],
-      "answers": [
-        "Warner Brothers"
       ],
       "source": {
         "text": "Warner Brothers filmas „Inception“ (2010)."
@@ -1417,14 +1417,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia studija sukūrė filmą „The Dark Knight“?",
+      "answers": [
+        "Warner Brothers"
+      ],
       "choices": [
         "Warner Brothers",
         "Paramount Pictures",
         "Universal Pictures",
         "Dvidešimtojo amžiaus Foksas"
-      ],
-      "answers": [
-        "Warner Brothers"
       ],
       "source": {
         "text": "Warner Brothers filmas „The Dark Knight“ (2008)."
@@ -1436,14 +1436,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia studija sukūrė filmą „Avatar“?",
+      "answers": [
+        "Dvidešimtojo amžiaus Foksas"
+      ],
       "choices": [
         "Dvidešimtojo amžiaus Foksas",
         "Warner Brothers",
         "Universal Pictures",
         "Paramount Pictures"
-      ],
-      "answers": [
-        "Dvidešimtojo amžiaus Foksas"
       ],
       "source": {
         "text": "Dvidešimtojo amžiaus Fox filmas „Avatar“ (2009)."
@@ -1455,14 +1455,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia studija sukūrė filmą „Psycho“?",
+      "answers": [
+        "Paramount Pictures"
+      ],
       "choices": [
         "Paramount Pictures",
         "Warner Brothers",
         "Universal Pictures",
         "Walt Disney Pictures"
-      ],
-      "answers": [
-        "Paramount Pictures"
       ],
       "source": {
         "text": "Paramount Pictures filmas „Psycho“ (1960)."
@@ -1474,14 +1474,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kas vaidino Džeimsą Bondą filme „Goldfinger“?",
+      "answers": [
+        "Sean Connery"
+      ],
       "choices": [
         "Sean Connery",
         "Roger Moore",
         "Pierce Brosnan",
         "Daniel Craig"
-      ],
-      "answers": [
-        "Sean Connery"
       ],
       "source": {
         "text": "Eon Productions filmas „Goldfinger“ (1964)."
@@ -1493,14 +1493,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks aktorius vaidino Tonį Starką filme „Iron Man“?",
+      "answers": [
+        "Robert Downey Junior"
+      ],
       "choices": [
         "Robert Downey Junior",
         "Chris Evans",
         "Chris Hemsworth",
         "Mark Ruffalo"
-      ],
-      "answers": [
-        "Robert Downey Junior"
       ],
       "source": {
         "text": "Marvel Studios filmas „Iron Man“ (2008)."
@@ -1512,14 +1512,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme didžiulis laivas nuskęsta po susidūrimo su ledkalniu?",
+      "answers": [
+        "Titanic"
+      ],
       "choices": [
         "Titanic",
         "Inception",
         "Solaris",
         "The Godfather"
-      ],
-      "answers": [
-        "Titanic"
       ],
       "source": {
         "text": "Paramount Pictures ir Dvidešimtojo amžiaus Fox filmas „Titanic“ (1997)."
@@ -1531,14 +1531,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme mokslininkai atgaivina dinozaurus?",
+      "answers": [
+        "Jurassic Park"
+      ],
       "choices": [
         "Jurassic Park",
         "Titanic",
         "Avatar",
         "Solaris"
-      ],
-      "answers": [
-        "Jurassic Park"
       ],
       "source": {
         "text": "Universal Pictures filmas „Jurassic Park“ (1993)."
@@ -1550,14 +1550,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme robotas keliauja atgal į praeitį siekdamas nužudyti moterį?",
+      "answers": [
+        "The Terminator"
+      ],
       "choices": [
         "The Terminator",
         "Inception",
         "Solaris",
         "Avatar"
-      ],
-      "answers": [
-        "The Terminator"
       ],
       "source": {
         "text": "Orion Pictures filmas „The Terminator“ (1984)."
@@ -1569,14 +1569,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme vyras autobusų stotelėje pasakoja savo gyvenimo istoriją?",
+      "answers": [
+        "Forrest Gump"
+      ],
       "choices": [
         "Forrest Gump",
         "Titanic",
         "Inception",
         "The Godfather"
-      ],
-      "answers": [
-        "Forrest Gump"
       ],
       "source": {
         "text": "Paramount Pictures filmas „Forrest Gump“ (1994)."
@@ -1588,14 +1588,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme naktinis taksi vairuotojas planuoja kerštą?",
+      "answers": [
+        "Taxi Driver"
+      ],
       "choices": [
         "Taxi Driver",
         "Forrest Gump",
         "Inception",
         "The Godfather"
-      ],
-      "answers": [
-        "Taxi Driver"
       ],
       "source": {
         "text": "Columbia Pictures filmas „Taxi Driver“ (1976)."
@@ -1607,14 +1607,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme pasakojama apie Korleonių mafijos šeimą?",
+      "answers": [
+        "The Godfather"
+      ],
       "choices": [
         "The Godfather",
         "Taxi Driver",
         "Forrest Gump",
         "Inception"
-      ],
-      "answers": [
-        "The Godfather"
       ],
       "source": {
         "text": "Paramount Pictures filmas „The Godfather“ (1972)."
@@ -1626,14 +1626,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme žmonės keliauja į mėnulį Pandorą?",
+      "answers": [
+        "Avatar"
+      ],
       "choices": [
         "Avatar",
         "Titanic",
         "Inception",
         "Solaris"
-      ],
-      "answers": [
-        "Avatar"
       ],
       "source": {
         "text": "Dvidešimtojo amžiaus Fox filmas „Avatar“ (2009)."
@@ -1645,14 +1645,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme komanda įsiskverbia į žmonių sapnus?",
+      "answers": [
+        "Inception"
+      ],
       "choices": [
         "Inception",
         "Avatar",
         "Solaris",
         "Titanic"
-      ],
-      "answers": [
-        "Inception"
       ],
       "source": {
         "text": "Warner Brothers filmas „Inception“ (2010)."
@@ -1664,14 +1664,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme yra garsioji dušo scena?",
+      "answers": [
+        "Psycho"
+      ],
       "choices": [
         "Psycho",
         "The Birds",
         "Titanic",
         "Solaris"
-      ],
-      "answers": [
-        "Psycho"
       ],
       "source": {
         "text": "Paramount Pictures filmas „Psycho“ (1960)."
@@ -1683,14 +1683,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme paukščiai puola žmones?",
+      "answers": [
+        "The Birds"
+      ],
       "choices": [
         "The Birds",
         "Psycho",
         "Titanic",
         "Avatar"
-      ],
-      "answers": [
-        "The Birds"
       ],
       "source": {
         "text": "Universal Pictures filmas „The Birds“ (1963)."
@@ -1702,14 +1702,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme policininkas gelbėja įkaitus dangoraižyje?",
+      "answers": [
+        "Die Hard"
+      ],
       "choices": [
         "Die Hard",
         "Taxi Driver",
         "The Terminator",
         "The Godfather"
-      ],
-      "answers": [
-        "Die Hard"
       ],
       "source": {
         "text": "Dvidešimtojo amžiaus Fox filmas „Die Hard“ (1988)."
@@ -1721,14 +1721,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme berniukas sužino, kad yra burtininkas?",
+      "answers": [
+        "Harry Potter and the Philosopher's Stone"
+      ],
       "choices": [
         "Harry Potter and the Philosopher's Stone",
         "Titanic",
         "Inception",
         "Solaris"
-      ],
-      "answers": [
-        "Harry Potter and the Philosopher's Stone"
       ],
       "source": {
         "text": "Warner Brothers filmas „Harry Potter and the Philosopher's Stone“ (2001)."
@@ -1740,14 +1740,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme hobitas turi sunaikinti visagalį žiedą?",
+      "answers": [
+        "The Lord of the Rings"
+      ],
       "choices": [
         "The Lord of the Rings",
         "Harry Potter",
         "Titanic",
         "Inception"
-      ],
-      "answers": [
-        "The Lord of the Rings"
       ],
       "source": {
         "text": "New Line Cinema filmų serija „The Lord of the Rings“."
@@ -1759,14 +1759,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme veiksmas vyksta paslaptingoje kosminėje stotyje prie Soliaris planetos?",
+      "answers": [
+        "Solaris"
+      ],
       "choices": [
         "Solaris",
         "Inception",
         "Avatar",
         "The Terminator"
-      ],
-      "answers": [
-        "Solaris"
       ],
       "source": {
         "text": "Mosfilm filmas „Solaris“ (1972)."
@@ -1778,14 +1778,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame filme pasakojama apie legendinį Lietuvos plėšiką Tadą Blindą?",
+      "answers": [
+        "Tadas Blinda. Pradžia"
+      ],
       "choices": [
         "Tadas Blinda. Pradžia",
         "Nereikalingi žmonės",
         "Solaris",
         "The Godfather"
-      ],
-      "answers": [
-        "Tadas Blinda. Pradžia"
       ],
       "source": {
         "text": "Filmas „Tadas Blinda. Pradžia“ (2011)."
@@ -1797,14 +1797,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiame mieste gyvena ir kovoja Betmenas?",
+      "answers": [
+        "Gothamas"
+      ],
       "choices": [
         "Gothamas",
         "Metropolis",
         "Niujorkas",
         "Londonas"
-      ],
-      "answers": [
-        "Gothamas"
       ],
       "source": {
         "text": "DC Comics veikėjas Betmenas."
@@ -2728,14 +2728,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks aktorius vaidino Džeimsą Bondą filme „Casino Royale“?",
+      "answers": [
+        "Danielis Kreigas"
+      ],
       "choices": [
         "Danielis Kreigas",
         "Pirsas Brosnanas",
         "Rodžeris Muras",
         "Šonas Koneris"
-      ],
-      "answers": [
-        "Danielis Kreigas"
       ],
       "source": {
         "text": "Filmo „Casino Royale“ (2006) titrai"
@@ -2757,7 +2757,7 @@
         "Orsonas Velsas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „The Good, the Bad and the Ugly“ įrašas"
       }
     },
     {
@@ -2776,7 +2776,7 @@
         "Semas Pekinpa"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Once Upon a Time in the West“ įrašas"
       }
     },
     {
@@ -2795,7 +2795,7 @@
         "Frenkas Darabontas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „One Flew Over the Cuckoo's Nest“ įrašas"
       }
     },
     {
@@ -2814,7 +2814,7 @@
         "Ridlis Skotas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Amadeus“ įrašas"
       }
     },
     {
@@ -2833,7 +2833,7 @@
         "Stivenas Soderbergas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Pulp Fiction“ įrašas"
       }
     },
     {
@@ -2852,7 +2852,7 @@
         "Deividas Finčeris"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „The Shawshank Redemption“ įrašas"
       }
     },
     {
@@ -2871,7 +2871,7 @@
         "Džonas Favro"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „The Green Mile“ įrašas"
       }
     },
     {
@@ -2890,7 +2890,7 @@
         "Serdžio Leonė"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „The Godfather Part II“ įrašas"
       }
     },
     {
@@ -2909,7 +2909,7 @@
         "Kventinas Tarantinas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Apocalypse Now“ įrašas"
       }
     },
     {
@@ -2928,7 +2928,7 @@
         "Robertas Zemekis"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Saving Private Ryan“ įrašas"
       }
     },
     {
@@ -2947,7 +2947,7 @@
         "Roberto Beninis"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Schindler's List“ įrašas"
       }
     },
     {
@@ -2966,7 +2966,7 @@
         "Ridlis Skotas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „The Matrix“ įrašas"
       }
     },
     {
@@ -2985,7 +2985,7 @@
         "Garetas Edvardsas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „The Hobbit“ įrašas"
       }
     },
     {
@@ -3004,7 +3004,7 @@
         "Giljermas del Toras"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Gravity“ įrašas"
       }
     },
     {
@@ -3023,7 +3023,7 @@
         "Piteris Džeksonas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „The Hunger Games“ įrašas"
       }
     },
     {
@@ -3042,7 +3042,7 @@
         "Bradas Pitas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „The Matrix“ įrašas"
       }
     },
     {
@@ -3061,7 +3061,7 @@
         "Morganas Frimanas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „The Matrix“ įrašas"
       }
     },
     {
@@ -3080,7 +3080,7 @@
         "Uma Turman"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „The Matrix“ įrašas"
       }
     },
     {
@@ -3099,7 +3099,7 @@
         "Bradas Pitas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Indiana Jones“ įrašas"
       }
     },
     {
@@ -3118,7 +3118,7 @@
         "Tobis Magvairas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „X-Men“ įrašas"
       }
     },
     {
@@ -3137,7 +3137,7 @@
         "Džeimsas Makavojus"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „X-Men“ įrašas"
       }
     },
     {
@@ -3156,7 +3156,7 @@
         "Maiklas Fasbenderis"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „X-Men“ įrašas"
       }
     },
     {
@@ -3175,7 +3175,7 @@
         "Nikol Kidman"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Mary Poppins“ įrašas"
       }
     },
     {
@@ -3194,7 +3194,7 @@
         "Bradas Pitas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „John Wick“ įrašas"
       }
     },
     {
@@ -3213,7 +3213,7 @@
         "Rodžeris Muras"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Skyfall“ įrašas"
       }
     },
     {
@@ -3232,7 +3232,7 @@
         "Skarlet Džohanson"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „The Hunger Games“ įrašas"
       }
     },
     {
@@ -3251,7 +3251,7 @@
         "Orlandas Blumas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Twilight“ įrašas"
       }
     },
     {
@@ -3270,7 +3270,7 @@
         "Keira Najtlė"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Twilight“ įrašas"
       }
     },
     {
@@ -3289,7 +3289,7 @@
         "Džeikas Gilenholas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Avatar“ įrašas"
       }
     },
     {
@@ -3308,7 +3308,7 @@
         "Keitė Blanšet"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Avatar“ įrašas"
       }
     },
     {
@@ -3327,7 +3327,7 @@
         "Hjugas Džeikas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Pirates of the Caribbean“ įrašas"
       }
     },
     {
@@ -3346,7 +3346,7 @@
         "Džesika Alba"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Pirates of the Caribbean“ įrašas"
       }
     },
     {
@@ -3365,7 +3365,7 @@
         "Vigas Mortensenas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „The Lord of the Rings“ įrašas"
       }
     },
     {
@@ -3384,7 +3384,7 @@
         "Orlandas Blumas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „The Hobbit“ įrašas"
       }
     },
     {
@@ -3403,7 +3403,7 @@
         "Antonijus Banderasas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Shrek“ įrašas"
       }
     },
     {
@@ -3422,7 +3422,7 @@
         "Reičel Vais"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Shrek“ įrašas"
       }
     },
     {
@@ -3441,7 +3441,7 @@
         "Edis Merfis"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Toy Story“ įrašas"
       }
     },
     {
@@ -3460,7 +3460,7 @@
         "Melas Gibsonas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Toy Story“ įrašas"
       }
     },
     {
@@ -3479,7 +3479,7 @@
         "Kameron Diaza"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Finding Nemo“ įrašas"
       }
     },
     {
@@ -3498,7 +3498,7 @@
         "Morganas Frimanas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „The Lion King“ įrašas"
       }
     },
     {
@@ -3517,7 +3517,7 @@
         "Robinas Viljamsas"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „The Lion King“ įrašas"
       }
     },
     {
@@ -3536,7 +3536,7 @@
         "Studio Ghibli"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Frozen“ įrašas"
       }
     },
     {
@@ -3555,7 +3555,7 @@
         "Studio Ghibli"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Kung Fu Panda“ įrašas"
       }
     },
     {
@@ -3574,7 +3574,7 @@
         "Studio Ghibli"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Madagascar“ įrašas"
       }
     },
     {
@@ -3593,7 +3593,7 @@
         "Walt Disney Animation Studios"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „My Neighbor Totoro“ įrašas"
       }
     },
     {
@@ -3612,7 +3612,7 @@
         "Hovardas Šoras"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Star Wars“ įrašas"
       }
     },
     {
@@ -3631,7 +3631,7 @@
         "Enio Morikonė"
       ],
       "source": {
-        "text": "IMDb filmo įrašas"
+        "text": "IMDb filmo „Titanic“ įrašas"
       }
     },
     {
@@ -6405,7 +6405,7 @@
         "Deividas Linčas"
       ],
       "source": {
-        "text": "IMDb filmų duomenų bazė"
+        "text": "IMDb filmo „Seven“ įrašas"
       }
     },
     {
@@ -6443,7 +6443,7 @@
         "Alesandras Desplat"
       ],
       "source": {
-        "text": "IMDb filmų duomenų bazė"
+        "text": "IMDb filmo „The Social Network“ įrašas"
       }
     },
     {
@@ -6519,7 +6519,7 @@
         "„The Prestige“"
       ],
       "source": {
-        "text": "IMDb filmų duomenų bazė"
+        "text": "IMDb filmo „Following“ įrašas"
       }
     },
     {
@@ -6557,7 +6557,7 @@
         "Reimondas Čandleris"
       ],
       "source": {
-        "text": "IMDb filmų duomenų bazė"
+        "text": "IMDb filmo „Casablanca“ įrašas"
       }
     },
     {
@@ -6576,7 +6576,7 @@
         "Svenas Nyqvistas"
       ],
       "source": {
-        "text": "IMDb filmų duomenų bazė"
+        "text": "IMDb filmo „Citizen Kane“ įrašas"
       }
     },
     {
@@ -6614,7 +6614,7 @@
         "Rikas Beikeris"
       ],
       "source": {
-        "text": "IMDb filmų duomenų bazė"
+        "text": "IMDb filmo „2001: A Space Odyssey“ įrašas"
       }
     },
     {
@@ -6671,7 +6671,7 @@
         "Bilis Vailderis"
       ],
       "source": {
-        "text": "IMDb filmų duomenų bazė"
+        "text": "IMDb filmo „12 Angry Men“ įrašas"
       }
     },
     {
@@ -6709,7 +6709,7 @@
         "Luisas Bunuelis"
       ],
       "source": {
-        "text": "IMDb filmų duomenų bazė"
+        "text": "IMDb filmo „The Seventh Seal“ įrašas"
       }
     },
     {
@@ -6728,7 +6728,7 @@
         "Filas Tipetas"
       ],
       "source": {
-        "text": "IMDb filmų duomenų bazė"
+        "text": "IMDb filmo „The Matrix“ įrašas"
       }
     },
     {
@@ -6766,7 +6766,7 @@
         "Pedras Almodovaras"
       ],
       "source": {
-        "text": "IMDb filmų duomenų bazė"
+        "text": "IMDb filmo „Babel“ įrašas"
       }
     },
     {
@@ -6842,7 +6842,7 @@
         "Satosi Konas"
       ],
       "source": {
-        "text": "IMDb filmų duomenų bazė"
+        "text": "IMDb filmo „Akira“ įrašas"
       }
     },
     {
@@ -6850,7 +6850,7 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Filmą „Titanic“ režisavo Stivenas Spilbergas.",
+      "prompt": "Režisierius Alfredas Hičkokas laimėjo Oskarą už geriausią režisūrą.",
       "answers": [
         "Netiesa"
       ],
@@ -6859,7 +6859,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Filmo „Titanic“ oficialus aprašymas"
+        "text": "Akademijos apdovanojimų archyvas"
       }
     },
     {
@@ -10519,17 +10519,17 @@
       "type": "image",
       "prompt": "Kokia aktorė pavaizduota šioje nuotraukoje?",
       "answers": [
-        "Merlin Monro"
+        "Merilin Monro"
       ],
       "choices": [
-        "Merlin Monro",
+        "Merilin Monro",
         "Greis Kelė",
         "Odri Hepbern",
         "Elžbieta Teilor"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Monroecirca1953.jpg/1280px-Monroecirca1953.jpg",
-        "alt": "Aktorės Merlin Monro portretas, nufotografuotas apie 1953 metus"
+        "alt": "Aktorės Merilin Monro portretas, nufotografuotas apie 1953 metus"
       },
       "source": {
         "text": "Bert Parry",
@@ -10557,7 +10557,7 @@
         "alt": "Aktorė Odri Hepbern kaip princesė Ana filme „Roman Holiday“"
       },
       "source": {
-        "text": "Bud Fraker (1916-2002) [1]",
+        "text": "Bud Fraker",
         "url": "https://commons.wikimedia.org/wiki/File:AudreyKHepburn.jpg",
         "license": "Public domain"
       }
@@ -10567,7 +10567,7 @@
       "category": "kinas",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Koks garsus kino režisierius pavaizduotas šioje nuotraukoje?",
+      "prompt": "Koks kino režisierius, vadinamas įtampos meistru, pavaizduotas šioje nuotraukoje?",
       "answers": [
         "Alfredas Hičkokas"
       ],
@@ -10592,18 +10592,15 @@
       "category": "kinas",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Koks filmavimo reikmuo pavaizduotas šioje nuotraukoje?",
+      "prompt": "Koks filmavimo reikmuo pavaizduotas paveikslėlyje?",
       "answers": [
-        "Kino klapė",
-        "Kino projektorius",
-        "Režisieriaus kėdė",
-        "Kino bilietų dėžutė"
+        "Kino klapė"
       ],
       "choices": [
         "Kino klapė",
-        "Kino projektorius",
-        "Režisieriaus kėdė",
-        "Kino bilietų dėžutė"
+        "Kino juostos ritė",
+        "Garso mikrofonas",
+        "Režisieriaus kėdė"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/ClapperboardColor.svg/1280px-ClapperboardColor.svg.png",
@@ -10618,9 +10615,34 @@
     {
       "id": "kinas-606",
       "category": "kinas",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "type": "image",
-      "prompt": "Kokio apdovanojimo statulėlę šioje nuotraukoje laiko vyras, 2006 metais apdovanotas už techninius pasiekimus?",
+      "prompt": "Koks garsus kino režisierius pavaizduotas šioje nuotraukoje?",
+      "answers": [
+        "Stivenas Spilbergas"
+      ],
+      "choices": [
+        "Stivenas Spilbergas",
+        "Martinas Skorsezė",
+        "Kristoferis Nolanas",
+        "Frensis Fordas Kopola"
+      ],
+      "media": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/MKr25402_Steven_Spielberg_%28Berlinale_2023%29_%283x4_cropped%29.jpg/1280px-MKr25402_Steven_Spielberg_%28Berlinale_2023%29_%283x4_cropped%29.jpg",
+        "alt": "Kino režisieriaus Stiveno Spilbergo portretas Berlyno kino festivalyje"
+      },
+      "source": {
+        "text": "Martin Kraft",
+        "url": "https://commons.wikimedia.org/wiki/File:MKr25402_Steven_Spielberg_(Berlinale_2023)_(3x4_cropped).jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "kinas-607",
+      "category": "kinas",
+      "difficulty": "medium",
+      "type": "image",
+      "prompt": "Kokio kino apdovanojimo statulėlę laiko nuotraukoje matomas vyras?",
       "answers": [
         "Oskaro"
       ],
@@ -10628,41 +10650,16 @@
         "Oskaro",
         "Auksinio gaublio",
         "Cezario",
-        "Kanų palmės"
+        "Auksinės palmės šakelės"
       ],
       "media": {
-        "image": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Kass_academy_award_photo.jpg",
-        "alt": "Vyras laiko Oskaro statulėlę"
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Michael_Hill_winning_Academy_Award_for_Apollo_13.jpg/1280px-Michael_Hill_winning_Academy_Award_for_Apollo_13.jpg",
+        "alt": "Vyras juodu smokingu laiko auksinę Oskaro statulėlę"
       },
       "source": {
-        "text": "Donminion",
-        "url": "https://commons.wikimedia.org/wiki/File:Kass_academy_award_photo.jpg",
-        "license": "CC BY-SA 4.0"
-      }
-    },
-    {
-      "id": "kinas-607",
-      "category": "kinas",
-      "difficulty": "hard",
-      "type": "image",
-      "prompt": "Šioje nuotraukoje — asmeninių kadrų kolažas. Kuriame kino festivalyje šie kadrai daryti?",
-      "answers": [
-        "Kanų kino festivalyje"
-      ],
-      "choices": [
-        "Kanų kino festivalyje",
-        "Venecijos kino festivalyje",
-        "Berlyno kino festivalyje",
-        "Lokarno kino festivalyje"
-      ],
-      "media": {
-        "image": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Patchwork-Cannes-2.jpg",
-        "alt": "Kelių nuotraukų kolažas iš kino festivalio"
-      },
-      "source": {
-        "text": "Georges Biard",
-        "url": "https://commons.wikimedia.org/wiki/File:Patchwork-Cannes-2.jpg",
-        "license": "CC BY-SA 3.0"
+        "text": "Michael J Hill",
+        "url": "https://commons.wikimedia.org/wiki/File:Michael_Hill_winning_Academy_Award_for_Apollo_13.jpg",
+        "license": "CC BY 4.0"
       }
     },
     {
@@ -10670,14 +10667,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šioje nuotraukoje – dubenėlis nesprogusių ___ grūdų, kuriuos kino teatre sprogina ir valgo žiūrovai.",
+      "prompt": "Nuotraukoje – nesprogę ___ grūdai, kuriuos kino teatre sprogina ir valgo žiūrovai.",
       "answers": [
-        "kukurūzų",
-        "kukurūzai"
+        "kukurūzų"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Popcorn_-_Studio_-_2011.jpg/1280px-Popcorn_-_Studio_-_2011.jpg",
-        "alt": "Dubenėlis nesprogusių kukurūzų grūdų"
+        "alt": "Arti matomi nesprogę kukurūzų grūdai"
       },
       "source": {
         "text": "Bill Ebbesen",
@@ -10690,15 +10686,14 @@
       "category": "kinas",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Šioje nuotraukoje filmas rodomas ant didžiulio pripučiamo ekrano, o žiūrovai sėdi automobiliuose, todėl tai yra ___.",
+      "prompt": "Nuotraukoje filmas rodomas ant didžiulio ekrano, o žiūrovai sėdi automobiliuose, todėl tai yra ___.",
       "answers": [
         "autokinas",
-        "važiuojamasis kinas",
-        "kino teatras po atviru dangumi"
+        "autokino teatras"
       ],
       "media": {
         "image": "https://upload.wikimedia.org/wikipedia/commons/3/37/Autokino.jpg",
-        "alt": "Automobiliai prie didžiulio pripučiamo kino ekrano"
+        "alt": "Automobiliai prie didžiulio kino ekrano naktį"
       },
       "source": {
         "text": "Assistant08",
@@ -10711,20 +10706,19 @@
       "category": "kinas",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Šioje nuotraukoje – IMAX kamera nufilmuotas JAV kosminis erdvėlaivis, vardu ___.",
+      "prompt": "Nuotraukoje matomas garsusis Holivudo užrašas pirmą kartą iškilo ___ metais.",
       "answers": [
-        "Discovery",
-        "Space Shuttle Discovery",
-        "erdvėlaivis Discovery"
+        "1923",
+        "1923 m"
       ],
       "media": {
-        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/STS-51_IMAX_footage_part_1.webm/1280px-STS-51_IMAX_footage_part_1.webm.jpg",
-        "alt": "IMAX kamera nufilmuotas kosminis erdvėlaivis Discovery skrydyje"
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Hollywood_sign_%288485145044%29.jpg/1280px-Hollywood_sign_%288485145044%29.jpg",
+        "alt": "Baltas užrašas HOLLYWOOD ant kalvos Los Andžele"
       },
       "source": {
-        "text": "NASA / STS-51 crew",
-        "url": "https://commons.wikimedia.org/wiki/File:STS-51_IMAX_footage_part_1.webm",
-        "license": "Public domain"
+        "text": "Gnaphron",
+        "url": "https://commons.wikimedia.org/wiki/File:Hollywood_sign_(8485145044).jpg",
+        "license": "CC BY-SA 2.0"
       }
     },
     {
@@ -10747,7 +10741,7 @@
         "alt": "35 mm kino projektorius"
       },
       "source": {
-        "text": "This photo was taken by Roman Bonnefoy ( Romanceor [parlons-en] ) . Feel free to use my pictures, but please credit me as the author (as required by the license). An email or a message would be welcome. More free-licensed pictures on my french Wikipedia account . My website : www.romanceor.net .",
+        "text": "Roman Bonnefoy",
         "url": "https://commons.wikimedia.org/wiki/File:Projecteur_cin%C3%A9matographique_35mm.jpg",
         "license": "CC BY-SA 3.0"
       }

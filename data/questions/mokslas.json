@@ -10,18 +10,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokios dujos sudaro didžiausią Žemės atmosferos dalį?",
+      "prompt": "Kas atrado rentgeno spindulius?",
       "answers": [
-        "Azotas"
+        "Vilhelmas Rentgenas"
       ],
       "choices": [
-        "Azotas",
-        "Deguonis",
-        "Anglies dioksidas",
-        "Argonas"
+        "Vilhelmas Rentgenas",
+        "Henris Bekerelis",
+        "Marija Kiuri",
+        "Džozefas Tomsonas"
       ],
       "source": {
-        "text": "Vikipedia, straipsnis apie Žemės atmosferą"
+        "text": "Enciklopedija Britannica, straipsnis „Wilhelm Röntgen“"
       }
     },
     {
@@ -29,18 +29,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kiek planetų yra Saulės sistemoje?",
+      "prompt": "Kurios būsenos medžiaga užima visą indo tūrį?",
       "answers": [
-        "Aštuonios"
+        "Dujos"
       ],
       "choices": [
-        "Aštuonios",
-        "Septynios",
-        "Devynios",
-        "Šešios"
+        "Dujos",
+        "Skystis",
+        "Kietoji",
+        "Plazma"
       ],
       "source": {
-        "text": "Vikipedia, straipsnis apie Saulės sistemą"
+        "text": "Vikipedia, straipsnis apie medžiagos būsenas"
       }
     },
     {
@@ -124,18 +124,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kiek kojų turi voras?",
+      "prompt": "Koks gyvūnas turi daugiausia kojų?",
       "answers": [
-        "Aštuonias"
+        "Šimtakojis"
       ],
       "choices": [
-        "Aštuonias",
-        "Šešias",
-        "Dešimt",
-        "Keturias"
+        "Šimtakojis",
+        "Voras",
+        "Skruzdėlė",
+        "Vėžys"
       ],
       "source": {
-        "text": "Vikipedia, straipsnis apie vorus"
+        "text": "Enciklopedija Britannica, straipsnis „Centipede“"
       }
     },
     {
@@ -143,18 +143,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia planeta yra arčiausiai Saulės?",
+      "prompt": "Kokios spalvos yra siera?",
       "answers": [
-        "Merkurijus"
+        "Geltona"
       ],
       "choices": [
-        "Merkurijus",
-        "Venera",
-        "Marsas",
-        "Žemė"
+        "Geltona",
+        "Balta",
+        "Raudona",
+        "Žalia"
       ],
       "source": {
-        "text": "Vikipedia, straipsnis apie Merkurijų"
+        "text": "Vikipedia, straipsnis apie sierą"
       }
     },
     {
@@ -409,18 +409,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Koks prietaisas matuoja temperatūrą?",
+      "prompt": "Kuris iš šių cheminių elementų yra metalas?",
       "answers": [
-        "Termometras"
+        "Varis"
       ],
       "choices": [
-        "Termometras",
-        "Barometras",
-        "Spidometras",
-        "Voltmetras"
+        "Varis",
+        "Deguonis",
+        "Azotas",
+        "Vandenilis"
       ],
       "source": {
-        "text": "Vikipedia, straipsnis apie termometrą"
+        "text": "Vikipedia, straipsnis apie metalus"
       }
     },
     {
@@ -637,18 +637,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia planeta vadinama raudonąja planeta?",
+      "prompt": "Kas atrado kraujo apytaką?",
       "answers": [
-        "Marsas"
+        "Viljamas Harvis"
       ],
       "choices": [
-        "Marsas",
-        "Venera",
-        "Jupiteris",
-        "Saturnas"
+        "Viljamas Harvis",
+        "Liudvikas Pasteras",
+        "Robertas Kochas",
+        "Aleksandras Flemingas"
       ],
       "source": {
-        "text": "Vikipedia, straipsnis apie Marsą"
+        "text": "Enciklopedija Britannica, straipsnis „William Harvey“"
       }
     },
     {
@@ -846,18 +846,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kiek sparnų turi drugelis?",
+      "prompt": "Ką žmogus išskiria iškvėpdamas?",
       "answers": [
-        "Keturi"
+        "Anglies dioksidą"
       ],
       "choices": [
-        "Keturi",
-        "Du",
-        "Šeši",
-        "Aštuoni"
+        "Anglies dioksidą",
+        "Deguonį",
+        "Azotą",
+        "Vandenilį"
       ],
       "source": {
-        "text": "Vikipedia, straipsnis apie drugius"
+        "text": "Vikipedia, straipsnis apie kvėpavimą"
       }
     },
     {
@@ -922,18 +922,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kiek širdžių turi aštuonkojis?",
+      "prompt": "Kokia yra kietiausia žmogaus kūno medžiaga?",
       "answers": [
-        "Trys"
+        "Dantų emalis"
       ],
       "choices": [
-        "Viena",
-        "Dvi",
-        "Trys",
-        "Keturios"
+        "Dantų emalis",
+        "Kaulas",
+        "Nagas",
+        "Plaukas"
       ],
       "source": {
-        "text": "Enciklopedija Britannica, straipsnis „Octopus“"
+        "text": "Vikipedia, straipsnis apie dantų emalį"
       }
     },
     {
@@ -1074,18 +1074,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kiek procentų Žemės paviršiaus dengia vanduo?",
+      "prompt": "Kas sukūrė pirmąjį skiepą nuo raupų?",
       "answers": [
-        "Apie septyniasdešimt vieną"
+        "Edvardas Dženneris"
       ],
       "choices": [
-        "Apie trisdešimt",
-        "Apie penkiasdešimt",
-        "Apie septyniasdešimt vieną",
-        "Apie devyniasdešimt"
+        "Edvardas Dženneris",
+        "Liudvikas Pasteras",
+        "Robertas Kochas",
+        "Žanas Batistas Lamarkas"
       ],
       "source": {
-        "text": "JAV geologijos tarnyba, vandens pasiskirstymo Žemėje duomenys"
+        "text": "Enciklopedija Britannica, straipsnis „Edward Jenner“"
       }
     },
     {
@@ -1093,18 +1093,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia yra kietiausia natūrali medžiaga?",
+      "prompt": "Kas atrado radioaktyvumą?",
       "answers": [
-        "Deimantas"
+        "Anri Bekerelis"
       ],
       "choices": [
-        "Deimantas",
-        "Kvarcas",
-        "Granitas",
-        "Geležis"
+        "Anri Bekerelis",
+        "Džonas Daltonas",
+        "Maiklas Faradėjus",
+        "Antuanas Lavuazjė"
       ],
       "source": {
-        "text": "Enciklopedija Britannica, straipsnis „Diamond“"
+        "text": "Enciklopedija Britannica, straipsnis „Henri Becquerel“"
       }
     },
     {
@@ -1226,18 +1226,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kiek skrandžių turi karvė?",
+      "prompt": "Kas išrado dinamitą?",
       "answers": [
-        "Keturi"
+        "Alfredas Nobelis"
       ],
       "choices": [
-        "Vienas",
-        "Du",
-        "Trys",
-        "Keturi"
+        "Alfredas Nobelis",
+        "Tomas Edisonas",
+        "Nikola Tesla",
+        "Džeimsas Vatas"
       ],
       "source": {
-        "text": "Enciklopedija Britannica, straipsnis „Ruminant“"
+        "text": "Enciklopedija Britannica, straipsnis „Alfred Nobel“"
       }
     },
     {
@@ -1359,18 +1359,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kiek kojų turi vėžys?",
+      "prompt": "Kuri dalelė neturi elektros krūvio?",
       "answers": [
-        "Dešimt"
+        "Neutronas"
       ],
       "choices": [
-        "Šešias",
-        "Aštuonias",
-        "Dešimt",
-        "Dvylika"
+        "Neutronas",
+        "Protonas",
+        "Elektronas",
+        "Jonas"
       ],
       "source": {
-        "text": "Enciklopedija Britannica, straipsnis „Crayfish“"
+        "text": "Vikipedia, straipsnis apie neutroną"
       }
     },
     {
@@ -1492,18 +1492,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Koks prietaisas matuoja atmosferos slėgį?",
+      "prompt": "Kuri medžiaga yra geras elektros izoliatorius?",
       "answers": [
-        "Barometras"
+        "Guma"
       ],
       "choices": [
-        "Barometras",
-        "Termometras",
-        "Voltmetras",
-        "Ampermetras"
+        "Guma",
+        "Varis",
+        "Aliuminis",
+        "Geležis"
       ],
       "source": {
-        "text": "Enciklopedija Britannica, straipsnis „Barometer“"
+        "text": "Vikipedia, straipsnis apie elektros izoliatorius"
       }
     },
     {
@@ -1568,18 +1568,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia žvaigždė yra arčiausiai Žemės?",
+      "prompt": "Kas sukelia vėją?",
       "answers": [
-        "Saulė"
+        "Skirtingas oro slėgis"
       ],
       "choices": [
-        "Saulė",
-        "Proksima Kentauro",
-        "Sirijus",
-        "Poliarinė"
+        "Skirtingas oro slėgis",
+        "Žemės sukimasis",
+        "Saulės trauka",
+        "Debesų judėjimas"
       ],
       "source": {
-        "text": "JAV nacionalinė aeronautikos ir kosmoso agentūra, artimiausių žvaigždžių aprašymas"
+        "text": "Vikipedia, straipsnis apie vėją"
       }
     },
     {
@@ -1587,18 +1587,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Koks sluoksnis yra po Žemės pluta?",
+      "prompt": "Kuris iš šių gyvūnų yra bestuburis?",
       "answers": [
-        "Mantija"
+        "Krabas"
       ],
       "choices": [
-        "Mantija",
-        "Branduolys",
-        "Litosfera",
-        "Atmosfera"
+        "Krabas",
+        "Karpis",
+        "Varlė",
+        "Žaltys"
       ],
       "source": {
-        "text": "JAV geologijos tarnyba, Žemės vidinės sandaros aprašymas"
+        "text": "Vikipedia, straipsnis apie bestuburius"
       }
     },
     {
@@ -1815,18 +1815,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kiek kojų turi katė?",
+      "prompt": "Kuri organų sistema atsakinga už kūno judesius?",
       "answers": [
-        "Keturi"
+        "Raumenų sistema"
       ],
       "choices": [
-        "Keturi",
-        "Du",
-        "Šeši",
-        "Aštuoni"
+        "Raumenų sistema",
+        "Nervų sistema",
+        "Virškinimo sistema",
+        "Kraujotakos sistema"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, straipsnis „Katė“"
+        "text": "Vikipedia, straipsnis apie raumenų sistemą"
       }
     },
     {
@@ -1891,18 +1891,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Koks gyvūnas turi ilgiausią kaklą?",
+      "prompt": "Kuriais vienetais matuojama temperatūra?",
       "answers": [
-        "Žirafa"
+        "Celsijaus laipsniais"
       ],
       "choices": [
-        "Žirafa",
-        "Kupranugaris",
-        "Dramblys",
-        "Arklys"
+        "Celsijaus laipsniais",
+        "Kilogramais",
+        "Metrais",
+        "Voltais"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, straipsnis „Žirafa“"
+        "text": "Vikipedia, straipsnis apie temperatūrą"
       }
     },
     {
@@ -2670,18 +2670,18 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas susidaro danguje iš vandens garų?",
+      "prompt": "Kokia spalva gaunama sumaišius visas šviesos spektro spalvas?",
       "answers": [
-        "Debesys"
+        "Balta"
       ],
       "choices": [
-        "Debesys",
-        "Žaibas",
-        "Vėjas",
-        "Rasa"
+        "Balta",
+        "Juoda",
+        "Raudona",
+        "Mėlyna"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, straipsnis „Debesis“"
+        "text": "Vikipedia, straipsnis apie šviesos spektrą"
       }
     },
     {
@@ -3544,18 +3544,18 @@
       "category": "mokslas",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas sukelia žemės drebėjimus?",
+      "prompt": "Kaip vadinamas šviesos bangų lenkimas aplink kliūtis?",
       "answers": [
-        "Tektoninių plokščių judėjimas"
+        "Difrakcija"
       ],
       "choices": [
-        "Tektoninių plokščių judėjimas",
-        "Vandenynų srovės",
-        "Saulės aktyvumas",
-        "Stiprus vėjas"
+        "Difrakcija",
+        "Interferencija",
+        "Poliarizacija",
+        "Dispersija"
       ],
       "source": {
-        "text": "Jungtinių Valstijų geologijos tarnyba, medžiaga apie žemės drebėjimus"
+        "text": "Enciklopedija Britannica, straipsnis „Diffraction“"
       }
     },
     {
@@ -4571,14 +4571,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks reiškinys paaiškina vaivorykštės atsiradimą?",
+      "answers": [
+        "Šviesos lūžis ir atspindys"
+      ],
       "choices": [
         "Šviesos lūžis ir atspindys",
         "Garso atspindys",
         "Šilumos perdavimas",
         "Šviesos sugertis"
-      ],
-      "answers": [
-        "Šviesos lūžis ir atspindys"
       ],
       "source": {
         "text": "Britannica, „Rainbow“"
@@ -4590,14 +4590,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks fizikinis dydis rodo medžiagos masės ir tūrio santykį?",
+      "answers": [
+        "Tankis"
+      ],
       "choices": [
         "Tankis",
         "Slėgis",
         "Svoris",
         "Tūris"
-      ],
-      "answers": [
-        "Tankis"
       ],
       "source": {
         "text": "Britannica, „Density“"
@@ -4609,14 +4609,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia jėga priešinasi slystančių paviršių judėjimui?",
+      "answers": [
+        "Trinties jėga"
+      ],
       "choices": [
         "Trinties jėga",
         "Archimedo jėga",
         "Traukos jėga",
         "Tamprumo jėga"
-      ],
-      "answers": [
-        "Trinties jėga"
       ],
       "source": {
         "text": "Britannica, „Friction“"
@@ -4628,14 +4628,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks energijos virsmas vyksta šviečiant kaitinamajai elektros lemputei?",
+      "answers": [
+        "Elektros energija į šviesą ir šilumą"
+      ],
       "choices": [
         "Elektros energija į šviesą ir šilumą",
         "Šviesa į elektrą",
         "Šiluma į elektrą",
         "Mechaninė energija į šviesą"
-      ],
-      "answers": [
-        "Elektros energija į šviesą ir šilumą"
       ],
       "source": {
         "text": "Britannica, „Incandescent lamp“"
@@ -4647,14 +4647,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks šilumos perdavimo būdas vyksta skysčiuose ir dujose dėl srovių?",
+      "answers": [
+        "Konvekcija"
+      ],
       "choices": [
         "Konvekcija",
         "Šilumos laidumas",
         "Spinduliavimas",
         "Garavimas"
-      ],
-      "answers": [
-        "Konvekcija"
       ],
       "source": {
         "text": "Britannica, „Convection“"
@@ -4666,14 +4666,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia medžiaga geriausiai izoliuoja šilumą?",
+      "answers": [
+        "Oras"
+      ],
       "choices": [
         "Oras",
         "Varis",
         "Geležis",
         "Vanduo"
-      ],
-      "answers": [
-        "Oras"
       ],
       "source": {
         "text": "Britannica, „Thermal insulation“"
@@ -4685,14 +4685,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kodėl ledo gabalas plūduriuoja vandenyje?",
+      "answers": [
+        "Ledas mažesnio tankio už vandenį"
+      ],
       "choices": [
         "Ledas mažesnio tankio už vandenį",
         "Ledas šaltesnis už vandenį",
         "Ledas sunkiau tirpsta",
         "Ledas pralaidus šilumai"
-      ],
-      "answers": [
-        "Ledas mažesnio tankio už vandenį"
       ],
       "source": {
         "text": "Britannica, „Ice“"
@@ -4704,14 +4704,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas skysčio virtimas garais bet kurioje temperatūroje?",
+      "answers": [
+        "Garavimas"
+      ],
       "choices": [
         "Garavimas",
         "Virimas",
         "Kondensacija",
         "Lydymasis"
-      ],
-      "answers": [
-        "Garavimas"
       ],
       "source": {
         "text": "Britannica, „Evaporation“"
@@ -4723,14 +4723,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks prietaisas keičia mechaninę energiją į elektros energiją?",
+      "answers": [
+        "Generatorius"
+      ],
       "choices": [
         "Generatorius",
         "Elektros variklis",
         "Transformatorius",
         "Rezistorius"
-      ],
-      "answers": [
-        "Generatorius"
       ],
       "source": {
         "text": "Britannica, „Electric generator“"
@@ -4742,14 +4742,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks prietaisas keičia elektros energiją į mechaninę energiją?",
+      "answers": [
+        "Elektros variklis"
+      ],
       "choices": [
         "Elektros variklis",
         "Generatorius",
         "Kondensatorius",
         "Voltmetras"
-      ],
-      "answers": [
-        "Elektros variklis"
       ],
       "source": {
         "text": "Britannica, „Electric motor“"
@@ -4761,14 +4761,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks metalas geriausiai praleidžia šilumą?",
+      "answers": [
+        "Sidabras"
+      ],
       "choices": [
         "Sidabras",
         "Geležis",
         "Aliuminis",
         "Varis"
-      ],
-      "answers": [
-        "Sidabras"
       ],
       "source": {
         "text": "Britannica, „Thermal conductivity“"
@@ -4780,14 +4780,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kodėl aukštai kalnuose vanduo verda žemesnėje temperatūroje?",
+      "answers": [
+        "Ten mažesnis atmosferos slėgis"
+      ],
       "choices": [
         "Ten mažesnis atmosferos slėgis",
         "Ten mažesnė gravitacija",
         "Ten daugiau deguonies",
         "Ten didesnė oro drėgmė"
-      ],
-      "answers": [
-        "Ten mažesnis atmosferos slėgis"
       ],
       "source": {
         "text": "Britannica, „Boiling point“"
@@ -4799,14 +4799,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia yra gryno vandens terpė kambario temperatūroje?",
+      "answers": [
+        "Neutrali"
+      ],
       "choices": [
         "Neutrali",
         "Rūgšti",
         "Šarminė",
         "Silpnai rūgšti"
-      ],
-      "answers": [
-        "Neutrali"
       ],
       "source": {
         "text": "Britannica, „Water“"
@@ -4818,14 +4818,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri medžiaga yra stipri bazė?",
+      "answers": [
+        "Natrio hidroksidas"
+      ],
       "choices": [
         "Natrio hidroksidas",
         "Acto rūgštis",
         "Citrinų rūgštis",
         "Valgomoji druska"
-      ],
-      "answers": [
-        "Natrio hidroksidas"
       ],
       "source": {
         "text": "Britannica, „Sodium hydroxide“"
@@ -4837,14 +4837,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks indikatorius rūgščioje terpėje paraudonuoja?",
+      "answers": [
+        "Lakmusas"
+      ],
       "choices": [
         "Lakmusas",
         "Fenolftaleinas",
         "Krakmolas",
         "Cukrus"
-      ],
-      "answers": [
-        "Lakmusas"
       ],
       "source": {
         "text": "Britannica, „Litmus“"
@@ -4856,14 +4856,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks procesas vyksta geležiai rūdijant?",
+      "answers": [
+        "Oksidacija"
+      ],
       "choices": [
         "Oksidacija",
         "Redukcija",
         "Sublimacija",
         "Neutralizacija"
-      ],
-      "answers": [
-        "Oksidacija"
       ],
       "source": {
         "text": "Britannica, „Rust“"
@@ -4875,14 +4875,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinama rūgšties ir bazės reakcija?",
+      "answers": [
+        "Neutralizacija"
+      ],
       "choices": [
         "Neutralizacija",
         "Oksidacija",
         "Hidrolizė",
         "Polimerizacija"
-      ],
-      "answers": [
-        "Neutralizacija"
       ],
       "source": {
         "text": "Britannica, „Neutralization“"
@@ -4894,14 +4894,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks dėsnis teigia, kad uždaroje sistemoje medžiagų masė nekinta?",
+      "answers": [
+        "Masės tvermės dėsnis"
+      ],
       "choices": [
         "Masės tvermės dėsnis",
         "Periodinis dėsnis",
         "Energijos tvermės dėsnis",
         "Avogadro dėsnis"
-      ],
-      "answers": [
-        "Masės tvermės dėsnis"
       ],
       "source": {
         "text": "Britannica, „Conservation of mass“"
@@ -4913,14 +4913,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokios dujos susidaro rūgščiai reaguojant su aktyviu metalu?",
+      "answers": [
+        "Vandenilis"
+      ],
       "choices": [
         "Vandenilis",
         "Deguonis",
         "Azotas",
         "Anglies dioksidas"
-      ],
-      "answers": [
-        "Vandenilis"
       ],
       "source": {
         "text": "Britannica, „Hydrogen“"
@@ -4932,14 +4932,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks metalas audringai reaguoja su vandeniu kambario temperatūroje?",
+      "answers": [
+        "Natris"
+      ],
       "choices": [
         "Natris",
         "Auksas",
         "Varis",
         "Sidabras"
-      ],
-      "answers": [
-        "Natris"
       ],
       "source": {
         "text": "Britannica, „Sodium“"
@@ -4951,14 +4951,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks junginys sudaro didžiąją kvarcinio smėlio dalį?",
+      "answers": [
+        "Silicio dioksidas"
+      ],
       "choices": [
         "Silicio dioksidas",
         "Kalcio karbonatas",
         "Geležies oksidas",
         "Natrio chloridas"
-      ],
-      "answers": [
-        "Silicio dioksidas"
       ],
       "source": {
         "text": "Britannica, „Silica“"
@@ -4970,14 +4970,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks junginys yra pagrindinė kaulų ir dantų mineralinė dalis?",
+      "answers": [
+        "Kalcio fosfatas"
+      ],
       "choices": [
         "Kalcio fosfatas",
         "Natrio chloridas",
         "Kalio karbonatas",
         "Geležies oksidas"
-      ],
-      "answers": [
-        "Kalcio fosfatas"
       ],
       "source": {
         "text": "Britannica, „Bone“"
@@ -4989,14 +4989,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia rūgštis yra pagrindinė skrandžio sulčių sudedamoji dalis?",
+      "answers": [
+        "Druskos rūgštis"
+      ],
       "choices": [
         "Druskos rūgštis",
         "Acto rūgštis",
         "Sieros rūgštis",
         "Citrinų rūgštis"
-      ],
-      "answers": [
-        "Druskos rūgštis"
       ],
       "source": {
         "text": "Britannica, „Gastric acid“"
@@ -5008,14 +5008,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia medžiaga vadinama sausuoju ledu?",
+      "answers": [
+        "Anglies dioksidas"
+      ],
       "choices": [
         "Anglies dioksidas",
         "Vanduo",
         "Amoniakas",
         "Metanas"
-      ],
-      "answers": [
-        "Anglies dioksidas"
       ],
       "source": {
         "text": "Britannica, „Dry ice“"
@@ -5027,14 +5027,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks pagrindinis augalų pigmentas sugeria šviesą fotosintezės metu?",
+      "answers": [
+        "Chlorofilas"
+      ],
       "choices": [
         "Chlorofilas",
         "Hemoglobinas",
         "Karotinas",
         "Melaninas"
-      ],
-      "answers": [
-        "Chlorofilas"
       ],
       "source": {
         "text": "Britannica, „Chlorophyll“"
@@ -5046,14 +5046,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks fermentas skrandyje pradeda ardyti baltymus?",
+      "answers": [
+        "Pepsinas"
+      ],
       "choices": [
         "Pepsinas",
         "Lipazė",
         "Amilazė",
         "Celuliazė"
-      ],
-      "answers": [
-        "Pepsinas"
       ],
       "source": {
         "text": "Britannica, „Pepsin“"
@@ -5065,14 +5065,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia imuninės sistemos ląstelė atpažįsta infekuotas organizmo ląsteles?",
+      "answers": [
+        "T limfocitas"
+      ],
       "choices": [
         "T limfocitas",
         "Raudonasis kraujo kūnelis",
         "Kraujo plazma",
         "Trombocitas"
-      ],
-      "answers": [
-        "T limfocitas"
       ],
       "source": {
         "text": "Britannica, „T cell“"
@@ -5084,14 +5084,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks hormonas mažina cukraus kiekį kraujyje?",
+      "answers": [
+        "Insulinas"
+      ],
       "choices": [
         "Insulinas",
         "Adrenalinas",
         "Gliukagonas",
         "Testosteronas"
-      ],
-      "answers": [
-        "Insulinas"
       ],
       "source": {
         "text": "Britannica, „Insulin“"
@@ -5103,14 +5103,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks hormonas sustiprina organizmo reakciją į stresą?",
+      "answers": [
+        "Adrenalinas"
+      ],
       "choices": [
         "Adrenalinas",
         "Insulinas",
         "Melatoninas",
         "Tiroksinas"
-      ],
-      "answers": [
-        "Adrenalinas"
       ],
       "source": {
         "text": "Britannica, „Adrenaline“"
@@ -5122,14 +5122,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia kraujo dalis yra skystoji?",
+      "answers": [
+        "Plazma"
+      ],
       "choices": [
         "Plazma",
         "Raudonieji kraujo kūneliai",
         "Trombocitai",
         "Baltieji kraujo kūneliai"
-      ],
-      "answers": [
-        "Plazma"
       ],
       "source": {
         "text": "Britannica, „Blood plasma“"
@@ -5141,14 +5141,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks raumuo yra didžiausias žmogaus kūne?",
+      "answers": [
+        "Sėdmenų raumuo"
+      ],
       "choices": [
         "Sėdmenų raumuo",
         "Šlaunies raumuo",
         "Širdies raumuo",
         "Blauzdos raumuo"
-      ],
-      "answers": [
-        "Sėdmenų raumuo"
       ],
       "source": {
         "text": "Britannica, „Gluteus maximus“"
@@ -5160,14 +5160,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokie raumenys yra valdomi sąmoningai?",
+      "answers": [
+        "Griaučių raumenys"
+      ],
       "choices": [
         "Griaučių raumenys",
         "Lygieji raumenys",
         "Širdies raumuo",
         "Riebalinis audinys"
-      ],
-      "answers": [
-        "Griaučių raumenys"
       ],
       "source": {
         "text": "Britannica, „Skeletal muscle“"
@@ -5179,14 +5179,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks sąnarys jungia šlaunikaulį su dubens kaulais?",
+      "answers": [
+        "Klubo sąnarys"
+      ],
       "choices": [
         "Klubo sąnarys",
         "Kelio sąnarys",
         "Alkūnės sąnarys",
         "Pečių sąnarys"
-      ],
-      "answers": [
-        "Klubo sąnarys"
       ],
       "source": {
         "text": "Britannica, „Hip joint“"
@@ -5198,14 +5198,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri kraujo grupė laikoma universaliu recipientu?",
+      "answers": [
+        "AB"
+      ],
       "choices": [
         "AB",
         "O",
         "A",
         "B"
-      ],
-      "answers": [
-        "AB"
       ],
       "source": {
         "text": "Britannica, „Blood group“"
@@ -5217,14 +5217,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokio vitamino trūkumas sukelia rachitą?",
+      "answers": [
+        "Vitaminas D"
+      ],
       "choices": [
         "Vitaminas D",
         "Vitaminas C",
         "Vitaminas A",
         "Vitaminas K"
-      ],
-      "answers": [
-        "Vitaminas D"
       ],
       "source": {
         "text": "Britannica, „Rickets“"
@@ -5236,14 +5236,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks mikroelementas būtinas skydliaukės hormonų gamybai?",
+      "answers": [
+        "Jodas"
+      ],
       "choices": [
         "Jodas",
         "Geležis",
         "Kalcis",
         "Cinkas"
-      ],
-      "answers": [
-        "Jodas"
       ],
       "source": {
         "text": "Britannica, „Iodine“"
@@ -5255,14 +5255,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia liga išsivysto trūkstant insulino?",
+      "answers": [
+        "Cukrinis diabetas"
+      ],
       "choices": [
         "Cukrinis diabetas",
         "Anemija",
         "Rachitas",
         "Skorbutas"
-      ],
-      "answers": [
-        "Cukrinis diabetas"
       ],
       "source": {
         "text": "Britannica, „Diabetes mellitus“"
@@ -5274,14 +5274,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks parazitas sukelia maliariją?",
+      "answers": [
+        "Plazmodijas"
+      ],
       "choices": [
         "Plazmodijas",
         "Kocho lazdelė",
         "Gripas",
         "Mielės"
-      ],
-      "answers": [
-        "Plazmodijas"
       ],
       "source": {
         "text": "Britannica, „Malaria“"
@@ -5293,14 +5293,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek nykštukinių planetų pripažįsta Tarptautinė astronomų sąjunga?",
+      "answers": [
+        "Penkios"
+      ],
       "choices": [
         "Penkios",
         "Aštuonios",
         "Devynios",
         "Trys"
-      ],
-      "answers": [
-        "Penkios"
       ],
       "source": {
         "text": "Tarptautinė astronomų sąjunga, 2006 m. rezoliucija"
@@ -5312,14 +5312,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri Saulės sistemos planeta yra karščiausia?",
+      "answers": [
+        "Venera"
+      ],
       "choices": [
         "Venera",
         "Merkurijus",
         "Marsas",
         "Jupiteris"
-      ],
-      "answers": [
-        "Venera"
       ],
       "source": {
         "text": "NASA, „Solar System Exploration“"
@@ -5331,14 +5331,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia galaktika yra mūsų Saulės sistema?",
+      "answers": [
+        "Paukščių takas"
+      ],
       "choices": [
         "Paukščių takas",
         "Andromedos galaktika",
         "Didysis Magelano debesis",
         "Ūsų galaktika"
-      ],
-      "answers": [
-        "Paukščių takas"
       ],
       "source": {
         "text": "Britannica, „Milky Way Galaxy“"
@@ -5350,14 +5350,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks kosminis objektas susidaro žlugus labai masyviai žvaigždei?",
+      "answers": [
+        "Juodoji skylė"
+      ],
       "choices": [
         "Juodoji skylė",
         "Planeta",
         "Kometa",
         "Asteroidas"
-      ],
-      "answers": [
-        "Juodoji skylė"
       ],
       "source": {
         "text": "NASA, „Black Holes“"
@@ -5369,14 +5369,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia ryškiausia naktinio dangaus žvaigždė?",
+      "answers": [
+        "Sirijus"
+      ],
       "choices": [
         "Sirijus",
         "Poliarinė žvaigždė",
         "Vega",
         "Betelgeza"
-      ],
-      "answers": [
-        "Sirijus"
       ],
       "source": {
         "text": "Britannica, „Sirius“"
@@ -5388,14 +5388,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame atmosferos sluoksnyje sudega dauguma meteorų?",
+      "answers": [
+        "Mesosfera"
+      ],
       "choices": [
         "Mesosfera",
         "Troposfera",
         "Stratosfera",
         "Termosfera"
-      ],
-      "answers": [
-        "Mesosfera"
       ],
       "source": {
         "text": "Britannica, „Mesosphere“"
@@ -5407,14 +5407,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks yra giliausias ežeras pasaulyje?",
+      "answers": [
+        "Baikalo ežeras"
+      ],
       "choices": [
         "Baikalo ežeras",
         "Viktorijos ežeras",
         "Viršutinis ežeras",
         "Žuvinto ežeras"
-      ],
-      "answers": [
-        "Baikalo ežeras"
       ],
       "source": {
         "text": "Britannica, „Lake Baikal“"
@@ -5426,14 +5426,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia upė yra didžiausia pasaulyje pagal vandens tūrį?",
+      "answers": [
+        "Amazonė"
+      ],
       "choices": [
         "Amazonė",
         "Nilas",
         "Misisipė",
         "Jangdzė"
-      ],
-      "answers": [
-        "Amazonė"
       ],
       "source": {
         "text": "Britannica, „Amazon River“"
@@ -5445,14 +5445,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia yra didžiausia šalta dykuma pasaulyje?",
+      "answers": [
+        "Antarktida"
+      ],
       "choices": [
         "Antarktida",
         "Sahara",
         "Gobio dykuma",
         "Atakamos dykuma"
-      ],
-      "answers": [
-        "Antarktida"
       ],
       "source": {
         "text": "Britannica, „Desert“"
@@ -5464,14 +5464,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas kūno greičio kitimas laikui bėgant?",
+      "answers": [
+        "Pagreitis"
+      ],
       "choices": [
         "Pagreitis",
         "Greitis",
         "Kelias",
         "Jėga"
-      ],
-      "answers": [
-        "Pagreitis"
       ],
       "source": {
         "text": "Vikipedija, straipsnis apie pagreitį"
@@ -6850,7 +6850,7 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Saulė yra žvaigždė.",
+      "prompt": "Šviesa ore plinta tiesia linija.",
       "answers": [
         "Tiesa"
       ],
@@ -6859,7 +6859,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "NASA, Saulės sistemos aprašymas"
+        "text": "Vikipedia, straipsnis apie šviesos sklidimą"
       }
     },
     {
@@ -7020,7 +7020,7 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Voras yra vabzdys.",
+      "prompt": "Vanduo yra organinė medžiaga.",
       "answers": [
         "Netiesa"
       ],
@@ -7029,7 +7029,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Britannica, voragyvių straipsnis"
+        "text": "Vikipedia, straipsnis apie vandenį"
       }
     },
     {
@@ -7139,7 +7139,7 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Ledas yra sunkesnis už vandenį.",
+      "prompt": "Elektronas yra didesnis už atomą.",
       "answers": [
         "Netiesa"
       ],
@@ -7148,7 +7148,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Britannica, ledo tankio straipsnis"
+        "text": "Vikipedia, straipsnis apie atomą"
       }
     },
     {
@@ -7547,7 +7547,7 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Sniegas yra užšalęs vanduo.",
+      "prompt": "Žmogaus organizmas sudarytas iš ląstelių.",
       "answers": [
         "Tiesa"
       ],
@@ -7556,7 +7556,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Pasaulio meteorologijos organizacija, kritulių aprašymas"
+        "text": "Vikipedia, straipsnis apie ląstelę"
       }
     },
     {
@@ -7667,12 +7667,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Šviesos greitis vandenyje yra mažesnis negu vakuume.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Šviesos greitis“"
@@ -7684,11 +7684,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Dešinysis žmogaus plautis turi dvi skiltis.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7701,11 +7701,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Plaučių arterijomis į plaučius teka deguonimi turtingas kraujas.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7718,12 +7718,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Saturno mėnulį Titaną gaubia tanki atmosfera.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Titanas“"
@@ -7735,11 +7735,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Veneros atmosferoje vyrauja azotas.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7752,11 +7752,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Vandens molekulė yra tiesios formos.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7769,11 +7769,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Kvarcas yra kietesnis už deimantą.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7786,11 +7786,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Izotopų branduoliuose yra skirtingas protonų skaičius.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7803,12 +7803,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Katodiniai spinduliai yra elektronų srautas.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Katodiniai spinduliai“"
@@ -7820,12 +7820,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Riebalai vienam gramui suteikia daugiau energijos negu angliavandeniai.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Maistinė energija“"
@@ -7837,11 +7837,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Delfinai miega vienu metu abiem smegenų pusrutuliais.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7854,11 +7854,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Visi grybai yra vienaląsčiai organizmai.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7871,12 +7871,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Plaukus daugiausia sudaro baltymas keratinas.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Keratinas“"
@@ -7888,12 +7888,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Šviesa iš oro į stiklą pereina lūždama link normalės.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Snello dėsnis“"
@@ -7905,11 +7905,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Ultravioletiniai spinduliai turi ilgesnį bangos ilgį negu matoma šviesa.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7922,11 +7922,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Radijo bangos vakuume sklinda lėčiau už matomą šviesą.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7939,11 +7939,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Tamsioji medžiaga skleidžia matomą šviesą.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -7956,12 +7956,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Paukščių Takas yra spiralinė galaktika.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Paukščių Takas“"
@@ -7973,12 +7973,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Andromedos galaktika yra artimiausia didelė galaktika mūsų galaktikai.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Andromedos galaktika“"
@@ -7990,12 +7990,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Žemės magnetosfera nukreipia dalį saulės vėjo dalelių.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Magnetosfera“"
@@ -8007,11 +8007,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Marmuras susidaro iš smiltainio.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8024,11 +8024,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Vandens virimo temperatūra visiškai nepriklauso nuo aplinkos slėgio.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8041,12 +8041,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Sausas ledas yra kieta anglies dioksido forma.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Sausas ledas“"
@@ -8058,12 +8058,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Amoniako vandeninis tirpalas yra bazinis.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Amoniakas“"
@@ -8075,11 +8075,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Auksas ore oksiduojasi taip pat greitai kaip geležis.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8092,12 +8092,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Aliuminis ore pasidengia plona apsaugine oksido plėvele.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Aliuminis“"
@@ -8109,11 +8109,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Ribosomos yra apsuptos dviejų membranų.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8126,12 +8126,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Chloroplastai turi savo deoksiribonukleorūgštį.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Chloroplastas“"
@@ -8143,12 +8143,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Žmogaus raudonieji kraujo kūneliai neturi branduolio.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Eritrocitas“"
@@ -8160,11 +8160,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Fermentai padidina cheminės reakcijos aktyvacijos energiją.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8177,11 +8177,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Fermentai pakeičia cheminės pusiausvyros konstantą.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8194,12 +8194,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Deoksiribonukleorūgšties replikacija yra pusiau konservatyvi.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Replikacija“"
@@ -8211,12 +8211,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Jupiterio masė didesnė už visų kitų Saulės sistemos planetų masę kartu.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Jupiteris“"
@@ -8228,11 +8228,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Venera aplink Saulę apsisuka greičiau negu Merkurijus.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8245,12 +8245,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Dauguma asteroidų skrieja tarp Marso ir Jupiterio orbitų.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Asteroidų juosta“"
@@ -8262,11 +8262,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Ozono sluoksnis yra troposferoje.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8279,12 +8279,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Vandens garai prisideda prie šiltnamio efekto.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Šiltnamio efektas“"
@@ -8296,11 +8296,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Žemės pluta po vandenynais yra storesnė negu po žemynais.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8313,11 +8313,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Radioaktyvaus skilimo greitis labai priklauso nuo temperatūros.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8330,12 +8330,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Alfa dalelė yra helio branduolys.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Alfa dalelė“"
@@ -8347,12 +8347,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Kometos uodega paprastai nukreipta nuo Saulės.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Kometa“"
@@ -8364,11 +8364,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Meteoritas yra kosmose skriejantis uolienų gabalas.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8381,12 +8381,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Grynas vanduo beveik nelaidžia elektros srovės.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Elektrinis laidumas“"
@@ -8398,11 +8398,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Šiluma savaime pereina iš šaltesnio kūno į šiltesnį.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8415,11 +8415,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Kūno svoris ir masė yra tas pats fizikinis dydis.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8432,11 +8432,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Stiklas yra kristalinė medžiaga.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8449,11 +8449,11 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Katalizatorius reakcijos metu sunaudojamas.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8466,12 +8466,12 @@
       "difficulty": "medium",
       "type": "true_false",
       "prompt": "Kvazarai yra labai tolimi ir labai šviesūs aktyvieji galaktikų branduoliai.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Vikipedija, straipsnis „Kvazaras“"
@@ -10494,7 +10494,7 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Koks kosminis teleskopas matomas šioje nuotraukoje?",
+      "prompt": "Koks kosminis teleskopas matomas nuotraukoje?",
       "answers": [
         "Hablo kosminis teleskopas"
       ],
@@ -10519,7 +10519,7 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Kokios molekulės struktūra pavaizduota paveikslėlyje?",
+      "prompt": "Kokios molekulės struktūra pavaizduota schemoje?",
       "answers": [
         "Deoksiribonukleorūgštis"
       ],
@@ -10544,7 +10544,7 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Kokia lentelė pavaizduota paveikslėlyje?",
+      "prompt": "Kokia lentelė matoma paveikslėlyje?",
       "answers": [
         "Periodinė cheminių elementų lentelė"
       ],
@@ -10584,7 +10584,7 @@
         "alt": "Questacono mokslo muziejuje Kanberoje eksponuojamas žaibo simuliatorius"
       },
       "source": {
-        "text": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Tamron 28-75mm f/2.8",
+        "text": "fir0002 / Flagstaffotos",
         "url": "https://commons.wikimedia.org/wiki/File:Lightning_simulator_questacon02.jpg",
         "license": "GFDL 1.2"
       }
@@ -10594,7 +10594,7 @@
       "category": "mokslas",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Kieno atvaizdas atsispindi astronauto šalmo vizjere šioje nuotraukoje?",
+      "prompt": "Kieno atvaizdas atsispindi astronauto Bazo Oldrino šalmo skydelyje?",
       "answers": [
         "Neilas Armstrongas"
       ],
@@ -10606,7 +10606,7 @@
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/1280px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg",
-        "alt": "Astronautas Bazas Oldrinas Mėnulyje, jo šalmo vizjere atsispindi jį fotografuojantis Nilas Armstrongas ir Mėnulio modulis"
+        "alt": "Astronautas Bazas Oldrinas Mėnulyje, jo šalmo skydelyje atsispindi jį fotografuojantis Neilas Armstrongas ir Mėnulio modulis"
       },
       "source": {
         "text": "Neil A. Armstrong",
@@ -10634,7 +10634,7 @@
         "alt": "Infrastruktūros schema Ženevos apylinkėse su dideliu greitintuvo žiedu ir kitais įrenginiais"
       },
       "source": {
-        "text": "Chepry 💬 ( Andrzej Barabasz ) 📷 🇵🇱",
+        "text": "Chepry (Andrzej Barabasz)",
         "url": "https://commons.wikimedia.org/wiki/File:CERN_LHC_map_en_AB.svg",
         "license": "CC BY-SA 4.0"
       }
@@ -10644,12 +10644,9 @@
       "category": "mokslas",
       "difficulty": "hard",
       "type": "image",
-      "prompt": "Kokio tipo mikroskopas pavaizduotas šioje nuotraukoje?",
+      "prompt": "Kokio tipo mikroskopas matomas nuotraukoje?",
       "answers": [
-        "Šviesinis mikroskopas",
-        "Elektroninis mikroskopas",
-        "Jonų mikroskopas",
-        "Rentgeno mikroskopas"
+        "Šviesinis mikroskopas"
       ],
       "choices": [
         "Šviesinis mikroskopas",
@@ -10687,7 +10684,7 @@
         "alt": "Naktinis uostas ir švyturys per perkūniją su žaibu"
       },
       "source": {
-        "text": "Maxime Raynal from France",
+        "text": "Maxime Raynal",
         "url": "https://commons.wikimedia.org/wiki/File:Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg",
         "license": "CC BY 2.0"
       }
@@ -10720,15 +10717,15 @@
       "prompt": "Šioje Hablo teleskopo nuotraukoje iš galaktikos branduolio matyti ryškus dujų ___.",
       "answers": [
         "pliūpsnis",
-        "dujų pliūpsnis",
-        "reliatyvistinis pliūpsnis"
+        "reliatyvistinis pliūpsnis",
+        "srovė"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Messier_87_Hubble_WikiSky.jpg/1280px-Messier_87_Hubble_WikiSky.jpg",
         "alt": "Hablo teleskopo nuotrauka, kurioje iš galaktikos branduolio matyti ryškus dujų pliūpsnis"
       },
       "source": {
-        "text": "en:NASA , en:STScI , en:WikiSky",
+        "text": "NASA, STScI, WikiSky",
         "url": "https://commons.wikimedia.org/wiki/File:Messier_87_Hubble_WikiSky.jpg",
         "license": "Public domain"
       }
@@ -10738,9 +10735,9 @@
       "category": "mokslas",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Nuotraukoje prie tamsaus uolienos gabalo prilipęs neodimio ___.",
+      "prompt": "Nuotraukoje prie rankoje laikomo magneto prilipo juodas mineralas ___.",
       "answers": [
-        "magnetas"
+        "magnetitas"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Magnetite_sample_with_neodymium_magnet.jpg/1280px-Magnetite_sample_with_neodymium_magnet.jpg",

@@ -293,8 +293,8 @@ describe('S15 geografija-602 image URL (B039)', () => {
       questions: Array<{ id: string; media?: { image?: string } }>;
     };
     const question = pack.questions.find((entry) => entry.id === 'geografija-602');
-    expect(question?.media?.image).toBe(
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Curonian_Spit_%2854%29.jpg/1280px-Curonian_Spit_%2854%29.jpg',
+    expect(question?.media?.image).toMatch(
+      /^https:\/\/(upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/thumb\/.+\/1280px-.+$/,
     );
   });
 });

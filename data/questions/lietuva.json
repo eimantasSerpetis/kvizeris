@@ -10,18 +10,18 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia yra Lietuvos sostinė?",
+      "prompt": "Kokioje laiko zonoje yra Lietuva?",
       "answers": [
-        "Vilnius"
+        "Rytų Europos laiko"
       ],
       "choices": [
-        "Vilnius",
-        "Kaunas",
-        "Klaipėda",
-        "Šiauliai"
+        "Rytų Europos laiko",
+        "Vidurio Europos laiko",
+        "Vakarų Europos laiko",
+        "Maskvos laiko"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -29,18 +29,18 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Koks miestas yra antras pagal gyventojų skaičių Lietuvoje?",
+      "prompt": "Kuriai religijai priklauso dauguma Lietuvos gyventojų?",
       "answers": [
-        "Kaunas"
+        "Katalikybė"
       ],
       "choices": [
-        "Kaunas",
-        "Klaipėda",
-        "Šiauliai",
-        "Panevėžys"
+        "Katalikybė",
+        "Stačiatikybė",
+        "Liuteronybė",
+        "Islamas"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvos statistikos departamentas"
+        "text": "Lietuvos statistikos departamentas"
       }
     },
     {
@@ -59,7 +59,7 @@
         "Palanga"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -78,7 +78,7 @@
         "Nevėžis"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -86,18 +86,18 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia upė teka per Vilnių?",
+      "prompt": "Kuriais metais „Tautiška giesmė“ įteisinta Lietuvos valstybiniu himnu?",
       "answers": [
-        "Neris"
+        "1999"
       ],
       "choices": [
-        "Neris",
-        "Nemunas",
-        "Žeimena",
-        "Šventoji"
+        "1999",
+        "1990",
+        "1992",
+        "2004"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Lietuvos Respublikos valstybės himno įstatymas"
       }
     },
     {
@@ -105,18 +105,18 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Koks ežeras yra didžiausias Lietuvoje?",
+      "prompt": "Kuris Lietuvos miestas vadinamas Saulės miestu?",
       "answers": [
-        "Drūkšiai"
+        "Šiauliai"
       ],
       "choices": [
-        "Drūkšiai",
-        "Tauragnas",
-        "Asveja",
-        "Galstas"
+        "Šiauliai",
+        "Panevėžys",
+        "Utena",
+        "Alytus"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -135,7 +135,7 @@
         "Viduržemio jūra"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -154,7 +154,7 @@
         "Estija"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -173,7 +173,7 @@
         "Rusija"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -192,7 +192,7 @@
         "Estija"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -200,18 +200,18 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kiek apskričių yra Lietuvoje?",
+      "prompt": "Kuriais metais Lietuvoje vėl įvesta privalomoji karo tarnyba?",
       "answers": [
-        "Dešimt"
+        "2015"
       ],
       "choices": [
-        "Dešimt",
-        "Devynios",
-        "Vienuolika",
-        "Aštuonios"
+        "2015",
+        "2004",
+        "2010",
+        "2019"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvos Respublikos teritorijos administracinių vienetų ir jų ribų įstatymas"
+        "text": "Lietuvos Respublikos krašto apsaugos ministerija"
       }
     },
     {
@@ -230,7 +230,7 @@
         "Rambynas"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -249,7 +249,7 @@
         "Anykščiai"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -268,7 +268,7 @@
         "Klaipėda"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -287,7 +287,7 @@
         "Jonava"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -306,7 +306,7 @@
         "Venta"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -325,7 +325,7 @@
         "Varėna"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -333,18 +333,18 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Koks miestas laikomas Žemaitijos centru?",
+      "prompt": "Kas skiria Lietuvos ministrą pirmininką?",
       "answers": [
-        "Telšiai"
+        "Prezidentas"
       ],
       "choices": [
-        "Telšiai",
-        "Šiauliai",
-        "Panevėžys",
-        "Utena"
+        "Prezidentas",
+        "Seimas",
+        "Konstitucinis Teismas",
+        "Vyriausybė"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Lietuvos Respublikos Konstitucija"
       }
     },
     {
@@ -363,7 +363,7 @@
         "Kiemo sala"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -382,7 +382,7 @@
         "Sausio tryliktąją"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvos Respublikos šventinių dienų įstatymas"
+        "text": "Lietuvos Respublikos šventinių dienų įstatymas"
       }
     },
     {
@@ -401,7 +401,7 @@
         "Sausio tryliktąją"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvos Respublikos šventinių dienų įstatymas"
+        "text": "Lietuvos Respublikos šventinių dienų įstatymas"
       }
     },
     {
@@ -420,7 +420,7 @@
         "Grynas, gilus dangus"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvos Respublikos himno įstatymas"
+        "text": "Lietuvos Respublikos himno įstatymas"
       }
     },
     {
@@ -439,7 +439,7 @@
         "Antanas Baranauskas"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -458,7 +458,7 @@
         "Geltona, raudona, žalia"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvos Respublikos valstybės vėliavos įstatymas"
+        "text": "Lietuvos Respublikos valstybės vėliavos įstatymas"
       }
     },
     {
@@ -477,7 +477,7 @@
         "Žalgirio kryžius"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvos Respublikos valstybės herbo įstatymas"
+        "text": "Lietuvos Respublikos valstybės herbo įstatymas"
       }
     },
     {
@@ -496,7 +496,7 @@
         "Zlotas"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvos bankas"
+        "text": "Lietuvos bankas"
       }
     },
     {
@@ -515,7 +515,7 @@
         "Du tūkstančiai devintieji metai"
       ],
       "source": {
-        "text": "Šaltinis: Europos Sąjungos institucijos"
+        "text": "Europos Sąjungos institucijos"
       }
     },
     {
@@ -534,7 +534,7 @@
         "Du tūkstančiai devintieji metai"
       ],
       "source": {
-        "text": "Šaltinis: NATO institucijos"
+        "text": "NATO institucijos"
       }
     },
     {
@@ -553,7 +553,7 @@
         "Algirdas"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -572,7 +572,7 @@
         "Švitrigaila"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -591,7 +591,7 @@
         "Dvidešimt devynios"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -610,7 +610,7 @@
         "Tulpė"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -629,7 +629,7 @@
         "Eglė"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -648,7 +648,7 @@
         "Gulbė"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -667,7 +667,7 @@
         "Plaukimas"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -686,7 +686,7 @@
         "Bulviniai blynai"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -705,7 +705,7 @@
         "Vištienos sriuba"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -724,7 +724,7 @@
         "Kūčios"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvos Respublikos šventinių dienų įstatymas"
+        "text": "Lietuvos Respublikos šventinių dienų įstatymas"
       }
     },
     {
@@ -743,7 +743,7 @@
         "Velykos"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -762,7 +762,7 @@
         "Kūčios"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -781,7 +781,7 @@
         "Jonas Biliūnas"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -800,7 +800,7 @@
         "Vincas Mykolaitis-Putinas"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -819,7 +819,7 @@
         "Aktorius ir režisierius"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -838,7 +838,7 @@
         "Rusų kalba"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvos Respublikos Konstitucija"
+        "text": "Lietuvos Respublikos Konstitucija"
       }
     },
     {
@@ -857,7 +857,7 @@
         "Šiauliai"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvos nacionalinis kultūros centras"
+        "text": "Lietuvos nacionalinis kultūros centras"
       }
     },
     {
@@ -876,7 +876,7 @@
         "Žemaitijos mugė"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -884,18 +884,18 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kiek kaimyninių valstybių turi Lietuva?",
+      "prompt": "Kuriais metais į kosmosą paleistas pirmasis lietuviškas palydovas?",
       "answers": [
-        "Keturias"
+        "2014"
       ],
       "choices": [
-        "Keturias",
-        "Tris",
-        "Dvi",
-        "Penkias"
+        "2014",
+        "2004",
+        "2010",
+        "2018"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Vilniaus universiteto palydovo „LituanicaSAT-1“ aprašymas"
       }
     },
     {
@@ -914,7 +914,7 @@
         "Kūčios"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvos Respublikos šventinių dienų įstatymas"
+        "text": "Lietuvos Respublikos šventinių dienų įstatymas"
       }
     },
     {
@@ -922,15 +922,15 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Koks miestas yra trečias pagal gyventojų skaičių Lietuvoje?",
-      "choices": [
-        "Klaipėda",
-        "Šiauliai",
-        "Panevėžys",
-        "Alytus"
-      ],
+      "prompt": "Kiek miestų yra Lietuvoje?",
       "answers": [
-        "Klaipėda"
+        "103"
+      ],
+      "choices": [
+        "103",
+        "83",
+        "123",
+        "143"
       ],
       "source": {
         "text": "Lietuvos statistikos departamentas"
@@ -942,14 +942,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokio miesto senamiestis yra įrašytas į UNESCO pasaulio paveldo sąrašą?",
+      "answers": [
+        "Vilnius"
+      ],
       "choices": [
         "Vilnius",
         "Kaunas",
         "Klaipėda",
         "Trakai"
-      ],
-      "answers": [
-        "Vilnius"
       ],
       "source": {
         "text": "UNESCO pasaulio paveldo centras"
@@ -961,14 +961,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris miestas buvo laikinoji Lietuvos sostinė?",
+      "answers": [
+        "Kaunas"
+      ],
       "choices": [
         "Kaunas",
         "Vilnius",
         "Klaipėda",
         "Šiauliai"
-      ],
-      "answers": [
-        "Kaunas"
       ],
       "source": {
         "text": "Lietuvos istorijos vadovai"
@@ -980,14 +980,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks miestas garsėja pilimi ant ežero?",
+      "answers": [
+        "Trakai"
+      ],
       "choices": [
         "Trakai",
         "Kaunas",
         "Klaipėda",
         "Alytus"
-      ],
-      "answers": [
-        "Trakai"
       ],
       "source": {
         "text": "Trakų istorinis nacionalinis parkas"
@@ -999,14 +999,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks miestas yra Kuršių nerijoje?",
+      "answers": [
+        "Nida"
+      ],
       "choices": [
         "Nida",
         "Klaipėda",
         "Palanga",
         "Šventoji"
-      ],
-      "answers": [
-        "Nida"
       ],
       "source": {
         "text": "Kuršių nerijos nacionalinis parkas"
@@ -1018,14 +1018,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia upė teka per Klaipėdą?",
+      "answers": [
+        "Danė"
+      ],
       "choices": [
         "Danė",
         "Nemunas",
         "Neris",
         "Šventoji"
-      ],
-      "answers": [
-        "Danė"
       ],
       "source": {
         "text": "Klaipėdos miesto savivaldybė"
@@ -1037,14 +1037,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks yra giliausias Lietuvos ežeras?",
+      "answers": [
+        "Tauragnas"
+      ],
       "choices": [
         "Tauragnas",
         "Asveja",
         "Dūkštas",
         "Platelių"
-      ],
-      "answers": [
-        "Tauragnas"
       ],
       "source": {
         "text": "Lietuvos ežerų tyrimai"
@@ -1055,18 +1055,18 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia upė įteka į Kuršių marias?",
-      "choices": [
-        "Nemunas",
-        "Neris",
-        "Nevėžis",
-        "Šventoji"
-      ],
+      "prompt": "Kas parašė apysaką „Paskenduolė“?",
       "answers": [
-        "Nemunas"
+        "Antanas Vienuolis"
+      ],
+      "choices": [
+        "Antanas Vienuolis",
+        "Jonas Biliūnas",
+        "Žemaitė",
+        "Kazys Boruta"
       ],
       "source": {
-        "text": "Lietuvos geografijos vadovai"
+        "text": "Visuotinė lietuvių enciklopedija, Antanas Vienuolis"
       }
     },
     {
@@ -1075,14 +1075,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia valstybė yra pietinis Lietuvos kaimynas?",
+      "answers": [
+        "Lenkija"
+      ],
       "choices": [
         "Lenkija",
         "Latvija",
         "Baltarusija",
         "Rusija"
-      ],
-      "answers": [
-        "Lenkija"
       ],
       "source": {
         "text": "Lietuvos Respublikos užsienio reikalų ministerija"
@@ -1094,14 +1094,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia yra didžiausia Lietuvos lagūna?",
+      "answers": [
+        "Kuršių marios"
+      ],
       "choices": [
         "Kuršių marios",
         "Atsarginė įlanka",
         "Rygos įlanka",
         "Gdansko įlanka"
-      ],
-      "answers": [
-        "Kuršių marios"
       ],
       "source": {
         "text": "Lietuvos geografijos vadovai"
@@ -1113,14 +1113,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokio miesto vardas pirmą kartą paminėtas 1323 metais?",
+      "answers": [
+        "Vilnius"
+      ],
       "choices": [
         "Vilnius",
         "Kaunas",
         "Klaipėda",
         "Trakai"
-      ],
-      "answers": [
-        "Vilnius"
       ],
       "source": {
         "text": "Lietuvos istorijos šaltiniai"
@@ -1132,14 +1132,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks valdovas pirmą kartą paminėjo Vilnių?",
+      "answers": [
+        "Gediminas"
+      ],
       "choices": [
         "Gediminas",
         "Vytautas",
         "Mindaugas",
         "Kęstutis"
-      ],
-      "answers": [
-        "Gediminas"
       ],
       "source": {
         "text": "Lietuvos istorijos vadovai"
@@ -1151,14 +1151,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks yra Lietuvos parlamento pavadinimas?",
+      "answers": [
+        "Seimas"
+      ],
       "choices": [
         "Seimas",
         "Kongresas",
         "Parlamentas",
         "Taryba"
-      ],
-      "answers": [
-        "Seimas"
       ],
       "source": {
         "text": "Lietuvos Respublikos Konstitucija"
@@ -1170,14 +1170,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek narių turi Lietuvos Seimas?",
+      "answers": [
+        "141"
+      ],
       "choices": [
         "141",
         "100",
         "150",
         "120"
-      ],
-      "answers": [
-        "141"
       ],
       "source": {
         "text": "Lietuvos Respublikos Konstitucija"
@@ -1189,14 +1189,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks yra aukščiausias Lietuvos valstybės pareigūnas?",
+      "answers": [
+        "Prezidentas"
+      ],
       "choices": [
         "Prezidentas",
         "Ministras pirmininkas",
         "Seimo pirmininkas",
         "Teisingumo ministras"
-      ],
-      "answers": [
-        "Prezidentas"
       ],
       "source": {
         "text": "Lietuvos Respublikos Konstitucija"
@@ -1208,14 +1208,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek kadencijų iš eilės gali būti renkamas Lietuvos prezidentas?",
+      "answers": [
+        "Dvi"
+      ],
       "choices": [
         "Dvi",
         "Vieną",
         "Tris",
         "Keturi"
-      ],
-      "answers": [
-        "Dvi"
       ],
       "source": {
         "text": "Lietuvos Respublikos Konstitucija"
@@ -1227,14 +1227,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks dokumentas yra pagrindinis Lietuvos įstatymas?",
+      "answers": [
+        "Konstitucija"
+      ],
       "choices": [
         "Konstitucija",
         "Statutas",
         "Deklaracija",
         "Kodeksas"
-      ],
-      "answers": [
-        "Konstitucija"
       ],
       "source": {
         "text": "Lietuvos Respublikos Konstitucija"
@@ -1246,14 +1246,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kur posėdžiauja Lietuvos Seimas?",
+      "answers": [
+        "Vilniuje"
+      ],
       "choices": [
         "Vilniuje",
         "Kaune",
         "Klaipėdoje",
         "Šiauliuose"
-      ],
-      "answers": [
-        "Vilniuje"
       ],
       "source": {
         "text": "Lietuvos Respublikos Seimas"
@@ -1265,14 +1265,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks instrumentas yra lietuvių liaudies instrumentas?",
+      "answers": [
+        "Kanklės"
+      ],
       "choices": [
         "Kanklės",
         "Bandūra",
         "Gitara",
         "Smuikas"
-      ],
-      "answers": [
-        "Kanklės"
       ],
       "source": {
         "text": "Lietuvių etninės kultūros medžiaga"
@@ -1284,14 +1284,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia šventė minima sausio pirmą dieną?",
+      "answers": [
+        "Naujieji metai"
+      ],
       "choices": [
         "Naujieji metai",
         "Kalėdos",
         "Joninės",
         "Vėlinės"
-      ],
-      "answers": [
-        "Naujieji metai"
       ],
       "source": {
         "text": "Lietuvos švenčių kalendorius"
@@ -1303,14 +1303,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia šventė minima vasario keturioliktą dieną?",
+      "answers": [
+        "Valentino diena"
+      ],
       "choices": [
         "Valentino diena",
         "Kaziuko mugė",
         "Užgavėnės",
         "Moterų diena"
-      ],
-      "answers": [
-        "Valentino diena"
       ],
       "source": {
         "text": "Lietuvos švenčių kalendorius"
@@ -1322,14 +1322,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia šventė minima kovo aštuntą dieną?",
+      "answers": [
+        "Tarptautinė moterų diena"
+      ],
       "choices": [
         "Tarptautinė moterų diena",
         "Tarptautinė darbo diena",
         "Mokslo ir žinių diena",
         "Valentino diena"
-      ],
-      "answers": [
-        "Tarptautinė moterų diena"
       ],
       "source": {
         "text": "Lietuvos švenčių kalendorius"
@@ -1341,14 +1341,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia šventė minima gegužės pirmą dieną?",
+      "answers": [
+        "Tarptautinė darbo diena"
+      ],
       "choices": [
         "Tarptautinė darbo diena",
         "Tarptautinė moterų diena",
         "Mokslo ir žinių diena",
         "Naujieji metai"
-      ],
-      "answers": [
-        "Tarptautinė darbo diena"
       ],
       "source": {
         "text": "Lietuvos švenčių kalendorius"
@@ -1360,14 +1360,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia šventė minima rugsėjo pirmą dieną?",
+      "answers": [
+        "Mokslo ir žinių diena"
+      ],
       "choices": [
         "Mokslo ir žinių diena",
         "Tarptautinė darbo diena",
         "Tarptautinė moterų diena",
         "Kalėdos"
-      ],
-      "answers": [
-        "Mokslo ir žinių diena"
       ],
       "source": {
         "text": "Lietuvos švenčių kalendorius"
@@ -1379,14 +1379,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia šventė minima lapkričio pirmą dieną?",
+      "answers": [
+        "Visų Šventųjų diena"
+      ],
       "choices": [
         "Visų Šventųjų diena",
         "Vėlinės",
         "Kalėdos",
         "Naujieji metai"
-      ],
-      "answers": [
-        "Visų Šventųjų diena"
       ],
       "source": {
         "text": "Lietuvos švenčių kalendorius"
@@ -1398,14 +1398,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia šventė minima gruodžio dvidešimt penktą dieną?",
+      "answers": [
+        "Kalėdos"
+      ],
       "choices": [
         "Kalėdos",
         "Kūčios",
         "Naujieji metai",
         "Antroji Kalėdų diena"
-      ],
-      "answers": [
-        "Kalėdos"
       ],
       "source": {
         "text": "Lietuvos švenčių kalendorius"
@@ -1417,14 +1417,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia šventė minima gruodžio dvidešimt šeštą dieną?",
+      "answers": [
+        "Antroji Kalėdų diena"
+      ],
       "choices": [
         "Antroji Kalėdų diena",
         "Kalėdos",
         "Kūčios",
         "Naujieji metai"
-      ],
-      "answers": [
-        "Antroji Kalėdų diena"
       ],
       "source": {
         "text": "Lietuvos švenčių kalendorius"
@@ -1436,14 +1436,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia šventė minima balandžio pirmą dieną?",
+      "answers": [
+        "Melagių diena"
+      ],
       "choices": [
         "Melagių diena",
         "Velykos",
         "Užgavėnės",
         "Kaziuko mugė"
-      ],
-      "answers": [
-        "Melagių diena"
       ],
       "source": {
         "text": "Lietuvos švenčių kalendorius"
@@ -1455,14 +1455,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks miestas yra vadinamas Aukštaitijos sostine?",
+      "answers": [
+        "Panevėžys"
+      ],
       "choices": [
         "Panevėžys",
         "Šiauliai",
         "Marijampolė",
         "Alytus"
-      ],
-      "answers": [
-        "Panevėžys"
       ],
       "source": {
         "text": "Lietuvos regionų aprašai"
@@ -1474,14 +1474,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks miestas yra vadinamas Šiaurės Lietuvos sostine?",
+      "answers": [
+        "Šiauliai"
+      ],
       "choices": [
         "Šiauliai",
         "Panevėžys",
         "Marijampolė",
         "Alytus"
-      ],
-      "answers": [
-        "Šiauliai"
       ],
       "source": {
         "text": "Lietuvos regionų aprašai"
@@ -1493,14 +1493,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks miestas yra vadinamas Suvalkijos sostine?",
+      "answers": [
+        "Marijampolė"
+      ],
       "choices": [
         "Marijampolė",
         "Alytus",
         "Šiauliai",
         "Panevėžys"
-      ],
-      "answers": [
-        "Marijampolė"
       ],
       "source": {
         "text": "Lietuvos regionų aprašai"
@@ -1512,14 +1512,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokio miesto krepšinio komanda yra „Žalgiris“?",
+      "answers": [
+        "Kaunas"
+      ],
       "choices": [
         "Kaunas",
         "Vilnius",
         "Klaipėda",
         "Šiauliai"
-      ],
-      "answers": [
-        "Kaunas"
       ],
       "source": {
         "text": "Lietuvos krepšinio lyga"
@@ -1531,14 +1531,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokio miesto krepšinio komanda yra „Lietuvos rytas“?",
+      "answers": [
+        "Vilnius"
+      ],
       "choices": [
         "Vilnius",
         "Kaunas",
         "Klaipėda",
         "Šiauliai"
-      ],
-      "answers": [
-        "Vilnius"
       ],
       "source": {
         "text": "Lietuvos krepšinio lyga"
@@ -1550,14 +1550,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje garsėja Rūta Meilutytė?",
+      "answers": [
+        "Plaukimas"
+      ],
       "choices": [
         "Plaukimas",
         "Krepšinis",
         "Lengvoji atletika",
         "Dviračių sportas"
-      ],
-      "answers": [
-        "Plaukimas"
       ],
       "source": {
         "text": "Lietuvos sporto enciklopedija"
@@ -1569,14 +1569,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje garsėja Laura Asadauskaitė?",
+      "answers": [
+        "Šiuolaikinė penkiakovė"
+      ],
       "choices": [
         "Šiuolaikinė penkiakovė",
         "Plaukimas",
         "Krepšinis",
         "Tenisas"
-      ],
-      "answers": [
-        "Šiuolaikinė penkiakovė"
       ],
       "source": {
         "text": "Lietuvos sporto enciklopedija"
@@ -1588,14 +1588,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokioje sporto šakoje garsėja Austra Skujytė?",
+      "answers": [
+        "Lengvoji atletika"
+      ],
       "choices": [
         "Lengvoji atletika",
         "Plaukimas",
         "Krepšinis",
         "Dviračių sportas"
-      ],
-      "answers": [
-        "Lengvoji atletika"
       ],
       "source": {
         "text": "Lietuvos sporto enciklopedija"
@@ -1607,14 +1607,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriais metais įvyko Žalgirio mūšis?",
+      "answers": [
+        "1410"
+      ],
       "choices": [
         "1410",
         "1385",
         "1323",
         "1579"
-      ],
-      "answers": [
-        "1410"
       ],
       "source": {
         "text": "Lietuvos istorijos vadovai"
@@ -1626,14 +1626,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriais metais įkurtas Vilniaus universitetas?",
+      "answers": [
+        "1579"
+      ],
       "choices": [
         "1579",
         "1410",
         "1323",
         "1385"
-      ],
-      "answers": [
-        "1579"
       ],
       "source": {
         "text": "Vilniaus universiteto istorija"
@@ -1645,14 +1645,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriais metais paskelbta Lietuvos nepriklausomybė?",
+      "answers": [
+        "1918"
+      ],
       "choices": [
         "1918",
         "1990",
         "1940",
         "1920"
-      ],
-      "answers": [
-        "1918"
       ],
       "source": {
         "text": "Lietuvos istorijos vadovai"
@@ -1664,14 +1664,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriais metais atkurta Lietuvos nepriklausomybė?",
+      "answers": [
+        "1990"
+      ],
       "choices": [
         "1990",
         "1918",
         "1940",
         "1920"
-      ],
-      "answers": [
-        "1990"
       ],
       "source": {
         "text": "Lietuvos istorijos vadovai"
@@ -1683,14 +1683,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris parkas yra seniausias Lietuvos nacionalinis parkas?",
+      "answers": [
+        "Aukštaitijos nacionalinis parkas"
+      ],
       "choices": [
         "Aukštaitijos nacionalinis parkas",
         "Kuršių nerijos nacionalinis parkas",
         "Trakų istorinis nacionalinis parkas",
         "Žemaitijos nacionalinis parkas"
-      ],
-      "answers": [
-        "Aukštaitijos nacionalinis parkas"
       ],
       "source": {
         "text": "Valstybinė saugomų teritorijų tarnyba"
@@ -1701,18 +1701,18 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Koks miestas yra prie Nevėžio upės?",
-      "choices": [
-        "Panevėžys",
-        "Šiauliai",
-        "Alytus",
-        "Marijampolė"
-      ],
+      "prompt": "Kuriais metais Kaunas pirmą kartą paminėtas rašytiniuose šaltiniuose?",
       "answers": [
-        "Panevėžys"
+        "1361"
+      ],
+      "choices": [
+        "1361",
+        "1323",
+        "1387",
+        "1410"
       ],
       "source": {
-        "text": "Lietuvos geografijos vadovai"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -1721,14 +1721,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokiu lietuvių liaudies instrumentu yra pučiama?",
+      "answers": [
+        "Birbynė"
+      ],
       "choices": [
         "Birbynė",
         "Kanklės",
         "Skrabalai",
         "Būgnas"
-      ],
-      "answers": [
-        "Birbynė"
       ],
       "source": {
         "text": "Lietuvių etninės kultūros medžiaga"
@@ -1740,14 +1740,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Koks lietuvių liaudies instrumentas yra mušamasis?",
+      "answers": [
+        "Skrabalai"
+      ],
       "choices": [
         "Skrabalai",
         "Kanklės",
         "Birbynė",
         "Smuikas"
-      ],
-      "answers": [
-        "Skrabalai"
       ],
       "source": {
         "text": "Lietuvių etninės kultūros medžiaga"
@@ -1759,14 +1759,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokia laikoma seniausia Lietuvos sostine?",
+      "answers": [
+        "Kernavė"
+      ],
       "choices": [
         "Kernavė",
         "Vilnius",
         "Kaunas",
         "Trakai"
-      ],
-      "answers": [
-        "Kernavė"
       ],
       "source": {
         "text": "Lietuvos istorijos vadovai"
@@ -1778,14 +1778,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek savivaldybių yra Lietuvoje?",
+      "answers": [
+        "60"
+      ],
       "choices": [
         "60",
         "10",
         "50",
         "100"
-      ],
-      "answers": [
-        "60"
       ],
       "source": {
         "text": "Lietuvos savivaldybių asociacija"
@@ -1797,14 +1797,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokio miesto centre yra Laisvės alėja?",
+      "answers": [
+        "Kaunas"
+      ],
       "choices": [
         "Kaunas",
         "Vilnius",
         "Klaipėda",
         "Šiauliai"
-      ],
-      "answers": [
-        "Kaunas"
       ],
       "source": {
         "text": "Kauno miesto savivaldybė"
@@ -1816,14 +1816,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kokio miesto centre yra Gedimino prospektas?",
+      "answers": [
+        "Vilnius"
+      ],
       "choices": [
         "Vilnius",
         "Kaunas",
         "Klaipėda",
         "Šiauliai"
-      ],
-      "answers": [
-        "Vilnius"
       ],
       "source": {
         "text": "Vilniaus miesto savivaldybė"
@@ -2613,18 +2613,18 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas buvo pirmasis Lietuvos Respublikos prezidentas?",
+      "prompt": "Kokie tradiciniai kepiniai garsėja Trakais?",
       "answers": [
-        "Antanas Smetona"
+        "Kibinai"
       ],
       "choices": [
-        "Antanas Smetona",
-        "Aleksandras Stulginskis",
-        "Kazys Grinius",
-        "Jonas Staugaitis"
+        "Kibinai",
+        "Cepelinai",
+        "Varškėčiai",
+        "Kūčiukai"
       ],
       "source": {
-        "text": "Lietuvos Respublikos prezidentų istorija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -2784,18 +2784,18 @@
       "category": "lietuva",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kokia pelkė yra didžiausia Lietuvoje?",
+      "prompt": "Kuris kompozitorius sukūrė operą „Gražina“?",
       "answers": [
-        "Čepkelių raistas"
+        "Juozas Gruodis"
       ],
       "choices": [
-        "Čepkelių raistas",
-        "Kamanų pelkė",
-        "Žuvinto pelkė",
-        "Aukštumalos pelkė"
+        "Juozas Gruodis",
+        "Vytautas Klova",
+        "Juozas Naujalis",
+        "Mikas Petrauskas"
       ],
       "source": {
-        "text": "Valstybinė saugomų teritorijų tarnyba"
+        "text": "Visuotinė lietuvių enciklopedija, Juozas Gruodis"
       }
     },
     {
@@ -2936,18 +2936,18 @@
       "category": "lietuva",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kuriais metais įvyko Durbės mūšis?",
+      "prompt": "Kuriai apskričiai priklauso Lietuvos Kuršių nerijos dalis?",
       "answers": [
-        "1260"
+        "Klaipėdos"
       ],
       "choices": [
-        "1236",
-        "1260",
-        "1399",
-        "1410"
+        "Klaipėdos",
+        "Telšių",
+        "Tauragės",
+        "Marijampolės"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Lietuvos geografijos vadovai"
       }
     },
     {
@@ -3107,18 +3107,18 @@
       "category": "lietuva",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kuriais metais buvo priimtas pirmasis Lietuvos Statutas?",
+      "prompt": "Kokioje šalyje prasideda Neris?",
       "answers": [
-        "1529"
+        "Baltarusijoje"
       ],
       "choices": [
-        "1440",
-        "1529",
-        "1566",
-        "1588"
+        "Baltarusijoje",
+        "Lietuvoje",
+        "Lenkijoje",
+        "Rusijoje"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija, Neris"
       }
     },
     {
@@ -3164,18 +3164,18 @@
       "category": "lietuva",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kuriais metais buvo sudaryta Melno taika?",
+      "prompt": "Kuris lietuvių kalbos linksnis atsako į klausimą „kam“?",
       "answers": [
-        "1422"
+        "Naudininkas"
       ],
       "choices": [
-        "1399",
-        "1410",
-        "1422",
-        "1435"
+        "Naudininkas",
+        "Galininkas",
+        "Kilmininkas",
+        "Vietininkas"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Lietuvių kalbos vadovėliai"
       }
     },
     {
@@ -3335,15 +3335,15 @@
       "category": "lietuva",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Koks ežeras yra didžiausias Žemaitijoje?",
+      "prompt": "Kur stovi Raudonės pilis?",
       "answers": [
-        "Platelių ežeras"
+        "Jurbarko rajone"
       ],
       "choices": [
-        "Platelių ežeras",
-        "Mastis",
-        "Dysnai",
-        "Tauragnas"
+        "Jurbarko rajone",
+        "Kauno rajone",
+        "Kėdainių rajone",
+        "Raseinių rajone"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -3449,18 +3449,18 @@
       "category": "lietuva",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kuriais metais Klaipėdos kraštas buvo prijungtas prie Lietuvos?",
+      "prompt": "Kiek raidžių su nosinėmis yra lietuvių abėcėlėje?",
       "answers": [
-        "1923"
+        "Keturios"
       ],
       "choices": [
-        "1919",
-        "1920",
-        "1923",
-        "1939"
+        "Keturios",
+        "Trys",
+        "Penkios",
+        "Šešios"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Lietuvių kalbos vadovėliai"
       }
     },
     {
@@ -3468,18 +3468,18 @@
       "category": "lietuva",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kuriais metais Lietuva atgavo Vilnių?",
+      "prompt": "Kuris dailininkas surinko kolekciją, iš kurios Kaune įkurtas Velnių muziejus?",
       "answers": [
-        "1939"
+        "Antanas Žmuidzinavičius"
       ],
       "choices": [
-        "1920",
-        "1938",
-        "1939",
-        "1940"
+        "Antanas Žmuidzinavičius",
+        "Mikalojus Konstantinas Čiurlionis",
+        "Justinas Vienožinskis",
+        "Petras Kalpokas"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija, Antanas Žmuidzinavičius"
       }
     },
     {
@@ -3715,18 +3715,18 @@
       "category": "lietuva",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kokia upė teka per Alytų?",
+      "prompt": "Kuriai savivaldybei priklauso Kuršių nerijoje esanti Smiltynė?",
       "answers": [
-        "Nemunas"
+        "Klaipėdos miesto"
       ],
       "choices": [
-        "Nemunas",
-        "Neris",
-        "Šešupė",
-        "Venta"
+        "Klaipėdos miesto",
+        "Neringos",
+        "Klaipėdos rajono",
+        "Šilutės rajono"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, Alytaus geografinis aprašymas"
+        "text": "Lietuvos geografijos vadovai"
       }
     },
     {
@@ -4304,18 +4304,18 @@
       "category": "lietuva",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė eilėraščių rinkinį Pavasario balsai?",
+      "prompt": "Kuris kompozitorius parašė operą „Vaiva“?",
       "answers": [
-        "Maironis"
+        "Vytautas Klova"
       ],
       "choices": [
-        "Maironis",
-        "Jonas Aistis",
-        "Salomėja Nėris",
-        "Vincas Mykolaitis-Putinas"
+        "Vytautas Klova",
+        "Juozas Gruodis",
+        "Mikas Petrauskas",
+        "Balys Dvarionas"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, Maironis"
+        "text": "Visuotinė lietuvių enciklopedija, Vytautas Klova"
       }
     },
     {
@@ -4323,18 +4323,18 @@
       "category": "lietuva",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Baltaragio malūnas?",
+      "prompt": "Kokie lietuviški ploni kepti kepiniai barstomi cukraus pudra?",
       "answers": [
-        "Kazys Boruta"
+        "Žagarėliai"
       ],
       "choices": [
-        "Kazys Boruta",
-        "Vytautas Mačernis",
-        "Balys Sruoga",
-        "Juozas Baltušis"
+        "Žagarėliai",
+        "Kibinai",
+        "Kūčiukai",
+        "Varškėčiai"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, Kazys Boruta"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -4342,18 +4342,18 @@
       "category": "lietuva",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė dramą Šarūnas?",
+      "prompt": "Kurioje Baltijos jūros pakrantėje yra Lietuva?",
       "answers": [
-        "Vincas Krėvė"
+        "Rytinėje"
       ],
       "choices": [
-        "Vincas Krėvė",
-        "Jonas Biliūnas",
-        "Antanas Vienuolis",
-        "Juozas Grušas"
+        "Rytinėje",
+        "Vakarinėje",
+        "Šiaurinėje",
+        "Pietinėje"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, Vincas Krėvė-Mickevičius"
+        "text": "Lietuvos geografijos vadovai"
       }
     },
     {
@@ -4399,18 +4399,18 @@
       "category": "lietuva",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė operą Pilėnai?",
+      "prompt": "Kuris Lietuvos ežeras garsėja žirgų lenktynėmis ant ledo?",
       "answers": [
-        "Vytautas Klova"
+        "Sartai"
       ],
       "choices": [
-        "Vytautas Klova",
-        "Juozas Gruodis",
-        "Stasys Šimkus",
-        "Jurgis Karnavičius"
+        "Sartai",
+        "Asveja",
+        "Drūkšiai",
+        "Tauragnas"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, Vytautas Klova"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -4571,14 +4571,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia apytikrė Lietuvos teritorijos ploto vertė?",
+      "answers": [
+        "65 300 kvadratinių kilometrų"
+      ],
       "choices": [
         "65 300 kvadratinių kilometrų",
         "45 300 kvadratinių kilometrų",
         "85 300 kvadratinių kilometrų",
         "55 300 kvadratinių kilometrų"
-      ],
-      "answers": [
-        "65 300 kvadratinių kilometrų"
       ],
       "source": {
         "text": "Lietuvos statistikos departamentas"
@@ -4590,14 +4590,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek ežerų iš viso yra Lietuvoje?",
+      "answers": [
+        "Apie 6 000"
+      ],
       "choices": [
         "Apie 6 000",
         "Apie 1 000",
         "Apie 3 000",
         "Apie 12 000"
-      ],
-      "answers": [
-        "Apie 6 000"
       ],
       "source": {
         "text": "Lietuvos ežerų duomenų bazė"
@@ -4609,14 +4609,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek metrų aukščio yra aukščiausia Lietuvos kalva Aukštojas?",
+      "answers": [
+        "294 metrai"
+      ],
       "choices": [
         "294 metrai",
         "264 metrai",
         "324 metrai",
         "214 metrų"
-      ],
-      "answers": [
-        "294 metrai"
       ],
       "source": {
         "text": "Lietuvos geologijos tarnyba"
@@ -4628,14 +4628,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek kilometrų ilgio yra Kuršių nerija?",
+      "answers": [
+        "98 kilometrai"
+      ],
       "choices": [
         "98 kilometrai",
         "50 kilometrų",
         "150 kilometrų",
         "70 kilometrų"
-      ],
-      "answers": [
-        "98 kilometrai"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4647,14 +4647,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek apytiksliai gyventojų gyvena Lietuvoje?",
+      "answers": [
+        "Apie tris milijonus"
+      ],
       "choices": [
         "Apie tris milijonus",
         "Apie pusantro milijono",
         "Apie keturis milijonus",
         "Apie šešis milijonus"
-      ],
-      "answers": [
-        "Apie tris milijonus"
       ],
       "source": {
         "text": "Lietuvos statistikos departamentas"
@@ -4666,14 +4666,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri upė yra didžiausias Nemuno intakas?",
+      "answers": [
+        "Neris"
+      ],
       "choices": [
         "Neris",
         "Šventoji",
         "Nevėžis",
         "Dubysa"
-      ],
-      "answers": [
-        "Neris"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4685,14 +4685,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri upė yra ilgiausia Lietuvos upė, tekanti tik per Lietuvą?",
+      "answers": [
+        "Šventoji"
+      ],
       "choices": [
         "Šventoji",
         "Nevėžis",
         "Neris",
         "Dubysa"
-      ],
-      "answers": [
-        "Šventoji"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4704,14 +4704,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks ežeras yra antras pagal dydį Lietuvoje?",
+      "answers": [
+        "Dysnai"
+      ],
       "choices": [
         "Dysnai",
         "Dusia",
         "Sartai",
         "Drūkšiai"
-      ],
-      "answers": [
-        "Dysnai"
       ],
       "source": {
         "text": "Lietuvos ežerų duomenų bazė"
@@ -4723,14 +4723,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste veikia Vytauto Didžiojo universitetas?",
+      "answers": [
+        "Kaune"
+      ],
       "choices": [
         "Kaune",
         "Vilniuje",
         "Klaipėdoje",
         "Šiauliuose"
-      ],
-      "answers": [
-        "Kaune"
       ],
       "source": {
         "text": "Vytauto Didžiojo universiteto istorija"
@@ -4742,14 +4742,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuris oro uostas yra antras pagal keleivių skaičių Lietuvoje?",
+      "answers": [
+        "Kauno oro uostas"
+      ],
       "choices": [
         "Kauno oro uostas",
         "Vilniaus oro uostas",
         "Palangos oro uostas",
         "Šiaulių oro uostas"
-      ],
-      "answers": [
-        "Kauno oro uostas"
       ],
       "source": {
         "text": "Lietuvos oro uostai"
@@ -4761,14 +4761,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriais metais įvyko Krėvos unija?",
+      "answers": [
+        "1385"
+      ],
       "choices": [
         "1385",
         "1387",
         "1392",
         "1401"
-      ],
-      "answers": [
-        "1385"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4780,14 +4780,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriais metais įvyko Bresto unija?",
+      "answers": [
+        "1596"
+      ],
       "choices": [
         "1596",
         "1569",
         "1588",
         "1600"
-      ],
-      "answers": [
-        "1596"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4799,14 +4799,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriais metais įvyko Tado Kosciuškos sukilimas?",
+      "answers": [
+        "1794"
+      ],
       "choices": [
         "1794",
         "1795",
         "1831",
         "1863"
-      ],
-      "answers": [
-        "1794"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4818,14 +4818,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas vadovavo 1863 metų sukilėliams Lietuvoje?",
+      "answers": [
+        "Antanas Mackevičius"
+      ],
       "choices": [
         "Antanas Mackevičius",
         "Simonas Daukantas",
         "Jonas Basanavičius",
         "Motiejus Valančius"
-      ],
-      "answers": [
-        "Antanas Mackevičius"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4837,14 +4837,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriais metais buvo priimtas Trečiasis Lietuvos Statutas?",
+      "answers": [
+        "1588"
+      ],
       "choices": [
         "1588",
         "1566",
         "1529",
         "1596"
-      ],
-      "answers": [
-        "1588"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4856,14 +4856,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriais metais mirė Vytautas Didysis?",
+      "answers": [
+        "1430"
+      ],
       "choices": [
         "1430",
         "1429",
         "1435",
         "1410"
-      ],
-      "answers": [
-        "1430"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4875,14 +4875,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriais metais buvo priimta pirmoji Lietuvos Respublikos konstitucija?",
+      "answers": [
+        "1922"
+      ],
       "choices": [
         "1922",
         "1918",
         "1928",
         "1938"
-      ],
-      "answers": [
-        "1922"
       ],
       "source": {
         "text": "Lietuvos Respublikos Seimas"
@@ -4894,14 +4894,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė romaną „Balta drobulė“?",
+      "answers": [
+        "Antanas Škėma"
+      ],
       "choices": [
         "Antanas Škėma",
         "Juozas Aputis",
         "Ričardas Gavelis",
         "Jurgis Kunčinas"
-      ],
-      "answers": [
-        "Antanas Škėma"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4913,14 +4913,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas parašė romaną „Gimtoji žemė“?",
+      "answers": [
+        "Ieva Simonaitytė"
+      ],
       "choices": [
         "Ieva Simonaitytė",
         "Žemaitė",
         "Šatrijos Ragana",
         "Vanda Juknaitė"
-      ],
-      "answers": [
-        "Ieva Simonaitytė"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -4932,14 +4932,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia yra pagrindinė Lietuvos biblioteka?",
+      "answers": [
+        "Lietuvos nacionalinė Martyno Mažvydo biblioteka"
+      ],
       "choices": [
         "Lietuvos nacionalinė Martyno Mažvydo biblioteka",
         "Vilniaus universitetinė biblioteka",
         "Kauno technologijos biblioteka",
         "Klaipėdos krašto biblioteka"
-      ],
-      "answers": [
-        "Lietuvos nacionalinė Martyno Mažvydo biblioteka"
       ],
       "source": {
         "text": "Lietuvos nacionalinė Martyno Mažvydo biblioteka"
@@ -4951,14 +4951,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste vyko 2011 metų Europos krepšinio čempionato finalas?",
+      "answers": [
+        "Kaune"
+      ],
       "choices": [
         "Kaune",
         "Vilniuje",
         "Klaipėdoje",
         "Šiauliuose"
-      ],
-      "answers": [
-        "Kaune"
       ],
       "source": {
         "text": "Lietuvos krepšinio federacija"
@@ -4970,14 +4970,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek kartų Lietuvos krepšinio rinktinė yra tapusi Europos čempione?",
+      "answers": [
+        "3"
+      ],
       "choices": [
         "3",
         "2",
         "4",
         "1"
-      ],
-      "answers": [
-        "3"
       ],
       "source": {
         "text": "Lietuvos krepšinio federacija"
@@ -4989,14 +4989,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri Lietuvos krepšinio komanda yra laimėjusi Eurolygą?",
+      "answers": [
+        "Žalgiris"
+      ],
       "choices": [
         "Žalgiris",
         "Lietuvos rytas",
         "Neptūnas",
         "Šiauliai"
-      ],
-      "answers": [
-        "Žalgiris"
       ],
       "source": {
         "text": "Lietuvos krepšinio federacija"
@@ -5008,14 +5008,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek olimpinių medalių yra laimėjusi Lietuvos krepšinio rinktinė?",
+      "answers": [
+        "3"
+      ],
       "choices": [
         "3",
         "2",
         "4",
         "1"
-      ],
-      "answers": [
-        "3"
       ],
       "source": {
         "text": "Lietuvos tautinis olimpinis komitetas"
@@ -5027,14 +5027,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuris lietuvis krepšininkas pirmasis pateko į NBA?",
+      "answers": [
+        "Šarūnas Marčiulionis"
+      ],
       "choices": [
         "Šarūnas Marčiulionis",
         "Arvydas Sabonis",
         "Linas Kleiza",
         "Jonas Valančiūnas"
-      ],
-      "answers": [
-        "Šarūnas Marčiulionis"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -5046,14 +5046,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia yra ketvirtoji lietuvių abėcėlės raidė?",
+      "answers": [
+        "C"
+      ],
       "choices": [
         "C",
         "B",
         "Č",
         "D"
-      ],
-      "answers": [
-        "C"
       ],
       "source": {
         "text": "Lietuvių kalbos institutas"
@@ -5065,14 +5065,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia yra trečioji nuo galo lietuvių abėcėlės raidė?",
+      "answers": [
+        "Ū"
+      ],
       "choices": [
         "Ū",
         "Ų",
         "Ž",
         "Ė"
-      ],
-      "answers": [
-        "Ū"
       ],
       "source": {
         "text": "Lietuvių kalbos institutas"
@@ -5084,14 +5084,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek skiemenų turi žodis „Lietuva“?",
+      "answers": [
+        "3"
+      ],
       "choices": [
         "3",
         "2",
         "4",
         "1"
-      ],
-      "answers": [
-        "3"
       ],
       "source": {
         "text": "Lietuvių kalbos institutas"
@@ -5103,14 +5103,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek raidžių turi žodis „Lietuva“?",
+      "answers": [
+        "7"
+      ],
       "choices": [
         "7",
         "6",
         "8",
         "5"
-      ],
-      "answers": [
-        "7"
       ],
       "source": {
         "text": "Lietuvių kalbos institutas"
@@ -5122,14 +5122,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra didžiausias Lietuvos jūrų uostas?",
+      "answers": [
+        "Klaipėdoje"
+      ],
       "choices": [
         "Klaipėdoje",
         "Vilniuje",
         "Kaune",
         "Šiauliuose"
-      ],
-      "answers": [
-        "Klaipėdoje"
       ],
       "source": {
         "text": "Klaipėdos valstybinio jūrų uosto direkcija"
@@ -5141,14 +5141,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Lietuvos nacionalinė filharmonija?",
+      "answers": [
+        "Vilniuje"
+      ],
       "choices": [
         "Vilniuje",
         "Kaune",
         "Klaipėdoje",
         "Panevėžyje"
-      ],
-      "answers": [
-        "Vilniuje"
       ],
       "source": {
         "text": "Lietuvos nacionalinė filharmonija"
@@ -5160,14 +5160,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Lietuvos nacionalinis dramos teatras?",
+      "answers": [
+        "Vilniuje"
+      ],
       "choices": [
         "Vilniuje",
         "Kaune",
         "Klaipėdoje",
         "Šiauliuose"
-      ],
-      "answers": [
-        "Vilniuje"
       ],
       "source": {
         "text": "Lietuvos nacionalinis dramos teatras"
@@ -5179,14 +5179,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Lietuvos nacionalinė Martyno Mažvydo biblioteka?",
+      "answers": [
+        "Vilniuje"
+      ],
       "choices": [
         "Vilniuje",
         "Kaune",
         "Klaipėdoje",
         "Panevėžyje"
-      ],
-      "answers": [
-        "Vilniuje"
       ],
       "source": {
         "text": "Lietuvos nacionalinė Martyno Mažvydo biblioteka"
@@ -5198,14 +5198,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuris miestas yra vadinamas Lietuvos krepšinio sostine?",
+      "answers": [
+        "Kaunas"
+      ],
       "choices": [
         "Kaunas",
         "Vilnius",
         "Klaipėda",
         "Šiauliai"
-      ],
-      "answers": [
-        "Kaunas"
       ],
       "source": {
         "text": "Lietuvos krepšinio federacija"
@@ -5217,14 +5217,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri upė teka per Jonavą?",
+      "answers": [
+        "Neris"
+      ],
       "choices": [
         "Neris",
         "Nemunas",
         "Šventoji",
         "Nevėžis"
-      ],
-      "answers": [
-        "Neris"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -5236,14 +5236,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri upė teka per Uteną?",
+      "answers": [
+        "Utena"
+      ],
       "choices": [
         "Utena",
         "Šventoji",
         "Neris",
         "Žeimena"
-      ],
-      "answers": [
-        "Utena"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -5255,14 +5255,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri upė teka per Tauragę?",
+      "answers": [
+        "Jūra"
+      ],
       "choices": [
         "Jūra",
         "Nemunas",
         "Šešuvis",
         "Dubysa"
-      ],
-      "answers": [
-        "Jūra"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -5274,14 +5274,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri upė teka per Marijampolę?",
+      "answers": [
+        "Šešupė"
+      ],
       "choices": [
         "Šešupė",
         "Venta",
         "Dubysa",
         "Nevėžis"
-      ],
-      "answers": [
-        "Šešupė"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -5293,14 +5293,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri upė teka per Druskininkus?",
+      "answers": [
+        "Nemunas"
+      ],
       "choices": [
         "Nemunas",
         "Neris",
         "Ratnyčia",
         "Šventoji"
-      ],
-      "answers": [
-        "Nemunas"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -5312,14 +5312,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri upė teka per Kėdainius?",
+      "answers": [
+        "Nevėžis"
+      ],
       "choices": [
         "Nevėžis",
         "Neris",
         "Šventoji",
         "Dubysa"
-      ],
-      "answers": [
-        "Nevėžis"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -5331,14 +5331,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri upė teka per Ukmergę?",
+      "answers": [
+        "Šventoji"
+      ],
       "choices": [
         "Šventoji",
         "Neris",
         "Nevėžis",
         "Žeimena"
-      ],
-      "answers": [
-        "Šventoji"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -5350,14 +5350,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri upė teka per Plungę?",
+      "answers": [
+        "Babrungas"
+      ],
       "choices": [
         "Babrungas",
         "Minija",
         "Venta",
         "Jūra"
-      ],
-      "answers": [
-        "Babrungas"
       ],
       "source": {
         "text": "Visuotinė lietuvių enciklopedija"
@@ -5369,14 +5369,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokiais žodžiais prasideda Lietuvos himnas?",
+      "answers": [
+        "Lietuva, Tėvyne mūsų"
+      ],
       "choices": [
         "Lietuva, Tėvyne mūsų",
         "Lietuva, brangi Tėvyne",
         "Tėvyne mūsų, Lietuva",
         "Lietuva, mano Tėvyne"
-      ],
-      "answers": [
-        "Lietuva, Tėvyne mūsų"
       ],
       "source": {
         "text": "Lietuvos Respublikos Seimas"
@@ -5388,14 +5388,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek spalvų turi Lietuvos valstybinė vėliava?",
+      "answers": [
+        "3"
+      ],
       "choices": [
         "3",
         "2",
         "4",
         "1"
-      ],
-      "answers": [
-        "3"
       ],
       "source": {
         "text": "Lietuvos Respublikos Seimas"
@@ -5407,14 +5407,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra seniausias Lietuvos universitetas?",
+      "answers": [
+        "Vilniuje"
+      ],
       "choices": [
         "Vilniuje",
         "Kaune",
         "Klaipėdoje",
         "Šiauliuose"
-      ],
-      "answers": [
-        "Vilniuje"
       ],
       "source": {
         "text": "Vilniaus universitetas"
@@ -5425,18 +5425,18 @@
       "category": "lietuva",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kuriame mieste yra Lietuvos nacionalinis muziejus?",
-      "choices": [
-        "Vilniuje",
-        "Kaune",
-        "Klaipėdoje",
-        "Panevėžyje"
-      ],
+      "prompt": "Kuris kurortinis miestas yra Nemuno kilpų regioniniame parke?",
       "answers": [
-        "Vilniuje"
+        "Birštonas"
+      ],
+      "choices": [
+        "Birštonas",
+        "Palanga",
+        "Nida",
+        "Anykščiai"
       ],
       "source": {
-        "text": "Lietuvos nacionalinis muziejus"
+        "text": "Lietuvos geografijos vadovai"
       }
     },
     {
@@ -5445,14 +5445,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Lietuvos nacionalinė dailės galerija?",
+      "answers": [
+        "Vilniuje"
+      ],
       "choices": [
         "Vilniuje",
         "Kaune",
         "Klaipėdoje",
         "Šiauliuose"
-      ],
-      "answers": [
-        "Vilniuje"
       ],
       "source": {
         "text": "Lietuvos nacionalinė dailės galerija"
@@ -5464,14 +5464,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Lietuvos nacionalinis operos ir baleto teatras?",
+      "answers": [
+        "Vilniuje"
+      ],
       "choices": [
         "Vilniuje",
         "Kaune",
         "Klaipėdoje",
         "Panevėžyje"
-      ],
-      "answers": [
-        "Vilniuje"
       ],
       "source": {
         "text": "Lietuvos nacionalinis operos ir baleto teatras"
@@ -5501,18 +5501,18 @@
       "category": "lietuva",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas vadovavo Lietuvos kariuomenei Vorsklos mūšyje?",
+      "prompt": "Kuris lietuvių kalbininkas laikomas „Lietuvių kalbos žodyno“ pradininku?",
       "answers": [
-        "Vytautas"
+        "Kazimieras Būga"
       ],
       "choices": [
-        "Vytautas",
-        "Algirdas",
-        "Kęstutis",
-        "Jogaila"
+        "Kazimieras Būga",
+        "Jonas Jablonskis",
+        "Juozas Balčikonis",
+        "Konstantinas Sirvydas"
       ],
       "source": {
-        "text": "Lietuvos istorijos enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija, Kazimieras Būga"
       }
     },
     {
@@ -5938,14 +5938,14 @@
       "category": "lietuva",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas suprojektavo Kauno Kristaus Prisikėlimo bažnyčią?",
+      "prompt": "Kas suprojektavo Vilniaus Šventųjų apaštalų Petro ir Povilo bažnyčią?",
       "answers": [
-        "Karolis Reisonas"
+        "Jonas Kristupas Glaubicas"
       ],
       "choices": [
-        "Karolis Reisonas",
-        "Vytautas Landsbergis-Žemkalnis",
+        "Jonas Kristupas Glaubicas",
         "Laurynas Gucevičius",
+        "Karolis Reisonas",
         "Antanas Vivulskis"
       ],
       "source": {
@@ -6755,18 +6755,18 @@
       "category": "lietuva",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kuriais metais įvyko Vorsklos mūšis?",
+      "prompt": "Kuri Lietuvos upė priklauso Dauguvos baseinui?",
       "answers": [
-        "1399 metai"
+        "Dysna"
       ],
       "choices": [
-        "1385 metai",
-        "1392 metai",
-        "1399 metai",
-        "1410 metai"
+        "Dysna",
+        "Nevėžis",
+        "Šešupė",
+        "Venta"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, Vorsklos mūšis"
+        "text": "Lietuvos geografijos vadovai"
       }
     },
     {
@@ -6884,7 +6884,7 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Nemunas yra ilgiausia Lietuvos upė.",
+      "prompt": "Vilnius yra įsikūręs prie Neries.",
       "answers": [
         "Tiesa"
       ],
@@ -7207,7 +7207,7 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Žalgirio mūšis įvyko tūkstantis keturi šimtai dešimtaisiais metais.",
+      "prompt": "Lietuvos prezidentą renka šalies piliečiai visuotiniuose rinkimuose.",
       "answers": [
         "Tiesa"
       ],
@@ -7216,7 +7216,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Lietuvos Respublikos Konstitucija"
       }
     },
     {
@@ -7479,7 +7479,7 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Vasario šešioliktoji yra Lietuvos valstybės atkūrimo diena.",
+      "prompt": "Lietuvos Respublikos Seimas priima įstatymus.",
       "answers": [
         "Tiesa"
       ],
@@ -7488,7 +7488,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Lietuvos Respublikos švenčių dienų įstatymas"
+        "text": "Lietuvos Respublikos Konstitucija"
       }
     },
     {
@@ -7530,7 +7530,7 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Cepelinai gaminami iš ryžių.",
+      "prompt": "Lietuva yra prie Juodosios jūros.",
       "answers": [
         "Netiesa"
       ],
@@ -10459,12 +10459,9 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Kokia pilis pavaizduota nuotraukoje?",
+      "prompt": "Kokia pilis matoma nuotraukoje?",
       "answers": [
-        "Trakų pilis",
-        "Kauno pilis",
-        "Vilniaus Gedimino pilis",
-        "Raudondvario pilis"
+        "Trakų pilis"
       ],
       "choices": [
         "Trakų pilis",
@@ -10487,7 +10484,7 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Koks objektas pavaizduotas nuotraukoje?",
+      "prompt": "Koks objektas matomas nuotraukoje?",
       "answers": [
         "Kryžių kalnas"
       ],
@@ -10512,7 +10509,7 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Kokia katedra pavaizduota nuotraukoje?",
+      "prompt": "Kokia katedra matoma nuotraukoje?",
       "answers": [
         "Vilniaus katedra"
       ],
@@ -10537,7 +10534,7 @@
       "category": "lietuva",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Kuris Vilniaus bokštas stovi ant piliakalnio nuotraukoje?",
+      "prompt": "Koks bokštas ant piliakalnio matomas nuotraukoje?",
       "answers": [
         "Gedimino bokštas"
       ],
@@ -10562,7 +10559,7 @@
       "category": "lietuva",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Kokia Kuršių nerijos vieta pavaizduota nuotraukoje?",
+      "prompt": "Koks Kuršių nerijos slėnis, kuriame palaidoti prancūzų karo belaisviai, matomas nuotraukoje?",
       "answers": [
         "Mirties slėnis"
       ],
@@ -10573,13 +10570,13 @@
         "Naglių gamtinis rezervatas"
       ],
       "media": {
-        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Mirties_sl%C4%97nis_nuo_Parnid%C5%BEio_kopos.JPG/1280px-Mirties_sl%C4%97nis_nuo_Parnid%C5%BEio_kopos.JPG",
-        "alt": "Smėlingas slėnis su reta augmenija, matomas nuo Parnidžio kopos Neringoje"
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Mirties_sl%C4%97nis%2C_Nida%2C_Neringa%2C_Litva_01.jpg/1280px-Mirties_sl%C4%97nis%2C_Nida%2C_Neringa%2C_Litva_01.jpg",
+        "alt": "Mirties slėnio slėnis Nidoje: samanomis ir žole apaugę šlaitai, taku eina žmonės"
       },
       "source": {
-        "text": "Hugo.arg ( talk )",
-        "url": "https://commons.wikimedia.org/wiki/File:Mirties_sl%C4%97nis_nuo_Parnid%C5%BEio_kopos.JPG",
-        "license": "Public domain"
+        "text": "Fry72, Karel Frydrýšek",
+        "url": "https://commons.wikimedia.org/wiki/File:Mirties_sl%C4%97nis,_Nida,_Neringa,_Litva_01.jpg",
+        "license": "CC BY-SA 4.0"
       }
     },
     {
@@ -10587,12 +10584,9 @@
       "category": "lietuva",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Kokio miesto pilies mūrus ir bokštą matai nuotraukoje?",
+      "prompt": "Kuris miestas turi nuotraukoje matomą pilį?",
       "answers": [
-        "Kaunas",
-        "Trakai",
-        "Vilnius",
-        "Klaipėda"
+        "Kaunas"
       ],
       "choices": [
         "Kaunas",
@@ -10642,12 +10636,12 @@
       "type": "image",
       "prompt": "Koks ežeras matomas nuotraukoje, darytoje Palūšėje?",
       "answers": [
-        "Lūšiai"
+        "Lūšių ežeras"
       ],
       "choices": [
-        "Lūšiai",
-        "Asveja",
-        "Tauragnas",
+        "Lūšių ežeras",
+        "Asvejos ežeras",
+        "Tauragnų ežeras",
         "Platelių ežeras"
       ],
       "media": {
@@ -10685,11 +10679,9 @@
       "category": "lietuva",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Nuotraukoje matomas logotipas su užrašu ___ parkas.",
+      "prompt": "Grūto parko logotipe smulkiu šriftu parašyta: sovietinių ___ muziejus.",
       "answers": [
-        "Grūto",
-        "Gruto",
-        "Grūto parkas"
+        "skulptūrų"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Gr%C5%ABto_parko_logo.svg/1280px-Gr%C5%ABto_parko_logo.svg.png",
@@ -10706,18 +10698,17 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos sostinė, kurios senamiestis matomas nuotraukoje, yra ___.",
+      "prompt": "Juodkrantėje ant ___ kalno stovi medinės pasakų veikėjų skulptūros.",
       "answers": [
-        "Vilnius",
-        "Vilniaus"
+        "Raganų"
       ],
       "media": {
-        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Vilnius_old_town_by_Augustas_Didzgalvis.jpg/1280px-Vilnius_old_town_by_Augustas_Didzgalvis.jpg",
-        "alt": "Vilniaus senamiesčio panorama"
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Raganu_kalnas%2C_Neringa%2C_Litva_01.jpg/1280px-Raganu_kalnas%2C_Neringa%2C_Litva_01.jpg",
+        "alt": "Juodkrantės Raganų kalno medinės skulptūros: velnias ir ragana su šluota"
       },
       "source": {
-        "text": "BigHead",
-        "url": "https://commons.wikimedia.org/wiki/File:Vilnius_old_town_by_Augustas_Didzgalvis.jpg",
+        "text": "Fry72",
+        "url": "https://commons.wikimedia.org/wiki/File:Raganu_kalnas,_Neringa,_Litva_01.jpg",
         "license": "CC BY-SA 4.0"
       }
     }

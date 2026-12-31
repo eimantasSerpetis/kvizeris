@@ -48,18 +48,18 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia viršukalnė yra aukščiausia pasaulyje?",
+      "prompt": "Kokią šventę Jungtinės Amerikos Valstijos švenčia liepos ketvirtąją?",
       "answers": [
-        "Everestas"
+        "Nepriklausomybės dieną"
       ],
       "choices": [
-        "Everestas",
-        "Kančendžanga",
-        "Monblanas",
-        "Kilimandžaras"
+        "Nepriklausomybės dieną",
+        "Padėkos dieną",
+        "Darbo dieną",
+        "Kolumbo dieną"
       ],
       "source": {
-        "text": "Enciklopedija Britannica, straipsnis „Mount Everest“"
+        "text": "Enciklopedija Britannica, Jungtinių Amerikos Valstijų Nepriklausomybės diena"
       }
     },
     {
@@ -67,18 +67,18 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia upė yra ilgiausia Afrikoje?",
+      "prompt": "Kuri valstybė savo forma primena batą?",
       "answers": [
-        "Nilas"
+        "Italija"
       ],
       "choices": [
-        "Nilas",
-        "Kongas",
-        "Nigeris",
-        "Zambezė"
+        "Italija",
+        "Ispanija",
+        "Graikija",
+        "Portugalija"
       ],
       "source": {
-        "text": "Enciklopedija Britannica, straipsnis „Nile River“"
+        "text": "Enciklopedija Britannica, Italija"
       }
     },
     {
@@ -86,18 +86,18 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia sala yra didžiausia pasaulyje?",
+      "prompt": "Kuriame mieste yra Trafalgaro aikštė?",
       "answers": [
-        "Grenlandija"
+        "Londonas"
       ],
       "choices": [
-        "Grenlandija",
-        "Madagaskaras",
-        "Borneo",
-        "Naujoji Gvinėja"
+        "Londonas",
+        "Paryžius",
+        "Viena",
+        "Madridas"
       ],
       "source": {
-        "text": "Enciklopedija Britannica, straipsnis „Greenland“"
+        "text": "Enciklopedija Britannica, Trafalgaro aikštė"
       }
     },
     {
@@ -200,18 +200,18 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia viršukalnė yra aukščiausia Afrikoje?",
+      "prompt": "Kuriai valstybei priklauso Madeiros sala?",
       "answers": [
-        "Kilimandžaras"
+        "Portugalijai"
       ],
       "choices": [
-        "Kilimandžaras",
-        "Kenija",
-        "Ruvenzoris",
-        "Elgonas"
+        "Portugalijai",
+        "Ispanijai",
+        "Italijai",
+        "Graikijai"
       ],
       "source": {
-        "text": "Enciklopedija Britannica, straipsnis „Kilimanjaro“"
+        "text": "Enciklopedija Britannica, Madeira"
       }
     },
     {
@@ -922,15 +922,15 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Koks vandenynas yra mažiausias pasaulyje?",
+      "prompt": "Kuris vandenynas yra antras pagal plotą pasaulyje?",
       "answers": [
-        "Šiaurės Ledyninis vandenynas"
+        "Atlanto vandenynas"
       ],
       "choices": [
-        "Šiaurės Ledyninis vandenynas",
-        "Indijos vandenynas",
         "Atlanto vandenynas",
-        "Ramusis vandenynas"
+        "Indijos vandenynas",
+        "Ramusis vandenynas",
+        "Šiaurės Ledyninis vandenynas"
       ],
       "source": {
         "text": "CIA World Factbook"
@@ -960,18 +960,18 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia upė yra ilgiausia Europoje?",
+      "prompt": "Kuri valstybė turi vėliavą, vadinamą „Union Jack“?",
       "answers": [
-        "Volga"
+        "Jungtinė Karalystė"
       ],
       "choices": [
-        "Volga",
-        "Dunojus",
-        "Reinas",
-        "Dniepras"
+        "Jungtinė Karalystė",
+        "Australija",
+        "Naujoji Zelandija",
+        "Airija"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica, Jungtinės Karalystės vėliava"
       }
     },
     {
@@ -979,18 +979,18 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia upė teka per Paryžių?",
+      "prompt": "Kurioje šalyje yra Dubrovnikas?",
       "answers": [
-        "Sena"
+        "Kroatija"
       ],
       "choices": [
-        "Sena",
-        "Luara",
-        "Rona",
-        "Temzė"
+        "Kroatija",
+        "Graikija",
+        "Italija",
+        "Juodkalnija"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica, Dubrovnikas"
       }
     },
     {
@@ -998,18 +998,18 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia upė teka per Londoną?",
+      "prompt": "Kuris žemynas turi daugiausia gyventojų?",
       "answers": [
-        "Temzė"
+        "Azija"
       ],
       "choices": [
-        "Temzė",
-        "Sena",
-        "Mersis",
-        "Severnas"
+        "Azija",
+        "Afrika",
+        "Europa",
+        "Pietų Amerika"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica, Azija"
       }
     },
     {
@@ -1017,18 +1017,18 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia upė teka per Romą?",
+      "prompt": "Kuri Pietų Amerikos valstybė ribojasi tik su Brazilija ir Argentina?",
       "answers": [
-        "Tibras"
+        "Urugvajus"
       ],
       "choices": [
-        "Tibras",
-        "Arno",
-        "Po",
-        "Adigė"
+        "Urugvajus",
+        "Paragvajus",
+        "Čilė",
+        "Bolivija"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica, Urugvajus"
       }
     },
     {
@@ -1701,18 +1701,18 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia viršukalnė yra aukščiausia Pietų Amerikoje?",
+      "prompt": "Kuriame žemyne yra Kalahario dykuma?",
       "answers": [
-        "Akonkagva"
+        "Afrika"
       ],
       "choices": [
-        "Akonkagva",
-        "Čimborasas",
-        "Huaskaranas",
-        "Kotopaksis"
+        "Afrika",
+        "Azija",
+        "Australija",
+        "Pietų Amerika"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica, Kalahario dykuma"
       }
     },
     {
@@ -1720,18 +1720,18 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia viršukalnė yra aukščiausia Šiaurės Amerikoje?",
+      "prompt": "Kurioje šalyje įsikūrusi žaislų gamintoja „Lego“?",
       "answers": [
-        "Denalis"
+        "Danija"
       ],
       "choices": [
-        "Denalis",
-        "Loganas",
-        "Orisaba",
-        "Iztaksiuatlis"
+        "Danija",
+        "Švedija",
+        "Norvegija",
+        "Suomija"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica, Lego"
       }
     },
     {
@@ -1758,18 +1758,18 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia upė yra ilgiausia Azijoje?",
+      "prompt": "Kurioje šalyje yra Balio sala?",
       "answers": [
-        "Jangdzė"
+        "Indonezija"
       ],
       "choices": [
-        "Jangdzė",
-        "Gangas",
-        "Indas",
-        "Mekongas"
+        "Indonezija",
+        "Malaizija",
+        "Tailandas",
+        "Filipinai"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica, Balis"
       }
     },
     {
@@ -1777,18 +1777,18 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kokia sala yra didžiausia Viduržemio jūroje?",
+      "prompt": "Kurioje šalyje yra Serengeti nacionalinis parkas?",
       "answers": [
-        "Sicilija"
+        "Tanzanija"
       ],
       "choices": [
-        "Sicilija",
-        "Sardinija",
-        "Kipras",
-        "Korsika"
+        "Tanzanija",
+        "Kenija",
+        "Zambija",
+        "Botsvana"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica, Serengeti"
       }
     },
     {
@@ -1835,14 +1835,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kiek žemynų yra Žemėje?",
+      "answers": [
+        "Septyni"
+      ],
       "choices": [
         "Penki",
         "Šeši",
         "Septyni",
         "Aštuoni"
-      ],
-      "answers": [
-        "Septyni"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -1854,14 +1854,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris vandenynas yra arčiausiai Šiaurės ašigalio?",
+      "answers": [
+        "Arkties vandenynas"
+      ],
       "choices": [
         "Atlanto vandenynas",
         "Arkties vandenynas",
         "Indijos vandenynas",
         "Ramusis vandenynas"
-      ],
-      "answers": [
-        "Arkties vandenynas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -1873,14 +1873,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris vandenynas supa Antarktidą?",
+      "answers": [
+        "Pietų vandenynas"
+      ],
       "choices": [
         "Pietų vandenynas",
         "Ramusis vandenynas",
         "Atlanto vandenynas",
         "Indijos vandenynas"
-      ],
-      "answers": [
-        "Pietų vandenynas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -1892,14 +1892,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris vandenynas yra tarp Amerikos ir Europos?",
+      "answers": [
+        "Atlanto vandenynas"
+      ],
       "choices": [
         "Atlanto vandenynas",
         "Indijos vandenynas",
         "Ramusis vandenynas",
         "Arkties vandenynas"
-      ],
-      "answers": [
-        "Atlanto vandenynas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -1911,14 +1911,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuris vandenynas yra tarp Afrikos ir Australijos?",
+      "answers": [
+        "Indijos vandenynas"
+      ],
       "choices": [
         "Indijos vandenynas",
         "Atlanto vandenynas",
         "Arkties vandenynas",
         "Ramusis vandenynas"
-      ],
-      "answers": [
-        "Indijos vandenynas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -1930,14 +1930,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame žemyne yra Sacharos dykuma?",
+      "answers": [
+        "Afrika"
+      ],
       "choices": [
         "Afrika",
         "Azija",
         "Pietų Amerika",
         "Australija"
-      ],
-      "answers": [
-        "Afrika"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -1949,14 +1949,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame žemyne yra Amazonės atogrąžų miškas?",
+      "answers": [
+        "Pietų Amerika"
+      ],
       "choices": [
         "Pietų Amerika",
         "Afrika",
         "Azija",
         "Šiaurės Amerika"
-      ],
-      "answers": [
-        "Pietų Amerika"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -1968,14 +1968,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri šalis garsėja tulpėmis?",
+      "answers": [
+        "Nyderlandai"
+      ],
       "choices": [
         "Nyderlandai",
         "Belgija",
         "Danija",
         "Švedija"
-      ],
-      "answers": [
-        "Nyderlandai"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -1987,14 +1987,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri šalis yra picų kilmės šalis?",
+      "answers": [
+        "Italija"
+      ],
       "choices": [
         "Italija",
         "Prancūzija",
         "Graikija",
         "Ispanija"
-      ],
-      "answers": [
-        "Italija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2006,14 +2006,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri šalis yra sušių kilmės šalis?",
+      "answers": [
+        "Japonija"
+      ],
       "choices": [
         "Japonija",
         "Kinija",
         "Tailandas",
         "Vietnamas"
-      ],
-      "answers": [
-        "Japonija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2025,14 +2025,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurios šalies simbolis yra kengūra?",
+      "answers": [
+        "Australija"
+      ],
       "choices": [
         "Australija",
         "Naujoji Zelandija",
         "Pietų Afrika",
         "Argentina"
-      ],
-      "answers": [
-        "Australija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2044,14 +2044,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurios šalies simbolis yra didžioji panda?",
+      "answers": [
+        "Kinija"
+      ],
       "choices": [
         "Kinija",
         "Indija",
         "Japonija",
         "Nepalas"
-      ],
-      "answers": [
-        "Kinija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2063,14 +2063,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurios šalies simbolis yra klevo lapas?",
+      "answers": [
+        "Kanada"
+      ],
       "choices": [
         "Kanada",
         "Jungtinės Amerikos Valstijos",
         "Meksika",
         "Norvegija"
-      ],
-      "answers": [
-        "Kanada"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2082,14 +2082,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri šalis yra tango kilmės šalis?",
+      "answers": [
+        "Argentina"
+      ],
       "choices": [
         "Argentina",
         "Brazilija",
         "Ispanija",
         "Kolumbija"
-      ],
-      "answers": [
-        "Argentina"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2101,14 +2101,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri šalis yra sambos kilmės šalis?",
+      "answers": [
+        "Brazilija"
+      ],
       "choices": [
         "Brazilija",
         "Argentina",
         "Portugalija",
         "Meksika"
-      ],
-      "answers": [
-        "Brazilija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2120,14 +2120,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri šalis yra flamenko kilmės šalis?",
+      "answers": [
+        "Ispanija"
+      ],
       "choices": [
         "Ispanija",
         "Portugalija",
         "Italija",
         "Prancūzija"
-      ],
-      "answers": [
-        "Ispanija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2139,14 +2139,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri šalis yra arbatos kilmės šalis?",
+      "answers": [
+        "Kinija"
+      ],
       "choices": [
         "Kinija",
         "Japonija",
         "Indija",
         "Šri Lanka"
-      ],
-      "answers": [
-        "Kinija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2158,14 +2158,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri šalis yra kavos kilmės šalis?",
+      "answers": [
+        "Etiopija"
+      ],
       "choices": [
         "Etiopija",
         "Brazilija",
         "Kolumbija",
         "Vietnamas"
-      ],
-      "answers": [
-        "Etiopija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2177,14 +2177,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri šalis yra šokolado kilmės šalis?",
+      "answers": [
+        "Meksika"
+      ],
       "choices": [
         "Meksika",
         "Belgija",
         "Šveicarija",
         "Ispanija"
-      ],
-      "answers": [
-        "Meksika"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2196,14 +2196,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuri šalis yra bulvių kilmės šalis?",
+      "answers": [
+        "Peru"
+      ],
       "choices": [
         "Peru",
         "Airija",
         "Vokietija",
         "Kinija"
-      ],
-      "answers": [
-        "Peru"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2215,14 +2215,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Big Beno bokštas?",
+      "answers": [
+        "Londonas"
+      ],
       "choices": [
         "Londonas",
         "Paryžius",
         "Dublinas",
         "Edinburgas"
-      ],
-      "answers": [
-        "Londonas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2234,14 +2234,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Laisvės statula?",
+      "answers": [
+        "Niujorkas"
+      ],
       "choices": [
         "Niujorkas",
         "Vašingtonas",
         "Bostona",
         "Čikaga"
-      ],
-      "answers": [
-        "Niujorkas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2253,14 +2253,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Sagrada Familia?",
+      "answers": [
+        "Barselona"
+      ],
       "choices": [
         "Barselona",
         "Madridas",
         "Sevilija",
         "Valensija"
-      ],
-      "answers": [
-        "Barselona"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2272,14 +2272,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Pizos bokštas?",
+      "answers": [
+        "Piza"
+      ],
       "choices": [
         "Piza",
         "Florencija",
         "Roma",
         "Venecija"
-      ],
-      "answers": [
-        "Piza"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2291,14 +2291,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Luvras?",
+      "answers": [
+        "Paryžius"
+      ],
       "choices": [
         "Paryžius",
         "Londonas",
         "Berlynas",
         "Madridas"
-      ],
-      "answers": [
-        "Paryžius"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2310,14 +2310,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Burj Khalifa?",
+      "answers": [
+        "Dubajus"
+      ],
       "choices": [
         "Dubajus",
         "Abu Dabis",
         "Doha",
         "Rijadas"
-      ],
-      "answers": [
-        "Dubajus"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2329,14 +2329,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Sidnėjaus operos teatras?",
+      "answers": [
+        "Sidnėjus"
+      ],
       "choices": [
         "Sidnėjus",
         "Melburnas",
         "Kanbera",
         "Brisbanas"
-      ],
-      "answers": [
-        "Sidnėjus"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2348,14 +2348,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Kristaus atpirkėjo statula?",
+      "answers": [
+        "Rio de Žaneiras"
+      ],
       "choices": [
         "Rio de Žaneiras",
         "San Paulas",
         "Lisabona",
         "Brazilija"
-      ],
-      "answers": [
-        "Rio de Žaneiras"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2367,14 +2367,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Akropolis?",
+      "answers": [
+        "Atėnai"
+      ],
       "choices": [
         "Atėnai",
         "Roma",
         "Stambulas",
         "Salonikai"
-      ],
-      "answers": [
-        "Atėnai"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2386,14 +2386,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Brandenburgo vartai?",
+      "answers": [
+        "Berlynas"
+      ],
       "choices": [
         "Berlynas",
         "Miunchenas",
         "Hamburgas",
         "Frankfurtas"
-      ],
-      "answers": [
-        "Berlynas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2405,14 +2405,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriame mieste yra Atomiumas?",
+      "answers": [
+        "Briuselis"
+      ],
       "choices": [
         "Briuselis",
         "Antverpenas",
         "Amsterdamas",
         "Gentas"
-      ],
-      "answers": [
-        "Briuselis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2423,18 +2423,18 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kuriame mieste yra Kremlius?",
-      "choices": [
-        "Maskva",
-        "Sankt Peterburgas",
-        "Kijevas",
-        "Minskas"
-      ],
+      "prompt": "Kokia upė teka per Jungtinių Amerikos Valstijų sostinę?",
       "answers": [
-        "Maskva"
+        "Potomakas"
+      ],
+      "choices": [
+        "Potomakas",
+        "Hadsonas",
+        "Misisipė",
+        "Ohajas"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica, Potomako upė"
       }
     },
     {
@@ -2443,14 +2443,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje yra Didžioji kinų siena?",
+      "answers": [
+        "Kinija"
+      ],
       "choices": [
         "Kinija",
         "Mongolija",
         "Japonija",
         "Pietų Korėja"
-      ],
-      "answers": [
-        "Kinija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2462,14 +2462,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje yra Petra?",
+      "answers": [
+        "Jordanija"
+      ],
       "choices": [
         "Jordanija",
         "Egiptas",
         "Izraelis",
         "Sirija"
-      ],
-      "answers": [
-        "Jordanija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2481,14 +2481,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje yra Angkor Wat?",
+      "answers": [
+        "Kambodža"
+      ],
       "choices": [
         "Kambodža",
         "Tailandas",
         "Vietnamas",
         "Laosas"
-      ],
-      "answers": [
-        "Kambodža"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2500,14 +2500,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje yra Čičen Ica?",
+      "answers": [
+        "Meksika"
+      ],
       "choices": [
         "Meksika",
         "Gvatemala",
         "Peru",
         "Belizas"
-      ],
-      "answers": [
-        "Meksika"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2518,18 +2518,18 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kurioje šalyje yra Stounhendžas?",
-      "choices": [
-        "Jungtinė Karalystė",
-        "Airija",
-        "Prancūzija",
-        "Danija"
-      ],
+      "prompt": "Kuri yra Venesuelos sostinė?",
       "answers": [
-        "Jungtinė Karalystė"
+        "Karakasas"
+      ],
+      "choices": [
+        "Karakasas",
+        "Marakaibas",
+        "Bogota",
+        "Lima"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica, Karakasas"
       }
     },
     {
@@ -2538,14 +2538,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje yra Nešvanšteino pilis?",
+      "answers": [
+        "Vokietija"
+      ],
       "choices": [
         "Vokietija",
         "Austrija",
         "Šveicarija",
         "Italija"
-      ],
-      "answers": [
-        "Vokietija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2557,14 +2557,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje yra Mon Sen Mišelis?",
+      "answers": [
+        "Prancūzija"
+      ],
       "choices": [
         "Prancūzija",
         "Belgija",
         "Jungtinė Karalystė",
         "Nyderlandai"
-      ],
-      "answers": [
-        "Prancūzija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2576,14 +2576,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje yra Stalo kalnas?",
+      "answers": [
+        "Pietų Afrika"
+      ],
       "choices": [
         "Pietų Afrika",
         "Namibija",
         "Kenija",
         "Botsvanas"
-      ],
-      "answers": [
-        "Pietų Afrika"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2595,14 +2595,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje yra Uluru uola?",
+      "answers": [
+        "Australija"
+      ],
       "choices": [
         "Australija",
         "Naujoji Zelandija",
         "Indonezija",
         "Pietų Afrika"
-      ],
-      "answers": [
-        "Australija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2614,14 +2614,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje yra Atakamos dykuma?",
+      "answers": [
+        "Čilė"
+      ],
       "choices": [
         "Čilė",
         "Peru",
         "Argentina",
         "Bolivija"
-      ],
-      "answers": [
-        "Čilė"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2633,14 +2633,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje yra Ujūnio druskos lyguma?",
+      "answers": [
+        "Bolivija"
+      ],
       "choices": [
         "Bolivija",
         "Peru",
         "Čilė",
         "Argentina"
-      ],
-      "answers": [
-        "Bolivija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2652,14 +2652,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje yra Jeloustono nacionalinis parkas?",
+      "answers": [
+        "Jungtinės Amerikos Valstijos"
+      ],
       "choices": [
         "Jungtinės Amerikos Valstijos",
         "Kanada",
         "Meksika",
         "Brazilija"
-      ],
-      "answers": [
-        "Jungtinės Amerikos Valstijos"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2671,14 +2671,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kurioje šalyje yra Galapagų salos?",
+      "answers": [
+        "Ekvadoras"
+      ],
       "choices": [
         "Ekvadoras",
         "Peru",
         "Kolumbija",
         "Čilė"
-      ],
-      "answers": [
-        "Ekvadoras"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2690,14 +2690,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriai šaliai priklauso Velykų sala?",
+      "answers": [
+        "Čilė"
+      ],
       "choices": [
         "Čilė",
         "Peru",
         "Ekvadoras",
         "Kolumbija"
-      ],
-      "answers": [
-        "Čilė"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2709,14 +2709,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriai šaliai priklauso Grenlandija?",
+      "answers": [
+        "Danija"
+      ],
       "choices": [
         "Danija",
         "Norvegija",
         "Islandija",
         "Švedija"
-      ],
-      "answers": [
-        "Danija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -2728,14 +2728,14 @@
       "difficulty": "easy",
       "type": "multiple_choice",
       "prompt": "Kuriai šaliai priklauso Havajai?",
+      "answers": [
+        "Jungtinės Amerikos Valstijos"
+      ],
       "choices": [
         "Jungtinės Amerikos Valstijos",
         "Jungtinė Karalystė",
         "Kanada",
         "Prancūzija"
-      ],
-      "answers": [
-        "Jungtinės Amerikos Valstijos"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3069,18 +3069,18 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kokia sala yra didžiausia Baltijos jūroje?",
+      "prompt": "Kokia jūra yra prie šiaurės rytų Australijos krantų?",
       "answers": [
-        "Gotlandas"
+        "Koralų jūra"
       ],
       "choices": [
-        "Gotlandas",
-        "Sarema",
-        "Bornholmas",
-        "Kotlinas"
+        "Koralų jūra",
+        "Tasmano jūra",
+        "Filipinų jūra",
+        "Arabijos jūra"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, Baltijos jūros salos"
+        "text": "Enciklopedija Britannica, Koralų jūra"
       }
     },
     {
@@ -3506,18 +3506,18 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kokia įlanka yra didžiausia pasaulyje?",
+      "prompt": "Kuriame mieste yra didžiausia pasaulio mečetė?",
       "answers": [
-        "Benglijos įlanka"
+        "Meka"
       ],
       "choices": [
-        "Benglijos įlanka",
-        "Meksikos įlanka",
-        "Hadsono įlanka",
-        "Gvinėjos įlanka"
+        "Meka",
+        "Medina",
+        "Džida",
+        "Rijadas"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, Benglijos įlanka"
+        "text": "Enciklopedija Britannica, Meka"
       }
     },
     {
@@ -3659,14 +3659,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Mongolijos sostinė?",
+      "answers": [
+        "Ulan Batoras"
+      ],
       "choices": [
         "Ulan Batoras",
         "Erdenetas",
         "Darhanas",
         "Hovdas"
-      ],
-      "answers": [
-        "Ulan Batoras"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3678,14 +3678,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Kazachstano sostinė?",
+      "answers": [
+        "Astana"
+      ],
       "choices": [
         "Astana",
         "Almata",
         "Karaganda",
         "Šymkentas"
-      ],
-      "answers": [
-        "Astana"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3697,14 +3697,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Nepalo sostinė?",
+      "answers": [
+        "Katmandu"
+      ],
       "choices": [
         "Katmandu",
         "Pokhara",
         "Lalitpuras",
         "Biratnagaras"
-      ],
-      "answers": [
-        "Katmandu"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3716,14 +3716,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Bangladešo sostinė?",
+      "answers": [
+        "Daka"
+      ],
       "choices": [
         "Daka",
         "Čitagongas",
         "Khulna",
         "Radžšahis"
-      ],
-      "answers": [
-        "Daka"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3735,14 +3735,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Kambodžos sostinė?",
+      "answers": [
+        "Pnompenis"
+      ],
       "choices": [
         "Pnompenis",
         "Siam Reapas",
         "Batambangas",
         "Kampong Čamas"
-      ],
-      "answers": [
-        "Pnompenis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3754,14 +3754,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Laoso sostinė?",
+      "answers": [
+        "Vientianas"
+      ],
       "choices": [
         "Vientianas",
         "Luang Prabangas",
         "Pakse",
         "Savanakhetas"
-      ],
-      "answers": [
-        "Vientianas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3773,14 +3773,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Uzbekijos sostinė?",
+      "answers": [
+        "Taškentas"
+      ],
       "choices": [
         "Taškentas",
         "Samarkandas",
         "Buchara",
         "Andižanas"
-      ],
-      "answers": [
-        "Taškentas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3792,14 +3792,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Azerbaidžano sostinė?",
+      "answers": [
+        "Baku"
+      ],
       "choices": [
         "Baku",
         "Gendžė",
         "Sumgaitas",
         "Nahičevanas"
-      ],
-      "answers": [
-        "Baku"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3811,14 +3811,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Gruzijos sostinė?",
+      "answers": [
+        "Tbilisis"
+      ],
       "choices": [
         "Tbilisis",
         "Batumis",
         "Kutaisis",
         "Rustavis"
-      ],
-      "answers": [
-        "Tbilisis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3830,14 +3830,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Armėnijos sostinė?",
+      "answers": [
+        "Jerevanas"
+      ],
       "choices": [
         "Jerevanas",
         "Giumri",
         "Vanadzoras",
         "Kapanas"
-      ],
-      "answers": [
-        "Jerevanas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3849,14 +3849,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Baltarusijos sostinė?",
+      "answers": [
+        "Minskas"
+      ],
       "choices": [
         "Minskas",
         "Gomelis",
         "Brestas",
         "Vitebskas"
-      ],
-      "answers": [
-        "Minskas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3868,14 +3868,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Moldavijos sostinė?",
+      "answers": [
+        "Kišiniovas"
+      ],
       "choices": [
         "Kišiniovas",
         "Tiraspolė",
         "Belcis",
         "Kahulas"
-      ],
-      "answers": [
-        "Kišiniovas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3887,14 +3887,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Šiaurės Makedonijos sostinė?",
+      "answers": [
+        "Skopjė"
+      ],
       "choices": [
         "Skopjė",
         "Bitola",
         "Kumanovas",
         "Ohridas"
-      ],
-      "answers": [
-        "Skopjė"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3906,14 +3906,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Bosnijos ir Hercegovinos sostinė?",
+      "answers": [
+        "Sarajevas"
+      ],
       "choices": [
         "Sarajevas",
         "Mostaras",
         "Banja Luka",
         "Tuzla"
-      ],
-      "answers": [
-        "Sarajevas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3925,14 +3925,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Juodkalnijos sostinė?",
+      "answers": [
+        "Podgorica"
+      ],
       "choices": [
         "Podgorica",
         "Budva",
         "Nikšičius",
         "Kotoras"
-      ],
-      "answers": [
-        "Podgorica"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3944,14 +3944,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Maltos sostinė?",
+      "answers": [
+        "Valeta"
+      ],
       "choices": [
         "Valeta",
         "Birkirkara",
         "Slima",
         "Mdina"
-      ],
-      "answers": [
-        "Valeta"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3963,14 +3963,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Kipro sostinė?",
+      "answers": [
+        "Nikosija"
+      ],
       "choices": [
         "Nikosija",
         "Limasolis",
         "Larnaka",
         "Pafosas"
-      ],
-      "answers": [
-        "Nikosija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -3982,14 +3982,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Kataro sostinė?",
+      "answers": [
+        "Doha"
+      ],
       "choices": [
         "Doha",
         "Al Vakra",
         "Al Choras",
         "Umm Salalas"
-      ],
-      "answers": [
-        "Doha"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4001,14 +4001,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Jordanijos sostinė?",
+      "answers": [
+        "Amanas"
+      ],
       "choices": [
         "Amanas",
         "Akaba",
         "Irbidas",
         "Zarka"
-      ],
-      "answers": [
-        "Amanas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4020,14 +4020,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Libano sostinė?",
+      "answers": [
+        "Beirutas"
+      ],
       "choices": [
         "Beirutas",
         "Tripolis",
         "Sidonas",
         "Tiras"
-      ],
-      "answers": [
-        "Beirutas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4039,14 +4039,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Sirijos sostinė?",
+      "answers": [
+        "Damaskas"
+      ],
       "choices": [
         "Damaskas",
         "Alepas",
         "Homsas",
         "Latakija"
-      ],
-      "answers": [
-        "Damaskas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4058,14 +4058,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Jemeno sostinė?",
+      "answers": [
+        "Sana"
+      ],
       "choices": [
         "Sana",
         "Adenas",
         "Taizas",
         "Hudaida"
-      ],
-      "answers": [
-        "Sana"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4077,14 +4077,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Afganistano sostinė?",
+      "answers": [
+        "Kabulas"
+      ],
       "choices": [
         "Kabulas",
         "Kandaharas",
         "Heratas",
         "Mazari Šarifas"
-      ],
-      "answers": [
-        "Kabulas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4096,14 +4096,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Jungtinių Arabų Emyratų sostinė?",
+      "answers": [
+        "Abu Dabis"
+      ],
       "choices": [
         "Abu Dabis",
         "Dubajus",
         "Šardža",
         "Al Ainas"
-      ],
-      "answers": [
-        "Abu Dabis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4115,14 +4115,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Alžyro sostinė?",
+      "answers": [
+        "Alžyras"
+      ],
       "choices": [
         "Alžyras",
         "Oranas",
         "Konstantina",
         "Anaba"
-      ],
-      "answers": [
-        "Alžyras"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4134,14 +4134,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Libijos sostinė?",
+      "answers": [
+        "Tripolis"
+      ],
       "choices": [
         "Tripolis",
         "Bengazis",
         "Misrata",
         "Saba"
-      ],
-      "answers": [
-        "Tripolis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4153,14 +4153,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Ganos sostinė?",
+      "answers": [
+        "Akra"
+      ],
       "choices": [
         "Akra",
         "Kumasis",
         "Tamalė",
         "Sekondis"
-      ],
-      "answers": [
-        "Akra"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4172,14 +4172,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Senegalo sostinė?",
+      "answers": [
+        "Dakaras"
+      ],
       "choices": [
         "Dakaras",
         "Tysas",
         "Sent Luji",
         "Kaolakas"
-      ],
-      "answers": [
-        "Dakaras"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4191,14 +4191,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Kamerūno sostinė?",
+      "answers": [
+        "Jaundė"
+      ],
       "choices": [
         "Jaundė",
         "Duala",
         "Garua",
         "Bafusamas"
-      ],
-      "answers": [
-        "Jaundė"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4210,14 +4210,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Angolos sostinė?",
+      "answers": [
+        "Luanda"
+      ],
       "choices": [
         "Luanda",
         "Huambo",
         "Lobitas",
         "Bengela"
-      ],
-      "answers": [
-        "Luanda"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4229,14 +4229,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Mozambiko sostinė?",
+      "answers": [
+        "Maputu"
+      ],
       "choices": [
         "Maputu",
         "Beira",
         "Nampula",
         "Matola"
-      ],
-      "answers": [
-        "Maputu"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4248,14 +4248,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Zambijos sostinė?",
+      "answers": [
+        "Lusaka"
+      ],
       "choices": [
         "Lusaka",
         "Ndola",
         "Kitvė",
         "Livingstonas"
-      ],
-      "answers": [
-        "Lusaka"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4267,14 +4267,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Zimbabvės sostinė?",
+      "answers": [
+        "Hararė"
+      ],
       "choices": [
         "Hararė",
         "Bulawayo",
         "Mutarė",
         "Gveru"
-      ],
-      "answers": [
-        "Hararė"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4286,14 +4286,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Botsvanos sostinė?",
+      "answers": [
+        "Gaboronas"
+      ],
       "choices": [
         "Gaboronas",
         "Frutaunas",
         "Molepololė",
         "Maunas"
-      ],
-      "answers": [
-        "Gaboronas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4305,14 +4305,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Namibijos sostinė?",
+      "answers": [
+        "Vindhukas"
+      ],
       "choices": [
         "Vindhukas",
         "Volvis Bėjus",
         "Svakopmundas",
         "Rundu"
-      ],
-      "answers": [
-        "Vindhukas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4324,14 +4324,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Madagaskaro sostinė?",
+      "answers": [
+        "Antananaryvas"
+      ],
       "choices": [
         "Antananaryvas",
         "Tuanamasina",
         "Mahadzanga",
         "Fianarancua"
-      ],
-      "answers": [
-        "Antananaryvas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4343,14 +4343,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Ugandos sostinė?",
+      "answers": [
+        "Kampala"
+      ],
       "choices": [
         "Kampala",
         "Entebė",
         "Gulu",
         "Mbale"
-      ],
-      "answers": [
-        "Kampala"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4362,14 +4362,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Tanzanijos sostinė?",
+      "answers": [
+        "Dodoma"
+      ],
       "choices": [
         "Dodoma",
         "Dar es Salamas",
         "Mvanza",
         "Aruša"
-      ],
-      "answers": [
-        "Dodoma"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4381,14 +4381,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri yra Ruandos sostinė?",
+      "answers": [
+        "Kigalis"
+      ],
       "choices": [
         "Kigalis",
         "Butarė",
         "Gisenjis",
         "Ruhengeris"
-      ],
-      "answers": [
-        "Kigalis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4400,14 +4400,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia yra ilgiausia Australijos upė?",
+      "answers": [
+        "Murray"
+      ],
       "choices": [
         "Murray",
         "Darlingas",
         "Murumbidžis",
         "Lachlanas"
-      ],
-      "answers": [
-        "Murray"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4419,14 +4419,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks yra aukščiausias Australijos kalnas?",
+      "answers": [
+        "Kosčiuškos kalnas"
+      ],
       "choices": [
         "Kosčiuškos kalnas",
         "Taunsendo kalnas",
         "Tvinamo kalnas",
         "Džagungalo kalnas"
-      ],
-      "answers": [
-        "Kosčiuškos kalnas"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4438,14 +4438,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia yra aukščiausia Naujosios Zelandijos viršukalnė?",
+      "answers": [
+        "Aorakis"
+      ],
       "choices": [
         "Aorakis",
         "Tasmano kalnas",
         "Ruapehu",
         "Aspairingo kalnas"
-      ],
-      "answers": [
-        "Aorakis"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4456,18 +4456,18 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kokia upė teka per Bagdadą?",
-      "choices": [
-        "Tigras",
-        "Eufratas",
-        "Jordanas",
-        "Karūnas"
-      ],
+      "prompt": "Kuris Brazilijos miestas yra didžiausias Amazonės regione?",
       "answers": [
-        "Tigras"
+        "Manausas"
+      ],
+      "choices": [
+        "Manausas",
+        "Brazilija",
+        "San Paulas",
+        "Belenas"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica, Manausas"
       }
     },
     {
@@ -4476,14 +4476,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuriame Indijos mieste yra Tadž Mahalas?",
+      "answers": [
+        "Agra"
+      ],
       "choices": [
         "Agra",
         "Delis",
         "Džaipuras",
         "Mumbajus"
-      ],
-      "answers": [
-        "Agra"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4494,18 +4494,18 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kokia sala yra didžiausia Afrikoje?",
-      "choices": [
-        "Madagaskaras",
-        "Sokotra",
-        "Mauricijus",
-        "Reunionas"
-      ],
+      "prompt": "Kuri yra Bahreino sostinė?",
       "answers": [
-        "Madagaskaras"
+        "Manama"
+      ],
+      "choices": [
+        "Manama",
+        "Doha",
+        "Kuveitas",
+        "Abu Dabis"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica, Manama"
       }
     },
     {
@@ -4514,14 +4514,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks yra giliausias vandenyno įdubimas pasaulyje?",
+      "answers": [
+        "Marianų lovys"
+      ],
       "choices": [
         "Marianų lovys",
         "Tongos lovys",
         "Filipinų lovys",
         "Javos lovys"
-      ],
-      "answers": [
-        "Marianų lovys"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4533,14 +4533,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia dykuma yra didžiausia Azijoje?",
+      "answers": [
+        "Gobio dykuma"
+      ],
       "choices": [
         "Gobio dykuma",
         "Taklamakano dykuma",
         "Karakumų dykuma",
         "Kizilkumo dykuma"
-      ],
-      "answers": [
-        "Gobio dykuma"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4552,14 +4552,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuri valstybė užima didžiausią plotą Pietų Amerikoje?",
+      "answers": [
+        "Brazilija"
+      ],
       "choices": [
         "Brazilija",
         "Argentina",
         "Peru",
         "Kolumbija"
-      ],
-      "answers": [
-        "Brazilija"
       ],
       "source": {
         "text": "Enciklopedija Britannica"
@@ -4760,18 +4760,18 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kokia upė teka per Rusijos sostinę?",
+      "prompt": "Kuris sąsiauris skiria Malakos pusiasalį nuo Sumatros?",
       "answers": [
-        "Maskvos upė"
+        "Malakos sąsiauris"
       ],
       "choices": [
-        "Maskvos upė",
-        "Volga",
-        "Dniepras",
-        "Neva"
+        "Malakos sąsiauris",
+        "Hormūzo sąsiauris",
+        "Taivano sąsiauris",
+        "Beringo sąsiauris"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica, Malakos sąsiauris"
       }
     },
     {
@@ -5406,18 +5406,18 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kokia sala yra didžiausia Japonijoje?",
+      "prompt": "Kuri valstybė yra didžiausia kukurūzų augintoja pasaulyje?",
       "answers": [
-        "Honšiu"
+        "Jungtinės Amerikos Valstijos"
       ],
       "choices": [
-        "Honšiu",
-        "Hokaidas",
-        "Kiūsiū",
-        "Šikoku"
+        "Jungtinės Amerikos Valstijos",
+        "Kinija",
+        "Brazilija",
+        "Indija"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica, kukurūzai"
       }
     },
     {
@@ -5444,18 +5444,18 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kokia sala yra didžiausia Filipinuose?",
+      "prompt": "Kuris sąsiauris skiria Šiaurės salą nuo Pietų salos Naujojoje Zelandijoje?",
       "answers": [
-        "Lusonas"
+        "Kuko sąsiauris"
       ],
       "choices": [
-        "Lusonas",
-        "Mindanao",
-        "Samaras",
-        "Palavanas"
+        "Kuko sąsiauris",
+        "Beringo sąsiauris",
+        "Baso sąsiauris",
+        "Danijos sąsiauris"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica, Kuko sąsiauris"
       }
     },
     {
@@ -5463,18 +5463,18 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kokia sala yra didžiausia Kanadoje?",
+      "prompt": "Kokia sala yra didžiausia Tailande?",
       "answers": [
-        "Bafino sala"
+        "Puketas"
       ],
       "choices": [
-        "Bafino sala",
-        "Viktorijos sala",
-        "Elsmiras",
-        "Bankso sala"
+        "Puketas",
+        "Samujis",
+        "Čangas",
+        "Balio sala"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica, Puketas"
       }
     },
     {
@@ -5539,18 +5539,18 @@
       "category": "pasaulis",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kokia viršukalnė yra aukščiausia Antarktidoje?",
+      "prompt": "Kuri valstybė turi ilgiausią sausumos sieną su Indija?",
       "answers": [
-        "Vinsono masyvas"
+        "Bangladešas"
       ],
       "choices": [
-        "Vinsono masyvas",
-        "Erebuso ugnikalnis",
-        "Elbrusas",
-        "Kilimandžaras"
+        "Bangladešas",
+        "Pakistanas",
+        "Kinija",
+        "Nepalas"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica, Bangladešas"
       }
     },
     {
@@ -6884,7 +6884,7 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Japonija yra salų valstybė.",
+      "prompt": "Venezuela ribojasi su Kolumbija ir Brazilija.",
       "answers": [
         "Tiesa"
       ],
@@ -7989,7 +7989,7 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "true_false",
-      "prompt": "Negyvoji jūra yra tarp Izraelio ir Jordanijos.",
+      "prompt": "Kaspijos jūra ribojasi su penkiomis valstybėmis.",
       "answers": [
         "Tiesa"
       ],
@@ -7998,7 +7998,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -8244,7 +8244,7 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "true_false",
-      "prompt": "Andai yra Pietų Amerikoje.",
+      "prompt": "Titikakos ežeras yra ant Peru ir Bolivijos sienos.",
       "answers": [
         "Tiesa"
       ],
@@ -8253,7 +8253,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9233,9 +9233,9 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Italijos sostinė yra ___.",
+      "prompt": "Japonijos tradicinis ryžių gėrimas vadinamas ___.",
       "answers": [
-        "Roma"
+        "sakė"
       ],
       "source": {
         "text": "CIA World Factbook"
@@ -9311,9 +9311,11 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kenijos sostinė yra ___.",
+      "prompt": "Šiaurės Amerikos vakaruose driekiasi ___ kalnai.",
       "answers": [
-        "Nairobis"
+        "Uoliniai",
+        "Uoliniai kalnai",
+        "Rocky Mountains"
       ],
       "source": {
         "text": "CIA World Factbook"
@@ -9377,9 +9379,10 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Argentinos sostinė yra ___.",
+      "prompt": "Urugvajaus sostinė yra ___.",
       "answers": [
-        "Buenos Airės"
+        "Montevidėjas",
+        "Montevideo"
       ],
       "source": {
         "text": "CIA World Factbook"
@@ -9390,9 +9393,9 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Čilės sostinė yra ___.",
+      "prompt": "Didžiausias Europos ežeras Ladoga yra ___.",
       "answers": [
-        "Santjagas"
+        "Rusijoje"
       ],
       "source": {
         "text": "CIA World Factbook"
@@ -9403,9 +9406,11 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Peru sostinė yra ___.",
+      "prompt": "Garsusis Škotijos ežeras, kuriame tariamai gyvena pabaisa, vadinamas ___.",
       "answers": [
-        "Lima"
+        "Loch Nesas",
+        "Loch Ness",
+        "Nesas"
       ],
       "source": {
         "text": "CIA World Factbook"
@@ -9416,9 +9421,10 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Meksikos sostinė yra ___.",
+      "prompt": "Grenlandijos sostinė yra ___.",
       "answers": [
-        "Meksikas"
+        "Nukas",
+        "Nuuk"
       ],
       "source": {
         "text": "CIA World Factbook"
@@ -9470,9 +9476,9 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Ilgiausia pasaulio kalnų grandinė yra ___.",
+      "prompt": "Japonijos valiuta yra ___.",
       "answers": [
-        "Andai"
+        "jena"
       ],
       "source": {
         "text": "CIA World Factbook"
@@ -9539,13 +9545,13 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Aukščiausia Ispanijos viršukalnė yra ___.",
+      "prompt": "Ilgiausia Sirijos upė yra ___.",
       "answers": [
-        "Teidė",
-        "Teide"
+        "Eufratas",
+        "Eufrato upė"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9623,12 +9629,14 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Ilgiausia Italijos upė yra ___.",
+      "prompt": "Didžiausias Naujosios Zelandijos ežeras yra ___.",
       "answers": [
-        "Po"
+        "Taupas",
+        "Taupo",
+        "Taupo ežeras"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9664,13 +9672,12 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Didžiausias Turkijos ežeras yra ___.",
+      "prompt": "Aukščiausia Havajų viršukalnė yra ___.",
       "answers": [
-        "Vanas",
-        "Vano ežeras"
+        "Mauna Kea"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9678,13 +9685,14 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Aukščiausia Portugalijos viršukalnė yra ___.",
+      "prompt": "Didžiausias Kazachstano ežeras yra ___.",
       "answers": [
-        "Piko kalnas",
-        "Pico"
+        "Balchašas",
+        "Balchašo ežeras",
+        "Balkhash"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9692,13 +9700,14 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Aukščiausia Austrijos viršukalnė yra ___.",
+      "prompt": "Didžiausias Meksikos ežeras yra ___.",
       "answers": [
-        "Grosglokneris",
-        "Großglockner"
+        "Čapala",
+        "Čapalos ežeras",
+        "Chapala"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9706,13 +9715,14 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Didžiausias Šveicarijos ežeras yra ___.",
+      "prompt": "Didžiausias Egipto ežeras yra ___.",
       "answers": [
-        "Ženevos ežeras",
-        "Lemanas"
+        "Naseras",
+        "Nasero ežeras",
+        "Lake Nasser"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9734,13 +9744,14 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Aukščiausia Slovėnijos viršukalnė yra ___.",
+      "prompt": "Ilgiausia Argentinos upė yra ___.",
       "answers": [
-        "Triglavas",
-        "Triglav"
+        "Parana",
+        "Paranos upė",
+        "Paraná"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9762,13 +9773,14 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Aukščiausia Maroko viršukalnė yra ___.",
+      "prompt": "Didžiausia Pietų Korėjos sala yra ___.",
       "answers": [
-        "Tubkalas",
-        "Toubkal"
+        "Čedžu",
+        "Čedžu sala",
+        "Jeju"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9916,13 +9928,14 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Didžiausias Japonijos ežeras yra ___.",
+      "prompt": "Aukščiausia Bolivijos viršukalnė yra ___.",
       "answers": [
-        "Biwa",
-        "Bivos ežeras"
+        "Sachama",
+        "Nevado Sajama",
+        "Sajama"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -10056,13 +10069,14 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Aukščiausia Kanados viršukalnė yra ___.",
+      "prompt": "Aukščiausia Kubos viršukalnė yra ___.",
       "answers": [
-        "Loganas",
-        "Mount Logan"
+        "Turkino kalnas",
+        "Pico Turquino",
+        "Turkino viršukalnė"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -10154,13 +10168,14 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Ilgiausia Naujosios Zelandijos upė yra ___.",
+      "prompt": "Aukščiausia Filipinų viršukalnė yra ___.",
       "answers": [
-        "Vaikato",
-        "Waikato"
+        "Apo kalnas",
+        "Mount Apo",
+        "Apo"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -10182,13 +10197,13 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Didžiausia Naujosios Zelandijos sala yra ___.",
+      "prompt": "Pietų Afrikos Respublikos administracinė sostinė yra ___.",
       "answers": [
-        "Pietų sala",
-        "South Island"
+        "Pretorija",
+        "Pretoria"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -10445,12 +10460,13 @@
       "category": "pasaulis",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Aukščiausia Belgijos viršukalnė yra ___.",
+      "prompt": "Aukščiausia Pietų Afrikos Respublikos viršukalnė yra ___.",
       "answers": [
-        "Botranžė"
+        "Mafadis",
+        "Mafadi"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, Belgium"
+        "text": "Encyclopaedia Britannica, South Africa"
       }
     },
     {
@@ -10458,12 +10474,13 @@
       "category": "pasaulis",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Aukščiausia Estijos viršukalnė yra ___.",
+      "prompt": "Kinija turi bendrą sausumos sieną su ___ valstybių.",
       "answers": [
-        "Suuras Munamagis"
+        "keturiolika",
+        "14"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, Estonia"
+        "text": "Encyclopaedia Britannica, China"
       }
     },
     {
@@ -10471,13 +10488,14 @@
       "category": "pasaulis",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Aukščiausia Latvijos viršukalnė yra ___.",
+      "prompt": "Aukščiausia Butano viršukalnė yra ___.",
       "answers": [
-        "Gaizinio kalnas",
-        "Gaiziņkalns"
+        "Gangkar Punsumas",
+        "Gangkhar Puensum",
+        "Gangkar Punsum"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, Latvia"
+        "text": "Encyclopaedia Britannica, Bhutan"
       }
     },
     {
@@ -10498,12 +10516,14 @@
       "category": "pasaulis",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Aukščiausia Ukrainos viršukalnė yra ___.",
+      "prompt": "Aukščiausia Venesuelos viršukalnė yra ___.",
       "answers": [
-        "Hoverla"
+        "Bolivaro viršukalnė",
+        "Pico Bolívar",
+        "Bolivaras"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, Ukraine"
+        "text": "Encyclopaedia Britannica, Venezuela"
       }
     },
     {
@@ -10511,19 +10531,19 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Kuriame mieste stovi paveikslėlyje matomas bokštas?",
+      "prompt": "Kokie rūmai matomi nuotraukoje šalia laikrodžio bokšto?",
       "answers": [
-        "Londonas"
+        "Vestminsterio rūmai"
       ],
       "choices": [
-        "Londonas",
-        "Paryžius",
-        "Roma",
-        "Berlynas"
+        "Vestminsterio rūmai",
+        "Bakingamo rūmai",
+        "Luvro rūmai",
+        "Šenbruno rūmai"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg/1280px-Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg",
-        "alt": "Elizabeth Tower ir Vestminsterio rūmai Londone"
+        "alt": "Elžbietos bokštas ir Vestminsterio rūmai Londone"
       },
       "source": {
         "text": "Christian David",
@@ -10536,7 +10556,7 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Koks garsus pastatas matomas paveikslėlyje?",
+      "prompt": "Koks pastatas matomas nuotraukoje?",
       "answers": [
         "Sidnėjaus operos teatras"
       ],
@@ -10551,7 +10571,7 @@
         "alt": "Sidnėjaus operos teatras iš šono"
       },
       "source": {
-        "text": "Mfield , Matthew Field, http://www.photography.mattfield.com",
+        "text": "Matthew Field (Mfield)",
         "url": "https://commons.wikimedia.org/wiki/File:Sydney_opera_house_side_view.jpg",
         "license": "CC BY-SA 3.0"
       }
@@ -10561,7 +10581,7 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Pažvelk į paveikslėlį ir pasakyk, koks baltasis mauzoliejus su kupolu jame matomas.",
+      "prompt": "Koks baltas mauzoliejus su kupolu matomas nuotraukoje?",
       "answers": [
         "Tadž Mahalas"
       ],
@@ -10576,7 +10596,7 @@
         "alt": "Baltas marmurinis mauzoliejus Tadž Mahalas su dideliu kupolu ir minaretų bokštais"
       },
       "source": {
-        "text": "Yann ; edited by Jim Carter",
+        "text": "Yann, edited by Jim Carter",
         "url": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg",
         "license": "CC BY-SA 4.0"
       }
@@ -10586,7 +10606,7 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Kurioje valstybėje stovi paveikslėlyje matomas pasviręs bokštas?",
+      "prompt": "Kurioje valstybėje stovi nuotraukoje matomas pasviręs bokštas?",
       "answers": [
         "Italija"
       ],
@@ -10611,7 +10631,7 @@
       "category": "pasaulis",
       "difficulty": "hard",
       "type": "image",
-      "prompt": "Kokio sąsiaurio, jungiančio San Fransisko įlanką su Ramuoju vandenynu, pakrantes jungia paveikslėlyje matomas tiltas?",
+      "prompt": "Kokio sąsiaurio krantus jungia nuotraukoje matomas tiltas?",
       "answers": [
         "Golden Gate"
       ],
@@ -10636,7 +10656,7 @@
       "category": "pasaulis",
       "difficulty": "hard",
       "type": "image",
-      "prompt": "Pažvelk į paveikslėlį ir pasakyk, koks bokštas jame matomas.",
+      "prompt": "Koks raudonai baltas metalinis bokštas matomas nuotraukoje?",
       "answers": [
         "Tokijo bokštas"
       ],
@@ -10661,10 +10681,9 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pažvelk į paveikslėlį ir pasakyk, kokio Toronte stovinčio bokšto logotipas jame matomas: ___.",
+      "prompt": "Paveikslėlyje matomas Toronte stovinčio ___ bokšto logotipas.",
       "answers": [
-        "CN bokšto",
-        "CN Tower"
+        "CN"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/CN_Tower_logo.svg/1280px-CN_Tower_logo.svg.png",
@@ -10681,10 +10700,10 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Paveikslėlyje matomas garsus krioklys Jungtinių Amerikos Valstijų ir Kanados pasienyje – tai ___.",
+      "prompt": "Paveikslėlyje matomas garsus krioklys Jungtinių Amerikos Valstijų ir Kanados pasienyje – ___ krioklys.",
       "answers": [
-        "Niagara",
-        "Niagaros krioklys"
+        "Niagaros",
+        "Niagara"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/3Falls_Niagara.jpg/1280px-3Falls_Niagara.jpg",
@@ -10701,10 +10720,10 @@
       "category": "pasaulis",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Paveikslėlyje matomas Pietų Dakotoje stovintis kalnas su iškaltomis keturių Jungtinių Amerikos Valstijų prezidentų galvomis – tai ___.",
+      "prompt": "Kalnas su keturių Jungtinių Amerikos Valstijų prezidentų veidais Pietų Dakotoje vadinasi ___.",
       "answers": [
-        "Rushmore",
         "Rašmoro kalnas",
+        "Rushmore",
         "Mount Rushmore"
       ],
       "media": {
@@ -10712,7 +10731,7 @@
         "alt": "Kalnas su iškaltomis keturių Jungtinių Amerikos Valstijų prezidentų galvomis"
       },
       "source": {
-        "text": "Thomas Wolf , www.foto-tw.de",
+        "text": "Thomas Wolf (foto-tw.de)",
         "url": "https://commons.wikimedia.org/wiki/File:Mount_Rushmore_detail_view_(100MP).jpg",
         "license": "CC BY-SA 3.0"
       }
@@ -10722,7 +10741,7 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Pažvelk į paveikslėlį ir pasakyk, kurioje valstybėje stovi jame matoma Kristaus atpirkėjo statula.",
+      "prompt": "Kurioje valstybėje stovi nuotraukoje matoma Kristaus Atpirkėjo statula?",
       "answers": [
         "Brazilija"
       ],
@@ -10747,7 +10766,7 @@
       "category": "pasaulis",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Pažvelk į paveikslėlį ir pasakyk, kokia skulptūra su žmogaus galva ir liūto kūnu jame matoma.",
+      "prompt": "Kokia skulptūra su žmogaus galva ir liūto kūnu matoma nuotraukoje?",
       "answers": [
         "Gizos sfinksas"
       ],

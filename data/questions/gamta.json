@@ -2747,14 +2747,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks paukštis paskelbtas Lietuvos nacionaliniu paukščiu?",
+      "answers": [
+        "Baltasis gandras"
+      ],
       "choices": [
         "Baltasis gandras",
         "Didžioji zylė",
         "Margasis genys",
         "Gulbė nebylė"
-      ],
-      "answers": [
-        "Baltasis gandras"
       ],
       "source": {
         "text": "Lietuvos nacionaliniai gamtos simboliai, Aplinkos ministerija"
@@ -2766,14 +2766,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks medis laikomas Lietuvos nacionaliniu medžiu?",
+      "answers": [
+        "Ąžuolas"
+      ],
       "choices": [
         "Beržas",
         "Ąžuolas",
         "Pušis",
         "Eglė"
-      ],
-      "answers": [
-        "Ąžuolas"
       ],
       "source": {
         "text": "Lietuvos nacionaliniai gamtos simboliai, Aplinkos ministerija"
@@ -2785,14 +2785,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia gėlė laikoma Lietuvos nacionaline gėle?",
+      "answers": [
+        "Rūta"
+      ],
       "choices": [
         "Bijūnas",
         "Ramunė",
         "Rūta",
         "Rožė"
-      ],
-      "answers": [
-        "Rūta"
       ],
       "source": {
         "text": "Lietuvos nacionaliniai gamtos simboliai, Aplinkos ministerija"
@@ -2804,14 +2804,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks stambiausias žvėris gyvena Lietuvos miškuose?",
+      "answers": [
+        "Briedis"
+      ],
       "choices": [
         "Briedis",
         "Lokys",
         "Šernas",
         "Elnias"
-      ],
-      "answers": [
-        "Briedis"
       ],
       "source": {
         "text": "Lietuvos enciklopedija, gyvūnijos skyrius"
@@ -2823,14 +2823,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks kalnas laikomas aukščiausiu Lietuvoje?",
+      "answers": [
+        "Aukštojas"
+      ],
       "choices": [
         "Juozapinės kalnas",
         "Aukštojas",
         "Gedimino kalnas",
         "Rambynas"
-      ],
-      "answers": [
-        "Aukštojas"
       ],
       "source": {
         "text": "Lietuvos geodeziniai matavimai, paskelbti 2004 metais"
@@ -2842,14 +2842,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks ežeras yra giliausias Lietuvoje?",
+      "answers": [
+        "Tauragnas"
+      ],
       "choices": [
         "Asveja",
         "Dusia",
         "Tauragnas",
         "Platelių ežeras"
-      ],
-      "answers": [
-        "Tauragnas"
       ],
       "source": {
         "text": "Lietuvos ežerų duomenų bazė"
@@ -2861,14 +2861,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek nacionalinių parkų įsteigta Lietuvoje?",
+      "answers": [
+        "Penki"
+      ],
       "choices": [
         "Trys",
         "Penki",
         "Septyni",
         "Devyni"
-      ],
-      "answers": [
-        "Penki"
       ],
       "source": {
         "text": "Valstybinė saugomų teritorijų tarnyba"
@@ -2880,14 +2880,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks didžiausias pelkių masyvas yra Lietuvoje?",
+      "answers": [
+        "Čepkelių raistas"
+      ],
       "choices": [
         "Kamanų pelkė",
         "Žuvinto pelkė",
         "Čepkelių raistas",
         "Aukštumalos pelkė"
-      ],
-      "answers": [
-        "Čepkelių raistas"
       ],
       "source": {
         "text": "Valstybinė saugomų teritorijų tarnyba, Čepkelių gamtinis rezervatas"
@@ -2899,14 +2899,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks ežeras yra giliausias pasaulyje?",
+      "answers": [
+        "Baikalas"
+      ],
       "choices": [
         "Tanganika",
         "Baikalas",
         "Viktorijos ežeras",
         "Aukštutinis ežeras"
-      ],
-      "answers": [
-        "Baikalas"
       ],
       "source": {
         "text": "Enciklopedija Britannica, ežerų duomenys"
@@ -2918,14 +2918,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia žuvis yra didžiausia pasaulyje?",
+      "answers": [
+        "Bangininis ryklys"
+      ],
       "choices": [
         "Didysis tunas",
         "Manta",
         "Bangininis ryklys",
         "Delfinas"
-      ],
-      "answers": [
-        "Bangininis ryklys"
       ],
       "source": {
         "text": "Pasaulio žuvų enciklopedija"
@@ -2937,14 +2937,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks gyvūnas yra vienintelis žinduolis, kuris skraido?",
+      "answers": [
+        "Šikšnosparnis"
+      ],
       "choices": [
         "Skraidanti voverė",
         "Kolibris",
         "Šikšnosparnis",
         "Papūga"
-      ],
-      "answers": [
-        "Šikšnosparnis"
       ],
       "source": {
         "text": "Pasaulio žinduolių enciklopedija"
@@ -2956,14 +2956,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek širdžių turi aštuonkojis?",
+      "answers": [
+        "Tris"
+      ],
       "choices": [
         "Vieną",
         "Dvi",
         "Tris",
         "Keturias"
-      ],
-      "answers": [
-        "Tris"
       ],
       "source": {
         "text": "Jūrų gyvūnų enciklopedija"
@@ -2975,13 +2975,13 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek skrandžių turi karvė?",
+      "answers": [
+        "Keturis"
+      ],
       "choices": [
         "Vieną",
         "Du",
         "Tris",
-        "Keturis"
-      ],
-      "answers": [
         "Keturis"
       ],
       "source": {
@@ -2994,14 +2994,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek sparnų turi naminė musė?",
+      "answers": [
+        "Du"
+      ],
       "choices": [
         "Du",
         "Keturis",
         "Šešis",
         "Aštuonis"
-      ],
-      "answers": [
-        "Du"
       ],
       "source": {
         "text": "Vabzdžių enciklopedija"
@@ -3013,14 +3013,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek kojų turi vėžys?",
+      "answers": [
+        "Dešimt"
+      ],
       "choices": [
         "Šešias",
         "Aštuonias",
         "Dešimt",
         "Dvylika"
-      ],
-      "answers": [
-        "Dešimt"
       ],
       "source": {
         "text": "Bestuburių enciklopedija, vėžiagyviai"
@@ -3032,14 +3032,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks paukštis deda didžiausią kiaušinį?",
+      "answers": [
+        "Strutis"
+      ],
       "choices": [
         "Strutis",
         "Gulbė",
         "Pingvinas",
         "Erelis"
-      ],
-      "answers": [
-        "Strutis"
       ],
       "source": {
         "text": "Paukščių enciklopedija"
@@ -3051,14 +3051,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks paukštis smigdamas pasiekia didžiausią greitį?",
+      "answers": [
+        "Sakalas keleivis"
+      ],
       "choices": [
         "Baltasis gandras",
         "Sakalas keleivis",
         "Didysis apuokas",
         "Pilkoji antis"
-      ],
-      "answers": [
-        "Sakalas keleivis"
       ],
       "source": {
         "text": "Paukščių enciklopedija, skrydžio greičio duomenys"
@@ -3070,14 +3070,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks medis yra aukščiausias pasaulyje?",
+      "answers": [
+        "Sekvoja"
+      ],
       "choices": [
         "Eukaliptas",
         "Baobabas",
         "Sekvoja",
         "Paprastasis ąžuolas"
-      ],
-      "answers": [
-        "Sekvoja"
       ],
       "source": {
         "text": "Botanikos enciklopedija, aukščiausių medžių sąrašas"
@@ -3089,13 +3089,13 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia yra kietiausia natūrali medžiaga?",
+      "answers": [
+        "Deimantas"
+      ],
       "choices": [
         "Kvarcas",
         "Granitas",
         "Geležis",
-        "Deimantas"
-      ],
-      "answers": [
         "Deimantas"
       ],
       "source": {
@@ -3108,14 +3108,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks mineralas yra minkščiausias pagal Moso skalę?",
+      "answers": [
+        "Talkas"
+      ],
       "choices": [
         "Gipsas",
         "Kalcitas",
         "Talkas",
         "Kvarcas"
-      ],
-      "answers": [
-        "Talkas"
       ],
       "source": {
         "text": "Mineralogijos vadovas, Moso kietumo skalė"
@@ -3127,14 +3127,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia uoliena yra vulkaninės kilmės?",
+      "answers": [
+        "Bazaltas"
+      ],
       "choices": [
         "Smiltainis",
         "Bazaltas",
         "Klintis",
         "Akmeninė druska"
-      ],
-      "answers": [
-        "Bazaltas"
       ],
       "source": {
         "text": "Geologijos vadovas, uolienų kilmė"
@@ -3146,14 +3146,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas sukelia žemės drebėjimus?",
+      "answers": [
+        "Tektoninių plokščių judėjimas"
+      ],
       "choices": [
         "Tektoninių plokščių judėjimas",
         "Stiprus vėjas",
         "Upės tėkmė",
         "Saulės spinduliai"
-      ],
-      "answers": [
-        "Tektoninių plokščių judėjimas"
       ],
       "source": {
         "text": "Geologijos vadovas, seismologija"
@@ -3165,14 +3165,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks prietaisas matuoja atmosferos slėgį?",
+      "answers": [
+        "Barometras"
+      ],
       "choices": [
         "Termometras",
         "Barometras",
         "Anemometras",
         "Kompasas"
-      ],
-      "answers": [
-        "Barometras"
       ],
       "source": {
         "text": "Lietuvos hidrometeorologijos tarnyba"
@@ -3184,14 +3184,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks prietaisas matuoja vėjo greitį?",
+      "answers": [
+        "Anemometras"
+      ],
       "choices": [
         "Barometras",
         "Termometras",
         "Anemometras",
         "Drėgnometris"
-      ],
-      "answers": [
-        "Anemometras"
       ],
       "source": {
         "text": "Lietuvos hidrometeorologijos tarnyba"
@@ -3203,14 +3203,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kiek planetų yra Saulės sistemoje?",
+      "answers": [
+        "Aštuonias"
+      ],
       "choices": [
         "Septynias",
         "Aštuonias",
         "Devynias",
         "Dešimt"
-      ],
-      "answers": [
-        "Aštuonias"
       ],
       "source": {
         "text": "Tarptautinė astronomų sąjunga, planetų apibrėžimas"
@@ -3222,14 +3222,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia planeta yra arčiausiai Saulės?",
+      "answers": [
+        "Merkurijus"
+      ],
       "choices": [
         "Venera",
         "Žemė",
         "Merkurijus",
         "Marsas"
-      ],
-      "answers": [
-        "Merkurijus"
       ],
       "source": {
         "text": "Astronomijos enciklopedija"
@@ -3241,14 +3241,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia planeta turi ryškiausius žiedus?",
+      "answers": [
+        "Saturnas"
+      ],
       "choices": [
         "Jupiteris",
         "Uranas",
         "Saturnas",
         "Neptūnas"
-      ],
-      "answers": [
-        "Saturnas"
       ],
       "source": {
         "text": "Astronomijos enciklopedija"
@@ -3260,14 +3260,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Per kiek dienų Žemė apskrieja aplink Saulę?",
+      "answers": [
+        "365 dienas"
+      ],
       "choices": [
         "365 dienas",
         "24 valandas",
         "30 dienų",
         "100 dienų"
-      ],
-      "answers": [
-        "365 dienas"
       ],
       "source": {
         "text": "Astronomijos enciklopedija"
@@ -3279,14 +3279,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuo vadinamas vandens virtimas garais?",
+      "answers": [
+        "Garavimas"
+      ],
       "choices": [
         "Garavimas",
         "Kondensacija",
         "Lydymasis",
         "Užšalimas"
-      ],
-      "answers": [
-        "Garavimas"
       ],
       "source": {
         "text": "Fizikos vadovas, vandens būsenos"
@@ -3298,13 +3298,13 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kuo vadinamas vandens garų virtimas skysčiu?",
+      "answers": [
+        "Kondensacija"
+      ],
       "choices": [
         "Garavimas",
         "Sublimacija",
         "Tirpimas",
-        "Kondensacija"
-      ],
-      "answers": [
         "Kondensacija"
       ],
       "source": {
@@ -3317,14 +3317,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kas yra rūkas?",
+      "answers": [
+        "Smulkūs vandens lašeliai ore"
+      ],
       "choices": [
         "Dulkės nuo kelio",
         "Smulkūs vandens lašeliai ore",
         "Šaltas vėjas",
         "Vandens garai virš ugnies"
-      ],
-      "answers": [
-        "Smulkūs vandens lašeliai ore"
       ],
       "source": {
         "text": "Lietuvos hidrometeorologijos tarnyba, meteorologijos žodynas"
@@ -3336,14 +3336,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia skalė naudojama žemės drebėjimų stiprumui apibūdinti?",
+      "answers": [
+        "Richterio skalė"
+      ],
       "choices": [
         "Richterio skalė",
         "Boforto skalė",
         "Celsijaus skalė",
         "Moso skalė"
-      ],
-      "answers": [
-        "Richterio skalė"
       ],
       "source": {
         "text": "Seismologijos vadovas"
@@ -3355,14 +3355,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia skalė naudojama vėjo stiprumui apibūdinti?",
+      "answers": [
+        "Boforto skalė"
+      ],
       "choices": [
         "Richterio skalė",
         "Celsijaus skalė",
         "Boforto skalė",
         "Moso skalė"
-      ],
-      "answers": [
-        "Boforto skalė"
       ],
       "source": {
         "text": "Meteorologijos žodynas, Boforto skalė"
@@ -3374,14 +3374,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia žuvis neršti grįžta iš jūros į upę?",
+      "answers": [
+        "Lašiša"
+      ],
       "choices": [
         "Lydeka",
         "Lašiša",
         "Karšis",
         "Ešerys"
-      ],
-      "answers": [
-        "Lašiša"
       ],
       "source": {
         "text": "Žuvų enciklopedija, migruojančios žuvys"
@@ -3393,13 +3393,13 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia gėlavandenė žuvis yra plėšrūnė?",
+      "answers": [
+        "Lydeka"
+      ],
       "choices": [
         "Karšis",
         "Karosas",
         "Žiobris",
-        "Lydeka"
-      ],
-      "answers": [
         "Lydeka"
       ],
       "source": {
@@ -3412,14 +3412,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokiai gyvūnų klasei priklauso varlė?",
+      "answers": [
+        "Varliagyviai"
+      ],
       "choices": [
         "Ropliai",
         "Varliagyviai",
         "Žuvys",
         "Žinduoliai"
-      ],
-      "answers": [
-        "Varliagyviai"
       ],
       "source": {
         "text": "Zoologijos vadovas, stuburiniai gyvūnai"
@@ -3431,14 +3431,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokiai gyvūnų klasei priklauso gyvatė?",
+      "answers": [
+        "Ropliai"
+      ],
       "choices": [
         "Varliagyviai",
         "Paukščiai",
         "Ropliai",
         "Žinduoliai"
-      ],
-      "answers": [
-        "Ropliai"
       ],
       "source": {
         "text": "Zoologijos vadovas, stuburiniai gyvūnai"
@@ -3450,14 +3450,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks žinduolis deda kiaušinius?",
+      "answers": [
+        "Ančiasnapis"
+      ],
       "choices": [
         "Šikšnosparnis",
         "Ančiasnapis",
         "Delfinas",
         "Pingvinas"
-      ],
-      "answers": [
-        "Ančiasnapis"
       ],
       "source": {
         "text": "Pasaulio žinduolių enciklopedija"
@@ -3469,14 +3469,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokią Lietuvos ploto dalį maždaug užima miškai?",
+      "answers": [
+        "Apie trečdalį"
+      ],
       "choices": [
         "Apie dešimtadalį",
         "Apie trečdalį",
         "Apie pusę",
         "Apie du trečdalius"
-      ],
-      "answers": [
-        "Apie trečdalį"
       ],
       "source": {
         "text": "Valstybinė miškų tarnyba, miškų statistika"
@@ -3488,14 +3488,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia medžių rūšis vyrauja Lietuvos miškuose?",
+      "answers": [
+        "Pušis"
+      ],
       "choices": [
         "Eglė",
         "Beržas",
         "Pušis",
         "Ąžuolas"
-      ],
-      "answers": [
-        "Pušis"
       ],
       "source": {
         "text": "Valstybinė miškų tarnyba, medynų sudėtis"
@@ -3507,14 +3507,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks gyvūnas yra didžiausias sausumos žinduolis?",
+      "answers": [
+        "Afrikos dramblys"
+      ],
       "choices": [
         "Kupranugaris",
         "Afrikos dramblys",
         "Lokys",
         "Briedis"
-      ],
-      "answers": [
-        "Afrikos dramblys"
       ],
       "source": {
         "text": "Pasaulio žinduolių enciklopedija"
@@ -3526,14 +3526,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks vandens telkinys laikomas sūriausiu pasaulyje?",
+      "answers": [
+        "Negyvoji jūra"
+      ],
       "choices": [
         "Baltijos jūra",
         "Negyvoji jūra",
         "Juodoji jūra",
         "Šiaurės jūra"
-      ],
-      "answers": [
-        "Negyvoji jūra"
       ],
       "source": {
         "text": "Enciklopedija Britannica, druskingiausi vandens telkiniai"
@@ -3545,14 +3545,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks vandenynas yra mažiausias?",
+      "answers": [
+        "Arkties vandenynas"
+      ],
       "choices": [
         "Indijos vandenynas",
         "Atlanto vandenynas",
         "Arkties vandenynas",
         "Ramusis vandenynas"
-      ],
-      "answers": [
-        "Arkties vandenynas"
       ],
       "source": {
         "text": "Pasaulio geografijos atlasas"
@@ -3564,14 +3564,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia upė yra ilgiausia Europoje?",
+      "answers": [
+        "Volga"
+      ],
       "choices": [
         "Dunojus",
         "Volga",
         "Reinas",
         "Dniepras"
-      ],
-      "answers": [
-        "Volga"
       ],
       "source": {
         "text": "Pasaulio geografijos atlasas"
@@ -3583,14 +3583,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks ežeras yra didžiausias Europoje?",
+      "answers": [
+        "Ladogos ežeras"
+      ],
       "choices": [
         "Onegos ežeras",
         "Venerno ežeras",
         "Ladogos ežeras",
         "Saimos ežeras"
-      ],
-      "answers": [
-        "Ladogos ežeras"
       ],
       "source": {
         "text": "Pasaulio geografijos atlasas"
@@ -3602,14 +3602,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks vėžiagyvis gyvena Lietuvos upėse ir ežeruose?",
+      "answers": [
+        "Upinis vėžys"
+      ],
       "choices": [
         "Upinis vėžys",
         "Jūrinis krabas",
         "Langustas",
         "Krevetė"
-      ],
-      "answers": [
-        "Upinis vėžys"
       ],
       "source": {
         "text": "Lietuvos vandenų gyvūnijos vadovas"
@@ -3621,14 +3621,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Kokia upė yra ilgiausia Afrikoje?",
+      "answers": [
+        "Nilas"
+      ],
       "choices": [
         "Kongas",
         "Nigeris",
         "Nilas",
         "Zambezė"
-      ],
-      "answers": [
-        "Nilas"
       ],
       "source": {
         "text": "Pasaulio geografijos atlasas"
@@ -3640,14 +3640,14 @@
       "difficulty": "medium",
       "type": "multiple_choice",
       "prompt": "Koks vabzdys naikina amarus soduose?",
+      "answers": [
+        "Boružė"
+      ],
       "choices": [
         "Musė",
         "Boružė",
         "Uodas",
         "Kandis"
-      ],
-      "answers": [
-        "Boružė"
       ],
       "source": {
         "text": "Entomologijos vadovas, naudingieji vabzdžiai"
@@ -8483,12 +8483,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Mėlynojo banginio širdis gali sverti apie 180 kilogramų.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Nacionalinė geografija, mėlynojo banginio faktai"
@@ -8500,12 +8500,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Kloakiniai žvėrys yra kiaušinius dedantys žinduoliai.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Britanika, kloakiniai žvėrys"
@@ -8517,11 +8517,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Vampyriniai šikšnosparniai minta tik vaisiais ir nektaru.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8534,12 +8534,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Komodo salos driežas yra didžiausias šiuo metu gyvenantis driežas.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Britanika, Komodo salos varanas"
@@ -8551,12 +8551,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Venera sukasi apie savo ašį priešinga kryptimi nei dauguma planetų.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "NASA, Venera"
@@ -8568,12 +8568,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Merkurijaus saulinė para trunka apie du Merkurijaus metus.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "NASA, Merkurijus"
@@ -8585,12 +8585,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Neptūnas buvo atrastas remiantis matematiniais skaičiavimais.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Britanika, Neptūnas"
@@ -8602,11 +8602,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Kometos uodega paprastai atgręžta į Saulę.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8619,12 +8619,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Saulės vainikas geriausiai matomas per pilną Saulės užtemimą.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "NASA, Saulės užtemimas"
@@ -8636,12 +8636,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Vandenyno pluta yra plonesnė už žemyninę plutą.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Britanika, vandenynų pluta"
@@ -8653,12 +8653,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Žemės branduolys sudarytas daugiausia iš geležies ir nikelio.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Britanika, Žemės branduolys"
@@ -8670,11 +8670,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Stalaktitai auga nuo grindų aukštyn, o stalagmitai nuo lubų žemyn.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8687,12 +8687,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Kvarcas yra sudarytas iš silicio ir deguonies.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Britanika, kvarcas"
@@ -8704,12 +8704,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Mitochondrijos turi savo atskirą paveldimąją medžiagą.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Britanika, mitochondrijos"
@@ -8721,12 +8721,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Pelkės sugeria anglies dioksidą ir jį saugo durpėse.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Aplinkos apsaugos agentūra, pelkių apžvalga"
@@ -8738,12 +8738,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Insuliną gamina kasa.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Britanika, insulinas"
@@ -8755,11 +8755,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Vabzdžiai turi uždarą kraujotakos sistemą.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8772,11 +8772,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Visos bakterijos yra žmogui patogenai.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8789,11 +8789,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Visi moliuskai turi kriaukles.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8806,11 +8806,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Visos medūzos turi širdį.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8823,11 +8823,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Vėžių ir vorų kraujotaka yra uždara.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8840,11 +8840,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Sausas ledas yra užšalęs vanduo.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8857,12 +8857,12 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Vandens molekulė sudaryta iš vieno deguonies ir dviejų vandenilio atomų.",
+      "answers": [
+        "Tiesa"
+      ],
       "choices": [
         "Tiesa",
         "Netiesa"
-      ],
-      "answers": [
-        "Tiesa"
       ],
       "source": {
         "text": "Britanika, vanduo"
@@ -8874,11 +8874,11 @@
       "difficulty": "hard",
       "type": "true_false",
       "prompt": "Šviesa vakuume sklinda lėčiau nei ore.",
-      "choices": [
-        "Tiesa",
+      "answers": [
         "Netiesa"
       ],
-      "answers": [
+      "choices": [
+        "Tiesa",
         "Netiesa"
       ],
       "source": {
@@ -8895,7 +8895,7 @@
         "kumeliukas"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvių kalbos žodynas"
+        "text": "Lietuvių kalbos žodynas"
       }
     },
     {
@@ -8908,7 +8908,7 @@
         "paršiukas"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvių kalbos žodynas"
+        "text": "Lietuvių kalbos žodynas"
       }
     },
     {
@@ -8921,7 +8921,7 @@
         "ožiukas"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvių kalbos žodynas"
+        "text": "Lietuvių kalbos žodynas"
       }
     },
     {
@@ -8934,7 +8934,7 @@
         "elnė"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -8947,7 +8947,7 @@
         "avinas"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvių kalbos žodynas"
+        "text": "Lietuvių kalbos žodynas"
       }
     },
     {
@@ -8960,7 +8960,7 @@
         "plunksnos"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -8973,7 +8973,7 @@
         "kailis"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -8986,7 +8986,7 @@
         "palydovas"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -8999,7 +8999,7 @@
         "septynias"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9012,7 +9012,7 @@
         "gile"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9025,7 +9025,7 @@
         "kankorėžiu"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9038,7 +9038,7 @@
         "pavasarį"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9051,7 +9051,7 @@
         "gegutė"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9064,7 +9064,7 @@
         "klausą"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9077,7 +9077,7 @@
         "žvirblis"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9090,7 +9090,7 @@
         "krūtinę"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9103,7 +9103,7 @@
         "pilvuką"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9116,7 +9116,7 @@
         "medį"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9130,7 +9130,7 @@
         "2"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9143,7 +9143,7 @@
         "Jupiteris"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9157,7 +9157,7 @@
         "8"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9170,7 +9170,7 @@
         "dantų"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9184,7 +9184,7 @@
         "buožgalviai"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9197,7 +9197,7 @@
         "birželį"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvos hidrometeorologijos tarnyba"
+        "text": "Lietuvos hidrometeorologijos tarnyba"
       }
     },
     {
@@ -9211,7 +9211,7 @@
         "Karibų jūra"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9225,7 +9225,7 @@
         "Kosciuška"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9238,7 +9238,7 @@
         "Suomija"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9252,7 +9252,7 @@
         "Ramusis vandenynas"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9266,7 +9266,7 @@
         "206"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9280,7 +9280,7 @@
         "Monblano kalnas"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9295,7 +9295,7 @@
         "griaudimą"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9308,7 +9308,7 @@
         "rasa"
       ],
       "source": {
-        "text": "Šaltinis: Lietuvos hidrometeorologijos tarnyba"
+        "text": "Lietuvos hidrometeorologijos tarnyba"
       }
     },
     {
@@ -9321,7 +9321,7 @@
         "Madagaskaras"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9334,7 +9334,7 @@
         "Kanados"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9347,7 +9347,7 @@
         "Neapolio"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9360,7 +9360,7 @@
         "Tanzanijoje"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9373,7 +9373,7 @@
         "Rusijoje"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9386,7 +9386,7 @@
         "Kaukazo"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9399,7 +9399,7 @@
         "Honšiu"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9412,7 +9412,7 @@
         "Sicilijos"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9425,7 +9425,7 @@
         "Ramiajame"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9438,7 +9438,7 @@
         "Trakų"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9451,7 +9451,7 @@
         "Žemaitijos"
       ],
       "source": {
-        "text": "Šaltinis: Visuotinė lietuvių enciklopedija"
+        "text": "Visuotinė lietuvių enciklopedija"
       }
     },
     {
@@ -9464,7 +9464,7 @@
         "Azija"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9478,7 +9478,7 @@
         "Arabijos pusiasalis"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9492,7 +9492,7 @@
         "Aušrinė"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9506,7 +9506,7 @@
         "Negyvosios jūros krantas"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -9520,7 +9520,7 @@
         "24"
       ],
       "source": {
-        "text": "Šaltinis: Enciklopedija Britannica"
+        "text": "Enciklopedija Britannica"
       }
     },
     {
@@ -10514,8 +10514,7 @@
       "type": "fibbage",
       "prompt": "Nuotraukoje matomas Tanzanijoje esantis garsus kalnas vadinamas ___.",
       "answers": [
-        "Kilimandžaras",
-        "Kilimandžaro"
+        "Kilimandžaras"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Mount_Kilimanjaro.jpg/1280px-Mount_Kilimanjaro.jpg",
@@ -10532,14 +10531,13 @@
       "category": "gamta",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Nuotraukoje matomas ryškiaspalvis jūros gyvūnas su išsprogusiomis akimis priklauso ___ grupei.",
+      "prompt": "Nuotraukoje matomas ryškiaspalvis jūros gyvūnas priklauso ___ klasei.",
       "answers": [
-        "vėžiagyvių",
-        "vėžiagyviai"
+        "vėžiagyvių"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Curious_mantis_shrimp_from_Gilli_Banta_reef.JPG/1280px-Curious_mantis_shrimp_from_Gilli_Banta_reef.JPG",
-        "alt": "Ryškiaspalvis mantis krevetė prie Gili Banta rifo"
+        "alt": "Ryškiaspalvis jūros vėžiagyvis su didelėmis akimis prie koralinio rifo"
       },
       "source": {
         "text": "Alexander Vasenin",
@@ -10592,7 +10590,7 @@
         "alt": "Dryžuotas geltonas, juodas ir baltas monarcho drugio vikšras ant lapo"
       },
       "source": {
-        "text": "Photo (c)2007 Derek Ramsey ( Ram-Man )",
+        "text": "Derek Ramsey",
         "url": "https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_Danaus_plexippus_Vertical_Caterpillar_2000px.jpg",
         "license": "GFDL 1.2"
       }
@@ -10602,7 +10600,7 @@
       "category": "gamta",
       "difficulty": "hard",
       "type": "image",
-      "prompt": "Koks gamtos reiškinys pavaizduotas paveiksle „Aurora Borealis“?",
+      "prompt": "Koks gamtos reiškinys pavaizduotas šiame paveiksle?",
       "answers": [
         "Poliarinė pašvaistė"
       ],
@@ -10652,19 +10650,19 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "image",
-      "prompt": "Kiek suaugusių pingvinų matyti nuotraukoje?",
+      "prompt": "Kiek pingvinų jauniklių matyti nuotraukoje?",
       "answers": [
-        "Du"
+        "Vienas"
       ],
       "choices": [
-        "Du",
         "Vienas",
+        "Du",
         "Trys",
         "Keturi"
       ],
       "media": {
         "image": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Aptenodytes_forsteri_-Snow_Hill_Island%2C_Antarctica_-adults_and_juvenile-8.jpg",
-        "alt": "Du suaugę imperatoriškieji pingvinai ir jauniklis"
+        "alt": "Du suaugę imperatoriškieji pingvinai ir vienas jauniklis ant sniego"
       },
       "source": {
         "text": "Ian Duffy from UK",
@@ -10683,9 +10681,9 @@
       ],
       "choices": [
         "Veneros musgaudė",
-        "Apvalialapis saulenis",
+        "Apvalialapė rasakila",
         "Paprastasis skendenis",
-        "Miškinė žemuogė"
+        "Paprastoji tuklė"
       ],
       "media": {
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Venus_Flytrap_showing_trigger_hairs.jpg/1280px-Venus_Flytrap_showing_trigger_hairs.jpg",
@@ -10702,7 +10700,7 @@
       "category": "gamta",
       "difficulty": "medium",
       "type": "image",
-      "prompt": "Koks storu kamienu garsus medis pavaizduotas šioje nuotraukoje?",
+      "prompt": "Koks medis su storu kamienu pavaizduotas nuotraukoje?",
       "answers": [
         "Baobabas"
       ],
@@ -10727,7 +10725,7 @@
       "category": "gamta",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Nuotraukoje nuo ąsotėlio krašto nektarą geria ___.",
+      "prompt": "Nuotraukoje nuo vabzdžiaėdžio augalo krašto nektarą geria ___.",
       "answers": [
         "skruzdėlė"
       ],
@@ -10736,7 +10734,7 @@
         "alt": "Skruzdėlė geria nektarą nuo ąsotėlio krašto"
       },
       "source": {
-        "text": "en:User:NepGrower",
+        "text": "NepGrower",
         "url": "https://commons.wikimedia.org/wiki/File:Nepenthes_rafflesiana_ant.jpg",
         "license": "CC BY 2.5"
       }
