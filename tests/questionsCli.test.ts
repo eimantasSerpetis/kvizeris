@@ -171,17 +171,29 @@ describe('buildPrompt', () => {
     expect(system).toContain('(none yet)');
   });
 
-  it('carries the proper-names rule with one correct and one wrong example (D047)', () => {
+  it('carries the revised proper-names rule with one correct and one wrong example (D047)', () => {
     const { system } = buildPrompt({ schema, category: 'filmas', count: 1 });
 
-    expect(system).toContain('Proper names stay in their original language');
-    expect(system).toContain('film, song, album, book, game, brand, organisation and foreign person names');
-    expect(system).toContain('are never translated');
-    expect(system).toContain('Lithuanian names (people, places, works) stay Lithuanian');
-    expect(system).toContain('natural Lithuanian case endings');
-    expect(system).toContain('uninflected in quotes');
-    expect(system).toContain('Correct example: "Kas režisavo filmą „The Godfather“?"');
-    expect(system).toContain('Wrong example: "Kas režisavo filmą „Krikštatėvis“?"');
+    // Only titles of works stay in their original language; names keep their Lithuanian form.
+    expect(system).toContain(
+      'Titles of works (film, song, album, book, game, painting, sculpture) stay in their original language',
+    );
+    expect(system).toContain('are never translated into Lithuanian');
+    expect(system).toContain(
+      'Foreign person and character names keep their traditional Lithuanian form (Džeimsas Kameronas, Haris Poteris)',
+    );
+    expect(system).toContain('foreign place and country names stay Lithuanian (Vokietija, Lenkija)');
+    expect(system).toContain('Lithuanian names stay Lithuanian');
+    expect(system).toContain('A foreign work title stays uninflected in Lithuanian quotes');
+    expect(system).toContain('take ordinary Lithuanian case endings');
+
+    // The example pair uses a work title, never a person name.
+    expect(system).toContain('Correct example: "Kas režisavo filmą „Titanic“?"');
+    expect(system).toContain('Wrong example: "Kas režisavo filmą „Titanikas“?"');
+    expect(system).not.toContain('The Godfather');
+    expect(system).not.toContain('Krikštatėvis');
+    expect(system).not.toContain('Proper names stay in their original language');
+    expect(system).not.toContain('brand, organisation');
   });
 
   it('states the fibbage and true_false rules without claiming enforcement (B021)', () => {

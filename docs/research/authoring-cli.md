@@ -33,12 +33,15 @@ variables win. `LLM_API_KEY` (`OPENROUTER_API_KEY` accepted as a fallback), `LLM
 ## Model output handling
 
 The system prompt carries the schema, the ids and prompts already in the pack, and the R5
-section 4 tone rules, including the proper-names rule (D047): film, song, album, book, game,
-brand, organisation and foreign person names stay in their original language inside the
-Lithuanian sentence and are never translated; Lithuanian names (people, places, works) stay
-Lithuanian; foreign names take natural Lithuanian case endings where the sentence needs them,
-otherwise they stay uninflected in quotes. The prompt carries one correct example
-(Kas režisavo filmą „The Godfather“?) and one wrong example (Kas režisavo filmą „Krikštatėvis“?). The reply may be bare JSON or a fenced ```json block; an object with a
+section 4 tone rules, including the proper-names rule (D047): titles of works (film, song,
+album, book, game, painting, sculpture) stay in their original language inside the Lithuanian
+sentence and are never translated into Lithuanian; foreign person and character names keep
+their traditional Lithuanian form (Džeimsas Kameronas, Haris Poteris); foreign place and
+country names stay Lithuanian (Vokietija, Lenkija); Lithuanian names stay Lithuanian. A
+foreign work title stays uninflected in Lithuanian quotes and the sentence around it carries
+the case; foreign person, character and place names in their Lithuanian form take ordinary
+Lithuanian case endings. The prompt carries one correct example
+(Kas režisavo filmą „Titanic“?) and one wrong example (Kas režisavo filmą „Titanikas“?). The reply may be bare JSON or a fenced ```json block; an object with a
 `questions` array is accepted too. Each candidate is validated on its own, then dropped if its
 id is taken or its prompt duplicates one already in the pack or one already kept earlier in the
 same reply (case-insensitive, trimmed). The CLI prints kept/dropped counts and a reason per

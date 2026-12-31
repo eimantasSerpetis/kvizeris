@@ -23,10 +23,12 @@ S28.
 
 ## Constraints
 
-- The rule text in the prompt says: keep film, song, album, book, game, brand, organisation
-  and foreign person names in their original language inside the Lithuanian sentence; do
-  not translate them; Lithuanian names (people, places, works) stay Lithuanian. Add one
-  correct and one wrong example to the prompt so the model sees the difference.
+- The rule text in the prompt says: titles of works (film, song, album, book, game,
+  painting, sculpture) stay in their original language inside the Lithuanian sentence;
+  never translate a title. Foreign person and character names keep their traditional
+  Lithuanian form, foreign place/country names stay Lithuanian, Lithuanian names stay
+  Lithuanian. Add one correct and one wrong example to the prompt so the model sees the
+  difference.
 - The sentence around the name is still correct Lithuanian, with the name inflected the way
   Lithuanian normally handles foreign names (or left uninflected in quotes) — state the
   convention the prompt asks for.

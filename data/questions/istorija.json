@@ -145,13 +145,13 @@
       "type": "multiple_choice",
       "prompt": "Kaip vadinasi Homero poema apie Odisėjo klajones?",
       "choices": [
-        "Odisėja",
-        "Iliada",
-        "Eneida",
-        "Metamorfozės"
+        "Odyssey",
+        "Iliad",
+        "Aeneid",
+        "Metamorphoses"
       ],
       "answers": [
-        "Odisėja"
+        "Odyssey"
       ],
       "source": {
         "text": "Enciklopedija Britannica, Homeras"
@@ -1378,7 +1378,7 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė Iliadą ir Odisėją?",
+      "prompt": "Kas parašė „Iliad“ ir „Odyssey“?",
       "answers": [
         "Homeras"
       ],
@@ -1663,7 +1663,7 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė Hamletą?",
+      "prompt": "Kas parašė „Hamlet“?",
       "answers": [
         "Viljamas Šekspyras"
       ],
@@ -1682,7 +1682,7 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė Monos Lizos portretą?",
+      "prompt": "Kas nutapė paveikslą „Mona Lisa“?",
       "answers": [
         "Leonardas da Vinčis"
       ],
@@ -1693,7 +1693,7 @@
         "Vincentas van Gogas"
       ],
       "source": {
-        "text": "Luvro muziejaus informacija apie Monos Lizą"
+        "text": "Luvro muziejaus informacija apie „Mona Lisa“"
       }
     },
     {
@@ -1701,7 +1701,7 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė skulptūrą Davidas?",
+      "prompt": "Kas sukūrė skulptūrą „David“?",
       "answers": [
         "Mikelandželas"
       ],
@@ -5512,7 +5512,7 @@
         "Brasidas"
       ],
       "source": {
-        "text": "Herodoto „Istorija“"
+        "text": "Herodoto „Histories“"
       }
     },
     {
@@ -5531,7 +5531,7 @@
         "Polibijus"
       ],
       "source": {
-        "text": "Herodoto „Istorija“"
+        "text": "Herodoto „Histories“"
       }
     },
     {
@@ -5550,7 +5550,7 @@
         "Parmenionas"
       ],
       "source": {
-        "text": "Plutarcho „Aleksandro biografija“"
+        "text": "Plutarcho „Life of Alexander“"
       }
     },
     {
@@ -5729,7 +5729,7 @@
       "category": "istorija",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas parašė veikalą „Kunigaikštis“?",
+      "prompt": "Kas parašė veikalą „The Prince“?",
       "answers": [
         "Nikolo Makiavelis"
       ],
@@ -9137,10 +9137,10 @@
       "type": "fibbage",
       "prompt": "Homero poema apie Trojos karą vadinasi ___.",
       "answers": [
-        "Iliada"
+        "Iliad"
       ],
       "source": {
-        "text": "Homero poema Iliada"
+        "text": "Homero poema „Iliad“"
       }
     },
     {

@@ -15,7 +15,7 @@ an array: classic takes `answers[0]` and shows `choices`; fibbage-style takes ev
 ```
 `id` slug unique in pack; `category` is a key of the file's `categories` map, which holds each Lithuanian
 label once; `difficulty` `easy|medium|hard`; `type` `multiple_choice|true_false|fibbage|image|audio`;
-`prompt` Lithuanian with `___` for the fibbage blank (proper names stay in their original language inside the Lithuanian sentence, D047); `answers` non-empty array; `choices` for choice types only; `media` optional (`image`/`audio` path + `alt`) on any type; `source` attribution, required for images (D013). New category or pack = data only; new `type` or `difficulty` value = schema edit.
+`prompt` Lithuanian with `___` for the fibbage blank (titles of works stay in their original language inside the Lithuanian sentence; foreign person and character names keep their traditional Lithuanian form, foreign place and country names stay Lithuanian, D047); `answers` non-empty array; `choices` for choice types only; `media` optional (`image`/`audio` path + `alt`) on any type; `source` attribution, required for images (D013). New category or pack = data only; new `type` or `difficulty` value = schema edit.
 
 **One file, both modes [I]:** classic loads `multiple_choice|true_false|image|audio`, shows `choices`,
 scores `answers[0]`; fibbage loads `type: "fibbage"`, collects lies on phones, accepts any entry of `answers`

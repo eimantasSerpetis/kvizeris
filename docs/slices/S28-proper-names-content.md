@@ -2,10 +2,11 @@
 
 ## Goal
 
-Bring the existing 6000 questions in line with the S27 rule: any film, song, album, book,
-game, band, brand or foreign person name that was translated into Lithuanian is put back
-in its original language inside the Lithuanian sentence, with the question and its answers
-kept valid and the meaning unchanged.
+Phase 1 of the cleanup (D047): in `data/questions/kinas.json` put every film title back in
+its original language inside the Lithuanian sentence (prompt, choices, answers and
+`source.text`), keeping person and character names in their traditional Lithuanian form and
+every question valid and unchanged in meaning. Phases 2-3 (menas/kultura, lietuva/istorija/
+sportas leftovers) are S29 and S30.
 
 ## Scope
 
@@ -15,8 +16,9 @@ kept valid and the meaning unchanged.
 
 ## Inputs
 
-- `docs/decisions.md` D047 (proper-name rule) and D043 (hard USD budget cap), and the S27
-  prompt rule.
+- `docs/decisions.md` D047 (proper-name rule, revised: titles original, person/character and
+  place names stay Lithuanian) and D043 (hard USD budget cap), and the S27 prompt rule.
+- `docs/research/R7-proper-names-map.md` — the delegator's title mapping for the pack.
 - Scan heuristic: questions in the packs whose prompt or choices contain a transliterated
   or translated title/name (e.g. Lithuanianised film or song titles, `filmas "..."`,
   `daina "..."`, `grupė "..."`, `knyga "..."`, foreign names with Lithuanian endings), or

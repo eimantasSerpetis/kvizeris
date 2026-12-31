@@ -246,10 +246,11 @@ export const TONE_RULES = [
   'Fibbage questions carry the blank as ___ in the prompt; the answer is one word or a short phrase.',
   'Bluff copy teases the lie, never the player.',
   'All question and answer text is Lithuanian with correct diacritics (ą č ę ė į š ų ū ž).',
-  'Proper names stay in their original language inside the Lithuanian sentence (D047): film, song, album, book, game, brand, organisation and foreign person names are never translated; Lithuanian names (people, places, works) stay Lithuanian.',
-  'Foreign names take natural Lithuanian case endings where the sentence needs them, otherwise they stay uninflected in quotes.',
-  'Correct example: "Kas režisavo filmą „The Godfather“?" (the original title is kept).',
-  'Wrong example: "Kas režisavo filmą „Krikštatėvis“?" (the title is translated; keep "The Godfather").',
+  'Titles of works (film, song, album, book, game, painting, sculpture) stay in their original language inside the Lithuanian sentence and are never translated into Lithuanian (D047).',
+  'Foreign person and character names keep their traditional Lithuanian form (Džeimsas Kameronas, Haris Poteris); foreign place and country names stay Lithuanian (Vokietija, Lenkija); Lithuanian names stay Lithuanian.',
+  'A foreign work title stays uninflected in Lithuanian quotes („…“) and the sentence around it carries the case; foreign person, character and place names in their Lithuanian form take ordinary Lithuanian case endings.',
+  'Correct example: "Kas režisavo filmą „Titanic“?" (the original title is kept).',
+  'Wrong example: "Kas režisavo filmą „Titanikas“?" (the title is translated; keep „Titanic“).',
 ];
 
 /**

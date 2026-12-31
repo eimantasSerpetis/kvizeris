@@ -542,7 +542,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Mona Liza?",
+      "prompt": "Kas nutapė paveikslą „Mona Lisa“?",
       "answers": [
         "Leonardas da Vinčis"
       ],
@@ -553,7 +553,7 @@
         "Vincentas van Gogas"
       ],
       "source": {
-        "text": "Britannica enciklopedija, straipsnis apie Mona Lizą"
+        "text": "Britannica enciklopedija, straipsnis apie „Mona Lisa“"
       }
     },
     {
@@ -580,7 +580,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pjesę Hamletas?",
+      "prompt": "Kas parašė pjesę „Hamlet“?",
       "answers": [
         "Viljamas Šekspyras"
       ],
@@ -591,7 +591,7 @@
         "Volteras"
       ],
       "source": {
-        "text": "Britannica enciklopedija, straipsnis apie Hamletą"
+        "text": "Britannica enciklopedija, straipsnis apie „Hamlet“"
       }
     },
     {
@@ -599,7 +599,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Don Kichotas?",
+      "prompt": "Kas parašė romaną „Don Quixote“?",
       "answers": [
         "Migelis de Servantesas"
       ],
@@ -618,7 +618,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Trys muškietininkai?",
+      "prompt": "Kas parašė romaną „The Three Musketeers“?",
       "answers": [
         "Aleksandras Diuma"
       ],
@@ -637,7 +637,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Robinsonas Kruzas?",
+      "prompt": "Kas parašė romaną „Robinson Crusoe“?",
       "answers": [
         "Danielis Defo"
       ],
@@ -656,7 +656,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pasaką Undinėlė?",
+      "prompt": "Kas parašė pasaką „The Little Mermaid“?",
       "answers": [
         "Hansas Kristianas Andersenas"
       ],
@@ -770,7 +770,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną eilėmis Eugenijus Oneginas?",
+      "prompt": "Kas parašė romaną eilėmis „Eugene Onegin“?",
       "answers": [
         "Aleksandras Puškinas"
       ],
@@ -846,7 +846,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė ciklą Keturi metų laikai?",
+      "prompt": "Kas sukūrė ciklą „The Four Seasons“?",
       "answers": [
         "Antonijus Vivaldis"
       ],
@@ -1055,7 +1055,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė Mažąjį princą?",
+      "prompt": "Kas parašė „The Little Prince“?",
       "answers": [
         "Antuanas de Sent-Ekziuperi"
       ],
@@ -1093,7 +1093,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pasaką Sniego karalienė?",
+      "prompt": "Kas parašė pasaką „The Snow Queen“?",
       "answers": [
         "Hansas Kristianas Andersenas"
       ],
@@ -1112,7 +1112,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė Iliadą?",
+      "prompt": "Kas parašė „Iliad“?",
       "answers": [
         "Homėras"
       ],
@@ -1131,7 +1131,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė Dieviškąją komediją?",
+      "prompt": "Kas parašė „Divine Comedy“?",
       "answers": [
         "Dantė Aligjeris"
       ],
@@ -1150,7 +1150,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė Faustą?",
+      "prompt": "Kas parašė „Faust“?",
       "answers": [
         "Johanas Volfgangas Gėtė"
       ],
@@ -1169,7 +1169,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Karas ir taika?",
+      "prompt": "Kas parašė romaną „War and Peace“?",
       "answers": [
         "Levas Tolstojus"
       ],
@@ -1188,7 +1188,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Nusikaltimas ir bausmė?",
+      "prompt": "Kas parašė romaną „Crime and Punishment“?",
       "answers": [
         "Fiodoras Dostojevskis"
       ],
@@ -1207,7 +1207,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pjesę Romeo ir Džiuljeta?",
+      "prompt": "Kas parašė pjesę „Romeo and Juliet“?",
       "answers": [
         "Viljamas Šekspyras"
       ],
@@ -1264,7 +1264,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė baletą Gulbės ežeras?",
+      "prompt": "Kas sukūrė baletą „Swan Lake“?",
       "answers": [
         "Piotras Čaikovskis"
       ],
@@ -1283,7 +1283,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė operą Traviata?",
+      "prompt": "Kas sukūrė operą „La traviata“?",
       "answers": [
         "Džiuzepė Verdis"
       ],
@@ -1302,7 +1302,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė operą Karmen?",
+      "prompt": "Kas sukūrė operą „Carmen“?",
       "answers": [
         "Žoržas Bizė"
       ],
@@ -1321,7 +1321,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė Mėnulio sonatą?",
+      "prompt": "Kas sukūrė „Moonlight Sonata“?",
       "answers": [
         "Liudvigas van Bethovenas"
       ],
@@ -1378,7 +1378,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Saulėgrąžos?",
+      "prompt": "Kas nutapė paveikslą „Sunflowers“?",
       "answers": [
         "Vincentas van Gogas"
       ],
@@ -1397,7 +1397,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Klyksmas?",
+      "prompt": "Kas nutapė paveikslą „The Scream“?",
       "answers": [
         "Edvardas Munkas"
       ],
@@ -1416,7 +1416,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė Paskutinę vakarienę?",
+      "prompt": "Kas nutapė „The Last Supper“?",
       "answers": [
         "Leonardas da Vinčis"
       ],
@@ -1435,7 +1435,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė skulptūrą Pieta?",
+      "prompt": "Kas sukūrė skulptūrą „Pietà“?",
       "answers": [
         "Mikelandželas"
       ],
@@ -2047,8 +2047,8 @@
       "choices": [
         "Laisvės statula",
         "Kristus Atpirkėjas",
-        "Mąstytojas",
-        "Dovydas"
+        "The Thinker",
+        "David"
       ],
       "answers": [
         "Laisvės statula"
@@ -2081,7 +2081,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė skulptūrą Mąstytojas?",
+      "prompt": "Kas sukūrė skulptūrą „The Thinker“?",
       "choices": [
         "Rodinas",
         "Mikelandželas",
@@ -2100,7 +2100,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Gernika?",
+      "prompt": "Kas nutapė paveikslą „Guernica“?",
       "choices": [
         "Pikaso",
         "Van Gogas",
@@ -2119,7 +2119,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Naktinė kavinė?",
+      "prompt": "Kas nutapė paveikslą „The Night Café“?",
       "choices": [
         "Van Gogas",
         "Pikaso",
@@ -2138,7 +2138,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Mergaitė su perlo auskaru?",
+      "prompt": "Kas nutapė paveikslą „Girl with a Pearl Earring“?",
       "choices": [
         "Vermeras",
         "Rembrandtas",
@@ -2157,7 +2157,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė Mažąją naktinę muziką?",
+      "prompt": "Kas sukūrė „Eine kleine Nachtmusik“?",
       "choices": [
         "Mocartas",
         "Bethovenas",
@@ -2195,7 +2195,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė knygą Hobitas?",
+      "prompt": "Kas parašė knygą „The Hobbit“?",
       "choices": [
         "Tolkinas",
         "Luisas",
@@ -2214,7 +2214,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė knygų seriją Narnija?",
+      "prompt": "Kas parašė knygų seriją „The Chronicles of Narnia“?",
       "choices": [
         "Luisas",
         "Tolkinas",
@@ -2233,7 +2233,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pasaką Pinokis?",
+      "prompt": "Kas parašė pasaką „Pinocchio“?",
       "choices": [
         "Karlas Kolodis",
         "Hansas Kristianas Andersenas",
@@ -2252,7 +2252,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pasaką Alisa stebuklų šalyje?",
+      "prompt": "Kas parašė pasaką „Alice's Adventures in Wonderland“?",
       "choices": [
         "Kerolas",
         "Tvenas",
@@ -2271,7 +2271,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė apysaką Kalėdų giesmė?",
+      "prompt": "Kas parašė apysaką „A Christmas Carol“?",
       "choices": [
         "Dikensas",
         "Tvenas",
@@ -2366,7 +2366,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kurioje šalyje yra Mikelandželo skulptūra Dovydas?",
+      "prompt": "Kurioje šalyje yra Mikelandželo skulptūra „David“?",
       "choices": [
         "Italija",
         "Graikija",
@@ -2385,7 +2385,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Naktinis sargyba?",
+      "prompt": "Kas nutapė paveikslą „The Night Watch“?",
       "choices": [
         "Rembrandtas",
         "Van Gogas",
@@ -2404,7 +2404,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Vandens lelijos?",
+      "prompt": "Kas nutapė paveikslą „Water Lilies“?",
       "choices": [
         "Monė",
         "Van Gogas",
@@ -2556,7 +2556,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Oliveris Tvistas?",
+      "prompt": "Kas parašė romaną „Oliver Twist“?",
       "choices": [
         "Dikensas",
         "Tvenas",
@@ -2575,7 +2575,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Aplink pasaulį per aštuoniasdešimt dienų?",
+      "prompt": "Kas parašė romaną „Around the World in Eighty Days“?",
       "choices": [
         "Vernas",
         "Velsas",
@@ -2594,7 +2594,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Vargdieniai?",
+      "prompt": "Kas parašė romaną „Les Misérables“?",
       "choices": [
         "Hugo",
         "Dikensas",
@@ -2613,7 +2613,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Senis ir jūra?",
+      "prompt": "Kas parašė romaną „The Old Man and the Sea“?",
       "choices": [
         "Hemingvėjus",
         "Tvenas",
@@ -2632,7 +2632,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Baltoji iltis?",
+      "prompt": "Kas parašė romaną „White Fang“?",
       "choices": [
         "Londonas",
         "Tvenas",
@@ -2708,7 +2708,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Lobių sala?",
+      "prompt": "Kas parašė romaną „Treasure Island“?",
       "choices": [
         "Stivensonas",
         "Vernas",
@@ -2936,7 +2936,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Šimtas metų vienatvės?",
+      "prompt": "Kas parašė romaną „One Hundred Years of Solitude“?",
       "answers": [
         "Gabrielis Garsija Markesas"
       ],
@@ -2955,7 +2955,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Didysis Gatsby?",
+      "prompt": "Kas parašė romaną „The Great Gatsby“?",
       "answers": [
         "Frensas Skotas Ficdžeraldas"
       ],
@@ -2993,7 +2993,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Alchemikas?",
+      "prompt": "Kas parašė romaną „The Alchemist“?",
       "answers": [
         "Paulo Koeljas"
       ],
@@ -3012,7 +3012,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Doriano Grėjaus portretas?",
+      "prompt": "Kas parašė romaną „The Picture of Dorian Gray“?",
       "answers": [
         "Oskaras Vaildas"
       ],
@@ -3031,7 +3031,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Frankenšteinas?",
+      "prompt": "Kas parašė romaną „Frankenstein“?",
       "answers": [
         "Merė Šeli"
       ],
@@ -3050,7 +3050,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Drakula?",
+      "prompt": "Kas parašė romaną „Dracula“?",
       "answers": [
         "Bramas Stokeris"
       ],
@@ -3069,7 +3069,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Grafas Montekristas?",
+      "prompt": "Kas parašė romaną „The Count of Monte Cristo“?",
       "answers": [
         "Aleksandras Diuma"
       ],
@@ -3088,7 +3088,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Broliai Karamazovai?",
+      "prompt": "Kas parašė romaną „The Brothers Karamazov“?",
       "answers": [
         "Fiodoras Dostojevskis"
       ],
@@ -3107,7 +3107,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Meistras ir Margarita?",
+      "prompt": "Kas parašė romaną „The Master and Margarita“?",
       "answers": [
         "Michailas Bulgakovas"
       ],
@@ -3126,7 +3126,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Rugių laukuose?",
+      "prompt": "Kas parašė romaną „The Catcher in the Rye“?",
       "answers": [
         "Džeromas Deividas Selindžeris"
       ],
@@ -3145,7 +3145,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Mobi Dikas?",
+      "prompt": "Kas parašė romaną „Moby-Dick“?",
       "answers": [
         "Hermanas Melvilis"
       ],
@@ -3164,7 +3164,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Žvaigždėta naktis?",
+      "prompt": "Kas nutapė paveikslą „The Starry Night“?",
       "answers": [
         "Vincentas van Gogas"
       ],
@@ -3183,7 +3183,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Veneros gimimas?",
+      "prompt": "Kas nutapė paveikslą „The Birth of Venus“?",
       "answers": [
         "Sandro Botičelis"
       ],
@@ -3202,7 +3202,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Tirpstantys laikrodžiai?",
+      "prompt": "Kas nutapė paveikslą „The Persistence of Memory“?",
       "answers": [
         "Salvadoras Dali"
       ],
@@ -3221,7 +3221,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Bučinys?",
+      "prompt": "Kas nutapė paveikslą „The Kiss“?",
       "answers": [
         "Gustavas Klimtas"
       ],
@@ -3240,7 +3240,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Amerikos gotika?",
+      "prompt": "Kas nutapė paveikslą „American Gothic“?",
       "answers": [
         "Grantas Vudas"
       ],
@@ -3259,7 +3259,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Meninos?",
+      "prompt": "Kas nutapė paveikslą „Las Meninas“?",
       "answers": [
         "Diegas Velaskesas"
       ],
@@ -3278,7 +3278,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė freską Atėnų mokykla?",
+      "prompt": "Kas nutapė freską „The School of Athens“?",
       "answers": [
         "Rafaelis"
       ],
@@ -3297,7 +3297,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Pieno nešėja?",
+      "prompt": "Kas nutapė paveikslą „The Milkmaid“?",
       "answers": [
         "Johanas Vermėras"
       ],
@@ -3468,7 +3468,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė operą Užburtoji fleita?",
+      "prompt": "Kas sukūrė operą „The Magic Flute“?",
       "answers": [
         "Volfgangas Amadėjus Mocartas"
       ],
@@ -3487,7 +3487,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė oratoriją Mesijas?",
+      "prompt": "Kas sukūrė oratoriją „Messiah“?",
       "answers": [
         "Georgas Frydrichas Hendelis"
       ],
@@ -3506,7 +3506,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė muzikinį kūrinį Bolero?",
+      "prompt": "Kas sukūrė muzikinį kūrinį „Boléro“?",
       "answers": [
         "Morisas Ravelis"
       ],
@@ -3544,7 +3544,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė siuitą Per Gintas?",
+      "prompt": "Kas sukūrė siuitą „Peer Gynt“?",
       "answers": [
         "Edvardas Grygas"
       ],
@@ -3563,7 +3563,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė baletą Spragtukas?",
+      "prompt": "Kas sukūrė baletą „The Nutcracker“?",
       "answers": [
         "Piotras Čaikovskis"
       ],
@@ -3677,7 +3677,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Tomo Sojerio nuotykiai?",
+      "prompt": "Kas parašė romaną „The Adventures of Tom Sawyer“?",
       "answers": [
         "Markas Tvenas"
       ],
@@ -3696,7 +3696,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė knygą Guliverio kelionės?",
+      "prompt": "Kas parašė knygą „Gulliver's Travels“?",
       "answers": [
         "Džonatanas Sviftas"
       ],
@@ -3715,7 +3715,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė epą Odisėja?",
+      "prompt": "Kas parašė epą „Odyssey“?",
       "answers": [
         "Homėras"
       ],
@@ -3734,7 +3734,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Apie pelę ir žmones?",
+      "prompt": "Kas parašė romaną „Of Mice and Men“?",
       "answers": [
         "Džonas Steinbekas"
       ],
@@ -3753,7 +3753,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Farenheitas 451?",
+      "prompt": "Kas parašė romaną „Fahrenheit 451“?",
       "answers": [
         "Rėjus Bradberis"
       ],
@@ -3772,7 +3772,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Puikus naujas pasaulis?",
+      "prompt": "Kas parašė romaną „Brave New World“?",
       "answers": [
         "Oldousas Hakslis"
       ],
@@ -3791,7 +3791,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pjesę Tartufas?",
+      "prompt": "Kas parašė pjesę „Tartuffe“?",
       "answers": [
         "Moljeras"
       ],
@@ -3810,7 +3810,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pjesę Revizorius?",
+      "prompt": "Kas parašė pjesę „The Government Inspector“?",
       "answers": [
         "Nikolajus Gogolis"
       ],
@@ -3829,7 +3829,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pjesę Vyšnių sodas?",
+      "prompt": "Kas parašė pjesę „The Cherry Orchard“?",
       "answers": [
         "Antonas Čechovas"
       ],
@@ -3848,7 +3848,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė epą Eneida?",
+      "prompt": "Kas parašė epą „Aeneid“?",
       "answers": [
         "Vergilijus"
       ],
@@ -3867,7 +3867,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Paryžiaus katedra?",
+      "prompt": "Kas parašė romaną „The Hunchback of Notre-Dame“?",
       "answers": [
         "Viktoras Hugo"
       ],
@@ -3886,7 +3886,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė knygą Dekameronas?",
+      "prompt": "Kas parašė knygą „The Decameron“?",
       "answers": [
         "Džovanis Bokačas"
       ],
@@ -3905,7 +3905,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Raudona ir juoda?",
+      "prompt": "Kas parašė romaną „The Red and the Black“?",
       "answers": [
         "Stendalis"
       ],
@@ -3924,7 +3924,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pasaką Batuotas katinas?",
+      "prompt": "Kas parašė pasaką „Puss in Boots“?",
       "answers": [
         "Šarlis Pero"
       ],
@@ -3943,7 +3943,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė knygą Pepė Ilgakojinė?",
+      "prompt": "Kas parašė knygą „Pippi Longstocking“?",
       "answers": [
         "Astrida Lindgren"
       ],
@@ -3981,7 +3981,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Laisvė vedanti liaudį?",
+      "prompt": "Kas nutapė paveikslą „Liberty Leading the People“?",
       "answers": [
         "Eženas Delakrua"
       ],
@@ -4000,7 +4000,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Pavasaris?",
+      "prompt": "Kas nutapė paveikslą „Primavera“?",
       "answers": [
         "Sandro Botičelis"
       ],
@@ -4019,7 +4019,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kuriame muziejuje saugomas paveikslas Mona Liza?",
+      "prompt": "Kuriame muziejuje saugomas paveikslas „Mona Lisa“?",
       "answers": [
         "Luvre"
       ],
@@ -4038,7 +4038,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kuriame muziejuje saugomas paveikslas Žvaigždėta naktis?",
+      "prompt": "Kuriame muziejuje saugomas paveikslas „The Starry Night“?",
       "answers": [
         "Niujorko modernaus meno muziejuje"
       ],
@@ -4057,7 +4057,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kuriame muziejuje saugomas paveikslas Mergaitė su perlo auskaru?",
+      "prompt": "Kuriame muziejuje saugomas paveikslas „Girl with a Pearl Earring“?",
       "answers": [
         "Mauritshuis muziejuje Hagoje"
       ],
@@ -4076,7 +4076,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kuriame muziejuje saugomas paveikslas Naktinis sargyba?",
+      "prompt": "Kuriame muziejuje saugomas paveikslas „The Night Watch“?",
       "answers": [
         "Rijksmuziejuje Amsterdame"
       ],
@@ -4171,7 +4171,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kuriame Italijos mieste eksponuojama Mikelandželo skulptūra Dovydas?",
+      "prompt": "Kuriame Italijos mieste eksponuojama Mikelandželo skulptūra „David“?",
       "answers": [
         "Florencija"
       ],
@@ -4323,7 +4323,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė operą Figaro vedybos?",
+      "prompt": "Kas sukūrė operą „The Marriage of Figaro“?",
       "answers": [
         "Volfgangas Amadėjus Mocartas"
       ],
@@ -4361,7 +4361,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė Brandenburgo koncertus?",
+      "prompt": "Kas sukūrė „Brandenburg Concertos“?",
       "answers": [
         "Johanas Sebastianas Bachas"
       ],
@@ -4475,7 +4475,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Kelionė į Žemės centrą?",
+      "prompt": "Kas parašė romaną „Journey to the Center of the Earth“?",
       "answers": [
         "Žiulis Vernas"
       ],
@@ -4494,7 +4494,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas užrašė pasaką Bremeno muzikantai?",
+      "prompt": "Kas užrašė pasaką „Town Musicians of Bremen“?",
       "answers": [
         "Broliai Grimai"
       ],
@@ -4532,7 +4532,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pjesę Žuvėdra?",
+      "prompt": "Kas parašė pjesę „The Seagull“?",
       "answers": [
         "Antonas Čechovas"
       ],
@@ -4570,7 +4570,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė tragediją Karalius Lyras?",
+      "prompt": "Kas parašė tragediją „King Lear“?",
       "answers": [
         "Viljamas Šekspyras"
       ],
@@ -4589,7 +4589,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Vakarų fronte nieko naujo?",
+      "prompt": "Kas parašė romaną „All Quiet on the Western Front“?",
       "answers": [
         "Erichas Marija Remarkas"
       ],
@@ -4608,7 +4608,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Dvidešimt tūkstančių mylių po vandeniu?",
+      "prompt": "Kas parašė romaną „Twenty Thousand Leagues Under the Seas“?",
       "answers": [
         "Žiulis Vernas"
       ],
@@ -4629,13 +4629,13 @@
       "type": "multiple_choice",
       "prompt": "Kaip vadinamas Onorė de Balzako romanų ciklas?",
       "answers": [
-        "Žmogaus komedija"
+        "The Human Comedy"
       ],
       "choices": [
-        "Žmogaus komedija",
-        "Dieviškoji komedija",
-        "Pasaulio komedija",
-        "Komikų komedija"
+        "The Human Comedy",
+        "The Divine Comedy",
+        "The World Comedy",
+        "The Comedy of Comedies"
       ],
       "source": {
         "text": "Encyclopaedia Britannica, Honoré de Balzac"
@@ -4646,7 +4646,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Žerminalis?",
+      "prompt": "Kas parašė romaną „Germinal“?",
       "answers": [
         "Emilis Zola"
       ],
@@ -4665,7 +4665,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė apysaką Metamorfozė?",
+      "prompt": "Kas parašė apysaką „The Metamorphosis“?",
       "answers": [
         "Francas Kafka"
       ],
@@ -4684,7 +4684,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Laiko mašina?",
+      "prompt": "Kas parašė romaną „The Time Machine“?",
       "answers": [
         "Herbertas Džordžas Velsas"
       ],
@@ -4836,7 +4836,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Valstiečių vestuvės?",
+      "prompt": "Kas nutapė paveikslą „The Peasant Wedding“?",
       "answers": [
         "Piteris Breigelis"
       ],
@@ -4855,7 +4855,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Juodasis kvadratas?",
+      "prompt": "Kas nutapė paveikslą „Black Square“?",
       "answers": [
         "Kazimiras Malevičius"
       ],
@@ -4874,7 +4874,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Pusryčiai ant žolės?",
+      "prompt": "Kas nutapė paveikslą „Le Déjeuner sur l'herbe“?",
       "answers": [
         "Eduardas Manė"
       ],
@@ -5064,7 +5064,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė operą Sevilijos kirpėjas?",
+      "prompt": "Kas sukūrė operą „The Barber of Seville“?",
       "answers": [
         "Džoakinas Rosinis"
       ],
@@ -5083,7 +5083,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė operą Madam Baterflai?",
+      "prompt": "Kas sukūrė operą „Madama Butterfly“?",
       "answers": [
         "Džakomas Pučinis"
       ],
@@ -5102,7 +5102,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė baletą Šventasis pavasaris?",
+      "prompt": "Kas sukūrė baletą „The Rite of Spring“?",
       "answers": [
         "Igoris Stravinskis"
       ],
@@ -5121,7 +5121,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė simfoninę pasaką Petras ir vilkas?",
+      "prompt": "Kas sukūrė simfoninę pasaką „Peter and the Wolf“?",
       "answers": [
         "Sergejus Prokofjevas"
       ],
@@ -5140,7 +5140,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė simfoniją Iš Naujojo pasaulio?",
+      "prompt": "Kas sukūrė simfoniją „From the New World“?",
       "answers": [
         "Antoninas Dvoržakas"
       ],
@@ -5159,7 +5159,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė oratoriją Pasaulio sutvėrimas?",
+      "prompt": "Kas sukūrė oratoriją „The Creation“?",
       "answers": [
         "Jozefas Haidnas"
       ],
@@ -5197,7 +5197,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kuris režisierius sukūrė filmą Psicho?",
+      "prompt": "Kuris režisierius sukūrė filmą „Psycho“?",
       "answers": [
         "Alfredas Hičkokas"
       ],
@@ -5216,7 +5216,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "multiple_choice",
-      "prompt": "Kas režisavo filmą Krikštatėvis?",
+      "prompt": "Kas režisavo filmą „The Godfather“?",
       "answers": [
         "Fransisas Fordas Kopola"
       ],
@@ -5634,7 +5634,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Tėvas Gorijo?",
+      "prompt": "Kas parašė romaną „Le Père Goriot“?",
       "answers": [
         "Onorė de Balzakas"
       ],
@@ -5653,7 +5653,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Ana Karenina?",
+      "prompt": "Kas parašė romaną „Anna Karenina“?",
       "answers": [
         "Levas Tolstojus"
       ],
@@ -5672,7 +5672,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė operą Don Žuanas?",
+      "prompt": "Kas sukūrė operą „Don Giovanni“?",
       "answers": [
         "Volfgangas Amadėjus Mocartas"
       ],
@@ -5691,7 +5691,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė operą Rigoletas?",
+      "prompt": "Kas sukūrė operą „Rigoletto“?",
       "answers": [
         "Džuzepė Verdis"
       ],
@@ -5710,7 +5710,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė operų ciklą Nibelungo žiedas?",
+      "prompt": "Kas sukūrė operų ciklą „Der Ring des Nibelungen“?",
       "answers": [
         "Richardas Vagneris"
       ],
@@ -5729,7 +5729,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė baletą Romeo ir Džiuljeta?",
+      "prompt": "Kas sukūrė baletą „Romeo and Juliet“?",
       "answers": [
         "Sergejus Prokofjevas"
       ],
@@ -5748,7 +5748,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Žemiškųjų malonumų sodas?",
+      "prompt": "Kas nutapė paveikslą „The Garden of Earthly Delights“?",
       "answers": [
         "Hieronimas Boschas"
       ],
@@ -5767,7 +5767,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kur eksponuojama antikinė skulptūra Laokoonas ir jo sūnūs?",
+      "prompt": "Kur eksponuojama antikinė skulptūra „Laocoön and His Sons“?",
       "answers": [
         "Vatikano muziejuose"
       ],
@@ -5938,7 +5938,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė Siksto koplyčios altoriaus freską Paskutinis teismas?",
+      "prompt": "Kas nutapė Siksto koplyčios altoriaus freską „The Last Judgment“?",
       "answers": [
         "Mikelandželas"
       ],
@@ -5957,7 +5957,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Aristotelis su Homėro biustu?",
+      "prompt": "Kas nutapė paveikslą „Aristotle with a Bust of Homer“?",
       "answers": [
         "Rembrandtas"
       ],
@@ -6109,7 +6109,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė operą Salomėja?",
+      "prompt": "Kas sukūrė operą „Salome“?",
       "answers": [
         "Richardas Štrausas"
       ],
@@ -6128,7 +6128,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė baletą Petruška?",
+      "prompt": "Kas sukūrė baletą „Petrushka“?",
       "answers": [
         "Igoris Stravinskis"
       ],
@@ -6147,7 +6147,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė graviūrą Melancholija?",
+      "prompt": "Kas sukūrė graviūrą „Melencolia I“?",
       "answers": [
         "Albrechtas Diureris"
       ],
@@ -6166,7 +6166,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Nuoga Maja?",
+      "prompt": "Kas nutapė paveikslą „The Nude Maja“?",
       "answers": [
         "Fransiskas Goya"
       ],
@@ -6185,7 +6185,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Babelio bokštas?",
+      "prompt": "Kas nutapė paveikslą „The Tower of Babel“?",
       "answers": [
         "Pieteris Breigelis Vyresnysis"
       ],
@@ -6204,7 +6204,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Siksto Madona?",
+      "prompt": "Kas nutapė paveikslą „Sistine Madonna“?",
       "answers": [
         "Rafaelis"
       ],
@@ -6223,7 +6223,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Urbino Venera?",
+      "prompt": "Kas nutapė paveikslą „Venus of Urbino“?",
       "answers": [
         "Ticianas"
       ],
@@ -6242,7 +6242,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Šventojo Mato pašaukimas?",
+      "prompt": "Kas nutapė paveikslą „The Calling of Saint Matthew“?",
       "answers": [
         "Karavadžas"
       ],
@@ -6261,7 +6261,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Impresija, saulėtekis?",
+      "prompt": "Kas nutapė paveikslą „Impression, Sunrise“?",
       "answers": [
         "Klodas Monė"
       ],
@@ -6280,7 +6280,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Raudoni vynuogynai?",
+      "prompt": "Kas nutapė paveikslą „The Red Vineyard“?",
       "answers": [
         "Vincentas van Gogas"
       ],
@@ -6299,7 +6299,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Kalnas Sent Viktorija?",
+      "prompt": "Kas nutapė paveikslą „Mont Sainte-Victoire“?",
       "answers": [
         "Polis Sezanas"
       ],
@@ -6318,7 +6318,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Avinjono merginos?",
+      "prompt": "Kas nutapė paveikslą „Les Demoiselles d'Avignon“?",
       "answers": [
         "Pablas Pikasas"
       ],
@@ -6337,7 +6337,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Šokis?",
+      "prompt": "Kas nutapė paveikslą „The Dance“?",
       "answers": [
         "Anri Matisas"
       ],
@@ -6375,7 +6375,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė paveikslą Delfto vaizdas?",
+      "prompt": "Kas nutapė paveikslą „View of Delft“?",
       "answers": [
         "Johanesas Vermėras"
       ],
@@ -6432,7 +6432,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kuriame mieste saugomas Rafaelio paveikslas Siksto Madona?",
+      "prompt": "Kuriame mieste saugomas Rafaelio paveikslas „Sistine Madonna“?",
       "answers": [
         "Dresdenas"
       ],
@@ -6451,7 +6451,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kuriame muziejuje saugomas Vermeerio paveikslas Pieno nešėja?",
+      "prompt": "Kuriame muziejuje saugomas Vermeerio paveikslas „The Milkmaid“?",
       "answers": [
         "Rijksmuziejus Amsterdame"
       ],
@@ -6470,7 +6470,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas nutapė Gento altorių?",
+      "prompt": "Kas nutapė „Ghent Altarpiece“?",
       "answers": [
         "Janas van Eykas"
       ],
@@ -6546,7 +6546,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė operą Don Karlas?",
+      "prompt": "Kas sukūrė operą „Don Carlo“?",
       "answers": [
         "Džiuzepė Verdis"
       ],
@@ -6565,7 +6565,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kuriame mieste įvyko pirmoji operos Karmen premjera?",
+      "prompt": "Kuriame mieste įvyko pirmoji operos „Carmen“ premjera?",
       "answers": [
         "Paryžius"
       ],
@@ -6603,7 +6603,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė operą Orfėjas ir Euridikė?",
+      "prompt": "Kas sukūrė operą „Orfeo ed Euridice“?",
       "answers": [
         "Kristofas Vilibaldas Gliukas"
       ],
@@ -6622,7 +6622,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas sukūrė rinkinį Gerai temperuotas klavyras?",
+      "prompt": "Kas sukūrė rinkinį „The Well-Tempered Clavier“?",
       "answers": [
         "Johanas Sebastianas Bachas"
       ],
@@ -6660,7 +6660,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kuris režisierius sukūrė filmą Pilietis Keinas?",
+      "prompt": "Kuris režisierius sukūrė filmą „Citizen Kane“?",
       "answers": [
         "Orsonas Velsas"
       ],
@@ -6679,7 +6679,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kuris režisierius sukūrė filmą Aštuoni su puse?",
+      "prompt": "Kuris režisierius sukūrė filmą „8½“?",
       "answers": [
         "Federikas Felinis"
       ],
@@ -6774,7 +6774,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kuriame mieste saugomas Botičelio paveikslas Veneros gimimas?",
+      "prompt": "Kuriame mieste saugomas Botičelio paveikslas „The Birth of Venus“?",
       "answers": [
         "Florencija"
       ],
@@ -6793,7 +6793,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas parašė romaną Ulisas?",
+      "prompt": "Kas parašė romaną „Ulysses“?",
       "answers": [
         "Džeimsas Džoisas"
       ],
@@ -6812,7 +6812,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pjesę Mūsų miestelis?",
+      "prompt": "Kas parašė pjesę „Our Town“?",
       "answers": [
         "Torntonas Vailderis"
       ],
@@ -6831,7 +6831,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "multiple_choice",
-      "prompt": "Kas parašė pjesę Lėlės namas?",
+      "prompt": "Kas parašė pjesę „A Doll's House“?",
       "answers": [
         "Henris Ibsenas"
       ],
@@ -7054,7 +7054,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Paveikslas Mona Liza saugomas Florencijoje.",
+      "prompt": "Paveikslas „Mona Lisa“ saugomas Florencijoje.",
       "answers": [
         "Netiesa"
       ],
@@ -7071,7 +7071,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Paveikslas Klyksmas saugomas Osle.",
+      "prompt": "Paveikslas „The Scream“ saugomas Osle.",
       "answers": [
         "Tiesa"
       ],
@@ -7122,7 +7122,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Paveikslą Mona Liza nutapė Mikelandželas.",
+      "prompt": "Paveikslą „Mona Lisa“ nutapė Mikelandželas.",
       "answers": [
         "Netiesa"
       ],
@@ -7139,7 +7139,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Pjesę Hamletas parašė Viljamas Šekspyras.",
+      "prompt": "Pjesę „Hamlet“ parašė Viljamas Šekspyras.",
       "answers": [
         "Tiesa"
       ],
@@ -7241,7 +7241,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Antonijus Vivaldis sukūrė ciklą Keturi metų laikai.",
+      "prompt": "Antonijus Vivaldis sukūrė ciklą „The Four Seasons“.",
       "answers": [
         "Tiesa"
       ],
@@ -7394,7 +7394,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Mažąjį princą parašė Antuanas de Sent-Egziuperi.",
+      "prompt": "„The Little Prince“ parašė Antuanas de Sent-Egziuperi.",
       "answers": [
         "Tiesa"
       ],
@@ -7428,7 +7428,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Pasaką Sniego karalienė parašė Hansas Kristianas Andersenas.",
+      "prompt": "Pasaką „The Snow Queen“ parašė Hansas Kristianas Andersenas.",
       "answers": [
         "Tiesa"
       ],
@@ -7445,7 +7445,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Epą Iliada parašė Homėras.",
+      "prompt": "Epą „Iliad“ parašė Homėras.",
       "answers": [
         "Tiesa"
       ],
@@ -7462,7 +7462,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Dieviškąją komediją parašė Džovanis Bokačas.",
+      "prompt": "„Divine Comedy“ parašė Džovanis Bokačas.",
       "answers": [
         "Netiesa"
       ],
@@ -7479,7 +7479,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Faustą parašė Frydrichas Šileris.",
+      "prompt": "„Faust“ parašė Frydrichas Šileris.",
       "answers": [
         "Netiesa"
       ],
@@ -7496,7 +7496,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Romaną Karas ir taika parašė Fiodoras Dostojevskis.",
+      "prompt": "Romaną „War and Peace“ parašė Fiodoras Dostojevskis.",
       "answers": [
         "Netiesa"
       ],
@@ -7513,7 +7513,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Pjesę Romeo ir Džiuljeta parašė Viljamas Šekspyras.",
+      "prompt": "Pjesę „Romeo and Juliet“ parašė Viljamas Šekspyras.",
       "answers": [
         "Tiesa"
       ],
@@ -7530,7 +7530,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Baletą Gulbės ežeras sukūrė Piotras Čaikovskis.",
+      "prompt": "Baletą „Swan Lake“ sukūrė Piotras Čaikovskis.",
       "answers": [
         "Tiesa"
       ],
@@ -7547,7 +7547,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Operą Traviata sukūrė Džiuzepė Verdis.",
+      "prompt": "Operą „La traviata“ sukūrė Džiuzepė Verdis.",
       "answers": [
         "Tiesa"
       ],
@@ -7564,7 +7564,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Operą Karmen sukūrė Volfgangas Amadėjus Mocartas.",
+      "prompt": "Operą „Carmen“ sukūrė Volfgangas Amadėjus Mocartas.",
       "answers": [
         "Netiesa"
       ],
@@ -7581,7 +7581,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Mėnulio sonatą sukūrė Liudvigas van Bethovenas.",
+      "prompt": "„Moonlight Sonata“ sukūrė Liudvigas van Bethovenas.",
       "answers": [
         "Tiesa"
       ],
@@ -7615,7 +7615,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Paveikslą Saulėgrąžos nutapė Pablas Pikasas.",
+      "prompt": "Paveikslą „Sunflowers“ nutapė Pablas Pikasas.",
       "answers": [
         "Netiesa"
       ],
@@ -7632,7 +7632,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Paveikslą Klyksmas nutapė Edvardas Munkas.",
+      "prompt": "Paveikslą „The Scream“ nutapė Edvardas Munkas.",
       "answers": [
         "Tiesa"
       ],
@@ -7649,7 +7649,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "true_false",
-      "prompt": "Paveikslą Paskutinė vakarienė nutapė Mikelandželas.",
+      "prompt": "Paveikslą „The Last Supper“ nutapė Mikelandželas.",
       "answers": [
         "Netiesa"
       ],
@@ -7811,7 +7811,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Migelio de Servanteso romanas Don Kichotas"
+        "text": "Migelio de Servanteso romanas „Don Quixote“"
       }
     },
     {
@@ -7828,7 +7828,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Džonatano Svifto knyga Guliverio kelionės"
+        "text": "Džonatano Svifto knyga „Gulliver's Travels“"
       }
     },
     {
@@ -7845,7 +7845,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Džeimso Metju Bri knyga Piteris Penas"
+        "text": "Džeimso Metju Bri knyga „Peter Pan“"
       }
     },
     {
@@ -7862,7 +7862,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Džono Ronaldo Ruelo Tolkino knyga Hobitas"
+        "text": "Džono Ronaldo Ruelo Tolkino knyga „The Hobbit“"
       }
     },
     {
@@ -7870,7 +7870,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "true_false",
-      "prompt": "Narnijos kronikose liūtas Aslanas yra Narnijos valdovas.",
+      "prompt": "Knygose „The Chronicles of Narnia“ liūtas Aslanas yra Narnijos valdovas.",
       "answers": [
         "Tiesa"
       ],
@@ -7879,7 +7879,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Klaivo Stepleso Luiso Narnijos kronikos"
+        "text": "Klaivo Stepleso Luiso „The Chronicles of Narnia“"
       }
     },
     {
@@ -7896,7 +7896,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Viljamo Šekspyro tragedija Romeo ir Džiuljeta"
+        "text": "Viljamo Šekspyro tragedija „Romeo and Juliet“"
       }
     },
     {
@@ -7904,7 +7904,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "true_false",
-      "prompt": "Odisėja pasakoja apie Odisėjo kelionę namo po Trojos karo.",
+      "prompt": "„Odyssey“ pasakoja apie Odisėjo kelionę namo po Trojos karo.",
       "answers": [
         "Tiesa"
       ],
@@ -7913,7 +7913,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Homėro epas Odisėja"
+        "text": "Homėro epas „Odyssey“"
       }
     },
     {
@@ -7921,7 +7921,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "true_false",
-      "prompt": "Paveikslas Pusryčiai ant žolės sukėlė skandalą Paryžiaus parodoje.",
+      "prompt": "Paveikslas „Le Déjeuner sur l'herbe“ sukėlė skandalą Paryžiaus parodoje.",
       "answers": [
         "Tiesa"
       ],
@@ -7930,7 +7930,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Eduardo Manė paveikslo Pusryčiai ant žolės aprašas"
+        "text": "Eduardo Manė paveikslo „Le Déjeuner sur l'herbe“ aprašas"
       }
     },
     {
@@ -7938,7 +7938,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "true_false",
-      "prompt": "Paveikslą Žvaigždėta naktis Van Gogas nutapė psichiatrinėje ligoninėje.",
+      "prompt": "Paveikslą „The Starry Night“ Van Gogas nutapė psichiatrinėje ligoninėje.",
       "answers": [
         "Tiesa"
       ],
@@ -7947,7 +7947,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Vincento van Gogo paveikslo Žvaigždėta naktis aprašas"
+        "text": "Vincento van Gogo paveikslo „The Starry Night“ aprašas"
       }
     },
     {
@@ -7955,7 +7955,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "true_false",
-      "prompt": "Mikelandželo Pieta yra vienintelis jo pasirašytas kūrinys.",
+      "prompt": "Mikelandželo „Pietà“ yra vienintelis jo pasirašytas kūrinys.",
       "answers": [
         "Tiesa"
       ],
@@ -7964,7 +7964,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Mikelandželo skulptūros Pieta aprašas"
+        "text": "Mikelandželo skulptūros „Pietà“ aprašas"
       }
     },
     {
@@ -7972,7 +7972,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "true_false",
-      "prompt": "Paveikslas Impresija, saulėtekis davė pavadinimą impresionizmui.",
+      "prompt": "Paveikslas „Impression, Sunrise“ davė pavadinimą impresionizmui.",
       "answers": [
         "Tiesa"
       ],
@@ -7981,7 +7981,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Klaudo Monė paveikslo Impresija, saulėtekis aprašas"
+        "text": "Klaudo Monė paveikslo „Impression, Sunrise“ aprašas"
       }
     },
     {
@@ -7989,7 +7989,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "true_false",
-      "prompt": "Paveikslas Mona Liza nutapytas ant tuopos lentos.",
+      "prompt": "Paveikslas „Mona Lisa“ nutapytas ant tuopos lentos.",
       "answers": [
         "Tiesa"
       ],
@@ -7998,7 +7998,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Leonardo da Vinčio paveikslo Mona Liza aprašas"
+        "text": "Leonardo da Vinčio paveikslo „Mona Lisa“ aprašas"
       }
     },
     {
@@ -8006,7 +8006,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "true_false",
-      "prompt": "Vivaldžio Keturi metų laikai yra keturi smuiko koncertai.",
+      "prompt": "Vivaldžio „The Four Seasons“ yra keturi smuiko koncertai.",
       "answers": [
         "Tiesa"
       ],
@@ -8015,7 +8015,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Antonijaus Vivaldžio ciklo Keturi metų laikai aprašas"
+        "text": "Antonijaus Vivaldžio ciklo „The Four Seasons“ aprašas"
       }
     },
     {
@@ -8023,7 +8023,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "true_false",
-      "prompt": "Opera Karmen sukurta pagal Viktoro Hugo romaną.",
+      "prompt": "Opera „Carmen“ sukurta pagal Viktoro Hugo romaną.",
       "answers": [
         "Netiesa"
       ],
@@ -8032,7 +8032,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Žoržo Bizė operos Karmen aprašas"
+        "text": "Žoržo Bizė operos „Carmen“ aprašas"
       }
     },
     {
@@ -8448,7 +8448,7 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "true_false",
-      "prompt": "Operos Karmen veiksmas vyksta Madride.",
+      "prompt": "Operos „Carmen“ veiksmas vyksta Madride.",
       "answers": [
         "Netiesa"
       ],
@@ -8457,7 +8457,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Žoržo Bizė operos Karmen siužeto aprašas"
+        "text": "Žoržo Bizė operos „Carmen“ siužeto aprašas"
       }
     },
     {
@@ -8474,7 +8474,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Viljamo Šekspyro tragedijos Hamletas aprašas"
+        "text": "Viljamo Šekspyro tragedijos „Hamlet“ aprašas"
       }
     },
     {
@@ -8533,7 +8533,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "true_false",
-      "prompt": "Dantės Dieviškąją komediją sudaro keturios dalys.",
+      "prompt": "Dantės „Divine Comedy“ sudaro keturios dalys.",
       "answers": [
         "Netiesa"
       ],
@@ -8542,7 +8542,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Dantės Dieviškoji komedija"
+        "text": "Dantės „Divine Comedy“"
       }
     },
     {
@@ -8550,7 +8550,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "true_false",
-      "prompt": "Bokačo Dekameroną sudaro šimtas novelių.",
+      "prompt": "Bokačo „The Decameron“ sudaro šimtas novelių.",
       "answers": [
         "Tiesa"
       ],
@@ -8559,7 +8559,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Džovanio Bokačo Dekameronas"
+        "text": "Džovanio Bokačo „The Decameron“"
       }
     },
     {
@@ -8567,7 +8567,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "true_false",
-      "prompt": "Pirmoji Servanteso Don Kichoto dalis pasirodė šešioliktame amžiuje.",
+      "prompt": "Pirmoji Servanteso „Don Quixote“ dalis pasirodė šešioliktame amžiuje.",
       "answers": [
         "Netiesa"
       ],
@@ -8576,7 +8576,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Migelio de Servanteso Don Kichotas, 1605 m."
+        "text": "Migelio de Servanteso „Don Quixote“, 1605 m."
       }
     },
     {
@@ -8618,7 +8618,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "true_false",
-      "prompt": "Antoninas Dvoržakas simfoniją Iš Naujojo pasaulio parašė Prahoje.",
+      "prompt": "Antoninas Dvoržakas simfoniją „From the New World“ parašė Prahoje.",
       "answers": [
         "Netiesa"
       ],
@@ -8627,7 +8627,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Dvoržako Naujojo pasaulio simfonija, 1893 m."
+        "text": "Dvoržako „From the New World“ simfonija, 1893 m."
       }
     },
     {
@@ -8652,7 +8652,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "true_false",
-      "prompt": "Mikelandželo skulptūra Dovydas iš pradžių buvo skirta Pizos katedrai.",
+      "prompt": "Mikelandželo skulptūra „David“ iš pradžių buvo skirta Pizos katedrai.",
       "answers": [
         "Netiesa"
       ],
@@ -8661,7 +8661,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Mikelandželo Dovydas, Florencijos katedra"
+        "text": "Mikelandželo „David“, Florencijos katedra"
       }
     },
     {
@@ -8737,7 +8737,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "true_false",
-      "prompt": "Rafaelio freska Atėnų mokykla nutapyta Vatikane.",
+      "prompt": "Rafaelio freska „The School of Athens“ nutapyta Vatikane.",
       "answers": [
         "Tiesa"
       ],
@@ -8746,7 +8746,7 @@
         "Netiesa"
       ],
       "source": {
-        "text": "Rafaelio freska Atėnų mokykla, Vatikano rūmai"
+        "text": "Rafaelio freska „The School of Athens“, Vatikano rūmai"
       }
     },
     {
@@ -8839,7 +8839,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "true_false",
-      "prompt": "Kamilius Sen Sansas siuitą Žvėrių karnavalas sukūrė kaip operą.",
+      "prompt": "Kamilius Sen Sansas siuitą „Le Carnaval des animaux“ sukūrė kaip operą.",
       "answers": [
         "Netiesa"
       ],
@@ -8856,7 +8856,7 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "true_false",
-      "prompt": "Džonas Miltonas epą Prarastasis rojus parašė prancūzų kalba.",
+      "prompt": "Džonas Miltonas epą „Paradise Lost“ parašė prancūzų kalba.",
       "answers": [
         "Netiesa"
       ],
@@ -9099,7 +9099,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas Paskutinė vakarienė yra ___ mieste.",
+      "prompt": "Paveikslas „The Last Supper“ yra ___ mieste.",
       "answers": [
         "Milane"
       ],
@@ -9125,7 +9125,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Skulptūra Pieta yra ___ bazilikoje.",
+      "prompt": "Skulptūra „Pietà“ yra ___ bazilikoje.",
       "answers": [
         "Šventojo Petro"
       ],
@@ -9138,7 +9138,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Skulptūra Mąstytojas yra ___ skulptūra.",
+      "prompt": "Skulptūra „The Thinker“ yra ___ skulptūra.",
       "answers": [
         "bronzos"
       ],
@@ -9151,7 +9151,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Skulptūra Dovydas yra ___ skulptūra.",
+      "prompt": "Skulptūra „David“ yra ___ skulptūra.",
       "answers": [
         "marmuro"
       ],
@@ -9164,12 +9164,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas Gernika nutapytas ___ mieste.",
+      "prompt": "Paveikslas „Guernica“ nutapytas ___ mieste.",
       "answers": [
         "Paryžiuje"
       ],
       "source": {
-        "text": "Pablo Picasso, Gernika"
+        "text": "Pablo Picasso, „Guernica“"
       }
     },
     {
@@ -9177,7 +9177,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas Naktinė kavinė nutapytas ___ mieste.",
+      "prompt": "Paveikslas „The Night Café“ nutapytas ___ mieste.",
       "answers": [
         "Arlyje"
       ],
@@ -9190,7 +9190,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas Saulėgrąžos nutapytas ___ mieste.",
+      "prompt": "Paveikslas „Sunflowers“ nutapytas ___ mieste.",
       "answers": [
         "Arlyje"
       ],
@@ -9203,7 +9203,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas Mergaitė su auskaru nutapytas ___ mieste.",
+      "prompt": "Paveikslas „Girl with a Pearl Earring“ nutapytas ___ mieste.",
       "answers": [
         "Delfto"
       ],
@@ -9216,7 +9216,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas Naktinis sargyba nutapytas ___ mieste.",
+      "prompt": "Paveikslas „The Night Watch“ nutapytas ___ mieste.",
       "answers": [
         "Amsterdame"
       ],
@@ -9229,7 +9229,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas Pieno nešėja nutapytas ___ mieste.",
+      "prompt": "Paveikslas „The Milkmaid“ nutapytas ___ mieste.",
       "answers": [
         "Delfto"
       ],
@@ -9242,7 +9242,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas Veneros gimimas nutapytas ___ mieste.",
+      "prompt": "Paveikslas „The Birth of Venus“ nutapytas ___ mieste.",
       "answers": [
         "Florencijoje"
       ],
@@ -9255,7 +9255,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas Bučinys nutapytas ___ mieste.",
+      "prompt": "Paveikslas „The Kiss“ nutapytas ___ mieste.",
       "answers": [
         "Vienoje"
       ],
@@ -9268,7 +9268,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas Meninos nutapytas ___ mieste.",
+      "prompt": "Paveikslas „Las Meninas“ nutapytas ___ mieste.",
       "answers": [
         "Madride"
       ],
@@ -9281,7 +9281,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas Atėnų mokykla nutapytas ___.",
+      "prompt": "Paveikslas „The School of Athens“ nutapytas ___.",
       "answers": [
         "Vatikane"
       ],
@@ -9294,7 +9294,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas Laisvė vedanti liaudį nutapytas ___ mieste.",
+      "prompt": "Paveikslas „Liberty Leading the People“ nutapytas ___ mieste.",
       "answers": [
         "Paryžiuje"
       ],
@@ -9307,7 +9307,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas Pavasaris nutapytas ___ mieste.",
+      "prompt": "Paveikslas „Primavera“ nutapytas ___ mieste.",
       "answers": [
         "Florencijoje"
       ],
@@ -9320,7 +9320,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas Pusryčiai ant žolės nutapytas ___ mieste.",
+      "prompt": "Paveikslas „Le Déjeuner sur l'herbe“ nutapytas ___ mieste.",
       "answers": [
         "Paryžiuje"
       ],
@@ -9333,7 +9333,7 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas Impresija, saulėtekis nutapytas ___ mieste.",
+      "prompt": "Paveikslas „Impression, Sunrise“ nutapytas ___ mieste.",
       "answers": [
         "Havre"
       ],
@@ -9411,12 +9411,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Operos Karmen veiksmas vyksta ___ mieste.",
+      "prompt": "Operos „Carmen“ veiksmas vyksta ___ mieste.",
       "answers": [
         "Sevilijoje"
       ],
       "source": {
-        "text": "Žoržo Bizė opera Karmen"
+        "text": "Žoržo Bizė opera „Carmen“"
       }
     },
     {
@@ -9868,12 +9868,12 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Bachas sukūrė ___ Brandenburgo koncertus.",
+      "prompt": "Bachas sukūrė ___ koncertus „Brandenburg Concertos“.",
       "answers": [
         "šešis"
       ],
       "source": {
-        "text": "Johano Sebastiano Bacho Brandenburgo koncertai"
+        "text": "Johano Sebastiano Bacho „Brandenburg Concertos“"
       }
     },
     {
@@ -9883,7 +9883,7 @@
       "type": "fibbage",
       "prompt": "Bethoveno Devintosios simfonijos finalas paremtas Šilerio poema ___.",
       "answers": [
-        "Odė džiaugsmui"
+        "Ode to Joy"
       ],
       "source": {
         "text": "Liudviko van Bethoveno Devintosios simfonijos aprašymas"
@@ -9894,12 +9894,12 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Operos Traviata veiksmas vyksta ___ mieste.",
+      "prompt": "Operos „La traviata“ veiksmas vyksta ___ mieste.",
       "answers": [
         "Paryžiuje"
       ],
       "source": {
-        "text": "Džiuzepės Verdis operos Traviata siužetas"
+        "text": "Džiuzepės Verdis operos „La traviata“ siužetas"
       }
     },
     {
@@ -9907,12 +9907,12 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Operos Rigoletas veiksmas vyksta ___ mieste.",
+      "prompt": "Operos „Rigoletto“ veiksmas vyksta ___ mieste.",
       "answers": [
         "Mantujoje"
       ],
       "source": {
-        "text": "Džiuzepės Verdis operos Rigoletas siužetas"
+        "text": "Džiuzepės Verdis operos „Rigoletto“ siužetas"
       }
     },
     {
@@ -9920,12 +9920,12 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Operos Don Žuanas veiksmas vyksta ___ mieste.",
+      "prompt": "Operos „Don Giovanni“ veiksmas vyksta ___ mieste.",
       "answers": [
         "Sevilijoje"
       ],
       "source": {
-        "text": "Volfgango Amadėjaus Mocarto operos Don Žuanas siužetas"
+        "text": "Volfgango Amadėjaus Mocarto operos „Don Giovanni“ siužetas"
       }
     },
     {
@@ -9933,12 +9933,12 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Operos Karmen veikėja Karmen dirba ___ fabrike.",
+      "prompt": "Operos „Carmen“ veikėja Karmen dirba ___ fabrike.",
       "answers": [
         "cigarečių"
       ],
       "source": {
-        "text": "Žoržo Bizė operos Karmen siužetas"
+        "text": "Žoržo Bizė operos „Carmen“ siužetas"
       }
     },
     {
@@ -9946,12 +9946,12 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Baleto Gulbės ežeras pagrindinė herojė vadinama ___.",
+      "prompt": "Baleto „Swan Lake“ pagrindinė herojė vadinama ___.",
       "answers": [
         "Odeta"
       ],
       "source": {
-        "text": "Petro Čaikovskio baleto Gulbės ežeras siužetas"
+        "text": "Petro Čaikovskio baleto „Swan Lake“ siužetas"
       }
     },
     {
@@ -9959,12 +9959,12 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Operos Traviata pagrindinė veikėja vadinama ___.",
+      "prompt": "Operos „La traviata“ pagrindinė veikėja vadinama ___.",
       "answers": [
         "Violeta"
       ],
       "source": {
-        "text": "Džiuzepės Verdis operos Traviata siužetas"
+        "text": "Džiuzepės Verdis operos „La traviata“ siužetas"
       }
     },
     {
@@ -9972,12 +9972,12 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Operos Rigoletas pagrindinė veikėja vadinama ___.",
+      "prompt": "Operos „Rigoletto“ pagrindinė veikėja vadinama ___.",
       "answers": [
         "Gilda"
       ],
       "source": {
-        "text": "Džiuzepės Verdis operos Rigoletas siužetas"
+        "text": "Džiuzepės Verdis operos „Rigoletto“ siužetas"
       }
     },
     {
@@ -9998,13 +9998,13 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Operos Figaro vedybos libretą parašė ___.",
+      "prompt": "Operos „The Marriage of Figaro“ libretą parašė ___.",
       "answers": [
         "Lorenzo Da Ponte",
         "Da Ponte"
       ],
       "source": {
-        "text": "Volfgango Amadėjaus Mocarto operos Figaro vedybos libretas"
+        "text": "Volfgango Amadėjaus Mocarto operos „The Marriage of Figaro“ libretas"
       }
     },
     {
@@ -10025,12 +10025,12 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Operos Madam Baterflai veiksmas vyksta ___.",
+      "prompt": "Operos „Madama Butterfly“ veiksmas vyksta ___.",
       "answers": [
         "Japonijoje"
       ],
       "source": {
-        "text": "Džakomo Pučinio operos Madam Baterflai siužetas"
+        "text": "Džakomo Pučinio operos „Madama Butterfly“ siužetas"
       }
     },
     {
@@ -10038,12 +10038,12 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Operos Rigoletas siužetas pagrįstas ___ pjese.",
+      "prompt": "Operos „Rigoletto“ siužetas pagrįstas ___ pjese.",
       "answers": [
         "Viktoro Hugo"
       ],
       "source": {
-        "text": "Džiuzepės Verdis operos Rigoletas literatūrinis šaltinis"
+        "text": "Džiuzepės Verdis operos „Rigoletto“ literatūrinis šaltinis"
       }
     },
     {
@@ -10051,12 +10051,12 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Operos Traviata siužetas paremtas romanu Dama su ___.",
+      "prompt": "Operos „La traviata“ siužetas paremtas romanu „La Dame aux ___“.",
       "answers": [
-        "kamelijomis"
+        "camélias"
       ],
       "source": {
-        "text": "Džiuzepės Verdis operos Traviata literatūrinis šaltinis"
+        "text": "Džiuzepės Verdis operos „La traviata“ literatūrinis šaltinis"
       }
     },
     {
@@ -10064,12 +10064,12 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Baleto Spragtukas veiksmas prasideda ___ vakare.",
+      "prompt": "Baleto „The Nutcracker“ veiksmas prasideda ___ vakare.",
       "answers": [
         "Kalėdų"
       ],
       "source": {
-        "text": "Petro Čaikovskio baleto Spragtukas siužetas"
+        "text": "Petro Čaikovskio baleto „The Nutcracker“ siužetas"
       }
     },
     {
@@ -10077,12 +10077,12 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Homėro Iliadoje aprašomas ___ karas.",
+      "prompt": "Homėro „Iliad“ aprašomas ___ karas.",
       "answers": [
         "Trojos"
       ],
       "source": {
-        "text": "Homėro Iliada, Trojos karo aprašymas"
+        "text": "Homėro „Iliad“, Trojos karo aprašymas"
       }
     },
     {
@@ -10090,12 +10090,12 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Homėro Odisėjoje Odisėjas grįžta į ___ salą.",
+      "prompt": "Homėro „Odyssey“ Odisėjas grįžta į ___ salą.",
       "answers": [
         "Itaką"
       ],
       "source": {
-        "text": "Homėro Odisėja, Odisėjo sugrįžimas į Itaką"
+        "text": "Homėro „Odyssey“, Odisėjo sugrįžimas į Itaką"
       }
     },
     {
@@ -10103,12 +10103,12 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Dantės Dieviškojoje komedijoje autorius pirmiausia patenka į ___.",
+      "prompt": "Dantės poemoje „Divine Comedy“ autorius pirmiausia patenka į ___.",
       "answers": [
         "pragarą"
       ],
       "source": {
-        "text": "Dantės Dieviškoji komedija, Pragaro dalis"
+        "text": "Dantės „Divine Comedy“, Pragaro dalis"
       }
     },
     {
@@ -10116,12 +10116,12 @@
       "category": "kultura",
       "difficulty": "medium",
       "type": "fibbage",
-      "prompt": "Bokačo Dekamerono veikėjai pasitraukia iš Florencijos per ___.",
+      "prompt": "Bokačo „The Decameron“ veikėjai pasitraukia iš Florencijos per ___.",
       "answers": [
         "marą"
       ],
       "source": {
-        "text": "Džovanio Bokačo Dekameronas, pasakojimų aplinkybės"
+        "text": "Džovanio Bokačo „The Decameron“, pasakojimų aplinkybės"
       }
     },
     {
@@ -10134,7 +10134,7 @@
         "Sančo Pansa"
       ],
       "source": {
-        "text": "Migelio de Servanteso Don Kichotas"
+        "text": "Migelio de Servanteso „Don Quixote“"
       }
     },
     {
@@ -10142,12 +10142,12 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Dantės „Dieviškosios komedijos“ antroji dalis vadinama ___.",
+      "prompt": "Dantės poemos „Divine Comedy“ antroji dalis vadinama ___.",
       "answers": [
         "Skaistykla"
       ],
       "source": {
-        "text": "Dantė Aligjeris, Dieviškoji komedija"
+        "text": "Dantė Aligjeris, „Divine Comedy“"
       }
     },
     {
@@ -10155,12 +10155,12 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Servanteso romano „Don Kichotas“ veiksmas vyksta ___ Ispanijoje.",
+      "prompt": "Servanteso romano „Don Quixote“ veiksmas vyksta ___ Ispanijoje.",
       "answers": [
         "La Mančoje"
       ],
       "source": {
-        "text": "Migelis de Servantesas, Don Kichotas"
+        "text": "Migelis de Servantesas, „Don Quixote“"
       }
     },
     {
@@ -10168,12 +10168,12 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Gėtės tragedijoje „Faustas“ pagrindinis veikėjas sudaro sandorą su ___.",
+      "prompt": "Gėtės tragedijoje „Faust“ pagrindinis veikėjas sudaro sandorą su ___.",
       "answers": [
         "Mefistofeliu"
       ],
       "source": {
-        "text": "Johanas Volfgangas Gėtė, Faustas"
+        "text": "Johanas Volfgangas Gėtė, „Faust“"
       }
     },
     {
@@ -10181,12 +10181,12 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Homėro „Iliadoje“ didvyrio Achilo silpnoji vieta buvo ___.",
+      "prompt": "Homėro poemoje „Iliad“ didvyrio Achilo silpnoji vieta buvo ___.",
       "answers": [
         "kulnis"
       ],
       "source": {
-        "text": "Homėras, Iliada"
+        "text": "Homėras, „Iliad“"
       }
     },
     {
@@ -10194,12 +10194,12 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Homėro „Odisėjoje“ Odisėjas liepė įsikimšti ausis, kad negirdėtų ___ dainų.",
+      "prompt": "Homėro poemoje „Odyssey“ Odisėjas liepė įsikimšti ausis, kad negirdėtų ___ dainų.",
       "answers": [
         "sirenų"
       ],
       "source": {
-        "text": "Homėras, Odisėja"
+        "text": "Homėras, „Odyssey“"
       }
     },
     {
@@ -10207,12 +10207,12 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Prospero Merimė novelės „Karmen“ veiksmas vyksta ___ Ispanijoje.",
+      "prompt": "Prospero Merimė novelės „Carmen“ veiksmas vyksta ___ Ispanijoje.",
       "answers": [
         "Andalūzijoje"
       ],
       "source": {
-        "text": "Prosperas Merimė, Karmen"
+        "text": "Prosperas Merimė, „Carmen“"
       }
     },
     {
@@ -10220,12 +10220,12 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Richardo Vagnerio operų ciklo „Nibelungo žiedas“ paskutinė dalis vadinama ___.",
+      "prompt": "Richardo Vagnerio operų ciklo „Der Ring des Nibelungen“ paskutinė dalis vadinama ___.",
       "answers": [
-        "Dievų žūtis"
+        "Götterdämmerung"
       ],
       "source": {
-        "text": "Richardas Vagneris, Nibelungo žiedas"
+        "text": "Richardas Vagneris, „Der Ring des Nibelungen“"
       }
     },
     {
@@ -10233,12 +10233,12 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Volfgango Amadėjaus Mocarto „Mažosios naktinės muzikos“ žanras yra ___.",
+      "prompt": "Volfgango Amadėjaus Mocarto „Eine kleine Nachtmusik“ žanras yra ___.",
       "answers": [
         "serenada"
       ],
       "source": {
-        "text": "Volfgangas Amadėjus Mocartas, Mažoji naktinė muzika"
+        "text": "Volfgangas Amadėjus Mocartas, „Eine kleine Nachtmusik“"
       }
     },
     {
@@ -10246,12 +10246,12 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Džiuzepės Verdžio operos „Rigoletas“ siužetas paremtas Viktoro Hugo drama „___“.",
+      "prompt": "Džiuzepės Verdžio operos „Rigoletto“ siužetas paremtas Viktoro Hugo drama „___“.",
       "answers": [
-        "Karalius linksminasi"
+        "Le roi s'amuse"
       ],
       "source": {
-        "text": "Džiuzepė Verdis, Rigoletas; Viktoras Hugo, Karalius linksminasi"
+        "text": "Džiuzepė Verdis, „Rigoletto“; Viktoras Hugo, „Le roi s'amuse“"
       }
     },
     {
@@ -10259,12 +10259,12 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Rafaelio freskoje „Atėnų mokykla“ šalia Platono nutapytas ___.",
+      "prompt": "Rafaelio freskoje „The School of Athens“ šalia Platono nutapytas ___.",
       "answers": [
         "Aristotelis"
       ],
       "source": {
-        "text": "Rafaelis, Atėnų mokykla"
+        "text": "Rafaelis, „The School of Athens“"
       }
     },
     {
@@ -10272,12 +10272,12 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Paveiksle „Gernika“ Pablas Pikasas pavaizdavo siaubą per Ispanijos ___ karą.",
+      "prompt": "Paveiksle „Guernica“ Pablas Pikasas pavaizdavo siaubą per Ispanijos ___ karą.",
       "answers": [
         "pilietinį"
       ],
       "source": {
-        "text": "Pablas Pikasas, Gernika"
+        "text": "Pablas Pikasas, „Guernica“"
       }
     },
     {
@@ -10285,12 +10285,12 @@
       "category": "kultura",
       "difficulty": "hard",
       "type": "fibbage",
-      "prompt": "Salvadoro Dalio paveiksle „Tirpstantys laikrodžiai“ laikrodžiai kabo ant ___.",
+      "prompt": "Salvadoro Dalio paveiksle „The Persistence of Memory“ laikrodžiai kabo ant ___.",
       "answers": [
         "medžio šakos"
       ],
       "source": {
-        "text": "Salvadoras Dalis, Tirpstantys laikrodžiai"
+        "text": "Salvadoras Dalis, „The Persistence of Memory“"
       }
     },
     {

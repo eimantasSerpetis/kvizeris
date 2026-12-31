@@ -8,6 +8,12 @@ slice, or when the user asks. Move an item to "Done" with the slice that fixed i
 
 ## Open
 
+- [ ] B089 | S29 review | `kultura.json`: already-original titles left unquoted (Aida, Turandot, Carmina Burana, Requiem, Don Carlo, Orfeo ed Euridice) while menas quotes them | add „…“ around them for internal consistency (D047 already satisfied)
+- [ ] B090 | S29 review | cross-pack quoting of standalone titles in `choices`/`answers` differs (kinas quotes some, menas/kultura bare) | pick one convention in a later content pass
+- [ ] B091 | S29 review | `menas-281` „Žalgirio mūšis“ (Matejko, Polish painting) kept Lithuanian while the analogous Shishkin painting became „Morning in a Pine Forest“ | record the call or align both in a later pass
+- [ ] B092 | S29 review | `menas-294` „Krioklys“ (Fallingwater) kept Lithuanian: architecture is not in D047's list of works | decide whether named buildings count as works
+- [ ] B093 | S29 review | subtitle convention for original-language art titles (The Scream vs Skrik, The Night Watch vs De Nachtwacht, etc.) | document the English-reference convention choice in D047 notes or the R7 map
+- [ ] B094 | S28 review | S28/S29 nice-to-haves from the kinas review (faction names in kinas-056, two dative phrasings kinas-469/427, kinas-093 wording, pre-existing English person-name blocks) | small content pass later
 - [ ] B077 | S26 review | the timer width guard proves half the viewport, not full width | compare `[data-timer]` width to the visible screen's content width within 2 px
 - [ ] B078 | S26 review | the ellipsis exemption in the clip guard is axis-blind (skips vertical overflow too) | scope it to clipsX or still check scrollHeight
 - [ ] B079 | S26 review | the reduced-motion assertion checks textual order only | assert the pulse rule sits inside the media block
