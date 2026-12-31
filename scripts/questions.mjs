@@ -5,7 +5,7 @@
 //   npm run questions:check -- <path>
 //   npm run questions:ai -- --pack <pack> --category <slug> --count <n> [options]
 
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Ajv2020 } from 'ajv/dist/2020.js';
@@ -22,6 +22,13 @@ export const DEFAULT_MODEL = 'deepseek/deepseek-v4.1-flash-1214';
 
 /** Question types that show `choices` and score `answers[0]`. */
 const CHOICE_TYPES = ['multiple_choice', 'true_false'];
+/** Same enums as the pack schema; checked before any request is sent (B025). */
+const QUESTION_TYPES = ['multiple_choice', 'true_false', 'fibbage', 'image', 'audio'];
+const DIFFICULTIES = ['easy', 'medium', 'hard'];
+/** Upper bound for `--count` (B025). */
+const MAX_QUESTION_COUNT = 50;
+/** Chat request timeout in milliseconds (B024). */
+const REQUEST_TIMEOUT_MS = 120_000;
 
 // ---------------------------------------------------------------------------
 // Schema validation (ajv, draft 2020-12 — the same schema as `validate:questions`)
@@ -155,21 +162,17 @@ export function questionCrossFieldProblems(question, categories = null, index = 
  */
 export function validateQuestion(question, categories = null, index = null) {
   const validate = questionValidator();
-  const problems = [];
+  const schemaProblems = [];
   if (!validate(question)) {
     for (const error of validate.errors ?? []) {
       const field = describeAjvError(error);
-      problems.push(index === null ? field : `questions[${index}].${field}`);
+      schemaProblems.push(index === null ? field : `questions[${index}].${field}`);
     }
-    // The cross-field rules assume the shape is roughly right; still report them so the
-    // author sees everything in one run. Guarded below against non-object questions.
-    if (question && typeof question === 'object' && !Array.isArray(question)) {
-      problems.push(...questionCrossFieldProblems(question, categories, index));
-    }
-    return uniqueByField(problems);
   }
-  problems.push(...questionCrossFieldProblems(question, categories, index));
-  return uniqueByField(problems);
+  // B020: the readable cross-field lines go first, so `uniqueByField` keeps them over the
+  // raw ajv message on the same path. Non-object questions are guarded inside the helper.
+  const crossFieldProblems = questionCrossFieldProblems(question, categories, index);
+  return uniqueByField([...crossFieldProblems, ...schemaProblems]);
 }
 
 /** Keep the first message per field path, so a schema error and a cross-field rule do not double up. */
@@ -190,15 +193,14 @@ function uniqueByField(problems) {
  * @returns {{ ok: boolean, problems: string[] }}
  */
 export function validatePack(pack, schema = undefined) {
-  const problems = [];
-
   if (!pack || typeof pack !== 'object' || Array.isArray(pack)) {
     return { ok: false, problems: ['(root): pack must be a JSON object'] };
   }
 
+  const schemaProblems = [];
   const validate = packValidator(schema);
   if (!validate(pack)) {
-    for (const error of validate.errors ?? []) problems.push(describeAjvError(error));
+    for (const error of validate.errors ?? []) schemaProblems.push(describeAjvError(error));
   }
 
   const questions = Array.isArray(pack.questions) ? pack.questions : [];
@@ -207,12 +209,13 @@ export function validatePack(pack, schema = undefined) {
       ? pack.categories
       : null;
 
+  const crossFieldProblems = [];
   const seenIds = new Map();
   questions.forEach((question, index) => {
     if (question && typeof question === 'object' && !Array.isArray(question)) {
       if (typeof question.id === 'string') {
         if (seenIds.has(question.id)) {
-          problems.push(
+          crossFieldProblems.push(
             `questions[${index}].id: duplicate id "${question.id}" (already used by questions[${seenIds.get(question.id)}])`,
           );
         } else {
@@ -220,10 +223,11 @@ export function validatePack(pack, schema = undefined) {
         }
       }
     }
-    problems.push(...questionCrossFieldProblems(question, categories, index));
+    crossFieldProblems.push(...questionCrossFieldProblems(question, categories, index));
   });
 
-  const unique = uniqueByField(problems);
+  // B020: cross-field lines come first so they win over raw ajv messages on the same path.
+  const unique = uniqueByField([...crossFieldProblems, ...schemaProblems]);
   return { ok: unique.length === 0, problems: unique };
 }
 
@@ -242,6 +246,10 @@ export const TONE_RULES = [
   'Fibbage questions carry the blank as ___ in the prompt; the answer is one word or a short phrase.',
   'Bluff copy teases the lie, never the player.',
   'All question and answer text is Lithuanian with correct diacritics (ą č ę ė į š ų ū ž).',
+  'Proper names stay in their original language inside the Lithuanian sentence (D047): film, song, album, book, game, brand, organisation and foreign person names are never translated; Lithuanian names (people, places, works) stay Lithuanian.',
+  'Foreign names take natural Lithuanian case endings where the sentence needs them, otherwise they stay uninflected in quotes.',
+  'Correct example: "Kas režisavo filmą „The Godfather“?" (the original title is kept).',
+  'Wrong example: "Kas režisavo filmą „Krikštatėvis“?" (the title is translated; keep "The Godfather").',
 ];
 
 /**
@@ -271,14 +279,14 @@ export function buildPrompt({
     'entry of the "questions" array, so it must match the "#/$defs/question" definition:',
     schemaText,
     '',
-    'Rules that the schema cannot express, which the validator also enforces:',
+    'Rules the schema cannot express:',
     '- category must be a key of the pack categories map; use the category given below.',
     '- id must be unique in the pack and a slug: lowercase latin letters, digits and dashes.',
     '- For multiple_choice and true_false, answers[0] must be exactly one of the strings in choices.',
-    '- fibbage: prompt contains ___ exactly once, answers holds the accepted truth words, no choices.',
-    '- true_false: choices are ["Tiesa", "Netiesa"] and answers[0] is one of them.',
+    '- fibbage: prompt contains ___, answers holds the accepted truth words, no choices.',
+    '- true_false: choices are ["Tiesa", "Netiesa"] and answers[0] is one of them. The validator does not enforce the two Tiesa/Netiesa strings; always return exactly ["Tiesa", "Netiesa"].',
     '- image: media.image is an absolute https URL and source.text is filled in; never invent a picture.',
-    '- source.text is required on every question and names where the fact comes from.',
+    '- Always fill in source.text: it names where the fact comes from (required on image questions).',
     '',
     'Ids already used in this pack — never reuse one:',
     ids,
@@ -392,10 +400,33 @@ export function filterAndDedupe(candidates, { existingIds = [], existingPrompts 
   return { kept, dropped };
 }
 
-/** Lithuanian label derived from a slug: `geografija` -> `Geografija`, `liet-uva` -> `Liet uva`. */
+/**
+ * Lithuanian label derived from a slug: `geografija` -> `Geografija`. Only the first
+ * character is capitalised, so pass `--label` for anything but a single-word slug (B029).
+ */
 export function deriveLabel(slug) {
   const spaced = String(slug).replace(/-/g, ' ');
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
+
+/**
+ * Write a pack atomically: write `<file>.tmp` first, then rename it into place (B026), so
+ * an interrupted run never leaves a half-written JSON pack behind.
+ */
+export function writePackAtomic(resolvedPath, content) {
+  const tmpPath = `${resolvedPath}.tmp`;
+  writeFileSync(tmpPath, content, 'utf8');
+  try {
+    renameSync(tmpPath, resolvedPath);
+  } catch (error) {
+    // B051: a failed rename must not leave `<file>.tmp` sitting in data/questions/.
+    try {
+      unlinkSync(tmpPath);
+    } catch {
+      // The rename failure is the one worth reporting.
+    }
+    throw error;
+  }
 }
 
 /** Append questions to a pack (or create the pack when it is missing). Returns a new object. */
@@ -602,6 +633,28 @@ function assertSlug(value, flag) {
   throw new Error(`${flag} must be a slug such as ${example}, got "${text}"${hint}`);
 }
 
+/**
+ * The request bounds of one generation call (B025, B049): a `count` inside 1..MAX and a
+ * `type`/`difficulty` from the schema enums. Returns the error line, or null when the
+ * values are acceptable. `rawCount` lets the CLI quote `--count` exactly as typed.
+ */
+function requestProblem({ count, rawCount = null, type = null, difficulty = null }) {
+  const shownCount = rawCount ?? count;
+  if (!Number.isInteger(count) || count < 1) {
+    return `--count must be a positive integer, got "${shownCount}"`;
+  }
+  if (count > MAX_QUESTION_COUNT) {
+    return `--count must be at most ${MAX_QUESTION_COUNT}, got "${shownCount}"`;
+  }
+  if (type !== null && !QUESTION_TYPES.includes(type)) {
+    return `--type must be one of: ${QUESTION_TYPES.join(', ')}, got "${type}"`;
+  }
+  if (difficulty !== null && !DIFFICULTIES.includes(difficulty)) {
+    return `--difficulty must be one of: ${DIFFICULTIES.join(', ')}, got "${difficulty}"`;
+  }
+  return null;
+}
+
 /** True when `resolvedPath` stays inside `data/questions/`. */
 function isInsideQuestionsDir(resolvedPath) {
   const relative = path.relative(questionsDir, resolvedPath);
@@ -631,6 +684,10 @@ export async function generateAndAppend({
 }) {
   if (!apiKey) throw new Error('missing API key: set LLM_API_KEY (or OPENROUTER_API_KEY)');
   if (typeof fetchImpl !== 'function') throw new Error('fetch is not available (Node 20+ required)');
+
+  // B049: the same bounds `runAi` checks, so a direct caller cannot bypass them either.
+  const problem = requestProblem({ count, type, difficulty });
+  if (problem !== null) throw new Error(problem);
 
   // Both checks run before the request, so a typo costs no API call and no file write.
   assertSlug(packSlug, '--pack');
@@ -696,6 +753,8 @@ export async function generateAndAppend({
         authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify(requestBody),
+      // B024: a stalled chat connection must not hang the CLI forever.
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
 
     if (!response.ok) {
@@ -734,7 +793,7 @@ export async function generateAndAppend({
         throw new Error(`merged pack is invalid: ${check.problems.join('; ')}`);
       }
       mkdirSync(path.dirname(resolvedPath), { recursive: true });
-      writeFileSync(resolvedPath, `${JSON.stringify(merged, null, 2)}\n`, 'utf8');
+      writePackAtomic(resolvedPath, `${JSON.stringify(merged, null, 2)}\n`);
       packQuestionCount = merged.questions.length;
     }
 
@@ -819,11 +878,12 @@ Usage:
 Options for questions:ai:
   --pack <pack>          Pack file name without .json (data/questions/<pack>.json)
   --category <slug>      Category slug the questions must use
-  --count <n>            How many questions to request
+  --count <n>            How many questions to request (1-50)
   --type <type>          multiple_choice | true_false | fibbage | image | audio (optional)
   --difficulty <level>   easy | medium | hard (optional)
   --label <label>        Lithuanian label for the category when the pack is created
-                         or the category is new (optional, derived from the slug)
+                         or the category is new (optional, derived from the slug;
+                         pass --label for anything but a single-word slug)
   --help                 Print this usage and exit 0
 
 Logging:
@@ -863,7 +923,13 @@ export function parseArgs(argv) {
 }
 
 function runCheck(argv) {
-  const { positionals } = parseArgs(argv);
+  const { flags, positionals } = parseArgs(argv);
+  // B052: like `runAi`, `--help` wins over the positionals: usage and exit 0, and the
+  // listed packs are not validated. Harmless, and the same rule in both subcommands.
+  if (flags.help || flags.h) {
+    console.log(USAGE);
+    return 0;
+  }
   if (positionals.length === 0) {
     console.error('questions:check needs a pack path.\n');
     console.error(USAGE);
@@ -934,8 +1000,11 @@ export async function runAi(argv, options = {}) {
   }
 
   const count = Number(flags.count);
-  if (!Number.isInteger(count) || count < 1) {
-    console.error(`--count must be a positive integer, got "${flags.count}"`);
+  const type = typeof flags.type === 'string' ? flags.type : null;
+  const difficulty = typeof flags.difficulty === 'string' ? flags.difficulty : null;
+  const problem = requestProblem({ count, rawCount: flags.count, type, difficulty });
+  if (problem !== null) {
+    console.error(problem);
     return 1;
   }
 
@@ -958,8 +1027,8 @@ export async function runAi(argv, options = {}) {
       category: String(flags.category),
       categoryLabel: typeof flags.label === 'string' ? flags.label : null,
       count,
-      type: typeof flags.type === 'string' ? flags.type : null,
-      difficulty: typeof flags.difficulty === 'string' ? flags.difficulty : null,
+      type,
+      difficulty,
       apiKey,
       baseUrl,
       model,
@@ -967,7 +1036,11 @@ export async function runAi(argv, options = {}) {
       logPath: logTarget,
     });
 
-    console.log(`kept ${result.kept}, dropped ${result.dropped.length} -> ${path.relative(projectRoot, result.packPath)}`);
+    // B023: a zero-kept run writes nothing, so do not print a path as if it did.
+    const target = result.kept === 0
+      ? ' (nothing written)'
+      : ` -> ${path.relative(projectRoot, result.packPath)}`;
+    console.log(`kept ${result.kept}, dropped ${result.dropped.length}${target}`);
     for (const item of result.dropped) {
       console.log(`  dropped #${item.index + 1}${item.id ? ` (${item.id})` : ''}: ${item.reason}`);
     }

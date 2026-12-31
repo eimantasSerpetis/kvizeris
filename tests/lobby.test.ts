@@ -170,6 +170,7 @@ describe('TV lobby and phone join', () => {
         shape: joined.shape,
         score: 0,
         connected: true,
+        cohost: false,
       });
       // Tokens never appear in the TV message.
       expect(JSON.stringify(tvRoom)).not.toContain(joined.token);

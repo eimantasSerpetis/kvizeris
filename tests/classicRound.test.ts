@@ -198,19 +198,22 @@ describe('classic round over WebSocket', () => {
           answeredIds: [],
         });
 
-        // Phones get the question without the prompt; everything else matches the TV.
+        // S19/D041: phones get the prompt and a false image flag; the rest matches the TV.
         const expectedPhoneQuestion = {
           type: 'question',
           index: tvQuestion.index,
           total: tvQuestion.total,
           questionType: tvQuestion.questionType,
+          prompt: tvQuestion.prompt,
           choices: tvQuestion.choices,
           endsAt: tvQuestion.endsAt,
+          hasImage: false,
         };
         expect(questionA).toEqual(expectedPhoneQuestion);
         expect(questionB).toEqual(expectedPhoneQuestion);
-        expect(questionA).not.toHaveProperty('prompt');
-        expect(questionB).not.toHaveProperty('prompt');
+        expect(questionA).not.toHaveProperty('correctIndex');
+        expect(questionA).not.toHaveProperty('imageUrl');
+        expect(questionA).not.toHaveProperty('imageAlt');
         expect(tvQuestion.prompt).toBeTypeOf('string');
         expect(tvQuestion.index).toBe(index);
         expect(tvQuestion.total).toBe(4);
@@ -315,7 +318,8 @@ describe('classic round over WebSocket', () => {
       tv.send({ type: 'startGame' });
       const tvQuestion = (await tv.next('question')) as QuestionMessage;
       const phoneQuestionMessage = (await player.phone.next('question')) as QuestionMessage;
-      expect(phoneQuestionMessage).not.toHaveProperty('prompt');
+      expect(phoneQuestionMessage.prompt).toBe(tvQuestion.prompt);
+      expect(phoneQuestionMessage).not.toHaveProperty('imageUrl');
       await tv.next('progress');
 
       const source = classicByPrompt.get(tvQuestion.prompt)!;

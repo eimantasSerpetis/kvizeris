@@ -19,9 +19,11 @@ TV: (1) lobby, room code plus QR, host address, joining names; (2) question, "Kl
 Phone: (1) join, code entry or QR landing; (2) nickname plus avatar pick; (3) waiting for the host; (4) answer buttons, no question text; (5) locked-in "Laukiama kitų atsakymų"; (6) fibbage, write a lie then vote; (7) own result and own score.
 
 ## 4. Tone and copy
-Buttons use the infinitive and invitations use the 2nd-person singular imperative; no formal "Jūs", no walls of exclamation marks [I]. Example strings: Prisijungti / Kambario kodas / Įvesti slapyvardį / Pradėti žaidimą / Atsakyti / Klausimas 3 iš 12 / Laukiama kitų atsakymų / Teisingas atsakymas / Rezultatai / Kitas klausimas / Laimėtojas / Žaidimas baigtas.
+Buttons use the infinitive and invitations use the 2nd-person singular imperative; no formal "Jūs", no walls of exclamation marks [I]. Example strings: Prisijungti / Kambario kodas / Įvesti slapyvardį / Pradėti žaidimą / Atsakyti / Klausimas 3 iš 12 / Laukiama kitų atsakymų / Teisingas atsakymas / Rezultatai / Taškai / Kitas klausimas / Laimėtojas / Žaidimas baigtas.
 Fibbage mode strings: Sugalvok įtikinamą melą / Balsuok už teisingą atsakymą / Tai tiesa ar kažkieno melas? / Surinkai 400 taškų / Pirmas, Antras, Trečias. Bluff copy teases the lie, never the player.
 Questions read aloud: one sentence, about 25 words at most, no abbreviations or symbols, no "kuris iš šių" lists, and numbers spelled out where the spoken form is unambiguous [I].
+
+Proper names (D047): film, song, album, book, game, brand, organisation and foreign person names stay in their original language inside the Lithuanian sentence and are never translated; Lithuanian names (people, places, works) stay Lithuanian. Foreign names take natural Lithuanian case endings where the sentence needs them, otherwise they stay uninflected in quotes. Example: correct — Kas režisavo filmą „The Godfather“?; wrong — Kas režisavo filmą „Krikštatėvis“? (the title is translated; keep „The Godfather“).
 
 ## 5. Feedback and polish
 CSS can carry all of it: tile fill and scale on select, countdown through stroke-dashoffset on a ring, score bars growing on a width transition, podium rising, a shake on a wrong answer [I]. Wrap every animation in @media (prefers-reduced-motion: reduce) [E].

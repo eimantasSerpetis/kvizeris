@@ -166,6 +166,7 @@ export function filterAndDedupe(
   options?: FilterOptions,
 ): { kept: QuestionRecord[]; dropped: DroppedQuestion[] };
 export function deriveLabel(slug: string): string;
+export function writePackAtomic(resolvedPath: string, content: string): void;
 export function mergePack(
   existingPack: QuestionPackFile | null,
   options: MergeOptions,
@@ -182,6 +183,10 @@ export function buildLogRecord(input: LogRecordInput): LogRecord;
 export function formatUsageSummary(usage: UsageInfo | null | undefined): string;
 export function appendLog(record: LogRecord, logPath?: string): void;
 export function readCumulativeCost(logPath?: string): number;
+/**
+ * B049: throws before any request when `count` is outside 1..50 or `type`/`difficulty` is
+ * not one of the schema enums, the same bounds `runAi` enforces for the CLI.
+ */
 export function generateAndAppend(options: GenerateOptions): Promise<GenerateResult>;
 export function runAi(argv: string[], options?: RunAiOptions): Promise<number>;
 export function parseArgs(argv: string[]): {

@@ -2,8 +2,9 @@ import { readFileSync } from 'node:fs';
 import http, { type ServerResponse } from 'node:http';
 import path from 'node:path';
 import { WebSocket, WebSocketServer } from 'ws';
+import type { GameClock } from './game.js';
 import { pickBestLanAddress } from './lan.js';
-import { loadClassicQuestions, loadFibbageQuestions, loadQuestionCount } from './questions.js';
+import { loadQuestions } from './questions.js';
 import { RoomRegistry } from './rooms.js';
 import { handleSocket } from './socketHub.js';
 
@@ -32,6 +33,15 @@ export interface KvizerisServerOptions {
   revealDurationMs?: number;
   fibRevealDurationMs?: number;
   scoreboardDurationMs?: number;
+  /** Test hook for the image question fallback (B037); defaults to 12000 ms. */
+  imageReadyTimeoutMs?: number;
+  /** Test hooks for the ws heartbeat (B016); defaults to 10000 ms interval and 5000 ms timeout. */
+  heartbeatIntervalMs?: number;
+  heartbeatTimeoutMs?: number;
+  /** Test hook: the clock the games run on (B010); defaults to the real clock. */
+  clock?: GameClock;
+  /** Test hook: the random source the games shuffle with (S16, S25); defaults to Math.random. */
+  random?: () => number;
 }
 
 export interface KvizerisServer {
@@ -54,9 +64,7 @@ function resolveStaticPath(webRoot: string, pathname: string): string | null {
 export function createKvizerisServer(options: KvizerisServerOptions): KvizerisServer {
   const { webRoot } = options;
   const shellPath = path.join(webRoot, 'index.html');
-  const questionCount = loadQuestionCount(options.questionsDir);
-  const classicQuestions = loadClassicQuestions(options.questionsDir);
-  const fibbageQuestions = loadFibbageQuestions(options.questionsDir);
+  const { questionCount, classicQuestions, fibbageQuestions } = loadQuestions(options.questionsDir);
   const registry = new RoomRegistry({
     questions: classicQuestions,
     fibbageQuestions,
@@ -64,6 +72,9 @@ export function createKvizerisServer(options: KvizerisServerOptions): KvizerisSe
     revealDurationMs: options.revealDurationMs,
     fibRevealDurationMs: options.fibRevealDurationMs,
     scoreboardDurationMs: options.scoreboardDurationMs,
+    imageReadyTimeoutMs: options.imageReadyTimeoutMs,
+    clock: options.clock,
+    random: options.random,
   });
   // Resolved once: the interface of the default route, then RFC 1918, never link-local.
   const lanAddress = pickBestLanAddress();
@@ -128,9 +139,11 @@ export function createKvizerisServer(options: KvizerisServerOptions): KvizerisSe
 
   // The lobby socket: one server, one port, path /ws (S03).
   const wss = new WebSocketServer({ noServer: true, maxPayload: 4096 });
+  const heartbeatIntervalMs = options.heartbeatIntervalMs ?? HEARTBEAT_INTERVAL_MS;
+  const heartbeatTimeoutMs = options.heartbeatTimeoutMs ?? HEARTBEAT_TIMEOUT_MS;
   wss.on('connection', (socket) => {
     handleSocket(socket, registry);
-    startHeartbeat(socket);
+    startHeartbeat(socket, heartbeatIntervalMs, heartbeatTimeoutMs);
   });
   server.on('upgrade', (request, socket, head) => {
     let pathname = '';
@@ -157,11 +170,12 @@ export function createKvizerisServer(options: KvizerisServerOptions): KvizerisSe
 }
 
 /**
- * S10 heartbeat: ping every open socket each 10 s and terminate a socket that has not
- * ponged within 5 s, so a phone that went to sleep does not look connected. Both timers
- * are cleared on close and unref'd so open sockets never hold a test process alive.
+ * S10 heartbeat: ping every open socket each interval and terminate a socket that has
+ * not ponged within the timeout, so a phone that went to sleep does not look connected.
+ * The defaults are 10 s and 5 s; B016 lets a test shorten both. Both timers are cleared
+ * on close and unref'd so open sockets never hold a test process alive.
  */
-function startHeartbeat(socket: WebSocket): void {
+function startHeartbeat(socket: WebSocket, intervalMs: number, timeoutMs: number): void {
   let pongTimer: NodeJS.Timeout | null = null;
 
   function clearPongTimer(): void {
@@ -176,14 +190,14 @@ function startHeartbeat(socket: WebSocket): void {
       pongTimer = null;
       if (socket.readyState === WebSocket.CLOSED) return;
       socket.terminate();
-    }, HEARTBEAT_TIMEOUT_MS);
+    }, timeoutMs);
     pongTimer.unref();
     try {
       socket.ping();
     } catch {
       // The socket is going away; `close` cleans the timers up.
     }
-  }, HEARTBEAT_INTERVAL_MS);
+  }, intervalMs);
   interval.unref();
 
   socket.on('pong', clearPongTimer);

@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { createKvizerisServer } from '../src/server/app.js';
 import type {
   JoinedMessage,
+  PhoneQuestionMessage,
   PlayerView,
   ProgressMessage,
   QuestionMessage,
@@ -127,15 +128,26 @@ function writeImagePack(): { dir: string; remove(): void } {
   return { dir, remove: () => rmSync(dir, { recursive: true, force: true }) };
 }
 
-async function startServer(questionsDir: string): Promise<TestServer> {
+async function startServer(
+  questionsDir: string,
+  timings: {
+    questionDurationMs?: number;
+    revealDurationMs?: number;
+    scoreboardDurationMs?: number;
+    imageReadyTimeoutMs?: number;
+  } = {},
+): Promise<TestServer> {
   const { server } = createKvizerisServer({
     webRoot: path.join(projectRoot, 'dist', 'web'),
     questionsDir,
     fallbackPort: 0,
-    // The round window is long; the fallback and the reveal stay short for the test.
-    questionDurationMs: 30_000,
-    revealDurationMs: 60,
-    scoreboardDurationMs: 60,
+    // The round window is long; the reveal and scoreboard stay short for the test.
+    questionDurationMs: timings.questionDurationMs ?? 30_000,
+    revealDurationMs: timings.revealDurationMs ?? 60,
+    scoreboardDurationMs: timings.scoreboardDurationMs ?? 60,
+    ...(timings.imageReadyTimeoutMs === undefined
+      ? {}
+      : { imageReadyTimeoutMs: timings.imageReadyTimeoutMs }),
   });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   const port = (server.address() as AddressInfo).port;
@@ -200,22 +212,27 @@ describe('image question over WebSocket (S13)', () => {
       expect(tvQuestion).not.toHaveProperty('correctIndex');
       await tv.next('progress');
 
-      // Phones get the same question without the prompt, the URL or the alt text.
+      // Phones get the prompt and the image flag only, never the URL or the alt text (S19).
       for (const phone of [playerA.phone, playerB.phone]) {
-        const phoneQuestion = (await phone.next('question')) as QuestionMessage;
+        const phoneQuestion = (await phone.next('question')) as PhoneQuestionMessage;
         expect(phoneQuestion.index).toBe(0);
         expect(phoneQuestion.endsAt).toBeNull();
         expect(phoneQuestion.questionType).toBe('image');
-        expect(phoneQuestion).not.toHaveProperty('prompt');
+        expect(phoneQuestion.prompt).toBe(PROMPT);
+        expect(phoneQuestion.hasImage).toBe(true);
         expect(phoneQuestion).not.toHaveProperty('imageUrl');
         expect(phoneQuestion).not.toHaveProperty('imageAlt');
+        expect(phoneQuestion).not.toHaveProperty('correctIndex');
         expect(JSON.stringify(phoneQuestion)).not.toContain('upload.wikimedia.org');
+        expect(JSON.stringify(phoneQuestion)).not.toContain(IMAGE_ALT);
       }
 
-      // No frame of any phone ever carries the image URL.
+      // No frame of any phone ever carries the image URL, alt text or TV-only reveal data.
       for (const frame of [...playerA.phone.received, ...playerB.phone.received]) {
         expect(frame).not.toHaveProperty('imageUrl');
         expect(frame).not.toHaveProperty('imageAlt');
+        expect(frame).not.toHaveProperty('correctIndex');
+        expect(frame).not.toHaveProperty('counts');
         expect(JSON.stringify(frame)).not.toContain('upload.wikimedia.org');
       }
 
@@ -298,6 +315,9 @@ describe('image question over WebSocket (S13)', () => {
       for (const frame of [...playerA.phone.received, ...playerB.phone.received]) {
         expect(JSON.stringify(frame)).not.toContain('upload.wikimedia.org');
         expect(frame).not.toHaveProperty('imageUrl');
+        expect(frame).not.toHaveProperty('imageAlt');
+        expect(frame).not.toHaveProperty('correctIndex');
+        expect(frame).not.toHaveProperty('counts');
       }
 
       // The game finishes normally afterwards.
@@ -307,6 +327,89 @@ describe('image question over WebSocket (S13)', () => {
         3000,
       );
       expect(finished.type).toBe('room');
+    } finally {
+      for (const client of clients) client.close();
+      await server.close();
+      fixture.remove();
+    }
+  }, 15_000);
+
+  it('starts the timer for imageReady { failed: true } and drops a non-boolean failed (B037, B041)', async () => {
+    const fixture = writeImagePack();
+    const server = await startServer(fixture.dir);
+    const clients: Client[] = [];
+    try {
+      const { tv, code } = await hostRoom(server.port, clients);
+      const player = await joinPhone(server.port, clients, code, 'Aistė');
+      await tv.waitMatching(
+        (message) =>
+          message.type === 'room' &&
+          (message as unknown as RoomMessage).players.filter((candidate) => candidate.connected)
+            .length === 1,
+      );
+      tv.send({ type: 'startGame' });
+      const tvQuestion = (await tv.next('question')) as QuestionMessage;
+      expect(tvQuestion.endsAt).toBeNull();
+      await tv.next('progress');
+      await player.phone.next('question');
+
+      // B041: `failed` is an optional boolean; a string value drops the whole frame.
+      tv.send({ type: 'imageReady', index: 0, failed: 'yes' });
+      await expect(tv.next('questionReady', 150)).rejects.toThrow();
+      await expect(player.phone.next('questionReady', 150)).rejects.toThrow();
+
+      // B037: a valid `failed: true` starts the timer just like a loaded image.
+      const beforeReady = Date.now();
+      tv.send({ type: 'imageReady', index: 0, failed: true });
+      const tvReady = (await tv.next('questionReady')) as QuestionReadyMessage;
+      const phoneReady = (await player.phone.next('questionReady')) as QuestionReadyMessage;
+      expect(tvReady.index).toBe(0);
+      expect(tvReady.endsAt).toBeGreaterThan(beforeReady);
+      expect(phoneReady).toEqual(tvReady);
+
+      // The timer really runs: an answer now scores and moves the progress count.
+      const correctIndex = tvQuestion.choices.indexOf(CORRECT);
+      player.phone.send({ type: 'answer', index: 0, choice: correctIndex });
+      const progress = (await tv.waitMatching(
+        (message) => message.type === 'progress' && (message as ProgressMessage).answered === 1,
+      )) as ProgressMessage;
+      expect(progress.total).toBe(1);
+      expect(progress.answeredIds).toEqual([player.joined.playerId]);
+    } finally {
+      for (const client of clients) client.close();
+      await server.close();
+      fixture.remove();
+    }
+  }, 15_000);
+
+  it('starts the timer from the server fallback when the TV never reports the image (B037)', async () => {
+    const fixture = writeImagePack();
+    const server = await startServer(fixture.dir, { imageReadyTimeoutMs: 120 });
+    const clients: Client[] = [];
+    try {
+      const { tv, code } = await hostRoom(server.port, clients);
+      const player = await joinPhone(server.port, clients, code, 'Aistė');
+      await tv.waitMatching(
+        (message) =>
+          message.type === 'room' &&
+          (message as unknown as RoomMessage).players.filter((candidate) => candidate.connected)
+            .length === 1,
+      );
+      tv.send({ type: 'startGame' });
+      const tvQuestion = (await tv.next('question')) as QuestionMessage;
+      expect(tvQuestion.endsAt).toBeNull();
+      await tv.next('progress');
+      await player.phone.next('question');
+
+      // No imageReady arrives; the shortened fallback starts the timer and tells both.
+      const tvReady = (await tv.next('questionReady', 2000)) as QuestionReadyMessage;
+      const phoneReady = (await player.phone.next('questionReady')) as QuestionReadyMessage;
+      expect(tvReady).toEqual({ type: 'questionReady', index: 0, endsAt: expect.any(Number) });
+      expect(phoneReady).toEqual(tvReady);
+
+      // A late imageReady then changes nothing: no second questionReady.
+      tv.send({ type: 'imageReady', index: 0 });
+      await expect(tv.next('questionReady', 100)).rejects.toThrow();
     } finally {
       for (const client of clients) client.close();
       await server.close();

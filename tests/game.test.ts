@@ -106,7 +106,9 @@ function makeGame(
   const game = new Game({
     questions,
     clock,
-    random: options.random ?? (() => 0.42),
+    // An identity random keeps pack and choice order, so these round tests read in order;
+    // the shuffle itself is covered with seeded randoms in the S16 round-options tests.
+    random: options.random ?? (() => 0.999999),
     questionDurationMs: options.durationMs ?? 20_000,
     revealDurationMs: options.revealMs ?? 5_000,
     scoreboardDurationMs: options.scoreboardMs ?? 6_000,
@@ -134,6 +136,7 @@ const QUESTION_A: ClassicQuestion = {
   id: 'geografija-001',
   category: 'geografija',
   categoryLabel: 'Geografija',
+  difficulty: 'easy',
   type: 'multiple_choice',
   prompt: 'Kuri yra Lietuvos sostinė?',
   answers: ['Vilnius'],
@@ -144,6 +147,7 @@ const QUESTION_B: ClassicQuestion = {
   id: 'istorija-002',
   category: 'istorija',
   categoryLabel: 'Istorija',
+  difficulty: 'medium',
   type: 'true_false',
   prompt: 'Vilnius buvo Lietuvos Didžiosios Kunigaikštystės sostinė.',
   answers: ['Tiesa'],
@@ -155,6 +159,7 @@ const QUESTION_C: ClassicQuestion = {
   id: 'geografija-002',
   category: 'geografija',
   categoryLabel: 'Geografija',
+  difficulty: 'easy',
   type: 'multiple_choice',
   prompt: 'Kuri upė teka pro Kauną?',
   answers: ['Nemunas'],
@@ -171,18 +176,18 @@ describe('classic question selection', () => {
       {
         categories: { geografija: 'Geografija' },
         questions: [
-          { id: 'a', category: 'geografija', type: 'multiple_choice', prompt: 'P1', answers: ['T1'], choices: ['T1', 'T2', 'T3', 'T4'] },
-          { id: 'f1', category: 'geografija', type: 'fibbage', prompt: '___', answers: ['x'] },
-          { id: 'b', category: 'geografija', type: 'true_false', prompt: 'P2', answers: ['Tiesa'], choices: ['Tiesa', 'Netiesa'] },
-          { id: 'broken', category: 'geografija', type: 'multiple_choice', prompt: 'P3', answers: ['missing'], choices: ['one', 'two'] },
-          { id: 'dup', category: 'geografija', type: 'multiple_choice', prompt: 'P3d', answers: ['A'], choices: ['A', 'A', 'B', 'C'] },
-          { id: 'nocat', type: 'multiple_choice', prompt: 'P3n', answers: ['A'], choices: ['A', 'B'] },
+          { id: 'a', category: 'geografija', difficulty: 'easy', type: 'multiple_choice', prompt: 'P1', answers: ['T1'], choices: ['T1', 'T2', 'T3', 'T4'] },
+          { id: 'f1', category: 'geografija', difficulty: 'easy', type: 'fibbage', prompt: '___', answers: ['x'] },
+          { id: 'b', category: 'geografija', difficulty: 'medium', type: 'true_false', prompt: 'P2', answers: ['Tiesa'], choices: ['Tiesa', 'Netiesa'] },
+          { id: 'broken', category: 'geografija', difficulty: 'easy', type: 'multiple_choice', prompt: 'P3', answers: ['missing'], choices: ['one', 'two'] },
+          { id: 'dup', category: 'geografija', difficulty: 'easy', type: 'multiple_choice', prompt: 'P3d', answers: ['A'], choices: ['A', 'A', 'B', 'C'] },
+          { id: 'nocat', difficulty: 'easy', type: 'multiple_choice', prompt: 'P3n', answers: ['A'], choices: ['A', 'B'] },
         ],
       },
       {
         categories: { istorija: 'Istorija' },
         questions: [
-          { id: 'c', category: 'istorija', type: 'multiple_choice', prompt: 'P4', answers: ['Teisingas'], choices: ['Klaida', 'Teisingas'] },
+          { id: 'c', category: 'istorija', difficulty: 'hard', type: 'multiple_choice', prompt: 'P4', answers: ['Teisingas'], choices: ['Klaida', 'Teisingas'] },
         ],
       },
     ];
@@ -514,6 +519,8 @@ describe('scoreboard, podium and play again', () => {
         { playerId: 'p1', number: 1, nickname: 'P1', score: 1000, deltaRank: 0 },
         { playerId: 'p2', number: 2, nickname: 'P2', score: 750, deltaRank: 0 },
       ],
+      // B004: the scoreboard carries the server deadline of the next question (15 s + 6 s).
+      endsAt: 21_000,
     });
 
     harness.clock.advance(6_000);
@@ -536,7 +543,84 @@ describe('scoreboard, podium and play again', () => {
         { playerId: 'p2', number: 2, nickname: 'P2', score: 1750, deltaRank: 1 },
         { playerId: 'p1', number: 1, nickname: 'P1', score: 1500, deltaRank: -1 },
       ],
+      // B004: `finished` has no countdown, so the final scoreboard carries null.
+      endsAt: null,
     });
+  });
+
+  it('emits the final scoreboard before the finished phase so clients repaint first (B006)', () => {
+    const events: GameEvent[] = [];
+    const clock = new FakeClock();
+    const game = new Game({
+      questions: [QUESTION_A],
+      clock,
+      random: () => 0.42,
+      questionDurationMs: 20_000,
+      revealDurationMs: 5_000,
+      scoreboardDurationMs: 6_000,
+      onEvent: (event) => events.push(event),
+    });
+    game.syncPlayers([{ playerId: 'p1', connected: true, number: 1, nickname: 'P1' }]);
+    expect(game.start()).toBe(true);
+    clock.advance(20_000);
+    events.length = 0;
+    clock.advance(5_000);
+
+    expect(game.phase).toBe('finished');
+    expect(events.map((event) => event.type)).toEqual(['scoreboard', 'phase']);
+    const scoreboardEvent = events[0];
+    expect(scoreboardEvent?.type === 'scoreboard' && scoreboardEvent.message.endsAt).toBeNull();
+  });
+
+  it('keeps a player who joins during finished out of the ended game (B008)', () => {
+    const harness = makeGame([QUESTION_A], ['p1']);
+    harness.game.start();
+    harness.clock.advance(20_000);
+    harness.clock.advance(5_000);
+    expect(harness.game.phase).toBe('finished');
+
+    harness.game.syncPlayers([
+      { playerId: 'p1', connected: true, number: 1, nickname: 'P1' },
+      { playerId: 'p2', connected: true, number: 2, nickname: 'P2' },
+    ]);
+    expect(harness.game.isParticipant('p2')).toBe(false);
+    expect(harness.game.scoreOf('p2')).toBe(0);
+    // The final standings stay as they were and the joiner is not in them.
+    expect(harness.game.currentScoreboard?.standings.map((entry) => entry.playerId)).toEqual(['p1']);
+
+    // playAgain lets the joiner into the next game.
+    expect(harness.game.playAgain()).toBe(true);
+    expect(harness.game.isParticipant('p2')).toBe(true);
+    expect(harness.game.start()).toBe(true);
+    expect(harness.game.isParticipant('p2')).toBe(true);
+  });
+
+  it('does not show a rank change when a player above leaves between scoreboards (B009)', () => {
+    const harness = makeGame([QUESTION_A, QUESTION_B], ['p1', 'p2']);
+    harness.game.start();
+    const questionOne = harness.questions[0]!;
+    const correctOne = correctChoice(QUESTION_A, questionOne);
+    expect(harness.game.submitAnswer('p1', 0, correctOne)).toBe(true);
+    harness.clock.set(10_000);
+    expect(harness.game.submitAnswer('p2', 0, correctOne)).toBe(true);
+    harness.clock.advance(5_000);
+    expect(harness.game.phase).toBe('scoreboard');
+    expect(harness.scoreboards[0]?.standings.map((entry) => entry.playerId)).toEqual(['p1', 'p2']);
+
+    // p1 (rank 1) leaves the roster before the next scoreboard.
+    harness.game.syncPlayers([{ playerId: 'p2', connected: true, number: 2, nickname: 'P2' }]);
+    harness.clock.advance(6_000);
+    const questionTwo = harness.questions[1]!;
+    const correctTwo = correctChoice(QUESTION_B, questionTwo);
+    expect(harness.game.submitAnswer('p2', 1, correctTwo)).toBe(true);
+    harness.clock.advance(5_000);
+    expect(harness.game.phase).toBe('finished');
+
+    // p2 is now rank 1, exactly where the previous scoreboard already had them once p1
+    // is left out, so the removal earns no up arrow.
+    expect(harness.scoreboards[1]?.standings).toEqual([
+      { playerId: 'p2', number: 2, nickname: 'P2', score: 1750, deltaRank: 0 },
+    ]);
   });
 
   it('breaks a score tie by number ascending', () => {
@@ -670,6 +754,8 @@ describe('startGame options (S07)', () => {
         mode: 'classic',
         durationMs,
         categories: [],
+        difficulty: 'mixed',
+        questionCount: 10,
       });
       const harness = makeGame([QUESTION_A], ['p1']);
       const options = parseStartGameOptions({ durationMs })!;
@@ -682,7 +768,12 @@ describe('startGame options (S07)', () => {
     }
 
     // A missing durationMs keeps the Game's default, which is 20000 without a test hook.
-    expect(parseStartGameOptions({})).toEqual({ mode: 'classic', categories: [] });
+    expect(parseStartGameOptions({})).toEqual({
+      mode: 'classic',
+      categories: [],
+      difficulty: 'mixed',
+      questionCount: 10,
+    });
     const clock = new FakeClock();
     const questions: QuestionMessage[] = [];
     const game = new Game({
@@ -714,18 +805,24 @@ describe('startGame options (S07)', () => {
       mode: 'classic',
       durationMs: 30_000,
       categories: [],
+      difficulty: 'mixed',
+      questionCount: 10,
     });
     // S09: `fibbage` is a valid mode; a missing mode becomes `classic`.
     expect(parseStartGameOptions({ mode: 'fibbage', durationMs: 20_000 })).toEqual({
       mode: 'fibbage',
       durationMs: 20_000,
       categories: [],
+      difficulty: 'mixed',
+      questionCount: 10,
     });
     expect(parseStartGameOptions({ categories: 'geografija' })).toBeNull();
     expect(parseStartGameOptions({ categories: ['geografija', 7] })).toBeNull();
     expect(parseStartGameOptions({ categories: ['geografija', 'istorija'] })).toEqual({
       mode: 'classic',
       categories: ['geografija', 'istorija'],
+      difficulty: 'mixed',
+      questionCount: 10,
     });
   });
 

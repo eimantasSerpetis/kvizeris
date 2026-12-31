@@ -1,6 +1,7 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import { WebSocket } from 'ws';
 import {
+  DEFAULT_LOBBY_OPTIONS,
   MAX_PLAYERS,
   type CategoryOption,
   type ErrorCode,
@@ -8,6 +9,7 @@ import {
   type JoinedMessage,
   type LieMessage,
   type PhoneFibRevealMessage,
+  type PhoneQuestionMessage,
   type PhoneRevealMessage,
   type PhoneRoomMessage,
   type PlayerShape,
@@ -23,6 +25,7 @@ import {
   parseStartGameOptions,
   type ClassicQuestion,
   type FibbageQuestion,
+  type GameClock,
   type GameEvent,
 } from './game.js';
 import { identityForNumber } from './identity.js';
@@ -45,6 +48,10 @@ export interface RoomRegistryOptions {
   scoreboardDurationMs?: number;
   /** How long an image question waits for the TV's `imageReady` (S13); tests shorten it. */
   imageReadyTimeoutMs?: number;
+  /** Clock the games run on (B010); tests inject a manual one. */
+  clock?: GameClock;
+  /** Random source the games shuffle with (S16, S25); tests inject a seeded one. */
+  random?: () => number;
 }
 
 interface Player {
@@ -58,6 +65,8 @@ interface Player {
   expiry: NodeJS.Timeout | null;
   /** When the last socket left, used to pick the oldest ghost for slot reuse. */
   disconnectedAt: number | null;
+  /** S18: the room's one co-host; it rides the slot so a reconnect keeps it. */
+  cohost: boolean;
 }
 
 interface Room {
@@ -93,19 +102,19 @@ function normalizeRoomCode(raw: unknown): string | null {
 }
 
 /**
- * Phones get the question without the prompt and never the image URL or its alt text
- * (S13): the picture lives on the TV only.
+ * Phones get the prompt and only a boolean image flag (S13, S19, D033, D041): never the
+ * image URL, its alt text, the image bytes or the correct index. The picture stays on the TV.
  */
-type PhoneQuestionMessage = Omit<QuestionMessage, 'prompt' | 'imageUrl' | 'imageAlt'>;
-
 function phoneQuestion(message: QuestionMessage): PhoneQuestionMessage {
   return {
     type: 'question',
     index: message.index,
     total: message.total,
     questionType: message.questionType,
+    prompt: message.prompt,
     choices: message.choices,
     endsAt: message.endsAt,
+    hasImage: message.imageUrl !== undefined,
   };
 }
 
@@ -120,6 +129,7 @@ function playersView(room: Room): PlayerView[] {
       shape: player.shape,
       score: room.game.scoreOf(player.playerId),
       connected: player.sockets.size > 0,
+      cohost: player.cohost,
     }));
 }
 
@@ -155,6 +165,8 @@ export class RoomRegistry {
   private readonly fibRevealDurationMs: number | undefined;
   private readonly scoreboardDurationMs: number | undefined;
   private readonly imageReadyTimeoutMs: number | undefined;
+  private readonly clock: GameClock | undefined;
+  private readonly random: (() => number) | undefined;
 
   constructor(options: RoomRegistryOptions = {}) {
     this.questions = options.questions ?? [];
@@ -166,6 +178,8 @@ export class RoomRegistry {
     this.fibRevealDurationMs = options.fibRevealDurationMs;
     this.scoreboardDurationMs = options.scoreboardDurationMs;
     this.imageReadyTimeoutMs = options.imageReadyTimeoutMs;
+    this.clock = options.clock;
+    this.random = options.random;
   }
 
   /** Code of the most recently created live room, or null when there is none. */
@@ -344,13 +358,36 @@ export class RoomRegistry {
   }
 
   /**
-   * TV -> server: start the run in this host's room with the lobby's options (S07).
-   * Ignored unless the frame comes from a host in `lobby`; a frame with an invalid
-   * option is dropped, and an empty category result answers `no_questions`.
+   * TV -> server (S18, D040): promote one player of the room to co-host, or clear the
+   * co-host with `null`. Accepted only from a host socket of the room in `lobby` or
+   * `finished`; any other frame is ignored silently. One co-host per room: promoting a
+   * player clears the previous one, and a player who leaves takes the flag with them.
+   */
+  setCohost(socket: WebSocket, playerId: unknown): void {
+    const room = this.socketRoom.get(socket);
+    if (room === undefined || !room.hosts.has(socket)) return;
+    const phase = room.game.phase;
+    if (phase !== 'lobby' && phase !== 'finished') return;
+    let target: Player | null = null;
+    if (playerId !== null) {
+      if (typeof playerId !== 'string') return;
+      target = room.players.find((player) => player.playerId === playerId) ?? null;
+      if (target === null) return;
+    }
+    for (const player of room.players) player.cohost = player === target;
+    this.broadcast(room);
+  }
+
+  /**
+   * TV -> server: start the run in this host's room with the lobby's options (S07, S16).
+   * S18: the co-host's socket is accepted too. Ignored unless the frame comes from the
+   * host or co-host in `lobby`; a frame with an invalid option (mode, duration,
+   * difficulty, question count, categories) is dropped, and an empty filtered pool
+   * answers `no_questions`.
    */
   startGame(socket: WebSocket, fields: Record<string, unknown> = {}): void {
     const room = this.socketRoom.get(socket);
-    if (room === undefined || !room.hosts.has(socket)) return;
+    if (room === undefined || !this.mayControlRoom(room, socket)) return;
     if (room.game.phase !== 'lobby') return;
     const options = parseStartGameOptions(fields);
     if (options === null) return;
@@ -360,23 +397,28 @@ export class RoomRegistry {
     }
   }
 
-  /** TV -> server in `finished`, host socket only: zeroes scores and returns to `lobby`. */
+  /**
+   * TV -> server in `finished`: host socket or the co-host's socket (S18): zeroes scores
+   * and returns to `lobby`.
+   */
   playAgain(socket: WebSocket): void {
     const room = this.socketRoom.get(socket);
-    if (room === undefined || !room.hosts.has(socket)) return;
+    if (room === undefined || !this.mayControlRoom(room, socket)) return;
     if (room.game.phase !== 'finished') return;
     this.syncGame(room);
     room.game.playAgain();
   }
 
   /**
-   * TV -> server (S13, D033): the image of the open question is painted, so the round
-   * timer may start. Only a host socket of the room counts and only for the open index;
-   * every other frame is ignored silently, with no error back.
+   * TV -> server (S13, D033): the image of the open question is painted (or failed), so
+   * the round timer may start. Only a host socket of the room counts and only for the
+   * open index; `failed` is an optional boolean (B041) and any other frame is ignored
+   * silently, with no error back. The timer starts either way.
    */
-  imageReady(socket: WebSocket, index: unknown): void {
+  imageReady(socket: WebSocket, index: unknown, failed?: unknown): void {
     const room = this.socketRoom.get(socket);
     if (room === undefined || !room.hosts.has(socket)) return;
+    if (failed !== undefined && typeof failed !== 'boolean') return;
     room.game.imageReady(index);
   }
 
@@ -417,6 +459,8 @@ export class RoomRegistry {
       fibRevealDurationMs: this.fibRevealDurationMs,
       scoreboardDurationMs: this.scoreboardDurationMs,
       imageReadyTimeoutMs: this.imageReadyTimeoutMs,
+      clock: this.clock,
+      random: this.random,
       onEvent: (event) => {
         const room = this.rooms.get(code);
         if (room !== undefined) this.handleGameEvent(room, event);
@@ -447,6 +491,7 @@ export class RoomRegistry {
       sockets: new Set(),
       expiry: null,
       disconnectedAt: null,
+      cohost: false,
     };
     room.players.push(player);
     return player;
@@ -518,6 +563,17 @@ export class RoomRegistry {
     }
     const index = room.players.indexOf(player);
     if (index >= 0) room.players.splice(index, 1);
+  }
+
+  /**
+   * S18: `startGame` and `playAgain` come from a host socket of the room, or from the
+   * socket of its co-host player. Every other host-only frame checks `room.hosts` itself.
+   */
+  private mayControlRoom(room: Room, socket: WebSocket): boolean {
+    if (room.hosts.has(socket)) return true;
+    const binding = this.socketPlayer.get(socket);
+    if (binding === undefined || binding.room !== room) return false;
+    return binding.player.cohost && binding.player.sockets.size > 0;
   }
 
   private syncGame(room: Room): void {
@@ -681,15 +737,21 @@ export class RoomRegistry {
       sendJson(socket, tvMessage);
     }
 
-    const phoneMessage: PhoneRoomMessage = {
-      type: 'room',
-      phase,
-      code: room.code,
-      players,
-      maxPlayers: MAX_PLAYERS,
-      hostConnected: room.hosts.size > 0,
-    };
+    const hostConnected = room.hosts.size > 0;
     for (const player of room.players) {
+      // S18: only the co-host's phone learns it is co-host and gets the lobby options.
+      const phoneMessage: PhoneRoomMessage = {
+        type: 'room',
+        phase,
+        code: room.code,
+        players,
+        maxPlayers: MAX_PLAYERS,
+        hostConnected,
+        youAreCohost: player.cohost,
+        ...(player.cohost
+          ? { categories: this.categories, lobbyDefaults: DEFAULT_LOBBY_OPTIONS }
+          : {}),
+      };
       for (const socket of player.sockets) {
         sendJson(socket, phoneMessage);
       }

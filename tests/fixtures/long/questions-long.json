@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "pack": "lt-long-audit",
+  "categories": {
+    "ilga-kategorija": "Lietuvos geografija ir gamtos paminklai",
+    "istorija": "Istorija"
+  },
+  "questions": [
+    {
+      "id": "long-classic-001",
+      "category": "ilga-kategorija",
+      "difficulty": "easy",
+      "type": "multiple_choice",
+      "prompt": "Kuris iš šių Lietuvos miestų yra įsikūręs prie dviejų didžiausių šalies upių santakos ir turi daugiausiai istorinių paminklų?",
+      "answers": ["Kaunas"],
+      "choices": [
+        "Kaunas",
+        "Vilnius",
+        "Klaipėda",
+        "Šiauliai"
+      ],
+      "source": { "text": "S26 ilgo teksto auditas" }
+    },
+    {
+      "id": "long-fibbage-001",
+      "category": "istorija",
+      "difficulty": "medium",
+      "type": "fibbage",
+      "prompt": "Lietuvos Didžiosios Kunigaikštystės laikais didžiausias šalies miestas buvo ___.",
+      "answers": ["Vilnius"],
+      "source": { "text": "S26 ilgo teksto auditas" }
+    }
+  ]
+}

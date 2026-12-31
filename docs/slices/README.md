@@ -29,11 +29,21 @@ user can run and try. The order of S07 to S09 may change after the research in S
 | S21 | Image question generator | `npm run questions:image` builds validated Commons image questions with a budget cap |
 | S22 | Image question content | ~80 classic image questions + ~30 fibbage image questions, reviewed, budget-capped; B031-B036 cleared |
 | S23 | Fibbage tone refresh | Funnier, trickier, mildly adult fibbage questions (after a few play sessions; user approves the tone) |
+| S24 | UI test automation research | R6: how to screenshot-test the TV and phone views, which tool and what it costs |
+| S25 | UI test automation setup | The browser test harness and the first layout guards for the TV and phone views |
+| S26 | UI pass | Timer as a full-width bar, no vertical per-character name wrapping, full overflow audit of every TV and phone screen |
+| S27 | Proper names rule | Generation prompt and docs: works and foreign names stay in their original language inside Lithuanian text |
+| S28 | Proper names content cleanup | Existing questions with translated film, song or foreign names fixed, budget-capped and reviewed |
 | Later | Music mode / audio questions | Skipped for now |
 
 The first playable version is S02 to S09 (skeleton through fibbage). S02 already carries
 the question schema, the validation command and a placeholder seed pack (D016, D025).
 D022's seed questions now land in S12; the authoring CLI (D032) is S11, image questions (D033) S13, and S10 adds the juice pass plus a ws heartbeat.
+
+Priority after S18: S24 (research) -> S25 (setup) -> S26 (UI pass) -> S19 (phone
+question text) -> S20-S23 (fibbage images, image generator, image content, fibbage tone)
+-> S27 (proper names rule) -> S28 (proper names cleanup). S27/S28 depend on D047 being
+accepted by the user.
 
 ## Rules
 

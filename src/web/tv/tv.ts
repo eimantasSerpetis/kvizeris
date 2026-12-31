@@ -1,15 +1,19 @@
 import encodeQR from 'qr';
 import {
+  DEFAULT_QUESTION_COUNT,
+  FIBREVEAL_DURATION_MS,
+  QUESTION_COUNTS,
   QUESTION_DURATIONS_MS,
   QUESTION_DURATION_MS,
-  SCOREBOARD_DURATION_MS,
   type CategoryOption,
+  type DifficultyChoice,
   type FibRevealMessage,
   type GameMode,
   type GamePhase,
   type LieMessage,
   type PlayerView,
   type ProgressMessage,
+  type QuestionCount,
   type QuestionDurationMs,
   type QuestionMessage,
   type QuestionReadyMessage,
@@ -65,9 +69,6 @@ type TileState = 'neutral' | 'correct' | 'wrong' | 'dimmed';
 type TimerBox = ReturnType<typeof createTimer>;
 
 const RECONNECT_DELAY_MS = 1500;
-const SVG_NS = 'http://www.w3.org/2000/svg';
-const RING_RADIUS = 52;
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 const SCOREBOARD_TOP_COUNT = 5;
 /** S10: the scoreboard counts each score up from its previous value over this long. */
 const SCORE_COUNT_MS = 400;
@@ -181,6 +182,80 @@ export function mountTvView(root: HTMLElement): void {
   durationGroup.className = 'setting-group';
   durationGroup.append(durationLabel, durationRow);
 
+  // S16: difficulty choice; `Visa` (mixed) plays every difficulty.
+  const difficultyLabel = document.createElement('p');
+  difficultyLabel.className = 'label';
+  difficultyLabel.textContent = 'Sudėtingumas';
+
+  const difficultyRow = document.createElement('div');
+  difficultyRow.className = 'difficulty-row';
+
+  const difficultyOptions: ReadonlyArray<{ value: DifficultyChoice; label: string }> = [
+    { value: 'mixed', label: 'Visa' },
+    { value: 'easy', label: 'Lengva' },
+    { value: 'medium', label: 'Vidutinė' },
+    { value: 'hard', label: 'Sunki' },
+  ];
+
+  let selectedDifficulty: DifficultyChoice = 'mixed';
+  const difficultyButtons = difficultyOptions.map((option) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'difficulty-button';
+    button.textContent = option.label;
+    button.classList.toggle('selected', option.value === selectedDifficulty);
+    button.setAttribute('aria-pressed', String(option.value === selectedDifficulty));
+    button.addEventListener('click', () => setSelectedDifficulty(option.value));
+    difficultyRow.append(button);
+    return { value: option.value, button };
+  });
+
+  function setSelectedDifficulty(difficulty: DifficultyChoice): void {
+    selectedDifficulty = difficulty;
+    for (const entry of difficultyButtons) {
+      entry.button.classList.toggle('selected', entry.value === difficulty);
+      entry.button.setAttribute('aria-pressed', String(entry.value === difficulty));
+    }
+  }
+
+  const difficultyGroup = document.createElement('div');
+  difficultyGroup.className = 'setting-group';
+  difficultyGroup.append(difficultyLabel, difficultyRow);
+
+  // S16: how many questions the round plays; the server caps it at the pool size.
+  const countLabel = document.createElement('p');
+  countLabel.className = 'label';
+  countLabel.textContent = 'Klausimų skaičius';
+
+  const countRow = document.createElement('div');
+  countRow.className = 'count-row';
+
+  let selectedQuestionCount: QuestionCount = DEFAULT_QUESTION_COUNT;
+  const countButtons = QUESTION_COUNTS.map((questionCount): HTMLButtonElement => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'count-button';
+    button.textContent = String(questionCount);
+    button.classList.toggle('selected', questionCount === selectedQuestionCount);
+    button.setAttribute('aria-pressed', String(questionCount === selectedQuestionCount));
+    button.addEventListener('click', () => setSelectedQuestionCount(questionCount));
+    countRow.append(button);
+    return button;
+  });
+
+  function setSelectedQuestionCount(questionCount: QuestionCount): void {
+    selectedQuestionCount = questionCount;
+    for (const [index, button] of countButtons.entries()) {
+      const selected = QUESTION_COUNTS[index] === questionCount;
+      button.classList.toggle('selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    }
+  }
+
+  const countGroup = document.createElement('div');
+  countGroup.className = 'setting-group';
+  countGroup.append(countLabel, countRow);
+
   const categoriesLabel = document.createElement('p');
   categoriesLabel.className = 'label';
   categoriesLabel.textContent = 'Kategorijos';
@@ -194,7 +269,7 @@ export function mountTvView(root: HTMLElement): void {
 
   const settings = document.createElement('div');
   settings.className = 'lobby-settings';
-  settings.append(modeGroup, durationGroup, categoriesGroup);
+  settings.append(modeGroup, durationGroup, difficultyGroup, countGroup, categoriesGroup);
 
   const startButton = document.createElement('button');
   startButton.type = 'button';
@@ -220,6 +295,7 @@ export function mountTvView(root: HTMLElement): void {
 
   const lobbyScreen = document.createElement('div');
   lobbyScreen.className = 'tv-lobby';
+  lobbyScreen.dataset.screen = 'lobby';
   lobbyScreen.append(joinPanel, playersPanel);
 
   // Question screen -------------------------------------------------------
@@ -230,7 +306,7 @@ export function mountTvView(root: HTMLElement): void {
   const timer = createTimer();
   const timerRow = document.createElement('div');
   timerRow.className = 'question-top';
-  timerRow.append(questionCounter, timer.box);
+  timerRow.append(questionCounter);
 
   // S10: a one-line greeting on the first question only.
   const questionBanner = document.createElement('p');
@@ -262,7 +338,8 @@ export function mountTvView(root: HTMLElement): void {
 
   const answeredCount = document.createElement('p');
   answeredCount.className = 'answered-count';
-  answeredCount.textContent = 'Atsakė 0 iš 0';
+  // B047: hidden until the server's first `progress` frame reports a participant total.
+  answeredCount.hidden = true;
 
   // One chip per player, dimmed until that player has answered (S07).
   const playerChips = document.createElement('ul');
@@ -270,8 +347,11 @@ export function mountTvView(root: HTMLElement): void {
 
   const questionScreen = document.createElement('section');
   questionScreen.className = 'screen question-screen';
+  questionScreen.dataset.screen = 'question';
+  // S26/D048 (B073): the timer bar is its own row spanning the full game width.
   questionScreen.append(
     timerRow,
+    timer.box,
     questionBanner,
     promptText,
     questionMedia,
@@ -287,14 +367,15 @@ export function mountTvView(root: HTMLElement): void {
   fibLieCounter.className = 'question-counter';
   const fibLieTop = document.createElement('div');
   fibLieTop.className = 'question-top';
-  fibLieTop.append(fibLieCounter, fibLieTimer.box);
+  fibLieTop.append(fibLieCounter);
 
   const fibLiePrompt = document.createElement('h2');
   fibLiePrompt.className = 'question-prompt';
 
   const fibLieScreen = document.createElement('section');
   fibLieScreen.className = 'screen lie-screen';
-  fibLieScreen.append(fibLieTop, fibLiePrompt);
+  fibLieScreen.dataset.screen = 'lie';
+  fibLieScreen.append(fibLieTop, fibLieTimer.box, fibLiePrompt);
 
   // Fibbage vote screen (S09): anonymous options plus the truth question. ----
 
@@ -303,7 +384,7 @@ export function mountTvView(root: HTMLElement): void {
   fibVoteCounter.className = 'question-counter';
   const fibVoteTop = document.createElement('div');
   fibVoteTop.className = 'question-top';
-  fibVoteTop.append(fibVoteCounter, fibVoteTimer.box);
+  fibVoteTop.append(fibVoteCounter);
 
   const fibVoteHeading = document.createElement('h2');
   fibVoteHeading.className = 'fib-vote-heading';
@@ -317,9 +398,13 @@ export function mountTvView(root: HTMLElement): void {
 
   const fibVoteScreen = document.createElement('section');
   fibVoteScreen.className = 'screen vote-screen';
-  fibVoteScreen.append(fibVoteTop, fibVoteHeading, fibVotePrompt, fibVoteOptions);
+  fibVoteScreen.dataset.screen = 'vote';
+  fibVoteScreen.append(fibVoteTop, fibVoteTimer.box, fibVoteHeading, fibVotePrompt, fibVoteOptions);
 
   // Fibbage reveal screen (S09): truth in green, lies with authors and votes. -
+
+  // S26: the reveal screen carries the same timer bar, driven by a display-only countdown.
+  const fibRevealTimer = createTimer();
 
   const fibRevealHeading = document.createElement('h2');
   fibRevealHeading.className = 'reveal-heading';
@@ -336,7 +421,14 @@ export function mountTvView(root: HTMLElement): void {
 
   const fibRevealScreen = document.createElement('section');
   fibRevealScreen.className = 'screen fibreveal-screen';
-  fibRevealScreen.append(fibRevealHeading, fibRevealPrompt, fibRevealOptions, fibRevealPoints);
+  fibRevealScreen.dataset.screen = 'fibreveal';
+  fibRevealScreen.append(
+    fibRevealTimer.box,
+    fibRevealHeading,
+    fibRevealPrompt,
+    fibRevealOptions,
+    fibRevealPoints,
+  );
 
   // Reveal screen ---------------------------------------------------------
 
@@ -363,6 +455,7 @@ export function mountTvView(root: HTMLElement): void {
 
   const revealScreen = document.createElement('section');
   revealScreen.className = 'screen reveal-screen';
+  revealScreen.dataset.screen = 'reveal';
   revealScreen.append(revealHeading, revealMedia, revealTiles, revealPoints);
 
   // Scoreboard screen -----------------------------------------------------
@@ -392,6 +485,7 @@ export function mountTvView(root: HTMLElement): void {
 
   const scoreboardScreen = document.createElement('section');
   scoreboardScreen.className = 'screen scoreboard-screen';
+  scoreboardScreen.dataset.screen = 'scoreboard';
   scoreboardScreen.append(scoreboardTop, scoreboardList);
 
   // Finished screen -------------------------------------------------------
@@ -416,6 +510,7 @@ export function mountTvView(root: HTMLElement): void {
 
   const finishedScreen = document.createElement('section');
   finishedScreen.className = 'screen finished-screen';
+  finishedScreen.dataset.screen = 'finished';
   finishedScreen.append(finishedHeading, winnerName, podium, fullStandings, playAgainButton);
 
   root.append(
@@ -484,7 +579,8 @@ export function mountTvView(root: HTMLElement): void {
     stopScoreCount();
     particles.clear();
     if (next === 'lobby') particles.startAmbient();
-    if (next === 'question' || next === 'lie') roundStart();
+    // B040: an image question waits for `questionReady`; its round-start cue plays there.
+    if (next === 'lie' || (next === 'question' && !questionAwaitsReady(question))) roundStart();
     if (next === 'scoreboard') scoreboardWhoosh();
     if (next === 'fibreveal') fibRevealChord();
     enterScreen(screenElements[next]);
@@ -501,12 +597,28 @@ export function mountTvView(root: HTMLElement): void {
     playerList.replaceChildren();
     for (const player of players) {
       const item = document.createElement('li');
-      item.className = 'player-row';
+      item.className = player.cohost ? 'player-row is-cohost' : 'player-row';
       item.append(
         createNumberBadge(player.number),
         createAvatar(player.shape, player.color, 48),
         createPlayerName(player.nickname),
       );
+      if (player.cohost) {
+        // S18: the room's co-host is marked on the row.
+        const tag = document.createElement('span');
+        tag.className = 'cohost-tag';
+        tag.textContent = 'Vedantysis';
+        item.append(tag);
+      }
+      const cohostButton = document.createElement('button');
+      cohostButton.type = 'button';
+      cohostButton.className = player.cohost ? 'cohost-button is-clear' : 'cohost-button';
+      cohostButton.textContent = player.cohost ? 'Nuimti' : 'Vedantysis';
+      cohostButton.setAttribute('aria-pressed', String(player.cohost));
+      cohostButton.addEventListener('click', () => {
+        socket?.send({ type: 'setCohost', playerId: player.cohost ? null : player.playerId });
+      });
+      item.append(cohostButton);
       playerList.append(item);
     }
   }
@@ -549,6 +661,10 @@ export function mountTvView(root: HTMLElement): void {
   }
 
   function updateProgressCount(): void {
+    // B047: the TV cannot know the participant count before the first `progress` frame, so
+    // the counter stays hidden instead of showing `Atsakė 0 iš 0` for one frame.
+    answeredCount.hidden = progress.total === 0;
+    if (progress.total === 0) return;
     answeredCount.textContent = `Atsakė ${progress.answered} iš ${progress.total}`;
   }
 
@@ -585,6 +701,7 @@ export function mountTvView(root: HTMLElement): void {
     const connected = message.players.filter((player) => player.connected);
     codeText.textContent = message.code;
     countText.textContent = `Žaidėjai: ${connected.length}/${message.maxPlayers}`;
+    countText.dataset.playerCount = String(connected.length);
     renderPlayers(connected);
     renderCategoryOptions(message.categories);
     startButton.disabled = connected.length === 0;
@@ -601,8 +718,12 @@ export function mountTvView(root: HTMLElement): void {
     }
 
     if (message.phase === 'lobby') {
-      // Returning to the lobby after a game resets the mode choice to classic (S09).
-      if (previousPhase !== 'lobby') setSelectedMode('classic');
+      // Returning to the lobby after a game resets the options to their defaults (S09, S16).
+      if (previousPhase !== 'lobby') {
+        setSelectedMode('classic');
+        setSelectedDifficulty('mixed');
+        setSelectedQuestionCount(DEFAULT_QUESTION_COUNT);
+      }
       stopCountdown();
       stopScoreboardCountdown();
       stopScoreCount();
@@ -640,12 +761,9 @@ export function mountTvView(root: HTMLElement): void {
     stopCountdown();
     question = message;
     reveal = null;
-    progress = {
-      type: 'progress',
-      answered: 0,
-      total: room === null ? 0 : room.players.filter((player) => player.connected).length,
-      answeredIds: [],
-    };
+    // B005: never seed the total from every connected player (that counts spectators);
+    // the server's progress frame lands right after this one and counts participants only.
+    progress = { type: 'progress', answered: 0, total: 0, answeredIds: [] };
     showScreen('question');
     questionCounter.textContent = `Klausimas ${message.index + 1} iš ${message.total}`;
     // S10: the greeting shows on the first question only.
@@ -658,7 +776,7 @@ export function mountTvView(root: HTMLElement): void {
     updateProgressCount();
     renderPlayerChips();
     // S13: `endsAt: null` means an image question whose timer starts on `questionReady`.
-    resetTimerRing(message.endsAt === null);
+    resetTimerIdle(message.endsAt === null);
     loadQuestionImage(message);
     if (message.endsAt !== null) {
       startCountdown(message.endsAt, durationEstimateMs(message.endsAt));
@@ -700,11 +818,14 @@ export function mountTvView(root: HTMLElement): void {
     });
   }
 
-  /** S13: the server started the timer of an image question; the ring starts now. */
+  /** S13: the server started the timer of an image question; the bar and cue start now. */
   function handleQuestionReady(message: QuestionReadyMessage): void {
     if (question === null || question.index !== message.index) return;
     if (awaitingImageIndex === message.index) awaitingImageIndex = null;
+    const waitedForImage = questionAwaitsReady(question);
     question = { ...question, endsAt: message.endsAt };
+    // B040: the round-start cue belongs to the moment the image question's timer starts.
+    if (waitedForImage) roundStart();
     startCountdown(message.endsAt, durationEstimateMs(message.endsAt));
   }
 
@@ -719,10 +840,10 @@ export function mountTvView(root: HTMLElement): void {
     questionScreen.classList.remove('has-image');
   }
 
-  /** Ring state before the timer runs: empty circle, a dash instead of a number. */
-  function resetTimerRing(waiting: boolean): void {
+  /** S26: bar state before the timer runs: empty track, a dash instead of a number. */
+  function resetTimerIdle(waiting: boolean): void {
     if (!waiting) return;
-    timer.progress.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+    timer.progress.style.width = '0%';
     timer.value.textContent = '–';
     delete timer.box.dataset.level;
     timer.box.classList.remove('timer-pulse');
@@ -793,6 +914,7 @@ export function mountTvView(root: HTMLElement): void {
     showScreen('vote');
     fibVoteCounter.textContent = `Klausimas ${message.index + 1} iš ${message.total}`;
     fibVotePrompt.textContent = message.prompt;
+    fibVoteOptions.className = voteGridClass(message.options.length);
     fibVoteOptions.replaceChildren(
       ...message.options.map((option, index) => createTile(option, index, 'neutral')),
     );
@@ -807,15 +929,18 @@ export function mountTvView(root: HTMLElement): void {
     showScreen('fibreveal');
     fibRevealPrompt.textContent = message.prompt;
     renderFibReveal();
+    startFibRevealCountdown();
   }
 
   function handleScoreboard(message: ScoreboardMessage): void {
+    stopCountdown();
     scoreboard = message;
-    if (currentPhase === 'finished') {
+    if (isFinalScoreboard(message, currentPhase)) {
       showScreen('finished');
       renderFinished();
-      // The final podium appears once per game here: the phase frame lands first and
-      // carries the previous standings, this scoreboard frame carries the real ones.
+      // B006/B017: the final scoreboard carries the real standings and no countdown. It
+      // may arrive before the finished room frame (live run) or before the room frame on
+      // a reconnect, so the podium cue fires here once, from this frame.
       fanfare();
       particles.burst('podium');
       return;
@@ -880,6 +1005,8 @@ export function mountTvView(root: HTMLElement): void {
     fibRevealOptions.replaceChildren();
     const current = fibReveal;
     if (current === null) return;
+    // B048: a 15-player reveal carries up to 16 options; a long list goes dense.
+    fibRevealOptions.className = fibRevealListClass(current.options.length);
     for (const option of current.options) {
       const item = document.createElement('li');
       item.className = option.isTruth ? 'fib-option is-truth' : 'fib-option';
@@ -1036,28 +1163,57 @@ export function mountTvView(root: HTMLElement): void {
     }
   }
 
+  /** B045: `endsAt` is a server-clock deadline, compared with the TV's `Date.now()` as the
+   * scoreboard countdown does; the TV and the server clocks are assumed to be in sync. */
   function startCountdown(endsAt: number, durationMs: number, target: TimerBox = timer): void {
     stopCountdown();
-    // One cue per displayed second, read from the same `endsAt` as the ring.
+    runCountdown(target, endsAt, durationMs, true);
+  }
+
+  /**
+   * S26: display-only bar for the fibreveal phase, which carries no `endsAt` in its frame.
+   * It reads the server's own `FIBREVEAL_DURATION_MS` from the shared protocol module, so
+   * the bar cannot drift from the server default; the server still ends the phase.
+   */
+  function startFibRevealCountdown(): void {
+    stopCountdown();
+    runCountdown(
+      fibRevealTimer,
+      Date.now() + FIBREVEAL_DURATION_MS,
+      FIBREVEAL_DURATION_MS,
+      false,
+    );
+  }
+
+  /** Paints one horizontal timer bar from a deadline; `cues` adds the S08 tick sounds. */
+  function runCountdown(
+    target: TimerBox,
+    endsAt: number,
+    durationMs: number,
+    cues: boolean,
+  ): void {
+    // One cue per displayed second, read from the same `endsAt` as the bar.
     let lastCueSecond = Number.POSITIVE_INFINITY;
     const paint = (): void => {
       const remaining = Math.max(0, endsAt - Date.now());
       const fraction = Math.min(1, remaining / durationMs);
-      target.progress.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - fraction));
+      target.progress.style.width = `${fraction * 100}%`;
       target.value.textContent = String(Math.ceil(remaining / 1000));
 
       const level = timerLevelFor(remaining, durationMs);
       if (target.box.dataset.level !== level) target.box.dataset.level = level;
       target.box.classList.toggle('timer-pulse', remaining > 0 && remaining <= PULSE_AT_MS);
 
-      const cue = cueFor(remaining, durationMs);
-      const second = Math.ceil(remaining / 1000);
-      if (cue !== null && second !== lastCueSecond) {
-        // S10: the last second gets a longer beep and the ring throws sparks.
-        playCue(cue === 'tick' && second === 1 ? 'finalbeep' : cue);
-        if (second <= 3) burstSparks(target.box);
+      if (cues) {
+        const cue = cueFor(remaining, durationMs);
+        const second = Math.ceil(remaining / 1000);
+        if (cue !== null && second !== lastCueSecond) {
+          // S10: the last second gets a longer beep and the bar throws sparks.
+          playCue(cue === 'tick' && second === 1 ? 'finalbeep' : cue);
+          if (second <= 3) burstSparks(target.box);
+        }
+        lastCueSecond = second;
       }
-      lastCueSecond = second;
 
       if (remaining > 0) {
         countdownFrame = window.requestAnimationFrame(paint);
@@ -1073,7 +1229,7 @@ export function mountTvView(root: HTMLElement): void {
     countdownFrame = 0;
   }
 
-  /** A small spark burst around the timer ring; skipped while the ring is not on screen. */
+  /** A small spark burst on the timer bar; skipped while the bar is not on screen. */
   function burstSparks(box: HTMLElement): void {
     const rect = box.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
@@ -1083,12 +1239,18 @@ export function mountTvView(root: HTMLElement): void {
     });
   }
 
-  /** Display-only countdown of the 6 s scoreboard; the server owns the real timer. */
+  /**
+   * Display-only countdown of the scoreboard; the server owns the real timer (B004).
+   * B045: `endsAt` is a server-clock deadline compared with the TV's own `Date.now()`, and
+   * the frames carry no server `now`, so the TV assumes both clocks are in sync. A TV on a
+   * skewed clock shows a wrong remainder; the server still decides every deadline.
+   */
   function startScoreboardCountdown(): void {
     stopScoreboardCountdown();
-    const endsAt = Date.now() + SCOREBOARD_DURATION_MS;
+    const current = scoreboard;
+    if (current === null) return;
     const paint = (): void => {
-      const remaining = Math.max(0, endsAt - Date.now());
+      const remaining = scoreboardRemainingMs(current, Date.now());
       scoreboardCountdownValue.textContent = String(Math.ceil(remaining / 1000));
       if (remaining > 0) {
         scoreboardFrame = window.requestAnimationFrame(paint);
@@ -1107,8 +1269,8 @@ export function mountTvView(root: HTMLElement): void {
   function handleMessage(message: ServerMessage): void {
     switch (message.type) {
       case 'room':
-        // Only the TV's room frame carries the pack's `categories`.
-        if ('categories' in message) applyRoom(message);
+        // Only the TV's room frame lacks `youAreCohost` and carries the pack catalog.
+        if (!('youAreCohost' in message)) applyRoom(message);
         return;
       case 'question':
         handleQuestion(message);
@@ -1174,7 +1336,10 @@ export function mountTvView(root: HTMLElement): void {
   document.addEventListener('fullscreenchange', updateFullscreenLabel);
 
   document.addEventListener('keydown', (event) => {
+    // B014: no-op when fullscreen is unavailable and never toggle on key repeat.
+    if (!document.fullscreenEnabled) return;
     if (event.key !== 'f' && event.key !== 'F') return;
+    if (event.repeat) return;
     if (event.ctrlKey || event.altKey || event.metaKey) return;
     const target = event.target;
     if (
@@ -1211,6 +1376,8 @@ export function mountTvView(root: HTMLElement): void {
       type: 'startGame',
       mode: selectedMode,
       durationMs: selectedDurationMs,
+      difficulty: selectedDifficulty,
+      questionCount: selectedQuestionCount,
       categories: selectedCategories(),
     });
   });
@@ -1254,6 +1421,52 @@ export function mountTvView(root: HTMLElement): void {
 }
 
 /**
+ * S13/B040: an image question opens with `endsAt: null` and waits for `questionReady`;
+ * its round-start cue belongs to that frame, not to the question screen opening.
+ */
+export function questionAwaitsReady(question: QuestionMessage | null): boolean {
+  return question !== null && question.imageUrl !== undefined && question.endsAt === null;
+}
+
+/**
+ * B013: the TV vote grid switches to 3 columns for 5-9 options and 4 columns for 10+,
+ * so a 15-player vote (up to 16 options with the truth) stays on one screen.
+ */
+export function voteGridClass(optionCount: number): string {
+  const base = 'answer-grid tv-answers vote-grid';
+  if (optionCount > 9) return `${base} vote-grid-4`;
+  if (optionCount > 4) return `${base} vote-grid-3`;
+  return base;
+}
+
+/**
+ * B048: the TV fibbage reveal list switches to two dense columns from 8 options up, so a
+ * 15-player reveal (16 options) stays on a 1080p screen instead of overflowing it.
+ */
+export function fibRevealListClass(optionCount: number): string {
+  return optionCount >= 8 ? 'fib-options fib-options-dense' : 'fib-options';
+}
+
+/**
+ * B004: the time left on the scoreboard from the frame's server `endsAt`, so a TV that
+ * reconnects mid-scoreboard shows the real remainder instead of a fresh 6 s countdown.
+ * Zero at `finished`, where there is no countdown. The comparison assumes the TV and the
+ * server clocks agree (B045).
+ */
+export function scoreboardRemainingMs(message: ScoreboardMessage, now: number): number {
+  if (message.endsAt === null) return 0;
+  return Math.max(0, message.endsAt - now);
+}
+
+/**
+ * B006, B017: the final scoreboard frame may land before or after the `finished` room
+ * frame (a live run, or a TV reconnecting at `finished`). It is the one with no countdown.
+ */
+export function isFinalScoreboard(message: ScoreboardMessage, phase: GamePhase): boolean {
+  return phase === 'finished' || message.endsAt === null;
+}
+
+/**
  * Loads `url` into `img` and resolves `true` once the picture is loaded, decoded and about
  * to paint (two animation frames later), or `false` when it could not be loaded (S13).
  * `decode()` is used where available; `onload` covers a browser without it.
@@ -1292,7 +1505,7 @@ function waitForPaintedImage(img: HTMLImageElement, url: string): Promise<boolea
 /**
  * The round length of the question at `endsAt`. The frame carries no duration field, so
  * the time left when the frame lands, rounded to the nearest second, stands in for it.
- * Fresh questions give the host's choice; a TV that reloaded mid-question scales its ring
+ * Fresh questions give the host's choice; a TV that reloaded mid-question scales its bar
  * to the time it still saw.
  */
 function durationEstimateMs(endsAt: number): number {
@@ -1372,46 +1585,36 @@ function createTile(choice: string, index: number, state: TileState): HTMLDivEle
   return tile;
 }
 
+/** S26/D048 (B073): the shared horizontal timer bar used by every timed TV screen. */
 function createTimer(): {
   box: HTMLDivElement;
-  progress: SVGCircleElement;
+  progress: HTMLDivElement;
   value: HTMLSpanElement;
 } {
   const box = document.createElement('div');
   box.className = 'timer';
+  box.dataset.timer = '';
 
-  const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.setAttribute('viewBox', '0 0 120 120');
-  svg.setAttribute('class', 'timer-ring');
-  svg.setAttribute('aria-hidden', 'true');
+  const track = document.createElement('div');
+  track.className = 'timer-track';
+  track.setAttribute('aria-hidden', 'true');
 
-  const track = document.createElementNS(SVG_NS, 'circle');
-  track.setAttribute('cx', '60');
-  track.setAttribute('cy', '60');
-  track.setAttribute('r', String(RING_RADIUS));
-  track.setAttribute('class', 'timer-track');
-
-  const progress = document.createElementNS(SVG_NS, 'circle');
-  progress.setAttribute('cx', '60');
-  progress.setAttribute('cy', '60');
-  progress.setAttribute('r', String(RING_RADIUS));
-  progress.setAttribute('class', 'timer-progress');
-  progress.style.strokeDasharray = String(RING_CIRCUMFERENCE);
-  progress.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
-
-  svg.append(track, progress);
+  const progress = document.createElement('div');
+  progress.className = 'timer-progress';
+  track.append(progress);
 
   const value = document.createElement('span');
   value.className = 'timer-value';
   value.textContent = '0';
 
-  box.append(svg, value);
+  box.append(track, value);
   return { box, progress, value };
 }
 
 function createPlayerName(nickname: string): HTMLSpanElement {
   const name = document.createElement('span');
   name.className = 'player-name';
+  name.dataset.playerName = '';
   // Always text, never HTML: nicknames are user input.
   name.textContent = nickname;
   return name;

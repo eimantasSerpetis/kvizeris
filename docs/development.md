@@ -73,7 +73,9 @@ Join URL: http://192.168.0.24:3000/
 | `npm run dev` | Build and start the server |
 | `npm run build` | Build the server (`tsc`) and the web views (`vite`) into `dist/` |
 | `npm run typecheck` | Type-check everything with no emit |
-| `npm test` | Run the Vitest suite |
+| `npm test` | Run the Vitest suite (Node only, no browser needed) |
+| `npm run test:ui` | Build, then run the Playwright UI suite in `tests/ui/` against the real server |
+| `npm run test:ui:update` | Same, updating committed pixel baselines (once they exist) |
 | `npm run validate:questions` | Validate every pack in `data/questions/` against the schema (ajv, draft 2020-12) |
 | `npm run questions:check -- <path>` | Validate one pack: schema plus cross-field rules; exit 1 with field paths on error |
 | `npm run questions:ai -- --pack <pack> --category <slug> --count <n> [--type <t>] [--difficulty <d>] [--label <label>]` | Ask an LLM for new questions, validate them, append to `data/questions/<pack>.json`, log tokens and cost |
@@ -96,6 +98,38 @@ Every `questions:ai` call appends one JSON line to `logs/questions-ai.jsonl` (gi
 with the messages, the reply, token usage, cost (when the provider returns it), kept/dropped
 counts and drop reasons. The CLI prints the per-call tokens/cost and the cumulative logged
 cost after each run.
+
+## UI tests
+
+The browser layout guards live in `tests/ui/` and run with their own script so a normal
+`npm test` keeps working without a browser installed:
+
+```bash
+npx playwright install chromium --only-shell   # once on the dev machine only
+npm run test:ui                                 # pretest:ui runs npm run build first
+npm run test:ui:update                          # update pixel baselines on purpose
+```
+
+- `@playwright/test` (pinned 1.65.1, devDependency only) matches the cached Chromium build
+  `1255` in `%LOCALAPPDATA%\ms-playwright`; browsers are a dev-machine install, the game
+  still makes no external requests at run time.
+- `npm run test:ui` runs `playwright test -c tests/ui/playwright.config.ts`. The specs are
+  `tests/ui/*.ui.ts`; `testMatch` keeps them out of `vitest run`.
+- Every test starts the built server (`dist/server/app.js`, so `npm run build` runs first)
+  in-process on port 0 with the fixture pack `tests/fixtures/questions/lt-basics.json` (no
+  image questions), an injected `FakeClock` and a seeded `random`, so rounds are
+  deterministic and no test sleeps or waits on wall-clock time.
+- Pages run headless with `reducedMotion: 'reduce'`. The TV is checked at 1920x1080 and
+  1280x720; phones at 390x844.
+- Geometry guards (`tests/ui/layoutGuard.ts`) fail on overflow, unintended clipping, a
+  player name with more than one line box, a missing timer bounding box or a wrong player
+  count. They key off `data-screen`, `data-timer`, `data-player-name` and `data-player-count`
+  hooks in the views, not class names or Lithuanian text.
+- Guards that expose the known D048 layout bugs are marked `test.fail()` with their B-ids
+  (B073/B074/B075, S26): the suite passes now, and when S26 fixes the layout those tests
+  report "passed unexpectedly" so S26 removes the annotations. Pixel baselines are added
+  after S26 with `npm run test:ui:update`; Playwright writes them next to the spec in
+  `tests/ui/*-snapshots/`, and `test-results/` and `playwright-report/` stay gitignored.
 
 ## Question packs
 

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "pack": "phone-image",
+  "categories": {
+    "geografija": "Geografija"
+  },
+  "questions": [
+    {
+      "id": "phone-image-001",
+      "category": "geografija",
+      "difficulty": "easy",
+      "type": "image",
+      "prompt": "Kuris iš šių Lietuvos miestų yra įsikūręs prie dviejų didžiausių šalies upių santakos ir turi daugiausiai istorinių paminklų?",
+      "answers": ["Kaunas"],
+      "choices": ["Kaunas", "Vilnius", "Klaipėda", "Šiauliai"],
+      "media": {
+        "image": "https://example.invalid/phone-image.webp",
+        "alt": "Kauno senamiesčio panorama"
+      },
+      "source": { "text": "S19 phone prompt guard" }
+    }
+  ]
+}

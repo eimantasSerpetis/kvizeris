@@ -1,16 +1,26 @@
-import type {
-  ErrorCode,
-  GamePhase,
-  LieMessage,
-  PhoneFibRevealMessage,
-  PhoneRevealMessage,
-  PhoneRoomMessage,
-  PlayerShape,
-  QuestionMessage,
-  ServerMessage,
-  StandingEntry,
-  TvRoomMessage,
-  VoteMessage,
+import {
+  DEFAULT_LOBBY_OPTIONS,
+  DEFAULT_QUESTION_COUNT,
+  QUESTION_COUNTS,
+  QUESTION_DURATIONS_MS,
+  QUESTION_DURATION_MS,
+  type CategoryOption,
+  type DifficultyChoice,
+  type ErrorCode,
+  type GameMode,
+  type GamePhase,
+  type LieMessage,
+  type LobbyOptions,
+  type PhoneFibRevealMessage,
+  type PhoneQuestionMessage,
+  type PhoneRevealMessage,
+  type PhoneRoomMessage,
+  type PlayerShape,
+  type QuestionCount,
+  type QuestionDurationMs,
+  type ServerMessage,
+  type StandingEntry,
+  type VoteMessage,
 } from '../../shared/protocol.js';
 import { createAvatar, createNumberBadge } from '../shared/avatar.js';
 import { choiceLetter } from '../shared/choice.js';
@@ -99,10 +109,12 @@ export function mountPhoneView(root: HTMLElement): void {
   errorText.className = 'error';
   errorText.setAttribute('role', 'alert');
 
+  form.dataset.screen = 'join';
   form.append(codeLabel, codeText, nicknameLabel, input, button, errorText);
 
   const waiting = document.createElement('section');
   waiting.className = 'waiting';
+  waiting.dataset.screen = 'waiting';
   waiting.hidden = true;
 
   const waitingCode = document.createElement('p');
@@ -116,12 +128,231 @@ export function mountPhoneView(root: HTMLElement): void {
   waitingText.className = 'waiting-text';
   waitingText.textContent = 'Laukiama žaidimo pradžios';
 
-  waiting.append(waitingCode, identity, waitingText);
+  // Co-host lobby controls (S18, D040): the same options the TV shows, sent in `startGame`.
+  const cohostNote = document.createElement('p');
+  cohostNote.className = 'cohost-note';
+  cohostNote.textContent = 'Tu esi vedantysis';
+
+  const cohostModeLabel = document.createElement('p');
+  cohostModeLabel.className = 'label';
+  cohostModeLabel.textContent = 'Žaidimo režimas';
+
+  const cohostModeRow = document.createElement('div');
+  cohostModeRow.className = 'mode-row';
+
+  let selectedMode: GameMode = DEFAULT_LOBBY_OPTIONS.mode;
+  const cohostModeButtons = (['classic', 'fibbage'] as const).map((mode) => {
+    const modeButton = document.createElement('button');
+    modeButton.type = 'button';
+    modeButton.className = 'mode-button';
+    modeButton.textContent = mode === 'classic' ? 'Klasika' : 'Fibbage';
+    modeButton.addEventListener('click', () => setCohostMode(mode));
+    cohostModeRow.append(modeButton);
+    return { mode, button: modeButton };
+  });
+
+  function setCohostMode(mode: GameMode): void {
+    selectedMode = mode;
+    for (const entry of cohostModeButtons) {
+      entry.button.classList.toggle('selected', entry.mode === mode);
+      entry.button.setAttribute('aria-pressed', String(entry.mode === mode));
+    }
+  }
+
+  const cohostModeGroup = document.createElement('div');
+  cohostModeGroup.className = 'setting-group';
+  cohostModeGroup.append(cohostModeLabel, cohostModeRow);
+
+  const cohostDurationLabel = document.createElement('p');
+  cohostDurationLabel.className = 'label';
+  cohostDurationLabel.textContent = 'Trukmė';
+
+  const cohostDurationRow = document.createElement('div');
+  cohostDurationRow.className = 'duration-row';
+
+  let selectedDurationMs: QuestionDurationMs = QUESTION_DURATION_MS;
+  const cohostDurationButtons = QUESTION_DURATIONS_MS.map((durationMs) => {
+    const durationButton = document.createElement('button');
+    durationButton.type = 'button';
+    durationButton.className = 'duration-button';
+    durationButton.textContent = `${durationMs / 1000} s`;
+    durationButton.addEventListener('click', () => setCohostDuration(durationMs));
+    cohostDurationRow.append(durationButton);
+    return { durationMs, button: durationButton };
+  });
+
+  function setCohostDuration(durationMs: QuestionDurationMs): void {
+    selectedDurationMs = durationMs;
+    for (const entry of cohostDurationButtons) {
+      const selected = entry.durationMs === durationMs;
+      entry.button.classList.toggle('selected', selected);
+      entry.button.setAttribute('aria-pressed', String(selected));
+    }
+  }
+
+  const cohostDurationGroup = document.createElement('div');
+  cohostDurationGroup.className = 'setting-group';
+  cohostDurationGroup.append(cohostDurationLabel, cohostDurationRow);
+
+  const cohostDifficultyLabel = document.createElement('p');
+  cohostDifficultyLabel.className = 'label';
+  cohostDifficultyLabel.textContent = 'Sudėtingumas';
+
+  const cohostDifficultyRow = document.createElement('div');
+  cohostDifficultyRow.className = 'difficulty-row';
+
+  const cohostDifficultyOptions: ReadonlyArray<{ value: DifficultyChoice; label: string }> = [
+    { value: 'mixed', label: 'Visa' },
+    { value: 'easy', label: 'Lengva' },
+    { value: 'medium', label: 'Vidutinė' },
+    { value: 'hard', label: 'Sunki' },
+  ];
+
+  let selectedDifficulty: DifficultyChoice = DEFAULT_LOBBY_OPTIONS.difficulty;
+  const cohostDifficultyButtons = cohostDifficultyOptions.map((option) => {
+    const difficultyButton = document.createElement('button');
+    difficultyButton.type = 'button';
+    difficultyButton.className = 'difficulty-button';
+    difficultyButton.textContent = option.label;
+    difficultyButton.addEventListener('click', () => setCohostDifficulty(option.value));
+    cohostDifficultyRow.append(difficultyButton);
+    return { value: option.value, button: difficultyButton };
+  });
+
+  function setCohostDifficulty(difficulty: DifficultyChoice): void {
+    selectedDifficulty = difficulty;
+    for (const entry of cohostDifficultyButtons) {
+      entry.button.classList.toggle('selected', entry.value === difficulty);
+      entry.button.setAttribute('aria-pressed', String(entry.value === difficulty));
+    }
+  }
+
+  const cohostDifficultyGroup = document.createElement('div');
+  cohostDifficultyGroup.className = 'setting-group';
+  cohostDifficultyGroup.append(cohostDifficultyLabel, cohostDifficultyRow);
+
+  const cohostCountLabel = document.createElement('p');
+  cohostCountLabel.className = 'label';
+  cohostCountLabel.textContent = 'Klausimų skaičius';
+
+  const cohostCountRow = document.createElement('div');
+  cohostCountRow.className = 'count-row';
+
+  let selectedQuestionCount: QuestionCount = DEFAULT_QUESTION_COUNT;
+  const cohostCountButtons = QUESTION_COUNTS.map((questionCount) => {
+    const countButton = document.createElement('button');
+    countButton.type = 'button';
+    countButton.className = 'count-button';
+    countButton.textContent = String(questionCount);
+    countButton.addEventListener('click', () => setCohostQuestionCount(questionCount));
+    cohostCountRow.append(countButton);
+    return { questionCount, button: countButton };
+  });
+
+  function setCohostQuestionCount(questionCount: QuestionCount): void {
+    selectedQuestionCount = questionCount;
+    for (const entry of cohostCountButtons) {
+      const selected = entry.questionCount === questionCount;
+      entry.button.classList.toggle('selected', selected);
+      entry.button.setAttribute('aria-pressed', String(selected));
+    }
+  }
+
+  const cohostCountGroup = document.createElement('div');
+  cohostCountGroup.className = 'setting-group';
+  cohostCountGroup.append(cohostCountLabel, cohostCountRow);
+
+  const cohostCategoriesLabel = document.createElement('p');
+  cohostCategoriesLabel.className = 'label';
+  cohostCategoriesLabel.textContent = 'Kategorijos';
+
+  const cohostCategoryList = document.createElement('div');
+  cohostCategoryList.className = 'category-list';
+
+  const cohostCategoriesGroup = document.createElement('div');
+  cohostCategoriesGroup.className = 'setting-group';
+  cohostCategoriesGroup.append(cohostCategoriesLabel, cohostCategoryList);
+
+  let cohostCategoryBoxes: Array<{ slug: string; box: HTMLInputElement }> = [];
+  let renderedCohostCategoryKey = '';
+
+  /** One checkbox per pack category, all ticked by default, like the TV lobby. */
+  function renderCohostCategories(categories: CategoryOption[]): void {
+    const key = categories.map((option) => option.slug).join('|');
+    if (key === renderedCohostCategoryKey) return;
+    renderedCohostCategoryKey = key;
+    cohostCategoryBoxes = [];
+    cohostCategoryList.replaceChildren();
+    for (const option of categories) {
+      const label = document.createElement('label');
+      label.className = 'category-option';
+
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.className = 'category-checkbox';
+      box.value = option.slug;
+      box.checked = true;
+
+      const name = document.createElement('span');
+      name.className = 'category-name';
+      // Category labels come from the pack; always text nodes, never HTML.
+      name.textContent = option.label;
+
+      label.append(box, name);
+      cohostCategoryList.append(label);
+      cohostCategoryBoxes.push({ slug: option.slug, box });
+    }
+    cohostCategoriesGroup.hidden = categories.length === 0;
+  }
+
+  function selectedCohostCategories(): string[] {
+    return cohostCategoryBoxes.filter((entry) => entry.box.checked).map((entry) => entry.slug);
+  }
+
+  /**
+   * Seeds the controls from the server's lobby options. B069: the phone resets the same
+   * three fields the TV resets after a game (mode, difficulty, question count); duration
+   * and the category ticks are local choices that survive a return to the lobby on both.
+   */
+  function applyCohostDefaults(defaults: LobbyOptions): void {
+    setCohostMode(defaults.mode);
+    setCohostDifficulty(defaults.difficulty);
+    setCohostQuestionCount(defaults.questionCount);
+  }
+
+  const cohostStartButton = document.createElement('button');
+  cohostStartButton.type = 'button';
+  cohostStartButton.className = 'start-button cohost-start-button';
+  cohostStartButton.textContent = 'Pradėti žaidimą';
+  cohostStartButton.disabled = true;
+
+  const cohostError = document.createElement('p');
+  cohostError.className = 'error cohost-error';
+  cohostError.setAttribute('role', 'alert');
+  cohostError.hidden = true;
+
+  const cohostSettings = document.createElement('div');
+  cohostSettings.className = 'lobby-settings phone-cohost-settings';
+  cohostSettings.append(
+    cohostModeGroup,
+    cohostDurationGroup,
+    cohostDifficultyGroup,
+    cohostCountGroup,
+    cohostCategoriesGroup,
+  );
+
+  const cohostPanel = document.createElement('div');
+  cohostPanel.className = 'phone-cohost';
+  cohostPanel.hidden = true;
+  cohostPanel.append(cohostNote, cohostSettings, cohostStartButton, cohostError);
+
+  waiting.append(waitingCode, identity, waitingText, cohostPanel);
 
   // In-game screen (S07): time left at the top, the answer buttons in the middle and the
   // player's own identity at the bottom. The reveal replaces the buttons.
   const phoneTime = document.createElement('p');
   phoneTime.className = 'phone-time';
+  phoneTime.dataset.timer = '';
   phoneTime.hidden = true;
 
   const answerGrid = document.createElement('div');
@@ -154,6 +385,17 @@ export function mountPhoneView(root: HTMLElement): void {
   fibHeading.className = 'fib-heading';
   fibHeading.hidden = true;
 
+  // S19: the prompt and the image hint sit above the answer buttons; the image itself
+  // stays on the TV (D041, D033).
+  const questionPrompt = document.createElement('p');
+  questionPrompt.className = 'phone-prompt';
+  questionPrompt.hidden = true;
+
+  const questionImageHint = document.createElement('p');
+  questionImageHint.className = 'phone-image-hint';
+  questionImageHint.textContent = 'Žiūrėk į ekraną';
+  questionImageHint.hidden = true;
+
   const lieInput = document.createElement('input');
   lieInput.className = 'lie-input';
   lieInput.type = 'text';
@@ -182,11 +424,14 @@ export function mountPhoneView(root: HTMLElement): void {
 
   const gameScreen = document.createElement('section');
   gameScreen.className = 'phone-game';
+  gameScreen.dataset.screen = 'game';
   gameScreen.hidden = true;
   gameScreen.append(
     phoneTime,
     fibPrompt,
     fibHeading,
+    questionPrompt,
+    questionImageHint,
     lieForm,
     answerGrid,
     statusText,
@@ -208,6 +453,7 @@ export function mountPhoneView(root: HTMLElement): void {
 
   const scoreboardScreen = document.createElement('section');
   scoreboardScreen.className = 'phone-scoreboard-screen';
+  scoreboardScreen.dataset.screen = 'scoreboard';
   scoreboardScreen.hidden = true;
   scoreboardScreen.append(scoreboardPlace, scoreboardScore.box, scoreboardWait);
 
@@ -227,12 +473,37 @@ export function mountPhoneView(root: HTMLElement): void {
   finishedWait.className = 'phone-wait';
   finishedWait.textContent = 'Laukiama šeimininko';
 
+  // S18: the co-host starts the next game from the finished screen instead of waiting.
+  const finishedCohostNote = document.createElement('p');
+  finishedCohostNote.className = 'cohost-note';
+  finishedCohostNote.textContent = 'Tu esi vedantysis';
+  finishedCohostNote.hidden = true;
+
+  const playAgainButton = document.createElement('button');
+  playAgainButton.type = 'button';
+  playAgainButton.className = 'play-again-button phone-play-again';
+  playAgainButton.textContent = 'Žaisti dar kartą';
+  playAgainButton.hidden = true;
+
   const finishedScreen = document.createElement('section');
   finishedScreen.className = 'phone-finished-screen';
+  finishedScreen.dataset.screen = 'finished';
   finishedScreen.hidden = true;
-  finishedScreen.append(finishedText, finishedPlace, finishedScore.box, finishedWait);
+  finishedScreen.append(
+    finishedText,
+    finishedCohostNote,
+    finishedPlace,
+    finishedScore.box,
+    finishedWait,
+    playAgainButton,
+  );
 
   root.append(form, waiting, gameScreen, scoreboardScreen, finishedScreen);
+
+  setCohostMode(DEFAULT_LOBBY_OPTIONS.mode);
+  setCohostDuration(DEFAULT_LOBBY_OPTIONS.durationMs);
+  setCohostDifficulty(DEFAULT_LOBBY_OPTIONS.difficulty);
+  setCohostQuestionCount(DEFAULT_LOBBY_OPTIONS.questionCount);
 
   let socket: LobbySocket | null = null;
   let socketOpen = false;
@@ -240,7 +511,7 @@ export function mountPhoneView(root: HTMLElement): void {
   // The server owns the identity and the nickname; the phone only renders what it sends.
   let me: { playerId: string; number: number; color: string; shape: PlayerShape } | null = null;
   let myNickname: string | null = null;
-  let question: QuestionMessage | null = null;
+  let question: PhoneQuestionMessage | null = null;
   let answeredChoice: number | null = null;
   let questionClosed = false;
   /** The player's own result of the closed question (S07); null until the reveal. */
@@ -249,6 +520,8 @@ export function mountPhoneView(root: HTMLElement): void {
   /** Round length seen when this question first painted; 0 until then (S08). */
   let timeDurationMs = 0;
   let phase: GamePhase = 'lobby';
+  /** S18: true while this phone belongs to the room's co-host. */
+  let youAreCohost = false;
   let standings: StandingEntry[] | null = null;
   // Fibbage state (S09): the current frames and this player's own actions.
   let fibLie: LieMessage | null = null;
@@ -316,6 +589,12 @@ export function mountPhoneView(root: HTMLElement): void {
     hidePanels();
     waiting.hidden = false;
     renderIdentity(identity);
+    // S18: the co-host's lobby shows the game controls instead of the waiting line.
+    // B066: the controls are only live in the lobby, so a co-host phone that reloaded
+    // mid-question or joined as a spectator keeps the plain waiting line.
+    const showCohostControls = youAreCohost && phase === 'lobby';
+    waitingText.hidden = showCohostControls;
+    cohostPanel.hidden = !showCohostControls;
   }
 
   function showGame(): void {
@@ -333,8 +612,9 @@ export function mountPhoneView(root: HTMLElement): void {
   }
 
   function showScoreboard(): void {
-    if (standings !== null && ownPlace() === null) {
-      // A late joiner is a spectator for the running game: stay in the lobby view.
+    // B007: a late joiner has no row in the standings, so stay in the waiting view from
+    // the first scoreboard frame instead of flashing the scoreboard panel first.
+    if (!hasOwnPlace(me?.playerId ?? null, standings)) {
       showWaiting();
       return;
     }
@@ -359,10 +639,15 @@ export function mountPhoneView(root: HTMLElement): void {
       finishedPlace.textContent = `Tu esi ${place.rank} vietoje`;
       finishedScore.value.textContent = String(place.score);
     }
+    // S18: the co-host gets `Žaisti dar kartą` instead of the waiting line.
+    finishedWait.hidden = youAreCohost;
+    finishedCohostNote.hidden = !youAreCohost;
+    playAgainButton.hidden = !youAreCohost;
   }
 
   function renderAnswerButtons(waiting: boolean): void {
     if (question === null) return;
+    answerGrid.className = 'phone-answers';
     answerGrid.replaceChildren(
       ...question.choices.map((choice, index) => {
         const answerButton = document.createElement('button');
@@ -405,6 +690,13 @@ export function mountPhoneView(root: HTMLElement): void {
     fibPrompt.hidden = true;
     fibHeading.hidden = true;
     lieForm.hidden = true;
+    hideQuestionPrompt();
+  }
+
+  /** S19: the prompt and hint are only shown while a classic question is open. */
+  function hideQuestionPrompt(): void {
+    questionPrompt.hidden = true;
+    questionImageHint.hidden = true;
   }
 
   function renderGame(): void {
@@ -414,6 +706,7 @@ export function mountPhoneView(root: HTMLElement): void {
     if (question === null || questionClosed) {
       // No answer text on the phone once the question closed; the reveal shows the
       // player's own result, and a reloaded phone without the open question only waits.
+      hideQuestionPrompt();
       answerGrid.replaceChildren();
       answerGrid.hidden = true;
       phoneTime.hidden = true;
@@ -430,6 +723,11 @@ export function mountPhoneView(root: HTMLElement): void {
     phoneTime.hidden = false;
     revealBox.hidden = true;
     answerGrid.hidden = false;
+    // S19/D041: the phone reads the prompt; an image question adds the hint that the
+    // picture is on the TV, never the picture or its URL.
+    questionPrompt.textContent = question.prompt;
+    questionPrompt.hidden = false;
+    questionImageHint.hidden = !question.hasImage;
     // S13: an image question's `endsAt` stays null until the server's `questionReady`.
     const endsAt = question.endsAt;
     renderAnswerButtons(endsAt === null);
@@ -465,6 +763,9 @@ export function mountPhoneView(root: HTMLElement): void {
     renderIdentity(gameIdentity);
     fibPrompt.hidden = false;
     fibPrompt.textContent = lie.prompt;
+    hideQuestionPrompt();
+    // S19/S20: a fibbage image question keeps the lie prompt and adds the TV hint.
+    questionImageHint.hidden = lie.hasImage !== true;
     fibHeading.hidden = false;
     fibHeading.textContent = 'Sugalvok įtikinamą melą';
     lieForm.hidden = false;
@@ -483,6 +784,9 @@ export function mountPhoneView(root: HTMLElement): void {
     renderIdentity(gameIdentity);
     fibPrompt.hidden = false;
     fibPrompt.textContent = vote.prompt;
+    hideQuestionPrompt();
+    // S19/S20: a fibbage image question keeps the vote prompt and adds the TV hint.
+    questionImageHint.hidden = vote.hasImage !== true;
     fibHeading.hidden = false;
     fibHeading.textContent = 'Balsuok už teisingą atsakymą';
     lieForm.hidden = true;
@@ -495,6 +799,7 @@ export function mountPhoneView(root: HTMLElement): void {
   }
 
   function renderVoteButtons(vote: VoteMessage): void {
+    answerGrid.className = phoneVoteGridClass(vote.options.length);
     answerGrid.replaceChildren(
       ...vote.options.map((option, index) => {
         const voteButton = document.createElement('button');
@@ -634,8 +939,19 @@ export function mountPhoneView(root: HTMLElement): void {
     renderGame();
   }
 
-  function handleRoom(message: PhoneRoomMessage | TvRoomMessage, roomPhase: GamePhase): void {
+  function handleRoom(message: PhoneRoomMessage, roomPhase: GamePhase): void {
     if (me === null) return;
+    const previousPhase = phase;
+    const wasCohost = youAreCohost;
+    youAreCohost = message.youAreCohost;
+    if (youAreCohost) {
+      if (message.categories !== undefined) renderCohostCategories(message.categories);
+      // A phone that just became co-host, or that is back in the lobby after a game,
+      // applies the same reset the TV does (B069: mode, difficulty, question count).
+      if (!wasCohost || (roomPhase === 'lobby' && previousPhase !== 'lobby')) {
+        applyCohostDefaults(message.lobbyDefaults ?? DEFAULT_LOBBY_OPTIONS);
+      }
+    }
     phase = roomPhase;
     const mine = message.players.find((player) => player.playerId === me?.playerId);
     if (mine !== undefined) myNickname = mine.nickname;
@@ -655,6 +971,8 @@ export function mountPhoneView(root: HTMLElement): void {
       votedOption = null;
       lieInput.value = '';
       lieError.hidden = true;
+      cohostError.hidden = true;
+      cohostStartButton.disabled = message.players.every((player) => !player.connected);
       showWaiting();
       return;
     }
@@ -695,6 +1013,7 @@ export function mountPhoneView(root: HTMLElement): void {
           shape: message.shape,
         };
         myNickname = null;
+        youAreCohost = false;
         question = null;
         timeDurationMs = 0;
         answeredChoice = null;
@@ -721,6 +1040,14 @@ export function mountPhoneView(root: HTMLElement): void {
           if (fibLie !== null && phase === 'lie') renderLie(fibLie);
           return;
         }
+        // S18: the co-host's start was refused; keep the phone on the lobby controls.
+        // B067: only a co-host owns that panel; any other phone falls through to the
+        // join error below instead of writing into a hidden element.
+        if (message.code === 'no_questions' && youAreCohost) {
+          cohostError.textContent = 'Pasirinktose kategorijose nėra klausimų';
+          cohostError.hidden = false;
+          return;
+        }
         // The server refused this join: stop retrying and let the player fix the input.
         desiredNickname = null;
         me = null;
@@ -729,11 +1056,13 @@ export function mountPhoneView(root: HTMLElement): void {
         return;
       }
       case 'room':
-        handleRoom(message, message.phase);
+        // The phone only ever receives its own room frame (S18: `youAreCohost`).
+        if ('youAreCohost' in message) handleRoom(message, message.phase);
         return;
       case 'question':
         phase = 'question';
-        question = message;
+        // S19: the server sends a phone the phone-shaped question (prompt + hasImage only).
+        question = message as PhoneQuestionMessage;
         timeDurationMs = 0;
         answeredChoice = null;
         questionClosed = false;
@@ -811,6 +1140,22 @@ export function mountPhoneView(root: HTMLElement): void {
     renderLie(fibLie);
   });
 
+  cohostStartButton.addEventListener('click', () => {
+    cohostError.hidden = true;
+    socket?.send({
+      type: 'startGame',
+      mode: selectedMode,
+      durationMs: selectedDurationMs,
+      difficulty: selectedDifficulty,
+      questionCount: selectedQuestionCount,
+      categories: selectedCohostCategories(),
+    });
+  });
+
+  playAgainButton.addEventListener('click', () => {
+    socket?.send({ type: 'playAgain' });
+  });
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     errorText.textContent = '';
@@ -846,6 +1191,26 @@ export function mountPhoneView(root: HTMLElement): void {
 }
 
 /**
+ * Whether a joined phone belongs in the scoreboard panel (S07, B007): its player needs a
+ * row in the standings. A spectator has none, so the phone stays on the waiting panel.
+ */
+export function hasOwnPlace(
+  playerId: string | null,
+  standings: readonly StandingEntry[] | null,
+): boolean {
+  if (playerId === null || standings === null) return false;
+  return standings.some((entry) => entry.playerId === playerId);
+}
+
+/**
+ * B013: a phone vote with more than 4 options switches to a dense two-column grid, so a
+ * many-player round lists every option without horizontal overflow.
+ */
+export function phoneVoteGridClass(optionCount: number): string {
+  return optionCount > 4 ? 'phone-answers vote-many' : 'phone-answers';
+}
+
+/**
  * Marks a pressed answer button (S10): the bounce and ripple live in the stylesheet
  * inside the reduced-motion guard. A null event starts the ripple from the centre.
  */
@@ -877,6 +1242,7 @@ function createScoreLine(): { box: HTMLParagraphElement; value: HTMLSpanElement 
 function createName(nickname: string): HTMLSpanElement {
   const name = document.createElement('span');
   name.className = 'player-name';
+  name.dataset.playerName = '';
   name.textContent = nickname;
   return name;
 }

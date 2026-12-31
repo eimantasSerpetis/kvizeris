@@ -66,6 +66,7 @@ const IMAGE_QUESTION: ClassicQuestion = {
   id: 'geografija-601',
   category: 'geografija',
   categoryLabel: 'Geografija',
+  difficulty: 'easy',
   type: 'image',
   prompt: 'Kuris kraštovaizdis matomas nuotraukoje?',
   answers: ['Kuršių nerija'],
@@ -78,6 +79,7 @@ const TEXT_QUESTION: ClassicQuestion = {
   id: 'geografija-001',
   category: 'geografija',
   categoryLabel: 'Geografija',
+  difficulty: 'easy',
   type: 'multiple_choice',
   prompt: 'Kokia yra Lietuvos sostinė?',
   answers: ['Vilnius'],
@@ -106,7 +108,8 @@ function makeGame(
   const game = new Game({
     questions,
     clock,
-    random: () => 0.42,
+    // An identity random keeps pack order so these image tests read in order (S16).
+    random: () => 0.999999,
     questionDurationMs: options.durationMs ?? 20_000,
     revealDurationMs: 5_000,
     scoreboardDurationMs: 6_000,
@@ -144,6 +147,7 @@ describe('image question selection (S13)', () => {
           {
             id: 'img-ok',
             category: 'geografija',
+            difficulty: 'easy',
             type: 'image',
             prompt: 'P1',
             answers: ['T1'],
@@ -153,6 +157,7 @@ describe('image question selection (S13)', () => {
           {
             id: 'img-no-media',
             category: 'geografija',
+            difficulty: 'easy',
             type: 'image',
             prompt: 'P2',
             answers: ['T1'],
@@ -161,6 +166,7 @@ describe('image question selection (S13)', () => {
           {
             id: 'img-http',
             category: 'geografija',
+            difficulty: 'easy',
             type: 'image',
             prompt: 'P3',
             answers: ['T1'],
@@ -170,6 +176,7 @@ describe('image question selection (S13)', () => {
           {
             id: 'img-no-alt',
             category: 'geografija',
+            difficulty: 'easy',
             type: 'image',
             prompt: 'P4',
             answers: ['T1'],
@@ -179,6 +186,7 @@ describe('image question selection (S13)', () => {
           {
             id: 'img-answer-missing',
             category: 'geografija',
+            difficulty: 'easy',
             type: 'image',
             prompt: 'P5',
             answers: ['Nope'],

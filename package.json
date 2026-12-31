@@ -11,6 +11,9 @@
     "build:web": "vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "pretest:ui": "npm run build",
+    "test:ui": "playwright test -c tests/ui/playwright.config.ts",
+    "test:ui:update": "playwright test -c tests/ui/playwright.config.ts --update-snapshots",
     "validate:questions": "ajv validate --spec=draft2020 -s schemas/question-pack.v1.schema.json -d \"data/questions/*.json\" --all-errors",
     "questions:check": "node scripts/questions.mjs check",
     "questions:ai": "node scripts/questions.mjs ai"
@@ -21,6 +24,7 @@
     "ws": "^8.23.4"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@types/node": "^26.6.12",
     "@types/ws": "^8.18.2",
     "ajv": "^8.21.0",

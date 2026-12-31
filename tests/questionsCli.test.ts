@@ -1,13 +1,15 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import {
+  USAGE,
   appendLog,
   buildLogRecord,
   buildPrompt,
+  deriveLabel,
   filterAndDedupe,
   formatUsageSummary,
   generateAndAppend,
@@ -16,8 +18,11 @@ import {
   parseEnvFile,
   parseResponse,
   readCumulativeCost,
+  resolveLlmConfig,
   runAi,
   validatePack,
+  validateQuestion,
+  writePackAtomic,
   type LogRecord,
   type QuestionPackFile,
   type QuestionRecord,
@@ -115,6 +120,29 @@ describe('validatePack cross-field rules', () => {
   });
 });
 
+describe('cross-field messages win over schema errors (B020)', () => {
+  it('keeps the readable fibbage lines instead of the raw ajv messages', () => {
+    const broken = structuredClone(seedPack);
+    const fibbage = broken.questions[2]!;
+    fibbage.prompt = 'Vilnius įsikūręs prie Neries upės.';
+    fibbage.choices = ['Neris', 'Nemunas'];
+
+    const result = validatePack(broken);
+    expect(result.ok).toBe(false);
+    const problems = result.problems.join('\n');
+    expect(problems).toContain('questions[2].prompt: fibbage prompt must contain "___"');
+    expect(problems).toContain('questions[2].choices: fibbage questions must not have choices');
+    expect(problems).not.toContain('boolean schema is false');
+    expect(problems).not.toContain('must match pattern');
+
+    const single = validateQuestion(fibbage).join('\n');
+    expect(single).toContain('prompt: fibbage prompt must contain "___"');
+    expect(single).toContain('choices: fibbage questions must not have choices');
+    expect(single).not.toContain('boolean schema is false');
+    expect(single).not.toContain('must match pattern');
+  });
+});
+
 describe('buildPrompt', () => {
   it('contains the schema, the existing ids and the Lithuanian tone rules', () => {
     const { system, user } = buildPrompt({
@@ -142,6 +170,27 @@ describe('buildPrompt', () => {
     expect(user).toContain('Exactly 1 question ');
     expect(system).toContain('(none yet)');
   });
+
+  it('carries the proper-names rule with one correct and one wrong example (D047)', () => {
+    const { system } = buildPrompt({ schema, category: 'filmas', count: 1 });
+
+    expect(system).toContain('Proper names stay in their original language');
+    expect(system).toContain('film, song, album, book, game, brand, organisation and foreign person names');
+    expect(system).toContain('are never translated');
+    expect(system).toContain('Lithuanian names (people, places, works) stay Lithuanian');
+    expect(system).toContain('natural Lithuanian case endings');
+    expect(system).toContain('uninflected in quotes');
+    expect(system).toContain('Correct example: "Kas režisavo filmą „The Godfather“?"');
+    expect(system).toContain('Wrong example: "Kas režisavo filmą „Krikštatėvis“?"');
+  });
+
+  it('states the fibbage and true_false rules without claiming enforcement (B021)', () => {
+    const { system } = buildPrompt({ schema, category: 'geografija', count: 1 });
+    expect(system).not.toContain('which the validator also enforces');
+    expect(system).not.toContain('contains ___ exactly once');
+    expect(system).toContain('fibbage: prompt contains ___');
+    expect(system).toContain('The validator does not enforce the two Tiesa/Netiesa strings');
+  });
 });
 
 describe('parseResponse', () => {
@@ -164,6 +213,12 @@ describe('parseResponse', () => {
 
   it('throws on a reply that is not json', () => {
     expect(() => parseResponse('Atsiprašau, negaliu')).toThrow(/not valid JSON/);
+  });
+
+  it('throws on a JSON object reply without a questions array (B022)', () => {
+    expect(() => parseResponse(JSON.stringify({ pack: 'lt-temp' }))).toThrow(
+      /must be a JSON array of questions/,
+    );
   });
 });
 
@@ -312,6 +367,7 @@ describe('generateAndAppend', () => {
       'geografija-201',
     ]);
     expect(validatePack(written)).toEqual({ ok: true, problems: [] });
+    expect(existsSync(`${packPath}.tmp`)).toBe(false);
   });
 
   it('creates the pack file when it is missing', async () => {
@@ -383,6 +439,75 @@ describe('generateAndAppend', () => {
     expect(failRecord.error).toContain('HTTP 401');
     expect(failRecord.replyText).toBeNull();
     expect(failRecord.packQuestionCount).toBeNull();
+  });
+});
+
+describe('chat request timeout (B024)', () => {
+  it('passes a 120 s AbortSignal timeout on the chat request', async () => {
+    const dir = makeTempDir();
+    const signals: Array<AbortSignal | null | undefined> = [];
+    const fetchImpl = (async (_url: string | URL | Request, init?: RequestInit) => {
+      signals.push(init?.signal);
+      return {
+        ok: true,
+        status: 200,
+        statusText: 'OK',
+        json: async () => ({ choices: [{ message: { content: '[]' } }] }),
+        text: async () => '',
+      } as unknown as Response;
+    }) as unknown as typeof fetch;
+
+    const timeoutSpy = vi.spyOn(AbortSignal, 'timeout');
+    try {
+      await generateAndAppend({
+        packSlug: 'lt-temp',
+        category: 'geografija',
+        count: 1,
+        packPath: path.join(dir, 'lt-temp.json'),
+        apiKey: 'test-key',
+        fetchImpl,
+        logPath: path.join(dir, 'logs', 'questions-ai.jsonl'),
+      });
+      expect(timeoutSpy).toHaveBeenCalledWith(120_000);
+    } finally {
+      timeoutSpy.mockRestore();
+    }
+    expect(signals).toHaveLength(1);
+    expect(signals[0]).toBeInstanceOf(AbortSignal);
+  });
+});
+
+describe('writePackAtomic (B026)', () => {
+  it('writes through a .tmp sibling and leaves no temp file behind', () => {
+    const dir = makeTempDir();
+    const target = path.join(dir, 'pack.json');
+    writeFileSync(target, 'old', 'utf8');
+
+    writePackAtomic(target, 'new content\n');
+
+    expect(readFileSync(target, 'utf8')).toBe('new content\n');
+    expect(existsSync(`${target}.tmp`)).toBe(false);
+  });
+
+  it('leaves the existing pack untouched when the temporary write fails', () => {
+    const dir = makeTempDir();
+    const target = path.join(dir, 'pack.json');
+    writeFileSync(target, 'old', 'utf8');
+    mkdirSync(`${target}.tmp`);
+
+    expect(() => writePackAtomic(target, 'new content\n')).toThrow();
+    expect(readFileSync(target, 'utf8')).toBe('old');
+  });
+
+  it('removes the temp file when the rename itself fails (B051)', () => {
+    const dir = makeTempDir();
+    const target = path.join(dir, 'pack.json');
+    // A directory at the destination path makes the rename throw after the write.
+    mkdirSync(target);
+    writeFileSync(path.join(target, 'keep'), 'x');
+
+    expect(() => writePackAtomic(target, 'new content\n')).toThrow();
+    expect(existsSync(`${target}.tmp`)).toBe(false);
   });
 });
 
@@ -698,6 +823,55 @@ describe('generateAndAppend input guards', () => {
     expect(calls).toHaveLength(0);
     expect(existsSync(packPath)).toBe(false);
   });
+
+  it('rejects a count outside 1..50 and an unknown type or difficulty before any request (B049)', async () => {
+    const dir = makeTempDir();
+    const packPath = path.join(dir, 'lt-temp.json');
+    const { calls, impl } = recordingFetch();
+    const base = { packSlug: 'lt-temp', category: 'geografija', packPath, apiKey: 'test-key', fetchImpl: impl };
+
+    await expect(generateAndAppend({ ...base, count: 0 })).rejects.toThrow(
+      /--count must be a positive integer, got "0"/,
+    );
+    await expect(generateAndAppend({ ...base, count: 51 })).rejects.toThrow(
+      /--count must be at most 50, got "51"/,
+    );
+    await expect(generateAndAppend({ ...base, count: 1, type: 'crossword' })).rejects.toThrow(
+      /--type must be one of: multiple_choice, true_false, fibbage, image, audio, got "crossword"/,
+    );
+    await expect(generateAndAppend({ ...base, count: 1, difficulty: 'hrad' })).rejects.toThrow(
+      /--difficulty must be one of: easy, medium, hard, got "hrad"/,
+    );
+
+    expect(calls).toHaveLength(0);
+    expect(existsSync(packPath)).toBe(false);
+  });
+});
+
+describe('resolveLlmConfig (B022)', () => {
+  it('uses the documented defaults and the OPENROUTER_API_KEY fallback', () => {
+    expect(resolveLlmConfig({})).toEqual({
+      apiKey: '',
+      baseUrl: 'https://openrouter.ai/api/v1',
+      model: 'deepseek/deepseek-v4.1-flash-1214',
+    });
+    expect(resolveLlmConfig({ OPENROUTER_API_KEY: 'or-key' })).toEqual({
+      apiKey: 'or-key',
+      baseUrl: 'https://openrouter.ai/api/v1',
+      model: 'deepseek/deepseek-v4.1-flash-1214',
+    });
+    expect(
+      resolveLlmConfig({ LLM_API_KEY: 'llm-key', OPENROUTER_API_KEY: 'or-key' }).apiKey,
+    ).toBe('llm-key');
+  });
+});
+
+describe('deriveLabel (B029)', () => {
+  it('capitalises a single-word slug and documents --label for multi-word ones', () => {
+    expect(deriveLabel('gamta')).toBe('Gamta');
+    expect(USAGE).toContain('--label');
+    expect(USAGE).toContain('single-word slug');
+  });
 });
 
 describe('parseEnvFile', () => {
@@ -713,7 +887,7 @@ describe('parseEnvFile', () => {
   });
 });
 
-describe('questions:ai argument handling', () => {
+describe('questions CLI argument handling', () => {
   // An empty key in the environment stops loadEnvFile from reading a host .env and makes any
   // accidental request fail locally instead of reaching the API.
   const offlineEnv = { ...process.env, LLM_API_KEY: '', OPENROUTER_API_KEY: '' };
@@ -748,6 +922,131 @@ describe('questions:ai argument handling', () => {
     const result = runCli(['ai', '--help']);
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('Usage:');
+  });
+
+  it('honours --help for questions:check and exits 0 (B028)', () => {
+    const result = runCli(['check', '--help']);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('Usage:');
+    expect(result.stderr).not.toContain('needs a pack path');
+
+    // B052: as in `questions:ai`, --help wins over the listed packs: usage, no validation.
+    const withPack = runCli(['check', 'tests/fixtures/questions/lt-basics.json', '--help']);
+    expect(withPack.status).toBe(0);
+    expect(withPack.stdout).toContain('Usage:');
+    expect(withPack.stdout).not.toContain('valid (');
+    expect(withPack.stderr).not.toContain('invalid');
+  });
+
+  it('caps --count at 50 and rejects unknown --type/--difficulty values (B025)', () => {
+    const tooMany = runCli(['ai', '--pack', 'lt-temp', '--category', 'geografija', '--count', '51']);
+    expect(tooMany.status).not.toBe(0);
+    expect(tooMany.stderr).toContain('--count must be at most 50');
+
+    const badType = runCli([
+      'ai', '--pack', 'lt-temp', '--category', 'geografija', '--count', '1', '--type', 'crossword',
+    ]);
+    expect(badType.status).not.toBe(0);
+    expect(badType.stderr).toContain('--type must be one of: multiple_choice, true_false, fibbage, image, audio');
+
+    const badDifficulty = runCli([
+      'ai', '--pack', 'lt-temp', '--category', 'geografija', '--count', '1', '--difficulty', 'hrad',
+    ]);
+    expect(badDifficulty.status).not.toBe(0);
+    expect(badDifficulty.stderr).toContain('--difficulty must be one of: easy, medium, hard');
+
+    // The boundary value is accepted and only stops at the missing API key offline.
+    const atCap = runCli(['ai', '--pack', 'lt-temp', '--category', 'geografija', '--count', '50']);
+    expect(atCap.stderr).not.toContain('--count must be at most');
+    expect(atCap.stderr).toContain('needs an API key');
+  });
+});
+
+describe('questions:ai kept-zero output (B023)', () => {
+  it('prints nothing written when no candidate survives', async () => {
+    const dir = makeTempDir();
+    const logPath = path.join(dir, 'logs', 'questions-ai.jsonl');
+    const invalid = generatedQuestion({ answers: ['Nope'] });
+    const fetchImpl = (async () => ({
+      ok: true,
+      status: 200,
+      statusText: 'OK',
+      json: async () => ({
+        choices: [{ message: { content: JSON.stringify([invalid]) } }],
+      }),
+      text: async () => '',
+    })) as unknown as typeof fetch;
+
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      const code = await runAi(
+        ['--pack', 'lt-s15-kept-zero', '--category', 'geografija', '--count', '1'],
+        {
+          env: {
+            LLM_API_KEY: 'test-key',
+            LLM_BASE_URL: 'http://localhost:9/v1',
+            LLM_MODEL: 'test-model',
+          },
+          fetchImpl,
+          logPath,
+        },
+      );
+      expect(code).toBe(0);
+      const output = logSpy.mock.calls.map((args) => args.join(' ')).join('\n');
+      expect(output).toContain('kept 0, dropped 1 (nothing written)');
+      expect(output).not.toContain('->');
+    } finally {
+      logSpy.mockRestore();
+    }
+    expect(existsSync(path.join(projectRoot, 'data', 'questions', 'lt-s15-kept-zero.json'))).toBe(false);
+  });
+});
+
+describe('questions:ai --label (B053)', () => {
+  it('passes --label through to the prompt and the log record', async () => {
+    const dir = makeTempDir();
+    const logPath = path.join(dir, 'logs', 'questions-ai.jsonl');
+    const fetchImpl = (async () => ({
+      ok: true,
+      status: 200,
+      statusText: 'OK',
+      json: async () => ({ choices: [{ message: { content: '[]' } }] }),
+      text: async () => '',
+    })) as unknown as typeof fetch;
+
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      const code = await runAi(
+        [
+          '--pack',
+          'lt-s15-label',
+          '--category',
+          'geografija',
+          '--count',
+          '1',
+          '--label',
+          'Geografija ir gamta',
+        ],
+        {
+          env: {
+            LLM_API_KEY: 'test-key',
+            LLM_BASE_URL: 'http://localhost:9/v1',
+            LLM_MODEL: 'test-model',
+          },
+          fetchImpl,
+          logPath,
+        },
+      );
+      expect(code).toBe(0);
+    } finally {
+      logSpy.mockRestore();
+    }
+
+    const record = JSON.parse(readFileSync(logPath, 'utf8').trim()) as LogRecord;
+    expect(record.messages.user).toContain('(label: "Geografija ir gamta")');
+    expect(
+      existsSync(path.join(projectRoot, 'data', 'questions', 'lt-s15-label.json')),
+    ).toBe(false);
   });
 });
 

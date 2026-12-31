@@ -4,17 +4,24 @@
 // the emitted events to WebSocket frames.
 
 import {
+  DEFAULT_QUESTION_COUNT,
+  DIFFICULTY_CHOICES,
   FIBREVEAL_DURATION_MS,
   IMAGE_READY_TIMEOUT_MS,
   MAX_LIE_LENGTH,
+  QUESTION_COUNTS,
   QUESTION_DURATIONS_MS,
   QUESTION_DURATION_MS,
+  RECENT_QUESTION_LIMIT,
   REVEAL_DURATION_MS,
   SCOREBOARD_DURATION_MS,
+  type DifficultyChoice,
   type FibRevealMessage,
   type FibRevealOption,
   type GameMode,
   type GamePhase,
+  type QuestionCount,
+  type QuestionDifficulty,
   type LieMessage,
   type PhoneFibRevealMessage,
   type PhoneRevealMessage,
@@ -60,6 +67,8 @@ export interface ClassicQuestion {
   category: string;
   /** Lithuanian category label from the pack's `categories` map. */
   categoryLabel: string;
+  /** Difficulty from the pack (S16, D038); the lobby can filter on it. */
+  difficulty: QuestionDifficulty;
   type: QuestionType;
   prompt: string;
   answers: string[];
@@ -81,6 +90,7 @@ export interface FibbageQuestion {
   id: string;
   category: string;
   categoryLabel: string;
+  difficulty: QuestionDifficulty;
   type: 'fibbage';
   prompt: string;
   /** Every accepted truth; `answers[0]` is the option shown and scored as truth. */
@@ -95,18 +105,25 @@ export interface StartGameOptions {
   durationMs?: number;
   /** Category slugs to play; empty means every category. */
   categories: string[];
+  /** `mixed` plays every difficulty; the other three filter the pool (S16, D038). */
+  difficulty: DifficultyChoice;
+  /** How many questions to borrow from the shuffled pool (S16, D038). */
+  questionCount: QuestionCount;
 }
 
 /**
  * Validates the host's `startGame` frame. Returns null when the frame must be dropped:
  * a `durationMs` outside QUESTION_DURATIONS_MS, a `mode` other than `classic`/`fibbage`,
- * or a `categories` that is not an array of strings. A missing `durationMs` keeps the
- * default and a missing `mode` is `classic`. Unknown category slugs are kept here and
- * ignored when the question set is filtered.
+ * a `difficulty` outside DIFFICULTY_CHOICES, a `questionCount` outside QUESTION_COUNTS,
+ * or a `categories` that is not an array of strings. Missing fields keep the defaults:
+ * `durationMs` none, `mode` `classic`, `difficulty` `mixed`, `questionCount` 10. Unknown
+ * category slugs are kept here and ignored when the question set is filtered.
  */
 export function parseStartGameOptions(raw: {
   mode?: unknown;
   durationMs?: unknown;
+  difficulty?: unknown;
+  questionCount?: unknown;
   categories?: unknown;
 }): StartGameOptions | null {
   let mode: GameMode = 'classic';
@@ -122,6 +139,18 @@ export function parseStartGameOptions(raw: {
     durationMs = raw.durationMs;
   }
 
+  let difficulty: DifficultyChoice = 'mixed';
+  if (raw.difficulty !== undefined) {
+    if (!(DIFFICULTY_CHOICES as readonly unknown[]).includes(raw.difficulty)) return null;
+    difficulty = raw.difficulty as DifficultyChoice;
+  }
+
+  let questionCount: QuestionCount = DEFAULT_QUESTION_COUNT;
+  if (raw.questionCount !== undefined) {
+    if (!(QUESTION_COUNTS as readonly unknown[]).includes(raw.questionCount)) return null;
+    questionCount = raw.questionCount as QuestionCount;
+  }
+
   let categories: string[] = [];
   if (raw.categories !== undefined) {
     if (!Array.isArray(raw.categories)) return null;
@@ -129,7 +158,9 @@ export function parseStartGameOptions(raw: {
     categories = [...raw.categories];
   }
 
-  return durationMs === undefined ? { mode, categories } : { mode, durationMs, categories };
+  return durationMs === undefined
+    ? { mode, categories, difficulty, questionCount }
+    : { mode, durationMs, categories, difficulty, questionCount };
 }
 
 /** Questions whose category is in `categories`; an empty list keeps every one. */
@@ -140,6 +171,15 @@ export function filterQuestionsByCategory<T extends { category: string }>(
   if (categories.length === 0) return [...questions];
   const wanted = new Set(categories);
   return questions.filter((question) => wanted.has(question.category));
+}
+
+/** Questions of the chosen difficulty; `mixed` keeps every one (S16, D038). */
+export function filterQuestionsByDifficulty<T extends { difficulty: QuestionDifficulty }>(
+  questions: readonly T[],
+  difficulty: DifficultyChoice,
+): T[] {
+  if (difficulty === 'mixed') return [...questions];
+  return questions.filter((question) => question.difficulty === difficulty);
 }
 
 /**
@@ -287,6 +327,12 @@ function parseImageMedia(raw: unknown): { imageUrl: string; imageAlt: string } |
   return { imageUrl: media.image, imageAlt: media.alt };
 }
 
+/** Reads the pack's `difficulty` (S16, D038); anything but easy/medium/hard is malformed. */
+function parseDifficulty(raw: unknown): QuestionDifficulty | null {
+  if (raw === 'easy' || raw === 'medium' || raw === 'hard') return raw;
+  return null;
+}
+
 function parseClassicQuestion(
   raw: unknown,
   categoryLabels: Record<string, string>,
@@ -302,6 +348,8 @@ function parseClassicQuestion(
   }
   if (typeof question.id !== 'string' || question.id === '') return null;
   if (typeof question.category !== 'string' || question.category === '') return null;
+  const difficulty = parseDifficulty(question.difficulty);
+  if (difficulty === null) return null;
   if (typeof question.prompt !== 'string' || question.prompt.trim() === '') return null;
   if (!Array.isArray(question.choices) || question.choices.length < 2) return null;
   if (!question.choices.every((choice): choice is string => typeof choice === 'string' && choice.trim() !== '')) {
@@ -321,6 +369,7 @@ function parseClassicQuestion(
     category: question.category,
     // The pack's `categories` map carries the Lithuanian label; the slug is the fallback.
     categoryLabel: categoryLabels[question.category] ?? question.category,
+    difficulty,
     type: question.type,
     prompt: question.prompt,
     answers,
@@ -354,6 +403,8 @@ function parseFibbageQuestion(
   if (question.type !== 'fibbage') return null;
   if (typeof question.id !== 'string' || question.id === '') return null;
   if (typeof question.category !== 'string' || question.category === '') return null;
+  const difficulty = parseDifficulty(question.difficulty);
+  if (difficulty === null) return null;
   if (typeof question.prompt !== 'string' || question.prompt.trim() === '') return null;
   if (!Array.isArray(question.answers)) return null;
   if (!question.answers.every((answer): answer is string => typeof answer === 'string' && answer.trim() !== '')) {
@@ -365,6 +416,7 @@ function parseFibbageQuestion(
     id: question.id,
     category: question.category,
     categoryLabel: categoryLabels[question.category] ?? question.category,
+    difficulty,
     type: 'fibbage',
     prompt: question.prompt,
     answers,
@@ -460,6 +512,12 @@ export class Game {
   private readonly connected = new Set<string>();
   /** Ranks from the previous scoreboard; null until the first one is emitted. */
   private previousRanks: Map<string, number> | null = null;
+  /**
+   * Ids of the most recently shown questions, newest last, at most
+   * RECENT_QUESTION_LIMIT (S17, D039). Shared by classic and fibbage, across games and
+   * `playAgain`; server-side only, never part of a protocol frame.
+   */
+  private readonly recentQuestions: string[] = [];
   private timer: unknown = null;
   private disposed = false;
 
@@ -483,11 +541,21 @@ export class Game {
     return this.phaseValue;
   }
 
-  /** Number of questions in the running (or last) game, after the category filter. */
+  /** Number of questions the running (or last) game planned, after the filters and cap. */
   get questionCount(): number {
     return this.mode === 'fibbage'
       ? this.playFibbageQuestions.length
       : this.playQuestions.length;
+  }
+
+  /**
+   * Ids of the most recently shown questions of this room, newest last (S17, D039).
+   * A snapshot for the server and its tests only; it never travels in a client frame.
+   *
+   * @internal Not a supported seam: it exists so tests can observe the room's memory.
+   */
+  get recentQuestionIds(): readonly string[] {
+    return [...this.recentQuestions];
   }
 
   /** The open question for a TV that (re)connects mid-question; null in other phases. */
@@ -574,10 +642,12 @@ export class Game {
       this.roster.delete(playerId);
       this.participants.delete(playerId);
       this.scores.delete(playerId);
+      this.forgetPreviousRank(playerId);
     }
 
-    // New roster members join the game only between games; during a run they spectate.
-    const acceptingPlayers = this.phaseValue === 'lobby' || this.phaseValue === 'finished';
+    // New roster members join the game only in the lobby; during a run and in `finished`
+    // they spectate the game that just ended (B008), and `playAgain` lets them in.
+    const acceptingPlayers = this.phaseValue === 'lobby';
     for (const player of players) {
       if (this.participants.has(player.playerId)) continue;
       if (!acceptingPlayers) continue;
@@ -613,22 +683,37 @@ export class Game {
   }
 
   /**
-   * Opens the first question of the chosen mode, duration and categories (S07, S09).
-   * Returns false when not in `lobby` or when the filtered set is empty; a failed start
-   * leaves the room exactly as it was.
+   * Opens the first question of the chosen mode, duration, categories, difficulty and
+   * question count (S07, S09, S16). The filtered pool is shuffled with the injected random
+   * (Fisher-Yates) and the game borrows up to `questionCount` questions from it; a pool
+   * smaller than the requested count still starts and plays what exists, and `total` in
+   * the frames is that planned count. Questions whose id is in the recent list are
+   * excluded first (S17, D039), relaxing the oldest recent ids only when the pool would
+   * otherwise be too small. Returns false when not in `lobby` or when the filtered pool is
+   * empty; a failed start leaves the room exactly as it was.
    */
   start(options: Partial<StartGameOptions> = {}): boolean {
     if (this.phaseValue !== 'lobby') return false;
     const mode: GameMode = options.mode ?? 'classic';
     const categories = options.categories ?? [];
+    const difficulty = options.difficulty ?? 'mixed';
+    const questionCount = options.questionCount ?? DEFAULT_QUESTION_COUNT;
     if (mode === 'fibbage') {
-      const fibbage = filterQuestionsByCategory(this.fibbageQuestions, categories);
-      if (fibbage.length === 0) return false;
-      this.playFibbageQuestions = fibbage;
+      const pool = filterQuestionsByDifficulty(
+        filterQuestionsByCategory(this.fibbageQuestions, categories),
+        difficulty,
+      );
+      const drawn = this.drawQuestions(pool, questionCount);
+      if (drawn === null) return false;
+      this.playFibbageQuestions = drawn;
     } else {
-      const questions = filterQuestionsByCategory(this.questions, categories);
-      if (questions.length === 0) return false;
-      this.playQuestions = questions;
+      const pool = filterQuestionsByDifficulty(
+        filterQuestionsByCategory(this.questions, categories),
+        difficulty,
+      );
+      const drawn = this.drawQuestions(pool, questionCount);
+      if (drawn === null) return false;
+      this.playQuestions = drawn;
     }
     this.mode = mode;
     this.questionDurationMs = options.durationMs ?? this.defaultQuestionDurationMs;
@@ -814,10 +899,72 @@ export class Game {
 
   // Internals -------------------------------------------------------------
 
+  /**
+   * Draws the game's questions (S16, S17): the filtered pool without the recent ids,
+   * shuffled with the injected random and capped at `questionCount`. If fewer than
+   * `min(questionCount, pool.length)` questions remain, the oldest recent ids are dropped
+   * one by one until enough do, so a small pool never refuses to start. Only a recent id
+   * that is in this pool is dropped, so a short or filtered pool never forgets ids from
+   * another mode (B061), and the relaxation works on a local copy written back only after
+   * the draw succeeds. Returns null when the pool is empty.
+   */
+  private drawQuestions<T extends { id: string }>(
+    pool: readonly T[],
+    questionCount: number,
+  ): T[] | null {
+    if (pool.length === 0) return null;
+    const needed = Math.min(questionCount, pool.length);
+    // How many pool entries each id has, so relaxing one id costs no re-filter (B062).
+    const poolCounts = new Map<string, number>();
+    for (const question of pool) {
+      poolCounts.set(question.id, (poolCounts.get(question.id) ?? 0) + 1);
+    }
+    const recent = [...this.recentQuestions];
+    const excluded = new Set(recent);
+    let availableCount = 0;
+    for (const question of pool) {
+      if (!excluded.has(question.id)) availableCount += 1;
+    }
+    const dropped = new Set<string>();
+    let dropIndex = 0;
+    while (availableCount < needed && dropIndex < recent.length) {
+      const oldest = recent[dropIndex];
+      dropIndex += 1;
+      if (oldest === undefined) break;
+      const inPool = poolCounts.get(oldest);
+      // An id outside this pool cannot be why the draw is short; dropping it would only
+      // forget it for the next game (B061).
+      if (inPool === undefined) continue;
+      dropped.add(oldest);
+      excluded.delete(oldest);
+      availableCount += inPool;
+    }
+    const drawn = shuffleList(
+      pool.filter((question) => !excluded.has(question.id)),
+      this.random,
+    ).slice(0, questionCount);
+    if (dropped.size > 0) {
+      const relaxed = recent.filter((id) => !dropped.has(id));
+      this.recentQuestions.splice(0, this.recentQuestions.length, ...relaxed);
+    }
+    return drawn;
+  }
+
+  /** Records a shown question's id as the newest, capping the list at the limit (S17). */
+  private rememberQuestion(questionId: string): void {
+    const existing = this.recentQuestions.indexOf(questionId);
+    if (existing >= 0) this.recentQuestions.splice(existing, 1);
+    this.recentQuestions.push(questionId);
+    if (this.recentQuestions.length > RECENT_QUESTION_LIMIT) {
+      this.recentQuestions.splice(0, this.recentQuestions.length - RECENT_QUESTION_LIMIT);
+    }
+  }
+
   private openQuestionAt(index: number): void {
     const source = this.playQuestions[index];
     if (source === undefined) return;
 
+    this.rememberQuestion(source.id);
     this.clearTimer();
     const { choices, correctIndex } = shuffleChoices(source, this.random);
     // S13: an image question waits for the TV's `imageReady`; the timer is not running yet.
@@ -955,7 +1102,9 @@ export class Game {
     this.openLie = null;
     this.openVote = null;
     this.fibReveal = null;
-    const message = this.buildScoreboard();
+    // B004: the frame carries the server deadline, so a reconnecting TV shows the time left.
+    const endsAt = this.clock.now() + this.scoreboardDurationMs;
+    const message = this.buildScoreboard(endsAt);
     this.lastScoreboard = message;
     this.emit({ type: 'phase' });
     this.emit({ type: 'scoreboard', message });
@@ -974,10 +1123,12 @@ export class Game {
     this.openLie = null;
     this.openVote = null;
     this.fibReveal = null;
-    const message = this.buildScoreboard();
+    const message = this.buildScoreboard(null);
     this.lastScoreboard = message;
-    this.emit({ type: 'phase' });
+    // B006: the final standings land before the phase frame, so the clients repaint the
+    // podium with the real scores instead of flashing the previous scoreboard.
     this.emit({ type: 'scoreboard', message });
+    this.emit({ type: 'phase' });
   }
 
   private openNextQuestion(index: number): void {
@@ -990,6 +1141,7 @@ export class Game {
     const source = this.playFibbageQuestions[index];
     if (source === undefined) return;
 
+    this.rememberQuestion(source.id);
     this.clearTimer();
     const endsAt = this.clock.now() + this.questionDurationMs;
     const message: LieMessage = {
@@ -1101,9 +1253,14 @@ export class Game {
     for (const optionId of votes.values()) {
       counts[optionId] = (counts[optionId] ?? 0) + 1;
     }
-    for (const [playerId, optionId] of votes) {
-      if (optionId === truthIndex) {
-        points[playerId] = (points[playerId] ?? 0) + FIBGAGE_TRUTH_POINTS;
+    // B012: a round with no lie at all pays no truth bonus; the truth option stays
+    // votable and the reveal still shows its votes.
+    const hasLie = open.options.some((option) => !option.isTruth);
+    if (hasLie) {
+      for (const [playerId, optionId] of votes) {
+        if (optionId === truthIndex) {
+          points[playerId] = (points[playerId] ?? 0) + FIBGAGE_TRUTH_POINTS;
+        }
       }
     }
     // Every author of a merged lie gets +500 for each vote the merged lie received.
@@ -1160,12 +1317,26 @@ export class Game {
   }
 
   /**
+   * Moves the previous ranks of a player who left the roster. Every player who was below
+   * them moves up one rank, so a removal never shows as an earned rank change (B009).
+   */
+  private forgetPreviousRank(playerId: string): void {
+    if (this.previousRanks === null) return;
+    const removed = this.previousRanks.get(playerId);
+    this.previousRanks.delete(playerId);
+    if (removed === undefined) return;
+    for (const [otherId, rank] of this.previousRanks) {
+      if (rank > removed) this.previousRanks.set(otherId, rank - 1);
+    }
+  }
+
+  /**
    * Standings of the participants: score descending, ties broken by number ascending.
    * Rank is 1 + the count of strictly higher scores, so ties share a rank and the next
    * player skips ahead. `deltaRank` compares with the previous scoreboard; 0 before the
-   * first one.
+   * first one. `endsAt` is the scoreboard countdown deadline (B004), null at `finished`.
    */
-  private buildScoreboard(): ScoreboardMessage {
+  private buildScoreboard(endsAt: number | null): ScoreboardMessage {
     const rows = [...this.participants]
       .map((playerId) => {
         const entry = this.roster.get(playerId);
@@ -1190,7 +1361,7 @@ export class Game {
       return { ...row, deltaRank: previous === undefined ? 0 : previous - rank };
     });
     this.previousRanks = ranks;
-    return { type: 'scoreboard', standings };
+    return { type: 'scoreboard', standings, endsAt };
   }
 
   /** The question ends early only when at least one participant is connected and all answered. */

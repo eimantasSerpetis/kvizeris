@@ -10,6 +10,15 @@ export const MAX_LIE_LENGTH = 80;
 export const QUESTION_DURATIONS_MS = [10_000, 20_000, 30_000, 45_000] as const;
 export type QuestionDurationMs = (typeof QUESTION_DURATIONS_MS)[number];
 export const QUESTION_DURATION_MS = 20_000;
+/** Question difficulties a pack can carry (D016); the lobby also offers `mixed` (S16). */
+export type QuestionDifficulty = 'easy' | 'medium' | 'hard';
+/** The lobby's difficulty choice: `mixed` plays every difficulty (S16, D038). */
+export type DifficultyChoice = 'mixed' | QuestionDifficulty;
+export const DIFFICULTY_CHOICES: readonly DifficultyChoice[] = ['mixed', 'easy', 'medium', 'hard'];
+// How many questions a round plays; the host picks one of these in the lobby (S16, D038).
+export const QUESTION_COUNTS = [5, 10, 15, 20] as const;
+export type QuestionCount = (typeof QUESTION_COUNTS)[number];
+export const DEFAULT_QUESTION_COUNT: QuestionCount = 10;
 export const REVEAL_DURATION_MS = 5_000;
 export const SCOREBOARD_DURATION_MS = 6_000;
 // Fibbage reveal is fixed at 8 s, whatever the host's round duration (S09).
@@ -17,6 +26,9 @@ export const FIBREVEAL_DURATION_MS = 8_000;
 // Image questions (S13, D033): the server starts the round timer on its own when the TV
 // has not reported the image loaded and painted within this long.
 export const IMAGE_READY_TIMEOUT_MS = 12_000;
+// Recent-question memory (S17, D039): each room remembers the ids of its last shown
+// questions in memory and excludes them from the next draw. Never sent to clients.
+export const RECENT_QUESTION_LIMIT = 20;
 
 // Five hues in the R5 palette; colour is always paired with a shape and a number badge.
 export const PLAYER_HUES = ['#6C4CE0', '#35C6E8', '#2FBF71', '#E4572E', '#FFC145'] as const;
@@ -39,6 +51,24 @@ export type GamePhase =
 
 /** The two game modes; the lobby defaults to `classic` (S09). */
 export type GameMode = 'classic' | 'fibbage';
+
+/**
+ * The lobby's starting option values (S18): the TV resets to them after a game and the
+ * co-host phone seeds its controls from the same defaults.
+ */
+export interface LobbyOptions {
+  mode: GameMode;
+  durationMs: QuestionDurationMs;
+  difficulty: DifficultyChoice;
+  questionCount: QuestionCount;
+}
+
+export const DEFAULT_LOBBY_OPTIONS: LobbyOptions = {
+  mode: 'classic',
+  durationMs: QUESTION_DURATION_MS,
+  difficulty: 'mixed',
+  questionCount: DEFAULT_QUESTION_COUNT,
+};
 
 /**
  * Question types in a pack (D016). Classic plays multiple_choice, true_false and image
@@ -65,6 +95,8 @@ export interface PlayerView {
   shape: PlayerShape;
   score: number;
   connected: boolean;
+  /** True for the room's one co-host (S18, D040); the TV marks the row with it. */
+  cohost: boolean;
 }
 
 // Phone -> server ---------------------------------------------------------
@@ -113,20 +145,35 @@ export interface HostRequest {
 }
 
 /**
- * Host -> server in `lobby` (S07, S09). `durationMs` must be one of QUESTION_DURATIONS_MS
+ * Host (or the co-host's socket, S18) -> server in `lobby` (S07, S09). `durationMs` must
+ * be one of QUESTION_DURATIONS_MS
  * (missing -> 20000); `categories` are pack category slugs (missing or empty = all);
- * `mode` is `classic` (missing) or `fibbage`. The server drops the frame on any other value.
+ * `mode` is `classic` (missing) or `fibbage`; `difficulty` is `mixed` (missing) or one of
+ * the three difficulties (S16, D038); `questionCount` is one of QUESTION_COUNTS (missing ->
+ * 10). The server drops the frame on any other value.
  */
 export interface StartGameRequest {
   type: 'startGame';
   mode?: GameMode;
   durationMs?: QuestionDurationMs;
+  difficulty?: DifficultyChoice;
+  questionCount?: QuestionCount;
   categories?: string[];
 }
 
-/** Only valid from a host socket in `finished`; ignored otherwise. */
+/** Valid from a host socket or the co-host's socket in `finished` (S18); ignored otherwise. */
 export interface PlayAgainRequest {
   type: 'playAgain';
+}
+
+/**
+ * TV -> server (S18, D040): promote one player of the room to co-host, or clear the
+ * co-host with `null`. Accepted only from a host socket in `lobby` or `finished`; one
+ * co-host per room, so promoting another player replaces the previous one.
+ */
+export interface SetCohostRequest {
+  type: 'setCohost';
+  playerId: string | null;
 }
 
 /**
@@ -150,6 +197,7 @@ export type ClientMessage =
   | HostRequest
   | StartGameRequest
   | PlayAgainRequest
+  | SetCohostRequest
   | ImageReadyRequest;
 
 // Server -> phone ---------------------------------------------------------
@@ -170,6 +218,12 @@ export interface PhoneRoomMessage {
   players: PlayerView[];
   maxPlayers: number;
   hostConnected: boolean;
+  /** True only on the co-host's phone (S18); every other phone stays unchanged. */
+  youAreCohost: boolean;
+  /** Co-host only: the pack's categories for the lobby checkboxes (S18). */
+  categories?: CategoryOption[];
+  /** Co-host only: the lobby's starting option values (S18). */
+  lobbyDefaults?: LobbyOptions;
 }
 
 /**
@@ -205,10 +259,10 @@ export interface TvRoomMessage {
 }
 
 /**
- * Sent to the TV and to every connected phone when a question opens. For an image
- * question (S13) `endsAt` is null until the TV reports the image painted; the server then
- * starts the timer and sends `questionReady`. The image URL and its alt text are TV-only
- * fields and never travel in a phone frame.
+ * Sent to the TV when a question opens (the phone gets `PhoneQuestionMessage`). For an
+ * image question (S13) `endsAt` is null until the TV reports the image painted; the server
+ * then starts the timer and sends `questionReady`. The image URL and its alt text are
+ * TV-only fields and never travel in a phone frame.
  */
 export interface QuestionMessage {
   type: 'question';
@@ -224,6 +278,24 @@ export interface QuestionMessage {
   imageUrl?: string;
   /** TV only: Lithuanian alt text from the pack's `media.alt`. */
   imageAlt?: string;
+}
+
+/**
+ * The `question` frame as a phone receives it (S13, S19, D033, D041): the prompt and a
+ * boolean image flag, never the image URL, its alt text or the image bytes. The picture
+ * itself stays on the TV.
+ */
+export interface PhoneQuestionMessage {
+  type: 'question';
+  index: number;
+  total: number;
+  questionType: QuestionType;
+  prompt: string;
+  choices: string[];
+  /** Numeric once the round timer runs; null while an image question waits for the TV. */
+  endsAt: number | null;
+  /** True when the question has an image on the TV; the phone shows the hint (S19). */
+  hasImage: boolean;
 }
 
 /**
@@ -267,6 +339,8 @@ export interface LieMessage {
   /** The prompt with the `___` blank; phones need it to fill the blank (S09). */
   prompt: string;
   endsAt: number;
+  /** True when the question has an image on the TV (S19/S20); the phone shows a hint. */
+  hasImage?: boolean;
 }
 
 /**
@@ -280,6 +354,8 @@ export interface VoteMessage {
   prompt: string;
   options: string[];
   endsAt: number;
+  /** True when the question has an image on the TV (S19/S20); the phone shows a hint. */
+  hasImage?: boolean;
 }
 
 /** One option of the TV's fibbage reveal; `authorNickname` is null for the truth. */
@@ -326,6 +402,11 @@ export interface StandingEntry {
 export interface ScoreboardMessage {
   type: 'scoreboard';
   standings: StandingEntry[];
+  /**
+   * Server time when the next question opens (B004); null at `finished`, where the room
+   * waits for the host. A TV that reconnects mid-scoreboard reads the time left off it.
+   */
+  endsAt: number | null;
 }
 
 export interface ErrorMessage {

@@ -86,6 +86,7 @@ const FIB_A: FibbageQuestion = {
   id: 'geografija-003',
   category: 'geografija',
   categoryLabel: 'Geografija',
+  difficulty: 'easy',
   type: 'fibbage',
   prompt: 'Vilnius įsikūręs prie ___ upės.',
   answers: ['Neries', 'neries'],
@@ -95,6 +96,7 @@ const FIB_B: FibbageQuestion = {
   id: 'istorija-003',
   category: 'istorija',
   categoryLabel: 'Istorija',
+  difficulty: 'medium',
   type: 'fibbage',
   prompt: 'Lietuvos valstybės diena minima ___ mėnesio 6 dieną.',
   answers: ['Liepos', 'liepos'],
@@ -104,6 +106,7 @@ const CLASSIC_A: ClassicQuestion = {
   id: 'geografija-001',
   category: 'geografija',
   categoryLabel: 'Geografija',
+  difficulty: 'easy',
   type: 'multiple_choice',
   prompt: 'Kuri yra Lietuvos sostinė?',
   answers: ['Vilnius'],
@@ -155,7 +158,8 @@ function makeFibGame(
     questions: options.classicQuestions ?? [CLASSIC_A],
     fibbageQuestions,
     clock,
-    random: options.random ?? (() => 0.42),
+    // An identity random keeps pack order; the seeded tests below cover the shuffles.
+    random: options.random ?? (() => 0.999999),
     questionDurationMs: options.durationMs ?? 20_000,
     fibRevealDurationMs: options.fibRevealMs ?? 8_000,
     scoreboardDurationMs: options.scoreboardMs ?? 6_000,
@@ -211,12 +215,12 @@ describe('fibbage question selection (S09)', () => {
         categories: { geografija: 'Geografija', istorija: 'Istorija' },
         questions: [
           CLASSIC_A,
-          { id: 'f1', category: 'geografija', type: 'fibbage', prompt: 'P ___', answers: ['A'] },
-          { id: 'bad', category: 'geografija', type: 'fibbage', prompt: 'P ___', answers: [] },
-          { id: 'noprompt', category: 'geografija', type: 'fibbage', prompt: ' ', answers: ['A'] },
-          { id: 'noanswers', category: 'geografija', type: 'fibbage', prompt: 'P ___' },
-          { id: 'nocat', type: 'fibbage', prompt: 'P ___', answers: ['A'] },
-          { id: 'f2', category: 'istorija', type: 'fibbage', prompt: 'Q ___', answers: ['B', 'b'] },
+          { id: 'f1', category: 'geografija', difficulty: 'easy', type: 'fibbage', prompt: 'P ___', answers: ['A'] },
+          { id: 'bad', category: 'geografija', difficulty: 'easy', type: 'fibbage', prompt: 'P ___', answers: [] },
+          { id: 'noprompt', category: 'geografija', difficulty: 'easy', type: 'fibbage', prompt: ' ', answers: ['A'] },
+          { id: 'noanswers', category: 'geografija', difficulty: 'easy', type: 'fibbage', prompt: 'P ___' },
+          { id: 'nocat', difficulty: 'easy', type: 'fibbage', prompt: 'P ___', answers: ['A'] },
+          { id: 'f2', category: 'istorija', difficulty: 'medium', type: 'fibbage', prompt: 'Q ___', answers: ['B', 'b'] },
         ],
       },
     ];
@@ -435,6 +439,30 @@ describe('fibbage lie phase (S09)', () => {
     expect(harness.game.submitVote('p1', 0, optionIndex(vote, 'Neries'))).toBe(true);
     expect(harness.game.phase).toBe('fibreveal');
     expect(harness.fibReveals[0]?.points).toEqual({ p1: 1000, p2: 1000 });
+  });
+
+  it('pays no truth bonus when nobody submitted a lie (B012)', () => {
+    const harness = makeFibGame([FIB_A], [
+      { playerId: 'p1', nickname: 'Jonas' },
+      { playerId: 'p2', nickname: 'Aistė' },
+    ]);
+    harness.game.start({ mode: 'fibbage' });
+    // Nobody writes a lie: the lie timer opens a vote with the truth option only.
+    harness.clock.advance(20_000);
+    expect(harness.game.phase).toBe('vote');
+    const vote = harness.votes[0]!;
+    expect(vote.options).toEqual(['Neries']);
+
+    expect(harness.game.submitVote('p1', 0, 0)).toBe(true);
+    expect(harness.game.submitVote('p2', 0, 0)).toBe(true);
+    expect(harness.game.phase).toBe('fibreveal');
+    // No lie -> no truth points for anyone; the vote still shows on the reveal.
+    expect(harness.fibReveals[0]?.points).toEqual({ p1: 0, p2: 0 });
+    expect(harness.game.scoreOf('p1')).toBe(0);
+    expect(harness.game.scoreOf('p2')).toBe(0);
+    expect(harness.fibReveals[0]?.options).toEqual([
+      { text: 'Neries', votes: 2, isTruth: true, authorNickname: null },
+    ]);
   });
 });
 

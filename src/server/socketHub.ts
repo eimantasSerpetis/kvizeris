@@ -61,12 +61,17 @@ export function handleSocket(socket: WebSocket, registry: RoomRegistry): void {
       case 'playAgain':
         registry.playAgain(socket);
         break;
+      case 'setCohost':
+        // S18, D040: the TV promotes one player to co-host, or clears it with null.
+        registry.setCohost(socket, message.playerId);
+        break;
       case 'answer':
         registry.answer(socket, message.index, message.choice);
         break;
       case 'imageReady':
-        // S13: the TV reports the image painted (or failed); only a host socket counts.
-        registry.imageReady(socket, message.index);
+        // S13, B041: the TV reports the image painted (or failed); only a host socket
+        // counts and a non-boolean `failed` drops the frame.
+        registry.imageReady(socket, message.index, message.failed);
         break;
       case 'lie':
         // S09: fibbage lie text; validated and scored in the room's game.
