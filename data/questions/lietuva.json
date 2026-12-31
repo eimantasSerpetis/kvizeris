@@ -8890,12 +8890,12 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Ilgiausia Lietuvos upė yra ___.",
+      "prompt": "Užupio respublikos konstitucijoje įrašyta, kad katė neturi teisės ___.",
       "answers": [
-        "Nemunas"
+        "būti laiminga"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Užupio konstitucija"
       }
     },
     {
@@ -8903,12 +8903,14 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiausias Lietuvos ežeras yra ___.",
+      "prompt": "Kaune veikia muziejus, laikomas vieninteliu pasaulyje, skirtas ___.",
       "answers": [
-        "Drūkšiai"
+        "velniams",
+        "velniui",
+        "velnių"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Kauno velnių muziejus"
       }
     },
     {
@@ -8916,12 +8918,12 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos valstybinė valiuta yra ___.",
+      "prompt": "Statistikos duomenimis, dažniausia Lietuvos vyrų pavardė yra ___.",
       "answers": [
-        "euras"
+        "Kazlauskas"
       ],
       "source": {
-        "text": "Lietuvos bankas"
+        "text": "Lietuvos statistikos departamentas"
       }
     },
     {
@@ -8929,12 +8931,12 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos nacionalinė gėlė yra ___.",
+      "prompt": "Lietuvių kalboje, be vienaskaitos ir daugiskaitos, dar išlikusi ___.",
       "answers": [
-        "rūta"
+        "dviskaita"
       ],
       "source": {
-        "text": "Lietuvos etnokultūros centras"
+        "text": "Lietuvių kalbos gramatika"
       }
     },
     {
@@ -8942,13 +8944,12 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos nacionalinis paukštis yra ___.",
+      "prompt": "Žodis „nebeprisikiškiakopūsteliaujantiesiems“ susideda iš ___ raidžių.",
       "answers": [
-        "baltasis gandras",
-        "gandras"
+        "trisdešimt septynių"
       ],
       "source": {
-        "text": "Lietuvos ornitologų draugija"
+        "text": "Lietuvių kalbos institutas"
       }
     },
     {
@@ -8956,12 +8957,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos nacionalinis medis yra ___.",
+      "prompt": "Didysis kunigaikštis Vytautas krikšto metu buvo pavadintas ___.",
       "answers": [
-        "ąžuolas"
+        "Aleksandru",
+        "Aleksandras"
       ],
       "source": {
-        "text": "Lietuvos etnokultūros centras"
+        "text": "Lietuvos istorijos enciklopedija"
       }
     },
     {
@@ -8969,12 +8971,12 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Aukščiausia Lietuvos kalva vadinasi ___.",
+      "prompt": "Po pirmosios žmonos Mortos mirties karalius Mindaugas vedė jos ___.",
       "answers": [
-        "Aukštojas"
+        "seserį"
       ],
       "source": {
-        "text": "Valstybinė geodezijos ir kartografijos tarnyba"
+        "text": "Lietuvos istorijos šaltiniai"
       }
     },
     {
@@ -8982,12 +8984,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos himno pirmieji žodžiai yra Lietuva, ___.",
+      "prompt": "Kryžių kalne šiandien stovi apie ___ kryžių.",
       "answers": [
-        "Tėvyne mūsų"
+        "šimtą tūkstančių",
+        "šimto tūkstančių"
       ],
       "source": {
-        "text": "Lietuvos Respublikos himno oficialus tekstas"
+        "text": "Kryžių kalno lankytojų centras"
       }
     },
     {
@@ -8995,12 +8998,12 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos valstybinė vėliava yra geltona, žalia ir ___.",
+      "prompt": "Populiarūs lietuviški bulvių kukuliai savo vardą gavo nuo vokiečių išradėjo ___ dirižablio.",
       "answers": [
-        "raudona"
+        "Zeppelino"
       ],
       "source": {
-        "text": "Lietuvos Respublikos valstybės vėliavos įstatymas"
+        "text": "Lietuvių kulinarijos tradicija"
       }
     },
     {
@@ -9008,13 +9011,12 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos herbe vaizduojamas raitelis, vadinamas ___.",
+      "prompt": "Lietuvių abėcėlėje raidė, kuri niekada nevartojama žodžio pradžioje, yra ___.",
       "answers": [
-        "Vytis",
-        "Vyčiu"
+        "ų"
       ],
       "source": {
-        "text": "Lietuvos Respublikos herbo įstatymas"
+        "text": "Lietuvių kalbos institutas"
       }
     },
     {
@@ -9022,13 +9024,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos parlamentas vadinamas ___.",
+      "prompt": "Didžiausias Lietuvos riedulys Puntukas sveria apie ___ tonas.",
       "answers": [
-        "Seimas",
-        "Seimu"
+        "du šimtus šešiasdešimt penkias",
+        "265"
       ],
       "source": {
-        "text": "Lietuvos Respublikos Konstitucija"
+        "text": "Anykščių regioninis parkas"
       }
     },
     {
@@ -9036,13 +9038,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Viena Lietuvos prezidento kadencija trunka ___.",
+      "prompt": "Lietuvių lakūnai Steponas Darius ir Stasys Girėnas lėktuvu „Lituanica“ ore išbuvo beveik ___ valandas.",
       "answers": [
-        "penkerius metus",
-        "penkis metus"
+        "37",
+        "trisdešimt septynias"
       ],
       "source": {
-        "text": "Lietuvos Respublikos Konstitucija"
+        "text": "Lietuvos susisiekimo ministerijos civilinės aviacijos istorija: skrydis truko 37 val. 11 min."
       }
     },
     {
@@ -9050,12 +9052,12 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuva į Europos Sąjungą įstojo kartu su Latvija ir ___.",
+      "prompt": "Baltijos kelio gyvojoje grandinėje tūkstantis devyni šimtai aštuoniasdešimt devintaisiais metais dalyvavo apie ___ milijonus žmonių.",
       "answers": [
-        "Estija"
+        "du"
       ],
       "source": {
-        "text": "Europos Sąjungos oficialūs plėtros dokumentai"
+        "text": "Baltijos kelio istorija"
       }
     },
     {
@@ -9063,13 +9065,12 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Liepos šeštąją minima Lietuvos valstybės ___ diena.",
+      "prompt": "Lietuvos himno tekstas pirmą kartą išspausdintas Vinco Kudirkos redaguotame laikraštyje „___“.",
       "answers": [
-        "karaliaus Mindaugo karūnavimo",
-        "Mindaugo karūnavimo"
+        "Varpas"
       ],
       "source": {
-        "text": "Lietuvos Respublikos atmintinų dienų įstatymas"
+        "text": "Lietuvių spaudos istorija"
       }
     },
     {
@@ -9077,13 +9078,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos valstybės atkūrimo aktas buvo pasirašytas ___ metų vasario šešioliktąją.",
+      "prompt": "Miestas, kuriam suteiktas Vinco Kudirkos vardas, anksčiau vadinosi ___.",
       "answers": [
-        "1918",
-        "tūkstantis devyni šimtai aštuonioliktųjų"
+        "Naumiesčiu",
+        "Naumiestis"
       ],
       "source": {
-        "text": "Lietuvos Respublikos Seimo istorijos archyvas"
+        "text": "Kudirkos Naumiesčio istorija"
       }
     },
     {
@@ -9091,12 +9092,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kovo vienuoliktoji yra Lietuvos ___ atkūrimo diena.",
+      "prompt": "Ilgiausios Lietuvos upės Nemuno ilgis yra apie ___ kilometrų.",
       "answers": [
-        "nepriklausomybės"
+        "devynių šimtų trisdešimt septynių",
+        "937"
       ],
       "source": {
-        "text": "Lietuvos Respublikos atmintinų dienų įstatymas"
+        "text": "Lietuvos upių geografija"
       }
     },
     {
@@ -9104,12 +9106,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vasario šešioliktoji yra Lietuvos valstybės ___ diena.",
+      "prompt": "Lietuvos Respublikos Konstituciją sudaro ___ straipsnių.",
       "answers": [
-        "atkūrimo"
+        "154",
+        "šimtas penkiasdešimt keturi"
       ],
       "source": {
-        "text": "Lietuvos Respublikos atmintinų dienų įstatymas"
+        "text": "Lietuvos Respublikos Konstitucija, 1992 m. (154 straipsniai)"
       }
     },
     {
@@ -9117,12 +9120,14 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Seniausias Lietuvos universitetas yra ___.",
+      "prompt": "Lietuvos prezidentu gali būti renkamas ne jaunesnis nei ___ metų amžiaus Lietuvos pilietis.",
       "answers": [
-        "Vilniaus universitetas"
+        "40",
+        "keturiasdešimties",
+        "keturiasdešimt"
       ],
       "source": {
-        "text": "Vilniaus universiteto istorija"
+        "text": "Lietuvos Respublikos Konstitucijos 78 straipsnis"
       }
     },
     {
@@ -9130,12 +9135,14 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos vyrų krepšinio rinktinė Europos čempionato auksą yra laimėjusi ___.",
+      "prompt": "Arvydas Sabonis 1986 metais stipriausioje pasaulio krepšinio lygoje buvo pašauktas ___ numeriu.",
       "answers": [
-        "tris kartus"
+        "24",
+        "dvidešimtu ketvirtu",
+        "dvidešimt ketvirtu numeriu"
       ],
       "source": {
-        "text": "Lietuvos krepšinio federacija"
+        "text": "1986 metų Nacionalinės krepšinio asociacijos naujokų birža"
       }
     },
     {
@@ -9143,12 +9150,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pirmasis ir vienintelis Lietuvos karalius buvo ___.",
+      "prompt": "Lietuvos moterų krepšinio rinktinė Europos čempionių titulą iškovojo ___ metais.",
       "answers": [
-        "Mindaugas"
+        "1997",
+        "tūkstantis devyni šimtai devyniasdešimt septintaisiais"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Tarptautinės krepšinio federacijos Europos moterų čempionatų istorija"
       }
     },
     {
@@ -9156,13 +9164,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos didysis kunigaikštis, laimėjęs Žalgirio mūšį, buvo ___.",
+      "prompt": "Vilniaus miesto plotas yra apie ___ kvadratinių kilometrų.",
       "answers": [
-        "Vytautas",
-        "Vytautas Didysis"
+        "401",
+        "keturis šimtus vieną"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Oficiali Vilniaus miesto savivaldybės informacija apie teritoriją"
       }
     },
     {
@@ -9170,12 +9178,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Žalgirio mūšis įvyko ___.",
+      "prompt": "Klaipėdos kraštas prie Lietuvos buvo prijungtas 1923 metų ___ mėnesį.",
       "answers": [
-        "tūkstantis keturi šimtai dešimtaisiais metais"
+        "sausį",
+        "sausio"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "1923 metų sausio Klaipėdos krašto prijungimas prie Lietuvos"
       }
     },
     {
@@ -9183,12 +9192,14 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvių abėcėlę sudaro ___.",
+      "prompt": "Pasak legendos, Napoleoną Vilniuje taip sužavėjo Šventos Onos bažnyčia, kad jis norėjo ją ___ į Paryžių.",
       "answers": [
-        "trisdešimt dvi raidės"
+        "nusinešti",
+        "perkelti",
+        "nugabenti"
       ],
       "source": {
-        "text": "Lietuvių kalbos institutas"
+        "text": "Vilniaus Šventos Onos bažnyčios istorija: populiarioji Napoleono legenda"
       }
     },
     {
@@ -9196,12 +9207,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvių kalboje yra ___.",
+      "prompt": "Popiežius Jonas Paulius Antrasis Kryžių kalne lankėsi ___ metais.",
       "answers": [
-        "septyni linksniai"
+        "1993",
+        "tūkstantis devyni šimtai devyniasdešimt trečiaisiais"
       ],
       "source": {
-        "text": "Lietuvių kalbos institutas"
+        "text": "Kryžių kalno lankytojų istorija: popiežiaus vizitas 1993 m. rugsėjį"
       }
     },
     {
@@ -9209,12 +9221,14 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Žodis stalas yra ___.",
+      "prompt": "Lietuvos himno žodžių autorius Vincas Kudirka mirė nuo ___.",
       "answers": [
-        "daiktavardis"
+        "džiovos",
+        "tuberkuliozės",
+        "džiovos ligos"
       ],
       "source": {
-        "text": "Lietuvių kalbos institutas"
+        "text": "Vincas Kudirka mirė 1899 metais Kudirkos Naumiestyje nuo tuberkuliozės."
       }
     },
     {
@@ -9222,12 +9236,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Veiksmą nusakanti kalbos dalis yra ___.",
+      "prompt": "Vienintelė nuodinga Lietuvos gyvatė angis jauniklius atsiveda ___.",
       "answers": [
-        "veiksmažodis"
+        "gyvus",
+        "gyvus jauniklius"
       ],
       "source": {
-        "text": "Lietuvių kalbos institutas"
+        "text": "Angis yra gyvavedė — kiaušinius išsuka kūne ir atsiveda gyvus jauniklius."
       }
     },
     {
@@ -9235,12 +9250,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvių kalboje daiktavardis yra vyriškosios arba ___ giminės.",
+      "prompt": "Kunigaikštis Daumantas prisidėjo prie karaliaus Mindaugo nužudymo, keršydamas už atimtą ___.",
       "answers": [
-        "moteriškosios"
+        "žmoną",
+        "savo žmoną"
       ],
       "source": {
-        "text": "Lietuvių kalbos institutas"
+        "text": "Bychoveco kronika pasakoja, kad Mindaugas atėmė Daumanto žmoną, todėl šis su Treniota surengė sąmokslą."
       }
     },
     {
@@ -9248,12 +9264,14 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuviški virti bulvių kukuliai su mėsa vadinasi ___.",
+      "prompt": "Pirmasis Lietuvos Respublikos prezidentas Antanas Smetona mirė ir iš pradžių buvo palaidotas ___.",
       "answers": [
-        "cepelinai"
+        "Klivlande",
+        "Amerikoje",
+        "Jungtinėse Amerikos Valstijose"
       ],
       "source": {
-        "text": "Lietuvos etnokultūros centras"
+        "text": "Antanas Smetona mirė 1944 metais Klivlande, Ohajo valstijoje, ir ten palaidotas."
       }
     },
     {
@@ -9261,12 +9279,14 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šalta rožinė sriuba iš kefyro ir burokėlių vadinasi ___.",
+      "prompt": "Vilniaus universiteto įkūrėjas Steponas Batoras buvo ne lietuvis, o ___ kilmės.",
       "answers": [
-        "šaltibarščiai"
+        "vengrų",
+        "vengrų kilmės",
+        "vengras"
       ],
       "source": {
-        "text": "Lietuvos etnokultūros centras"
+        "text": "Steponas Batoras gimė Transilvanijoje, vengrų didikų šeimoje."
       }
     },
     {
@@ -9274,12 +9294,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuviškas saldumynas iš plonų keptų tešlos juostelių su medumi ir aguonomis vadinasi ___.",
+      "prompt": "Funikulieriai, kuriais keleiviai kyla į kalvas, Lietuvoje išlikę tik ___.",
       "answers": [
-        "skruzdėlynas"
+        "Kaune",
+        "Kauno mieste"
       ],
       "source": {
-        "text": "Lietuvos etnokultūros centras"
+        "text": "Kaune veikia du funikulieriai — Žaliakalnio ir Aleksoto, kitur Lietuvoje jų nėra."
       }
     },
     {
@@ -9287,12 +9308,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuviškas gėrimas, gaminamas iš juodos duonos, vadinasi ___.",
+      "prompt": "Slaptą lietuvišką spaudą nešiojęs Jurgis Bielinis buvo pramintas ___ karaliumi.",
       "answers": [
-        "gira"
+        "knygnešių",
+        "knygnešių karaliumi"
       ],
       "source": {
-        "text": "Lietuvos etnokultūros centras"
+        "text": "Knygnešys Jurgis Bielinis dar vadinamas knygnešių karaliumi."
       }
     },
     {
@@ -9300,12 +9322,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pyragas, kepamas ant iešmo, vadinasi ___.",
+      "prompt": "Lietuvai paskelbus nepriklausomybę nuo Sovietų Sąjungos, pirmoji ją pripažino ___.",
       "answers": [
-        "šakotis"
+        "Islandija",
+        "Islandijos Respublika"
       ],
       "source": {
-        "text": "Lietuvos etnokultūros centras"
+        "text": "Islandija 1991 metų vasario vienuoliktąją pirmoji pripažino Lietuvos nepriklausomybę."
       }
     },
     {
@@ -9313,12 +9336,14 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvių liaudies styginis instrumentas, primenantis cimbolus, vadinasi ___.",
+      "prompt": "Vilniaus centre netikėtai stovi paminklas amerikiečių roko muzikantui ___.",
       "answers": [
-        "kanklės"
+        "Frankui Zappai",
+        "Frank Zappa",
+        "Zappai"
       ],
       "source": {
-        "text": "Lietuvos etnokultūros centras"
+        "text": "1995 metais Vilniuje atidengtas paminklas Frankui Zappai (Kalvaryjų gatvėje)."
       }
     },
     {
@@ -9326,12 +9351,14 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvių liaudies ratu šokamas šokis vadinasi ___.",
+      "prompt": "Karalius Žygimantas Augustas, nors ir liko be palikuonių, vedė net ___ kartus.",
       "answers": [
-        "ratelis"
+        "tris",
+        "3",
+        "tris kartus"
       ],
       "source": {
-        "text": "Lietuvos etnokultūros centras"
+        "text": "Žygimanto Augusto biografija: trys santuokos – su Elžbieta, Barbora Radvilaite ir Kotryna"
       }
     },
     {
@@ -9339,13 +9366,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šventė, švenčiama birželio dvidešimt ketvirtąją, vadinasi ___.",
+      "prompt": "Lietuvos globėju laikomas šventasis Kazimieras buvo karaliaus Kazimiero Jogailaičio ___.",
       "answers": [
-        "Joninės",
-        "Jonai"
+        "sūnus",
+        "sūnumi"
       ],
       "source": {
-        "text": "Lietuvos etnokultūros centras"
+        "text": "Visuotinė lietuvių enciklopedija: Kazimieras Jogailaitis, Lietuvos globėjas"
       }
     },
     {
@@ -9353,12 +9380,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šventė, žyminti žiemos pabaigą, vadinasi ___.",
+      "prompt": "Vilniuje gyvenęs žydų išminčius Elijahu ben Šlomo Zalmanas pasaulyje žinomas kaip Vilniaus ___.",
       "answers": [
-        "Užgavėnės"
+        "Gaonas",
+        "Gaono"
       ],
       "source": {
-        "text": "Lietuvos etnokultūros centras"
+        "text": "Lietuvos žydų istorijos šaltiniai: Vilniaus Gaonas (Elijahu ben Šlomo Zalmanas)"
       }
     },
     {
@@ -9366,12 +9394,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Tradicinis Velykų simbolis yra dažytas ___.",
+      "prompt": "Adomo Mickevičiaus poema „Pan Tadeusz“ buvo parašyta ne Lietuvoje, o ___.",
       "answers": [
-        "kiaušinis"
+        "Paryžiuje",
+        "Paryžiuje, Prancūzijoje"
       ],
       "source": {
-        "text": "Lietuvos etnokultūros centras"
+        "text": "Adomo Mickevičiaus biografija: „Pan Tadeusz“ parašytas Paryžiuje, išleistas 1834 m."
       }
     },
     {
@@ -9379,12 +9408,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Tradiciniai lietuviški Kalėdų saldumynai vadinasi ___.",
+      "prompt": "Iš Vilniaus gynybinės sienos vartų iki šių dienų išliko tik vieni – ___.",
       "answers": [
-        "kūčiukai"
+        "Aušros vartai",
+        "Aušros Vartai"
       ],
       "source": {
-        "text": "Lietuvos etnokultūros centras"
+        "text": "Vilniaus gynybinės sienos istorija: vieninteliai išlikę miesto vartai – Aušros vartai"
       }
     },
     {
@@ -9392,12 +9422,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kūčių vakarienėje ant stalo tradiciškai padedama ___.",
+      "prompt": "Lietuvoje iš viso yra ___ UNESCO pasaulio paveldo objektų.",
       "answers": [
-        "dvylika patiekalų"
+        "keturi",
+        "4"
       ],
       "source": {
-        "text": "Lietuvos etnokultūros centras"
+        "text": "UNESCO pasaulio paveldo sąrašas: Lietuvoje įrašyti keturi objektai"
       }
     },
     {
@@ -9405,12 +9436,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvių mitologijos dievas, valdantis perkūniją, vadinasi ___.",
+      "prompt": "1940 metais Japonijos konsulas tūkstančiams gelbėjamų žmonių išdavė tranzitines vizas – tai vyko ___.",
       "answers": [
-        "Perkūnas"
+        "Kaune",
+        "Kaune, Lietuvoje"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Čiunės Sugiharos namai Kaune: 1940 m. išduotos tūkstančiai tranzitinių vizų"
       }
     },
     {
@@ -9418,12 +9450,12 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Seniausia žinoma Lietuvos sostinė yra ___.",
+      "prompt": "Lietuvos valstybinės vėliavos raudona juosta simbolizuoja ___.",
       "answers": [
-        "Kernavė"
+        "kraują"
       ],
       "source": {
-        "text": "Kernavės archeologinės vietovės tyrimai"
+        "text": "Lietuvos Respublikos valstybės vėliavos ir kitų vėliavų įstatymas"
       }
     },
     {
@@ -9431,12 +9463,13 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos miestas, kuriame stovi pilis ant ežero salos, yra ___.",
+      "prompt": "Pirmasis Barboros Radvilaitės vyras, dar iki jai slapta ištekant už Žygimanto Augusto, buvo ___.",
       "answers": [
-        "Trakai"
+        "Stanislovas Goštautas",
+        "Goštautas"
       ],
       "source": {
-        "text": "Trakų istorinio nacionalinio parko direkcija"
+        "text": "Visuotinė lietuvių enciklopedija: Barbora Radvilaitė ir jos pirmasis vyras Stanislovas Goštautas"
       }
     },
     {
@@ -9444,12 +9477,12 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kurortinis miestas prie Baltijos jūros su ilgu smėlio paplūdimiu yra ___.",
+      "prompt": "Per Užgavėnes deginama žiemos simbolį įkūnijanti figūra vadinama ___.",
       "answers": [
-        "Palanga"
+        "Morė"
       ],
       "source": {
-        "text": "Palangos miesto savivaldybė"
+        "text": "Lietuvių etninės kultūros papročiai: Užgavėnės"
       }
     },
     {
@@ -9457,12 +9490,12 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos uostamiestis prie Kuršių marių yra ___.",
+      "prompt": "Vilniaus Katedros aikštėje ant grindinio plytelės įrašytas žodis ___.",
       "answers": [
-        "Klaipėda"
+        "Stebuklas"
       ],
       "source": {
-        "text": "Klaipėdos valstybinio jūrų uosto direkcija"
+        "text": "Vilniaus turizmo informacijos centras, Katedros aikštė"
       }
     },
     {
@@ -9470,13 +9503,12 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiausia Lietuvos sala yra ___.",
+      "prompt": "Arvydo Sabonio olimpinis auksas buvo iškovotas su ___ rinktine.",
       "answers": [
-        "Rusnės sala",
-        "Rusnė"
+        "Sovietų Sąjungos"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Lietuvos krepšinio istorija: 1988 metų olimpinės žaidynės"
       }
     },
     {
@@ -9484,12 +9516,12 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Ilgiausias Lietuvos ežeras yra ___.",
+      "prompt": "Lietuvos miestelis, kurį beveik iš visų pusių supa Baltarusijos teritorija, vadinasi ___.",
       "answers": [
-        "Asveja"
+        "Dieveniškės"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Lietuvos geografijos žinynas, Dieveniškių kilpa"
       }
     },
     {
@@ -9497,12 +9529,12 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Aukščiausia Žemaitijos kalva yra ___.",
+      "prompt": "Pirmoji spausdinta lietuviška knyga pasirodė ___ mieste.",
       "answers": [
-        "Medvėgalis"
+        "Karaliaučiuje"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Martyno Mažvydo „Katekizmas“, 1547 metai"
       }
     },
     {
@@ -9510,12 +9542,12 @@
       "category": "lietuva",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos upė, tekanti per Panevėžį ir įtekanti į Nemuną, yra ___.",
+      "prompt": "Europos krepšinio čempionato finalas, kuriame Lietuvos rinktinė tapo čempione, vyko ___ mieste.",
       "answers": [
-        "Nevėžis"
+        "Stokholme"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "2003 metų Europos vyrų krepšinio čempionatas"
       }
     },
     {

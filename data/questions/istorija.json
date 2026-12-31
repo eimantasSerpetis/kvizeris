@@ -8890,12 +8890,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lėktuvas, kuriuo Steponas Darius ir Stasys Girėnas tūkstantis devyni šimtai trisdešimt trečiaisiais metais perskrido Atlantą, vadinosi ___.",
+      "prompt": "Antikos olimpinėse žaidynėse sportininkai į varžybas išeidavo visiškai ___.",
       "answers": [
-        "Lituanica"
+        "nuogi"
       ],
       "source": {
-        "text": "Lietuvos aviacijos muziejus, ekspozicija apie Dariaus ir Girėno skrydį"
+        "text": "Antikos olimpinės žaidynės"
       }
     },
     {
@@ -8903,13 +8903,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Knygnešių karaliumi vadinamas ___.",
+      "prompt": "Titanikas turėjo keturis dūmtraukius, tačiau garams išleisti iš tikrųjų veikė tik ___.",
       "answers": [
-        "Jurgis Bielinis",
-        "Bielinis"
+        "trys",
+        "3"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, straipsnis apie Jurgį Bielinį"
+        "text": "Titaniko istorija"
       }
     },
     {
@@ -8917,12 +8917,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos universitetas tūkstantis devyni šimtai trisdešimtaisiais metais buvo pavadintas ___ vardu.",
+      "prompt": "Didžioji Gizos piramidė beveik ___ tūkstančius metų buvo aukščiausias žmogaus pastatytas statinys pasaulyje.",
       "answers": [
-        "Vytauto Didžiojo"
+        "keturis",
+        "4"
       ],
       "source": {
-        "text": "Vytauto Didžiojo universiteto istorija"
+        "text": "Gizos piramidžių istorija"
       }
     },
     {
@@ -8930,13 +8931,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos valstybės herbe pavaizduotas raitelis rankoje laiko ___.",
+      "prompt": "Pirmieji Londono metro traukiniai buvo varomi ne elektra, o ___.",
       "answers": [
-        "kalaviją",
-        "kalavijas"
+        "garvežiais",
+        "garo lokomotyvais"
       ],
       "source": {
-        "text": "Lietuvos Respublikos valstybės herbo aprašymas, Heraldikos komisija"
+        "text": "Londono metro istorija"
       }
     },
     {
@@ -8944,13 +8945,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pirmasis lietuvių kilmės rašytojas, gavęs Nobelio literatūros premiją, buvo ___.",
+      "prompt": "Juodoji mirtis keturioliktame amžiuje nusinešė maždaug ___ Europos gyventojų.",
       "answers": [
-        "Česlovas Milošas",
-        "Česlovas Miloš"
+        "trečdalį"
       ],
       "source": {
-        "text": "Nobelio literatūros premijos archyvas, 1980 metai"
+        "text": "Juodosios mirties istorija"
       }
     },
     {
@@ -8958,13 +8958,14 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pirmąjį lietuvių kalbos žodyną tūkstantis šeši šimtai dvidešimt devintaisiais metais išleido ___.",
+      "prompt": "Napoleonas Bonapartas nebuvo toks žemas, kaip manyta: jo ūgis buvo apie ___ centimetrų.",
       "answers": [
-        "Konstantinas Sirvydas",
-        "Sirvydas"
+        "170",
+        "168",
+        "šimtą septyniasdešimt"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, straipsnis apie Konstantiną Sirvydą"
+        "text": "Napoleono Bonaparto biografija"
       }
     },
     {
@@ -8972,12 +8973,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos partizanų vado Adomo Ramanausko slapyvardis buvo ___.",
+      "prompt": "Pirmoji moteris, gavusi Nobelio premiją, Marija Kiuri, iš viso pelnė net ___ tokių premijų.",
       "answers": [
-        "Vanagas"
+        "dvi",
+        "2"
       ],
       "source": {
-        "text": "Lietuvos gyventojų genocido ir rezistencijos tyrimo centras"
+        "text": "Marijos Kiuri biografija"
       }
     },
     {
@@ -8985,14 +8987,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos kariuomenė buvo įkurta tūkstantis devyni šimtai aštuonioliktų metų lapkričio ___ dieną.",
+      "prompt": "Vytauto Didžiojo karūnavimui skirta karūna per Kalėdas taip ir nepasiekė Lietuvos, nes ją ___.",
       "answers": [
-        "dvidešimt trečią",
-        "23",
-        "dvidešimt trečios"
+        "sulaikė kryžiuočiai",
+        "pagrobė kryžiuočiai"
       ],
       "source": {
-        "text": "Lietuvos kariuomenės istorija, Krašto apsaugos ministerija"
+        "text": "Vytauto Didžiojo karūnavimo istorija"
       }
     },
     {
@@ -9000,12 +9001,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Prancūzijos revoliucijos šūkis skelbė laisvę, lygybę ir ___.",
+      "prompt": "Pagal populiariąją legendą, senovės Romos kariams atlyginimas buvo mokamas ___.",
       "answers": [
-        "brolybė"
+        "druska",
+        "druskos"
       ],
       "source": {
-        "text": "Enciklopedija Britannica, Prancūzijos revoliucija"
+        "text": "Populiarusis pasakojimas apie druskos atlyginimą; Plinijus Vyresnysis, „Gamtos istorija“"
       }
     },
     {
@@ -9013,13 +9015,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos globėju laikomas šventasis ___.",
+      "prompt": "Kleopatra buvo pirmoji Ptolemėjų dinastijos valdovė, išmokusi ___ kalbą.",
       "answers": [
-        "Kazimieras",
-        "šventasis Kazimieras"
+        "egiptiečių"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, straipsnis apie šventąjį Kazimierą"
+        "text": "Plutarchas, „Antonijaus gyvenimas“, ir Ptolemėjų dinastijos valdovų kalbų aprašymai"
       }
     },
     {
@@ -9027,13 +9028,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pinigai, kuriuos Lietuvoje naudojo prieš įvedant litą, vadinosi ___.",
+      "prompt": "Didžiosios piramidės statytojams kasdien priklausė maždaug keturi litrai ___.",
       "answers": [
-        "talonai",
-        "talonų"
+        "alaus"
       ],
       "source": {
-        "text": "Lietuvos banko istorija, pinigų reforma tūkstantis devyni šimtai devyniasdešimt trečiaisiais metais"
+        "text": "Gizos darbininkų kaimelio administraciniai įrašai, vadinamieji Vadi al-Džarf ostrakonai"
       }
     },
     {
@@ -9041,13 +9041,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lenkijos karalienė, tapusi Jogailos žmona, buvo ___.",
+      "prompt": "Viduramžių Europoje kiaulė, įkandusi žmogui, galėjo būti oficialiai ___.",
       "answers": [
-        "Jadvyga",
-        "Jadvygos"
+        "teisiama",
+        "nuteista"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, straipsnis apie Jadvygą"
+        "text": "Viduramžių ir ankstyvųjų naujųjų laikų gyvūnų teismų teismo bylų aprašymai"
       }
     },
     {
@@ -9055,13 +9055,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vilniaus miesto herbe pavaizduotas šventasis ___.",
+      "prompt": "Paskutinis kalinys Londono bokšte buvo įkalintas ___ metais.",
       "answers": [
-        "Kristoforas",
-        "šventasis Kristoforas"
+        "1941",
+        "tūkstantis devyni šimtai keturiasdešimt pirmaisiais"
       ],
       "source": {
-        "text": "Vilniaus miesto savivaldybės heraldika"
+        "text": "Londono bokšto istorijos archyvas, kalinių sąrašas"
       }
     },
     {
@@ -9069,13 +9069,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kryžių kalną tūkstantis devyni šimtai devyniasdešimt trečiaisiais metais aplankė popiežius ___.",
+      "prompt": "Sokratas teismo nuosprendžiu turėjo pats išgerti puodelį ___.",
       "answers": [
-        "Jonas Paulius II",
-        "Jonas Paulius antrasis"
+        "tručių nuoviro",
+        "nuodų"
       ],
       "source": {
-        "text": "Vatikano naujienų tarnyba, popiežiaus vizitas Lietuvoje"
+        "text": "Platonas, dialogas „Faidonas“"
       }
     },
     {
@@ -9083,12 +9083,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Graikų mitologijoje požemio pasaulio valdovas buvo ___.",
+      "prompt": "Mumifikuodami egiptiečiai mirusiojo smegenis iš nosies ištraukdavo geležiniu ___.",
       "answers": [
-        "Hadas"
+        "kabliu"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, graikų mitologija"
+        "text": "Herodotas, „Istorija“, antroji knyga, ir mumifikavimo technikos tyrimai"
       }
     },
     {
@@ -9096,12 +9096,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Graikų mitologijoje jūrų dievas buvo ___.",
+      "prompt": "Lietuvių tautos patriarchas Jonas Basanavičius ilgus metus gyveno Bulgarijoje ir dirbo ___.",
       "answers": [
-        "Poseidonas"
+        "gydytoju"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, graikų mitologija"
+        "text": "Jono Basanavičiaus biografija, Lietuvių literatūros ir tautosakos institutas"
       }
     },
     {
@@ -9109,12 +9109,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Graikų mitologijoje išminties ir karo deivė buvo ___.",
+      "prompt": "Ragus vikingų šalmams XIX amžiuje pridėjo ne archeologai, o ___ kostiumų dailininkai.",
       "answers": [
-        "Atėnė"
+        "operos",
+        "operų"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, graikų mitologija"
+        "text": "Vikingų šalmų archeologiniai radiniai; XIX amžiaus operos kostiumų istorija"
       }
     },
     {
@@ -9122,12 +9123,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Romėnų mitologijoje vyriausiasis dievas buvo ___.",
+      "prompt": "Senovės Romoje burnos higienai ir dantų balinimui buvo naudojamas ___.",
       "answers": [
-        "Jupiteris"
+        "šlapimas"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, romėnų mitologija"
+        "text": "Plinijus Vyresnysis, „Gamtos istorija“"
       }
     },
     {
@@ -9135,12 +9136,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Homero poema apie Trojos karą vadinasi ___.",
+      "prompt": "Tūkstantis penki šimtai aštuonioliktųjų metų Štrasburge šimtai žmonių kelias dienas be paliovos ___.",
       "answers": [
-        "Iliad"
+        "šoko"
       ],
       "source": {
-        "text": "Homero poema „Iliad“"
+        "text": "Štrasburgo kronikos apie 1518 metų šokio maniją"
       }
     },
     {
@@ -9148,12 +9149,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Gizos sfinksas turi liūto kūną ir ___ galvą.",
+      "prompt": "Tūkstantis devyni šimtai trisdešimt antraisiais metais Australijos kariuomenė su kulkosvaidžiais kariavo prieš ___ ir pralaimėjo.",
       "answers": [
-        "faraono"
+        "emu"
       ],
       "source": {
-        "text": "Britų muziejus, Gizos sfinkso aprašymas"
+        "text": "Australijos kariuomenės 1932 metų operacija prieš emu"
       }
     },
     {
@@ -9161,12 +9162,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Tigro ir Eufrato tarpupyje klestėjusi senovės civilizacija vadinama ___.",
+      "prompt": "Per vieną medžioklę Napoleoną Bonapartą netikėtai apniko ir puolė ___.",
       "answers": [
-        "Mesopotamija"
+        "triušiai"
       ],
       "source": {
-        "text": "Senovės Mesopotamijos istorija, Britų muziejus"
+        "text": "Napoleono Bonaparto medžioklės epizodas, minimas memuaruose"
       }
     },
     {
@@ -9174,12 +9175,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Babilono kabantieji sodai laikomi vienu iš septynių pasaulio ___.",
+      "prompt": "Romos Koliziejaus arenoje vykdavo ir inscenizuoti jūrų mūšiai, kai arena būdavo ___.",
       "answers": [
-        "stebuklų"
+        "užliejama",
+        "užpilama vandeniu"
       ],
       "source": {
-        "text": "Antikos šaltiniai apie septynis pasaulio stebuklus"
+        "text": "Romos Koliziejaus sandara ir naumachijų aprašymai"
       }
     },
     {
@@ -9187,12 +9189,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kartaginą galiausiai sugriovė ___.",
+      "prompt": "Trumpiausias žinomas karas istorijoje truko tik apie ___ minučių.",
       "answers": [
-        "romėnai"
+        "trisdešimt aštuonias"
       ],
       "source": {
-        "text": "Pūnų karų istorija"
+        "text": "Anglų ir Zanzibaro karas, 1896 metai"
       }
     },
     {
@@ -9200,12 +9202,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Viduramžių amatininkai savo teises gynė susibūrę į ___.",
+      "prompt": "Egipto faraonai iškilmingomis progomis nešiodavo netikrą ___.",
       "answers": [
-        "cechus"
+        "barzdą"
       ],
       "source": {
-        "text": "Viduramžių amatų istorija, cechų sistema"
+        "text": "Senovės Egipto faraonų atributika"
       }
     },
     {
@@ -9213,12 +9215,14 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Keturioliktame amžiuje Europą nusiaubusi pandemija vadinta ___ maru.",
+      "prompt": "Senovės graikų olimpinėse žaidynėse nugalėtojas tegaudavo ___.",
       "answers": [
-        "juoduoju"
+        "alyvų vainiką",
+        "alyvų vainikas",
+        "alyvų vainiko"
       ],
       "source": {
-        "text": "Juodosios mirties istorija, XIV amžiaus Europa"
+        "text": "Antikos olimpinių žaidynių aprašymai, Pausanijas"
       }
     },
     {
@@ -9226,12 +9230,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šimtametis karas vyko tarp Anglijos ir ___.",
+      "prompt": "Eifelio bokštą Paryžiuje pastatė parodai ir po ___ metų jį ketino nugriauti.",
       "answers": [
-        "Prancūzijos"
+        "dvidešimties",
+        "20"
       ],
       "source": {
-        "text": "Šimtamečio karo istorija, viduramžių Europa"
+        "text": "Gustave Eiffel koncesijos sutartis, 1889 metų Pasaulinė paroda"
       }
     },
     {
@@ -9239,12 +9244,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Rožių karas penkioliktame amžiuje vyko ___ šalyje.",
+      "prompt": "Iš šešių Anglijos karaliaus Henriko VIII žmonų ešafotą pasiekė net ___.",
       "answers": [
-        "Anglijoje"
+        "dvi",
+        "2"
       ],
       "source": {
-        "text": "Anglijos istorija, Rožių karas"
+        "text": "Anglijos karališkoji genealogija, Henriko VIII biografijos"
       }
     },
     {
@@ -9252,12 +9258,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kryžiuočių ordinas įsikūrė prie ___ jūros.",
+      "prompt": "Lietuviškos spaudos lotyniškomis raidėmis draudimas truko ___ metus.",
       "answers": [
-        "Baltijos"
+        "keturiasdešimt",
+        "40"
       ],
       "source": {
-        "text": "Kryžiuočių ordino ir Baltijos regiono istorija"
+        "text": "Lietuviškos spaudos draudimo laikotarpis 1864–1904 metais"
       }
     },
     {
@@ -9265,13 +9272,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pirmoji Vakaruose išspausdinta knyga buvo ___.",
+      "prompt": "Prancūzijos karalius Liudvikas XIV soste išbuvo net ___ metus.",
       "answers": [
-        "Biblija",
-        "Gutenbergo Biblija"
+        "septyniasdešimt dvejus",
+        "72"
       ],
       "source": {
-        "text": "Gutenbergo Biblija, Kongreso biblioteka"
+        "text": "Prancūzijos karalių valdymo chronologija, 1643–1715 metai"
       }
     },
     {
@@ -9279,12 +9286,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Tūkstantis trys šimtai devintaisiais metais popiežių rezidencija buvo perkelta į ___.",
+      "prompt": "Jungtinės Amerikos Valstijos Aliaską iš Rusijos nusipirko už ___ milijonus dolerių.",
       "answers": [
-        "Avinjoną"
+        "septynis",
+        "7"
       ],
       "source": {
-        "text": "Avinjono popiežių laikotarpis, Bažnyčios istorija"
+        "text": "1867 metų Aliaskos pirkimo sutartis, Jungtinių Amerikos Valstijų archyvas"
       }
     },
     {
@@ -9292,12 +9300,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pirmojo kryžiaus žygio tikslas buvo išvaduoti ___.",
+      "prompt": "Aleksandras Makedonietis mirė būdamas vos ___ metų.",
       "answers": [
-        "Jeruzalę"
+        "trisdešimt dvejų",
+        "32"
       ],
       "source": {
-        "text": "Pirmojo kryžiaus žygio istorija"
+        "text": "Antikos istorikai apie Aleksandro Makedoniečio mirtį, 323 metai prieš Kristų"
       }
     },
     {
@@ -9305,12 +9314,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pirmasis pasaulyje metropolitenas atidarytas tūkstantis aštuoni šimtai šešiasdešimt trečiaisiais metais ___ mieste.",
+      "prompt": "Gizos sfinksas per šimtmečius labiausiai nukentėjo ir prarado ___.",
       "answers": [
-        "Londone"
+        "nosį",
+        "nosies"
       ],
       "source": {
-        "text": "Londono metropoliteno istorija"
+        "text": "Gizos sfinkso būklės aprašymai, Egipto senienų tarnyba"
       }
     },
     {
@@ -9318,13 +9328,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pirmąjį automobilį su benzininiu varikliu tūkstantis aštuoni šimtai aštuoniasdešimt šeštaisiais metais sukūrė ___.",
+      "prompt": "Senovės Egipte už katės nužudymą, net ir atsitiktinį, grėsė ___.",
       "answers": [
-        "Karlas Benzas",
-        "Benzas"
+        "mirties bausmė"
       ],
       "source": {
-        "text": "Karlas Benzas, Vokietijos muziejaus ekspozicija"
+        "text": "Diodoras Sikulas, „Istorinė biblioteka“, I knyga"
       }
     },
     {
@@ -9332,12 +9341,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Titanikas tūkstantis devyni šimtai dvyliktaisiais metais plaukė į ___ ir nuskendo.",
+      "prompt": "Pirmąjį viešą skrydį karšto oro balionu tūkstantis septyni šimtai aštuoniasdešimt trečiaisiais metais atliko broliai ___.",
       "answers": [
-        "Niujorką"
+        "Mongolfjė",
+        "Montgolfier"
       ],
       "source": {
-        "text": "Titaniko katastrofa, tūkstantis devyni šimtai dvyliktieji metai"
+        "text": "Prancūzijos mokslų akademijos pranešimai apie 1783 metų baliono skrydžius"
       }
     },
     {
@@ -9345,13 +9355,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pirmasis žmogus, pasiekęs Pietų ašigalį, buvo ___.",
+      "prompt": "Senovės Graikijos olimpinės žaidynės iš pradžių buvo religinė šventė, skirta dievui ___.",
       "answers": [
-        "Roaldas Amundsenas",
-        "Amundsenas"
+        "Dzeusui",
+        "Dzeuso"
       ],
       "source": {
-        "text": "Roaldo Amundseno ekspedicija į Pietų ašigalį"
+        "text": "Pausanijas, „Graikijos aprašymas“, Elidės knyga"
       }
     },
     {
@@ -9359,12 +9369,14 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Japonijos sostinė Edo tūkstantis aštuoni šimtai šešiasdešimt aštuntaisiais metais buvo pervadinta ___.",
+      "prompt": "Romėnų amfiteatruose lotyniškas žodis „vomitorium“ reiškė ne vėmimo kambarį, o ___.",
       "answers": [
-        "Tokiju"
+        "praėjimą",
+        "išėjimą",
+        "praėjimą miniai"
       ],
       "source": {
-        "text": "Japonijos istorija, Edo laikotarpis"
+        "text": "Romėnų amfiteatrų architektūros aprašymai, lotynų kalbos žodynai"
       }
     },
     {
@@ -9372,12 +9384,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vengrijos sostinė susidarė sujungus Budą ir ___.",
+      "prompt": "Viduramžių Europoje pipirai buvo tokie brangūs, kad jais kartais būdavo atsiskaitoma už ___.",
       "answers": [
-        "Peštą"
+        "nuomą",
+        "namo nuomą"
       ],
       "source": {
-        "text": "Vengrijos sostinės Budapešto istorija"
+        "text": "Viduramžių prieskonių prekybos ir buities istorijos aprašymai"
       }
     },
     {
@@ -9385,13 +9398,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vakarų Vokietijos sostinė iki tūkstantis devyni šimtai devyniasdešimtųjų metų buvo ___.",
+      "prompt": "Lietuvos valstybės vėliavos geltona juosta simbolizuoja ___.",
       "answers": [
-        "Bonas",
-        "Bonnas"
+        "saulę",
+        "šviesą"
       ],
       "source": {
-        "text": "Vokietijos federalinės sostinės Bonos istorija"
+        "text": "Lietuvos Respublikos valstybės vėliavos ir kitų vėliavų įstatymas"
       }
     },
     {
@@ -9399,12 +9412,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pirmasis gyvas padaras, paleistas į orbitą, buvo šuo ___.",
+      "prompt": "Pirmasis Romos imperatorius iki tapdamas Augustu buvo vadinamas ___.",
       "answers": [
-        "Laika"
+        "Oktavianu",
+        "Oktavianas"
       ],
       "source": {
-        "text": "Kosmoso istorija, palydovas Sputnik 2"
+        "text": "Romos imperijos istorijos aprašymai, Suetonijus, „Dvylika cezarių“"
       }
     },
     {
@@ -9412,12 +9426,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vienas iš trijų Kristupo Kolumbo laivų vadinosi ___.",
+      "prompt": "Viduramžių turnyruose nugalėtojas dažnai pasiimdavo pralaimėjusio riterio ___.",
       "answers": [
-        "Santa Marija"
+        "žirgą",
+        "žirgą ir ginklus"
       ],
       "source": {
-        "text": "Kristupo Kolumbo pirmoji kelionė"
+        "text": "Viduramžių riterių turnyrų aprašymai"
       }
     },
     {
@@ -9425,14 +9440,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Ispanijos karalienė, rėmusi Kristupo Kolumbo kelionę, buvo ___.",
+      "prompt": "Julijus Cezaris, patekęs į piratų nelaisvę, po išpirkimo sugrįžo ir juos visus ___.",
       "answers": [
-        "Izabelė",
-        "Izabelė I",
-        "Kastilijos Izabelė"
+        "nukryžiavo"
       ],
       "source": {
-        "text": "Kastilijos karalienės Izabelės istorija"
+        "text": "Plutarchas, Cezario biografija"
       }
     },
     {
@@ -9440,14 +9453,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pirmasis pasaulinis karas baigėsi tūkstantis devyni šimtai aštuonioliktų metų lapkričio ___ dieną.",
+      "prompt": "Imperatorius Karolis Didysis, nors ir rėmė mokslą, pats iki gyvenimo pabaigos taip ir neišmoko ___.",
       "answers": [
-        "vienuoliktą",
-        "11",
-        "vienuoliktąją"
+        "rašyti"
       ],
       "source": {
-        "text": "Pirmojo pasaulinio karo paliaubos, tūkstantis devyni šimtai aštuonioliktieji metai"
+        "text": "Einhardas, Karolio Didžiojo gyvenimas"
       }
     },
     {
@@ -9455,13 +9466,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Sovietų Sąjunga oficialiai iširo tūkstantis devyni šimtai devyniasdešimt pirmųjų metų ___ mėnesį.",
+      "prompt": "Romos imperatorius Kaligula tariamai ketino savo mylimą žirgą paskirti ___.",
       "answers": [
-        "gruodį",
-        "gruodžio"
+        "konsulu"
       ],
       "source": {
-        "text": "Sovietų Sąjungos iširimas, tūkstantis devyni šimtai devyniasdešimt pirmieji metai"
+        "text": "Svetonijus, Dvylika cezarių"
       }
     },
     {
@@ -9469,12 +9479,12 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Jungtinės Amerikos Valstijos nepriklausomybę paskelbė kovodamos prieš ___.",
+      "prompt": "Per romėnų Saturnalijų šventę vaidmenys apsikeisdavo: vergai sėsdavo prie stalo, o šeimininkai jiems ___.",
       "answers": [
-        "Didžiąją Britaniją"
+        "patarnaudavo"
       ],
       "source": {
-        "text": "Jungtinių Amerikos Valstijų nepriklausomybės karas"
+        "text": "Romėnų švenčių aprašymai"
       }
     },
     {
@@ -9482,13 +9492,14 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiosios Britanijos ministras pirmininkas Antrojo pasaulinio karo metu buvo ___.",
+      "prompt": "Sumuštinį, kaip pasakojama, išrado lordas, kuris nenorėjo atsitraukti nuo ___.",
       "answers": [
-        "Vinstonas Čerčilis",
-        "Čerčilis"
+        "kortų žaidimo",
+        "lošimo kortomis",
+        "kortų"
       ],
       "source": {
-        "text": "Vinstono Čerčilio biografija, Jungtinės Karalystės istorija"
+        "text": "Sandvičo grafo istorija"
       }
     },
     {
@@ -9496,13 +9507,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Jungtinių Amerikos Valstijų prezidentas Antrojo pasaulinio karo metu buvo ___.",
+      "prompt": "Romos Koliziejuje vienu metu, kaip skaičiuojama, galėjo tilpti apie ___ tūkstančių žiūrovų.",
       "answers": [
-        "Franklinas Ruzveltas",
-        "Ruzveltas"
+        "penkiasdešimt",
+        "50"
       ],
       "source": {
-        "text": "Franklino Ruzvelto biografija, Jungtinių Amerikos Valstijų istorija"
+        "text": "Encyclopaedia Britannica, Colosseum"
       }
     },
     {
@@ -9510,12 +9521,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Napoleonas Bonapartas po pralaimėjimo buvo ištremtas į ___ salą.",
+      "prompt": "Pompejuose rastame viešnamyje lovos buvo akmeninės, o sienas puošė ___.",
       "answers": [
-        "Šventosios Elenos"
+        "erotiniai piešiniai",
+        "erotinės freskos"
       ],
       "source": {
-        "text": "Napoleono Bonaparto tremtis Šventosios Elenos saloje"
+        "text": "Pompejaus archeologiniai radiniai"
       }
     },
     {
@@ -9523,13 +9535,13 @@
       "category": "istorija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pirmoji moteris, gavusi Nobelio premiją, buvo ___.",
+      "prompt": "Bolonijos universitete studentai turėjo tiek teisių, kad patys samdydavo ir net galėdavo bausti savo ___.",
       "answers": [
-        "Marija Kiuri",
-        "Marija Sklodovska-Kiuri"
+        "dėstytojus",
+        "profesorius"
       ],
       "source": {
-        "text": "Nobelio premijos archyvas, Marijos Kiuri biografija"
+        "text": "Bolonijos universiteto istorija"
       }
     },
     {

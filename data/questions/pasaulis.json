@@ -8890,13 +8890,12 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiausias pasaulio vandenynas yra ___.",
+      "prompt": "Pasaulio valstybė, kurios vėliavoje pavaizduotas garsus šventyklų kompleksas, yra ___.",
       "answers": [
-        "Ramusis",
-        "Ramusis vandenynas"
+        "Kambodža"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Kambodžos vėliavoje pavaizduotas Angkor Wat – vienintelė valstybinė vėliava su pastatu."
       }
     },
     {
@@ -8904,12 +8903,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Ilgiausia pasaulio upė laikoma ___.",
+      "prompt": "Vienoje Europos valstybėje vienam gyventojui tenka daugiausia pasaulyje suvartojamo ___.",
       "answers": [
-        "Nilas"
+        "alaus",
+        "alaus litrų"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Pasaulio alaus suvartojimo statistika: Čekija – pirmoji pagal suvartojimą vienam gyventojui"
       }
     },
     {
@@ -8917,13 +8917,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Aukščiausia pasaulio viršukalnė yra ___.",
+      "prompt": "Šveicarijos daugiabučiuose naktį draudžiama ___.",
       "answers": [
-        "Everestas",
-        "Džomolungma"
+        "skalbti",
+        "skalbti drabužius",
+        "drabužius skalbti"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Šveicarijos nuomos taisyklės draudžia skalbti bute naktį ir sekmadieniais."
       }
     },
     {
@@ -8931,12 +8932,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiausias žemynas yra ___.",
+      "prompt": "Islandijoje nėra nei vieno ___.",
       "answers": [
-        "Azija"
+        "komaro",
+        "uodo"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Islandija – viena iš nedaugelio pasaulio šalių, kurioje nėra uodų."
       }
     },
     {
@@ -8944,12 +8946,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Mažiausias žemynas yra ___.",
+      "prompt": "Japonijoje gatvėse stovi daugiau nei keturi milijonai ___.",
       "answers": [
-        "Australija"
+        "automatų",
+        "pardavimo automatų"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Japonijoje įrengta daugiau nei keturi milijonai pardavimo automatų."
       }
     },
     {
@@ -8957,12 +8960,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiausia pasaulio sala yra ___.",
+      "prompt": "Senovės Romoje drabužius skalbdavo ___.",
       "answers": [
-        "Grenlandija"
+        "šlapimu",
+        "šlapimu ir pelenais"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Romos skalbyklos naudojo surinktą šlapimą kaip amoniako turinčią plovimo priemonę."
       }
     },
     {
@@ -8970,12 +8974,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiausia pasaulio valstybė pagal plotą yra ___.",
+      "prompt": "Vienoje Afrikos valstybėje metus sudaro ne dvylika, o ___ mėnesių.",
       "answers": [
-        "Rusija"
+        "trylika",
+        "13",
+        "trylikos"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Etiopijos kalendorius: dvylika mėnesių po trisdešimt dienų ir tryliktasis trumpas mėnuo"
       }
     },
     {
@@ -8983,12 +8989,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Daugiausiai gyventojų turinti pasaulio valstybė yra ___.",
+      "prompt": "Vienoje Europos valstybėje lankantis senovės griuvėsiuose draudžiama avėti ___.",
       "answers": [
-        "Indija"
+        "aukštakulniais",
+        "aukštakulniais batais",
+        "kulnais"
       ],
       "source": {
-        "text": "Jungtinių Tautų gyventojų duomenys"
+        "text": "Graikijos kultūros ministerijos 2009 m. sprendimas: aukštakulniai draudžiami archeologijos paminkluose"
       }
     },
     {
@@ -8996,13 +9004,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Eifelio bokštas stovi mieste ___.",
+      "prompt": "Vienoje Azijos valstybėje jau ne vieną dešimtmetį draudžiama pardavinėti ___.",
       "answers": [
-        "Paryžius",
-        "Paryžiuje"
+        "kramtomąją gumą",
+        "kramtomąją guma",
+        "kramtomos gumos"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Singapūre nuo 1992 metų galioja kramtomosios gumos pardavimo draudimas"
       }
     },
     {
@@ -9010,13 +9019,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Koliziejus stovi mieste ___.",
+      "prompt": "Vienoje Azijos valstybėje net netyčia numestos monetos negalima minti koja, nes ant jos pavaizduotas ___.",
       "answers": [
-        "Roma",
-        "Romoje"
+        "karalius",
+        "valdovas"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Tailando valiutos ir valstybės apsaugos įstatymai: ant pinigų – valdovo portretas"
       }
     },
     {
@@ -9024,13 +9033,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Gizos piramidės yra valstybėje ___.",
+      "prompt": "Vienoje Europos valstybėje kai kuriose greitkelio atkarpose nėra ___.",
       "answers": [
-        "Egiptas",
-        "Egipte"
+        "greičio apribojimo",
+        "greičio limito",
+        "jokio greičio apribojimo"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Vokietijos autostradose dalyje atkarpų greitis nėra ribojamas"
       }
     },
     {
@@ -9038,12 +9048,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Aukščiausia Afrikos viršukalnė yra ___.",
+      "prompt": "Kai Australija rinkosi sostinę, ___ ir Sidnėjus taip varžėsi, kad teko nuo nulio statyti naują miestą.",
       "answers": [
-        "Kilimandžaras"
+        "Melburnas",
+        "Melburno"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Australijos sostinė Kanbera įkurta 1913 metais, nes Melburnas ir Sidnėjus nesutarė"
       }
     },
     {
@@ -9051,12 +9062,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Ilgiausia Pietų Amerikos upė yra ___.",
+      "prompt": "Pagal galiojantį įstatymą Jungtinėje Karalystėje draudžiama įtartinomis aplinkybėmis laikyti rankose ___.",
       "answers": [
-        "Amazonė"
+        "lašišą",
+        "lašišos"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Jungtinės Karalystės Salmon Act 1986 draudžia įtartinomis aplinkybėmis laikyti lašišą"
       }
     },
     {
@@ -9064,12 +9076,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiausia karštoji pasaulio dykuma yra ___.",
+      "prompt": "Japonijos šventyklose per Naujuosius metus varpas gaudžia lygiai ___ kartų.",
       "answers": [
-        "Sachara"
+        "108",
+        "šimtą aštuonis",
+        "šimtą aštuonių"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Japonijos budistų tradicija – Naujųjų metų išvakarėse varpas dūžia 108 kartus"
       }
     },
     {
@@ -9077,12 +9091,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiausia jūra tarp Europos ir Afrikos yra ___.",
+      "prompt": "Vienoje Šiaurės Europos valstybėje kasmet rengiamos pasaulio ___ nešimo varžybos.",
       "answers": [
-        "Viduržemio jūra"
+        "žmonos",
+        "žmonų"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Sonkajervyje, Suomijoje, kasmet rengiamos pasaulio žmonos nešimo varžybos"
       }
     },
     {
@@ -9090,12 +9105,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Japonijos sostinė yra ___.",
+      "prompt": "Vienoje Europos valstybėje daugiau nei du dešimtmečius už kiekvieną ___ parduotuvėje imamas mokestis.",
       "answers": [
-        "Tokijas"
+        "plastikinį maišelį",
+        "plastikinius maišelius",
+        "maišelį"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Airijos aplinkos ministerija: plastikinių maišelių mokestis įvestas 2002 m."
       }
     },
     {
@@ -9103,12 +9120,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Australijos sostinė yra ___.",
+      "prompt": "Vienintelėje Himalajų valstybėje įstatymas draudžia pardavinėti ___.",
       "answers": [
-        "Kanbera"
+        "tabaką",
+        "cigaretes",
+        "tabako gaminius"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Butano tabako kontrolės įstatymas: tabako pardavimas uždraustas"
       }
     },
     {
@@ -9116,12 +9135,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kanados sostinė yra ___.",
+      "prompt": "Suomijoje pirtelių yra daugiau nei ___.",
       "answers": [
-        "Otava"
+        "automobilių",
+        "mašinų"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Suomijoje daugiau kaip trys milijonai pirtelių – daugiau nei registruotų automobilių."
       }
     },
     {
@@ -9129,12 +9149,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Brazilijos sostinė yra ___.",
+      "prompt": "Japonijos traukinių stotyse per piką samdomi darbuotojai, kurie keleivius ___.",
       "answers": [
-        "Brazilija"
+        "stumia į vagonus",
+        "stumia",
+        "grūda į vagonus"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Japonijos didmiesčių stočių darbuotojai per piką stumia keleivius į perpildytus vagonus."
       }
     },
     {
@@ -9142,12 +9164,12 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Turkijos sostinė yra ___.",
+      "prompt": "Vieninteliame Vatikano bankomate galima pasirinkti ir ___ kalbą.",
       "answers": [
-        "Ankara"
+        "lotynų"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Vatikano bankomate meniu pasirenkama ir lotynų kalba."
       }
     },
     {
@@ -9155,12 +9177,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šveicarijos sostinė yra ___.",
+      "prompt": "Vienoje Šiaurės Europos valstybėje nesukūrusiam šeimos iki dvidešimt penkerių metų gimtadienio draugai jį apipila ___.",
       "answers": [
-        "Bernas"
+        "cinamonu",
+        "kanele"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Danijos tradicija: dvidešimt penkerių netekėjusi ar nevedęs sulaukia cinamono dušo."
       }
     },
     {
@@ -9168,12 +9191,12 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Airijos sostinė yra ___.",
+      "prompt": "Vienoje Europos valstybėje galima rasti daugiau nei tūkstantį skirtingų ___.",
       "answers": [
-        "Dublinas"
+        "sūrių"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Prancūzijoje priskaičiuojama daugiau nei tūkstantis sūrių rūšių."
       }
     },
     {
@@ -9181,12 +9204,12 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Islandijos sostinė yra ___.",
+      "prompt": "Vienoje Europos valstybėje per Naujuosius metus vidurnaktį per dvylika sekundžių suvalgoma dvylika ___.",
       "answers": [
-        "Reikjavikas"
+        "vynuogių"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Ispanijos Naujųjų metų tradicija – su dvylika varpo dūžių suvalgyti dvylika vynuogių."
       }
     },
     {
@@ -9194,12 +9217,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lenkijos sostinė yra ___.",
+      "prompt": "Vienoje Europos valstybėje per Kalėdas prie prakartėlės pastatoma figūrėlė, kuri ___.",
       "answers": [
-        "Varšuva"
+        "tuštinasi",
+        "kakoja",
+        "daro į kelnes"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Katalonijos kalėdinė tradicija – į prakartėlę įtraukti tuštinantis caganer figūrėlę."
       }
     },
     {
@@ -9207,12 +9232,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vokietijos sostinė yra ___.",
+      "prompt": "Vienoje Europos valstybėje iš garsaus fontano kasnakt semiamos monetos atitenka ___.",
       "answers": [
-        "Berlynas"
+        "labdarai",
+        "vargšams",
+        "Caritas organizacijai"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Romos Trevi fontano surinktos monetos perduodamos Caritas labdarai"
       }
     },
     {
@@ -9220,12 +9247,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Ispanijos sostinė yra ___.",
+      "prompt": "Vienoje Šiaurės Europos valstybėje kiekvieną žiemą iš naujo statomas viešbutis iš ___.",
       "answers": [
-        "Madridas"
+        "ledo",
+        "ledo blokų"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Icehotel viešbučio Jukasjerve, Švedijoje, istorija."
       }
     },
     {
@@ -9233,12 +9261,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Japonijos tradicinis ryžių gėrimas vadinamas ___.",
+      "prompt": "Vienoje salų valstybėje veikia muziejus, kuriame eksponuojama daugiau nei du šimtai įvairių ___.",
       "answers": [
-        "sakė"
+        "varpų",
+        "penių"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Islandijos falologijos muziejaus Husavike eksponatų katalogas"
       }
     },
     {
@@ -9246,12 +9275,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Norvegijos sostinė yra ___.",
+      "prompt": "Vienoje Okeanijos valstybėje avių yra maždaug penkis kartus daugiau nei ___.",
       "answers": [
-        "Oslas"
+        "žmonių",
+        "gyventojų"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Naujosios Zelandijos statistikos tarnybos gyvulių ir gyventojų duomenys."
       }
     },
     {
@@ -9259,12 +9289,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Suomijos sostinė yra ___.",
+      "prompt": "Vienoje Azijos valstybėje specialiai auginami kvadrato formos ___.",
       "answers": [
-        "Helsinkis"
+        "arbūzai",
+        "kvadrato formos arbūzai"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Japonijos ūkininkų praktika auginti kubo formos arbūzus specialiose formose."
       }
     },
     {
@@ -9272,12 +9303,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Portugalijos sostinė yra ___.",
+      "prompt": "Vienoje Šiaurės Europos valstybėje naujagimis pirmuosius mėnesius miega valstybės dovanotoje ___.",
       "answers": [
-        "Lisabona"
+        "dėžėje",
+        "kartoninėje dėžėje"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Suomijos socialinės apsaugos įstaigos Kela motinystės paketo programa."
       }
     },
     {
@@ -9285,12 +9317,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Graikijos sostinė yra ___.",
+      "prompt": "Vienoje Pietų Amerikos valstybėje kepta ___ laikoma prabangiu patiekalu.",
       "answers": [
-        "Atėnai"
+        "jūrų kiaulytė",
+        "jūrų kiaulytės"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Peru virtuvės tradicija, patiekalas vadinamas cuy."
       }
     },
     {
@@ -9298,12 +9331,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Egipto sostinė yra ___.",
+      "prompt": "Vienoje Europos valstybėje dviračių yra daugiau nei ___.",
       "answers": [
-        "Kairas"
+        "automobilių",
+        "gyventojų"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Amsterdamo dviračių ir automobilių statistikos duomenys."
       }
     },
     {
@@ -9311,14 +9345,12 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šiaurės Amerikos vakaruose driekiasi ___ kalnai.",
+      "prompt": "Vienoje salų valstybėje tėvai negali duoti vaikui vardo, kol jo nepatvirtina speciali ___ komisija.",
       "answers": [
-        "Uoliniai",
-        "Uoliniai kalnai",
-        "Rocky Mountains"
+        "vardų"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Islandijos vardų komitetas Mannanafnanefnd"
       }
     },
     {
@@ -9326,13 +9358,12 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Indijos sostinė yra ___.",
+      "prompt": "Vienoje Šiaurės Europos valstybėje bauda už greičio viršijimą priklauso nuo vairuotojo ___.",
       "answers": [
-        "Naujasis Delis",
-        "Delis"
+        "pajamų"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Suomijos dienos baudų sistema"
       }
     },
     {
@@ -9340,12 +9371,12 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kinijos sostinė yra ___.",
+      "prompt": "Vienoje Europos valstybėje dalį kalėjimų teko išnuomoti kitai šaliai, nes savų kalinių ___.",
       "answers": [
-        "Pekinas"
+        "pritrūko"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Nyderlandų kalėjimų nuoma Norvegijai ir Belgijai"
       }
     },
     {
@@ -9353,12 +9384,12 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pietų Korėjos sostinė yra ___.",
+      "prompt": "Vienoje milžiniškoje Azijos valstybėje, nors ji driekiasi per kelias laiko juostas, oficialiai galioja tik ___ laiko juosta.",
       "answers": [
-        "Seulas"
+        "viena"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Kinijos oficialus laikas UTC+8"
       }
     },
     {
@@ -9366,12 +9397,12 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Tailando sostinė yra ___.",
+      "prompt": "Vienintelė pasaulio valstybė, kurios žemiausia vieta yra daugiau nei tūkstantis metrų virš jūros lygio, yra ___.",
       "answers": [
-        "Bankokas"
+        "Lesotas"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "CIA World Factbook, Lesotho geography"
       }
     },
     {
@@ -9379,13 +9410,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Urugvajaus sostinė yra ___.",
+      "prompt": "Vienoje Pietų Amerikos valstybėje, nors ji jau seniai neturi priėjimo prie jūros, vis dar išlaikomas ___.",
       "answers": [
-        "Montevidėjas",
-        "Montevideo"
+        "laivynas",
+        "karo laivynas"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Bolivijos karo laivynas"
       }
     },
     {
@@ -9393,12 +9424,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiausias Europos ežeras Ladoga yra ___.",
+      "prompt": "Vienoje Okeanijos valstybėje gyventojai kartą praleido visą kalendoriaus dieną: iš gruodžio dvidešimt devintosios pabudo jau ___.",
       "answers": [
-        "Rusijoje"
+        "gruodžio trisdešimt pirmąją",
+        "gruodžio trisdešimt pirmą",
+        "gruodžio 31-ąją"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Samoa 2011 metais perkėlė datų liniją"
       }
     },
     {
@@ -9406,14 +9439,12 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Garsusis Škotijos ežeras, kuriame tariamai gyvena pabaisa, vadinamas ___.",
+      "prompt": "Vienoje valstybėje rinkimuose balsuoti privaloma, o už neatėjimą gresia ___.",
       "answers": [
-        "Loch Nesas",
-        "Loch Ness",
-        "Nesas"
+        "bauda"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Australijos rinkimų komisija, privalomas balsavimas"
       }
     },
     {
@@ -9421,13 +9452,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Grenlandijos sostinė yra ___.",
+      "prompt": "Visoje Žemėje kas sekundę į Žemę trenkia apie ___ žaibų.",
       "answers": [
-        "Nukas",
-        "Nuuk"
+        "40",
+        "keturiasdešimt",
+        "40 kartų"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Žaibų dažnio tyrimai (NOAA)"
       }
     },
     {
@@ -9435,12 +9467,13 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kubos sostinė yra ___.",
+      "prompt": "Vienoje Europos valstybėje, gavus specialų leidimą, galima susituokti su jau ___ asmeniu.",
       "answers": [
-        "Havana"
+        "mirusiu",
+        "mirusiu asmeniu"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Prancūzijos civilinio kodekso 171 straipsnis: pomirtinė santuoka leidžiama gavus prezidento leidimą"
       }
     },
     {
@@ -9448,13 +9481,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiausias pasaulio ežeras yra ___.",
+      "prompt": "Devyni iš dešimties kanadiečių gyvena arčiau nei ___ kilometrų nuo sienos su Jungtinėmis Amerikos Valstijomis.",
       "answers": [
-        "Kaspijos jūra",
-        "Kaspijos ežeras"
+        "160",
+        "šimtas šešiasdešimt",
+        "100 mylių"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Kanados statistikos tarnyba (Statistics Canada)"
       }
     },
     {
@@ -9462,13 +9496,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Giliausias pasaulio ežeras yra ___.",
+      "prompt": "Viduramžių banketuose svečiams kartais iškilmingai atnešdavo pyragą su gyvais ___.",
       "answers": [
-        "Baikalas",
-        "Baikalo ežeras"
+        "paukščiais",
+        "gyvais paukščiais",
+        "paukšteliais"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Viduramžių banketų aprašymai"
       }
     },
     {
@@ -9476,12 +9511,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Japonijos valiuta yra ___.",
+      "prompt": "Vienoje Europos valstybėje kasmet nuo stataus kalno nurieda didžiulis ___ ir minia bėga jį pasivyti.",
       "answers": [
-        "jena"
+        "sūris",
+        "apvalus sūris",
+        "didžiulis sūris"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Gloucesterio sūrio ridenimo varžybų taisyklės"
       }
     },
     {
@@ -9489,13 +9526,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Maču Pikču yra valstybėje ___.",
+      "prompt": "Vienoje Šiaurės Europos valstybėje kasmet rengiamas pasaulio čempionatas, kuriame dalyviai kuo toliau numeta ___.",
       "answers": [
-        "Peru",
-        "Peruje"
+        "mobilųjį telefoną",
+        "telefoną",
+        "mobilų telefoną"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Mobiliųjų telefonų metimo pasaulio čempionatas, Suomija"
       }
     },
     {
@@ -9503,13 +9541,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Tadž Mahalas yra valstybėje ___.",
+      "prompt": "Vienoje Europos valstybėje per Naujuosius metus prie durų tyčia sudaužomos ___.",
       "answers": [
-        "Indija",
-        "Indijoje"
+        "lėkštės",
+        "senos lėkštės",
+        "indai"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Danijos naujametės tradicijos aprašymai"
       }
     },
     {
@@ -9517,13 +9556,14 @@
       "category": "pasaulis",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Mažiausias pasaulio vandenynas yra ___.",
+      "prompt": "Vienoje Europos valstybėje beveik visos upių gulbės oficialiai laikomos ___ nuosavybe.",
       "answers": [
-        "Arkties vandenynas",
-        "Arkties"
+        "karūnos",
+        "karaliaus",
+        "valstybės"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Jungtinės Karalystės „Swan Upping“ ceremonija: nepaženklintos gulbės priklauso karūnai"
       }
     },
     {

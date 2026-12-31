@@ -254,6 +254,32 @@ export const TONE_RULES = [
   'Wrong example: "Kas režisavo filmą „Titanikas“?" (the title is translated; keep „Titanic“).',
 ];
 
+/** S23 / D044 fibbage tone block; added to the generation prompt only for fibbage requests. */
+const FIBBAGE_TONE = [
+  'The blank is a surprising, concrete, verifiable fact: an odd number, a strange custom, a counter-intuitive detail, an absurd historical footnote.',
+  'Never a dictionary word or an obvious next word (bad example: "Arklio jauniklis vadinamas ___").',
+  'Give enough context for a plausible lie, but never hand over the answer: do not name the country, the person or the giveaway clue next to the blank.',
+  'Aim for the reaction "no way — really?", not "obviously".',
+  'Wording is dry, conversational and a little mischievous.',
+  'Adult and NSFW humour is welcome and a notch bolder than mild where it stays tasteful: sexual innuendo and double entendres, awkward bodily facts, drunken debauchery, bizarre bedroom customs and historical smut — the kind of line that makes a party table gasp and laugh, not cringe.',
+  'Hard limits: no explicit or pornographic description, no sexual content involving minors, no slurs, no harassment or mocking of players or groups, nothing encouraging illegal or dangerous acts, no medical or financial misinformation, no current politics.',
+  'Tease the situation, never a nationality, gender or religion.',
+  'The truth stays a real, checkable fact; answers holds 1-3 short accepted answers in correct Lithuanian case, plus natural variant spellings or numbers where relevant.',
+  'The prompt contains exactly one ___ and no choices, stays one sentence, about 25 Lithuanian words at most, and uses no abbreviations.',
+  'Bluff copy teases the lie, never the player.',
+];
+
+/** Compact S23 / D044 fibbage tone block for the single-question image prompt. */
+const FIBBAGE_IMAGE_TONE = [
+  'The blank is a surprising, concrete, verifiable fact: an odd number, a strange custom, a counter-intuitive detail, an absurd historical footnote; never a dictionary word or an obvious next word.',
+  'Give enough context for a plausible lie, but never hand over the answer: do not name the country, the person or the giveaway clue next to the blank; aim for "no way — really?", not "obviously".',
+  'Use the picture for the odd detail, not as a signpost: do not ask for the name of the landmark or country the photo obviously shows.',
+  'Wording is dry, conversational and a little mischievous; adult and NSFW humour is welcome and a notch bolder than mild where it stays tasteful: sexual innuendo and double entendres, awkward bodily facts, drunken debauchery, bizarre bedroom customs and historical smut — party-table gasp-and-laugh, not cringe.',
+  'Hard limits: no explicit or pornographic description, no sexual content involving minors, no slurs, no harassment or mocking of players or groups, nothing encouraging illegal or dangerous acts, no medical or financial misinformation, no current politics; tease the situation, never a nationality, gender or religion.',
+  'The truth stays a real, checkable fact; the prompt contains exactly one ___ and no choices, one sentence, about 25 Lithuanian words at most, no abbreviations; answers holds 1-3 short accepted answers in correct Lithuanian case, plus natural variant spellings or numbers where relevant.',
+  'Bluff copy teases the lie, never the player.',
+];
+
 /**
  * Build the system and user messages for one generation request.
  * The system prompt carries the JSON Schema, the ids already in the pack and the R5 tone rules.
@@ -298,6 +324,9 @@ export function buildPrompt({
     '',
     'Lithuanian tone and style rules (R5 section 4):',
     ...TONE_RULES.map((rule) => `- ${rule}`),
+    ...(type === 'fibbage'
+      ? ['', 'Fibbage tone and content rules (D044 / S23):', ...FIBBAGE_TONE.map((rule) => `- ${rule}`)]
+      : []),
     '',
     'Answers and choices stay short, in Lithuanian, and factually correct.',
   ].join('\n');
@@ -1294,6 +1323,9 @@ export function buildImagePrompt({
     '',
     'Lithuanian tone and style rules (R5 section 4):',
     ...TONE_RULES.map((rule) => `- ${rule}`),
+    ...(fibbage
+      ? ['', 'Fibbage tone and content rules (D044 / S23):', ...FIBBAGE_IMAGE_TONE.map((rule) => `- ${rule}`)]
+      : []),
     '',
     'Answers and choices stay short, in Lithuanian, and factually correct.',
   ].join('\n');

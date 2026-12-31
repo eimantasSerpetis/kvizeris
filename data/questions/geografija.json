@@ -8890,12 +8890,14 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiausias Lietuvos miestas pagal gyventojų skaičių yra ___.",
+      "prompt": "Kuršių nerijos, siauro smėlio ruožo tarp Baltijos jūros ir marių, ilgis beveik ___ kilometrai.",
       "answers": [
-        "Vilnius"
+        "98",
+        "devyniasdešimt aštuoni",
+        "devyniasdešimt aštuonis"
       ],
       "source": {
-        "text": "Lietuvos statistikos departamentas, gyventojų skaičiaus duomenys"
+        "text": "Kuršių nerijos nacionalinio parko duomenys apie nerijos ilgį"
       }
     },
     {
@@ -8903,12 +8905,12 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Italijos sostinė yra ___.",
+      "prompt": "Vienintelė pasaulio valstybė, savo vėliavoje pavaizdavusi automato siluetą, vadinasi ___.",
       "answers": [
-        "Roma"
+        "Mozambikas"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, straipsnis apie Italiją"
+        "text": "Mozambiko vėliavos aprašymas, Enciklopedija Britannica"
       }
     },
     {
@@ -8916,12 +8918,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Estijos sostinė yra ___.",
+      "prompt": "Aukščiausiai virš jūros lygio įsikūrusi pasaulio sostinė, kurioje veikia vyriausybė, vadinasi ___.",
       "answers": [
-        "Talinas"
+        "La Pasas",
+        "La Paz"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, straipsnis apie Estiją"
+        "text": "Bolivijos vyriausybės būstinės La Pase geografiniai duomenys"
       }
     },
     {
@@ -8929,13 +8932,14 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Aukščiausia Europos Sąjungos viršukalnė yra ___.",
+      "prompt": "Mažiausia pasaulio valstybė Vatikanas teturi apie ___ hektarus ploto.",
       "answers": [
-        "Monblanas",
-        "Monblano kalnas"
+        "44",
+        "keturiasdešimt keturis",
+        "49"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, straipsnis apie Monblaną"
+        "text": "Vatikano miesto valstybės ploto duomenys"
       }
     },
     {
@@ -8943,12 +8947,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Per Egiptą į šiaurę teka ___.",
+      "prompt": "Upė, kuri teka per daugiausiai valstybių pasaulyje, net per dešimt, vadinasi ___.",
       "answers": [
-        "Nilas"
+        "Dunojus",
+        "Dunojumi"
       ],
       "source": {
-        "text": "Encyclopaedia Britannica, straipsnis apie Nilo upę"
+        "text": "Dunojaus baseino valstybių sąrašas, Enciklopedija Britannica"
       }
     },
     {
@@ -8956,12 +8961,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Iš Klaipėdos į Nidą plaukiama per Kuršių ___.",
+      "prompt": "Ilgiausia Lietuvos upė per šalies teritoriją vingiuoja apie ___ kilometrus.",
       "answers": [
-        "marias"
+        "359",
+        "tris šimtus penkiasdešimt devynis"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija, straipsnis apie Kuršių marias"
+        "text": "Nemuno ilgio Lietuvos teritorijoje duomenys"
       }
     },
     {
@@ -8969,12 +8975,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Meksikos sostinė yra ___.",
+      "prompt": "Azijos salų valstybė, susidedanti iš beveik septynių su puse tūkstančio salų, vadinasi ___.",
       "answers": [
-        "Meksikas"
+        "Filipinai",
+        "Filipinų"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Filipinų salyno salų skaičiaus duomenys"
       }
     },
     {
@@ -8982,12 +8989,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Argentinos sostinė yra ___.",
+      "prompt": "Valstybė, kurios didžiausias miestas yra Stambulas ir kuri driekiasi ir Europoje, ir Azijoje, vadinasi ___.",
       "answers": [
-        "Buenos Airės"
+        "Turkija",
+        "Turkijos"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Turkijos geografinė padėtis, Enciklopedija Britannica"
       }
     },
     {
@@ -8995,12 +9003,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Čilės sostinė yra ___.",
+      "prompt": "Vienintelė pasaulio jūra, neturinti krantų, vadinasi ___.",
       "answers": [
-        "Santjagas"
+        "Sargaso jūra",
+        "Sargaso"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Encyclopaedia Britannica, Sargasso Sea"
       }
     },
     {
@@ -9008,12 +9017,14 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Peru sostinė yra ___.",
+      "prompt": "Labiausiai nuo sausumos nutolusi pasaulio vieta, vadinamoji Nemo vieta, yra už daugiau nei ___ kilometrų nuo artimiausios salos.",
       "answers": [
-        "Lima"
+        "dviejų tūkstančių",
+        "2000",
+        "2 700"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "JAV vandenynų ir atmosferos tyrimų tarnybos duomenys apie Nemo vietą"
       }
     },
     {
@@ -9021,12 +9032,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kolumbijos sostinė yra ___.",
+      "prompt": "Nors Amazonė neša penktadalį pasaulio upių vandens, per ją nepervestas nė vienas ___.",
       "answers": [
-        "Bogota"
+        "tiltas",
+        "tilto"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Amazonės upės geografija, tiltų per Amazonę apžvalga"
       }
     },
     {
@@ -9034,12 +9046,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Naujosios Zelandijos sostinė yra ___.",
+      "prompt": "Lietuvoje ežerų, didesnių nei pusė hektaro, telkšo apie ___.",
       "answers": [
-        "Velingtonas"
+        "šešis tūkstančius",
+        "6000"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Lietuvos upių, ežerų ir tvenkinių kadastras, Lietuvos ežerų klasifikatorius"
       }
     },
     {
@@ -9047,12 +9060,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kenijos sostinė yra ___.",
+      "prompt": "Negyvosios jūros vanduo maždaug ___ kartų sūresnis už vandenyno vandenį.",
       "answers": [
-        "Nairobis"
+        "dešimt",
+        "10"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Negyvosios jūros druskingumo duomenys, USGS"
       }
     },
     {
@@ -9060,12 +9074,12 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Tuniso sostinė yra ___.",
+      "prompt": "Valstybė, kurioje yra daugiausia veikiančių ugnikalnių pasaulyje, vadinasi ___.",
       "answers": [
-        "Tunisas"
+        "Indonezija"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Smithsonian Institution Global Volcanism Program"
       }
     },
     {
@@ -9073,12 +9087,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Alžyro sostinė yra ___.",
+      "prompt": "Šalčiausia pasaulio dykuma yra ___.",
       "answers": [
-        "Alžyras"
+        "Antarktidos dykuma",
+        "Antarktida"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Encyclopaedia Britannica, polar desert"
       }
     },
     {
@@ -9086,12 +9101,12 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Etiopijos sostinė yra ___.",
+      "prompt": "Ežeras, kuris yra giliausias pasaulyje, vadinasi ___.",
       "answers": [
-        "Adis Abeba"
+        "Baikalas"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Encyclopaedia Britannica, Lake Baikal"
       }
     },
     {
@@ -9099,13 +9114,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kinijoje nuo seno stovi Didžioji ___ siena.",
+      "prompt": "Lietuvos siena su Lenkija, viena trumpiausių šalies sienų, yra apie ___ kilometrų ilgio.",
       "answers": [
-        "kinų",
-        "Kinijos"
+        "104",
+        "šimtas keturi"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Lietuvos Respublikos valstybės sienos ir jos apsaugos įstatymas"
       }
     },
     {
@@ -9113,12 +9128,14 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Miestas, kuriame stovi Eifelio bokštas, yra ___.",
+      "prompt": "Aukščiausia Lietuvos kalva yra apie ___ metrų aukščio.",
       "answers": [
-        "Paryžius"
+        "294",
+        "293,84",
+        "beveik 294"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Lietuvos geodezijos ir kartografijos duomenys"
       }
     },
     {
@@ -9126,12 +9143,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Miestas, garsėjantis Koliziejumi, yra ___.",
+      "prompt": "Didžiausias Lietuvos ežeras Drūkšiai užima apie ___ kvadratinius kilometrus.",
       "answers": [
-        "Roma"
+        "45",
+        "keturiasdešimt penkis"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Lietuvos ežerų kadastro duomenys"
       }
     },
     {
@@ -9139,12 +9157,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Miestas, kuriame stovi Big Beno bokštas, yra ___.",
+      "prompt": "Lietuvos ir Latvijos siena yra apie ___ kilometrų ilgio.",
       "answers": [
-        "Londonas"
+        "588",
+        "penki šimtai aštuoniasdešimt aštuoni"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Lietuvos Respublikos valstybės sienos ir jos apsaugos įstatymas"
       }
     },
     {
@@ -9152,12 +9171,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Miestas, kuriame galima pamatyti Sagrada Familia katedrą, yra ___.",
+      "prompt": "Lietuvos ir Baltarusijos siena, ilgiausia šalies siena, yra apie ___ kilometrų ilgio.",
       "answers": [
-        "Barselona"
+        "679",
+        "šeši šimtai septyniasdešimt devyni"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Lietuvos Respublikos valstybės sienos ir jos apsaugos įstatymas"
       }
     },
     {
@@ -9165,12 +9185,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Miestas, kuriame stovi Pizos bokštas, yra ___.",
+      "prompt": "Lietuvos ir Kaliningrado srities siena yra apie ___ kilometrų ilgio.",
       "answers": [
-        "Piza"
+        "273",
+        "du šimtai septyniasdešimt trys"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Lietuvos Respublikos valstybės sienos ir jos apsaugos įstatymas"
       }
     },
     {
@@ -9178,12 +9199,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Miestas, kuriame stovi Atėnų Akropolis, yra ___.",
+      "prompt": "Didžiausia pasaulio valstybė Rusija savo plotu didesnė net už nykštukinę planetą ___.",
       "answers": [
-        "Atėnai"
+        "Plutoną",
+        "Plutonas"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "NASA duomenys apie Plutoną, Rusijos ploto duomenys"
       }
     },
     {
@@ -9191,9 +9213,10 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kristaus Atpirkėjo statula stovi mieste, kuris vadinasi ___.",
+      "prompt": "Valstybė, kurios vėliavoje pavaizduotas baltas drakonas, vadinasi ___.",
       "answers": [
-        "Rio de Žaneiras"
+        "Butanas",
+        "Butano"
       ],
       "source": {
         "text": "CIA World Factbook"
@@ -9204,12 +9227,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Miestas, kuriame stovi Laisvės statula, yra ___.",
+      "prompt": "Nilo upė, dažnai vadinama ilgiausia pasaulio upe, teka per ___ valstybių.",
       "answers": [
-        "Niujorkas"
+        "vienuolika",
+        "11"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Enciklopedija Britannica, straipsnis „Nile River“"
       }
     },
     {
@@ -9217,12 +9241,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Ilgiausia Italijos upė yra ___.",
+      "prompt": "Vasarą Eifelio bokštas nuo karščio paauga maždaug ___ centimetrų.",
       "answers": [
-        "Po"
+        "penkiolika",
+        "15"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Oficiali Eifelio bokšto svetainė, skiltis apie bokšto statybą ir metalo plėtimąsi"
       }
     },
     {
@@ -9230,12 +9255,14 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Ilgiausia Lenkijos upė yra ___.",
+      "prompt": "Ilgiausia pasaulio kalnų grandinė Andai driekiasi daugiau nei ___ tūkstančius kilometrų.",
       "answers": [
-        "Vysla"
+        "septynis",
+        "7",
+        "septynis tūkstančius"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Enciklopedija Britannica, straipsnis „Andes“"
       }
     },
     {
@@ -9243,12 +9270,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Barselona yra prie ___ jūros.",
+      "prompt": "Marianų lovys, giliausia vieta pasaulyje, yra beveik ___ kilometrų gylio.",
       "answers": [
-        "Viduržemio"
+        "vienuolika",
+        "11"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Jungtinių Amerikos Valstijų atmosferos ir vandenynų tyrimų tarnyba, duomenys apie Marianų lovį"
       }
     },
     {
@@ -9256,12 +9284,14 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Miestas prie ___ jūros yra Odesa.",
+      "prompt": "Didžioji Kinijos siena su visais atšakomis yra daugiau nei ___ kilometrų ilgio.",
       "answers": [
-        "Juodosios"
+        "dvidešimt vienas tūkstantis",
+        "21 tūkstantis",
+        "21 000"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "UNESCO Pasaulio paveldo sąrašas, objektas „The Great Wall“"
       }
     },
     {
@@ -9269,12 +9299,14 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Ryga yra prie ___ jūros.",
+      "prompt": "Didysis Barjerinis rifas prie Australijos krantų tęsiasi daugiau nei ___ kilometrų.",
       "answers": [
-        "Baltijos"
+        "du tūkstančiai",
+        "2 300",
+        "2000"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "UNESCO Pasaulio paveldo sąrašas, objektas „Great Barrier Reef“"
       }
     },
     {
@@ -9282,12 +9314,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Valstybė, kuriai priklauso Marselis, vadinasi ___.",
+      "prompt": "Kuršių nerija vietomis tokia siaura, kad jos plotis tesiekia ___ metrų.",
       "answers": [
-        "Prancūzija"
+        "keturis šimtus",
+        "400"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Kuršių nerijos nacionalinio parko informacija apie nerijos plotį"
       }
     },
     {
@@ -9295,12 +9328,14 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šalis, kurioje yra Krokuva, yra ___.",
+      "prompt": "Monako kunigaikštystė, viena mažiausių pasaulio valstybių, užima vos apie ___ kvadratinius kilometrus.",
       "answers": [
-        "Lenkija"
+        "du",
+        "2",
+        "2,1"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Enciklopedija Britannica, straipsnis „Monaco“"
       }
     },
     {
@@ -9308,9 +9343,10 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šalis, kurioje yra Charkivas, yra ___.",
+      "prompt": "Pusiaujas, žemės rutulį dalijanti linija, kerta net ___ valstybių.",
       "answers": [
-        "Ukraina"
+        "13",
+        "trylika"
       ],
       "source": {
         "text": "CIA World Factbook"
@@ -9321,12 +9357,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šalis, kurioje yra Sankt Peterburgas, yra ___.",
+      "prompt": "Bosforo sąsiauris, skiriantis Europą ir Aziją, siauriausioje vietoje tesiekia apie ___ metrų pločio.",
       "answers": [
-        "Rusija"
+        "700",
+        "septynis šimtus"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Encyclopaedia Britannica"
       }
     },
     {
@@ -9334,12 +9371,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šalis, kurioje yra Neapolis, yra ___.",
+      "prompt": "Venecija, garsėjanti gondolomis ir kanalais, iš tikrųjų išsidėsčiusi ant ___ salų.",
       "answers": [
-        "Italija"
+        "118",
+        "šimto aštuoniolikos"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Encyclopaedia Britannica"
       }
     },
     {
@@ -9347,12 +9385,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šalis, kurioje yra Miunchenas, yra ___.",
+      "prompt": "Nyderlandai garsėja kova su jūra: net apie ___ procentus šalies ploto yra žemiau jūros lygio.",
       "answers": [
-        "Vokietija"
+        "26",
+        "dvidešimt šešis"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Deltares"
       }
     },
     {
@@ -9360,12 +9399,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šalis, kurioje yra Zalcburgas, yra ___.",
+      "prompt": "Negyvoji jūra, kurioje plūduriuoti lengva, yra beveik ___ metrų žemiau jūros lygio.",
       "answers": [
-        "Austrija"
+        "430",
+        "keturis šimtus trisdešimt"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "USGS"
       }
     },
     {
@@ -9373,12 +9413,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šalis, kurioje yra Ženeva, yra ___.",
+      "prompt": "Stokholmas, Švedijos sostinė, išsidėstęs net ant ___ salų.",
       "answers": [
-        "Šveicarija"
+        "14",
+        "keturiolikos"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Visit Stockholm"
       }
     },
     {
@@ -9386,12 +9427,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šalis, kurioje yra Splitas, yra ___.",
+      "prompt": "Transsibiro geležinkelis, ilgiausias pasaulyje, driekiasi apie ___ tūkstančius kilometrų.",
       "answers": [
-        "Kroatija"
+        "9",
+        "devynis"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Russian Railways"
       }
     },
     {
@@ -9399,12 +9441,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šalis, kurioje yra Roterdamas, yra ___.",
+      "prompt": "Ilgiausias pasaulio vietovardis prasideda Taumata ir yra net ___ raidžių ilgio.",
       "answers": [
-        "Nyderlandai"
+        "85",
+        "aštuoniasdešimt penkių"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Guinness World Records"
       }
     },
     {
@@ -9412,12 +9455,14 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šalis, kurioje yra Antverpenas, yra ___.",
+      "prompt": "Aukščiausias pasaulio kalnas Everestas yra apie ___ metrų aukščio.",
       "answers": [
-        "Belgija"
+        "8848",
+        "8849",
+        "aštuoni tūkstančiai aštuoni šimtai keturiasdešimt aštuoni"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Nacionalinė geografijos enciklopedija, Everestas"
       }
     },
     {
@@ -9425,12 +9470,14 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šalis, kurioje yra Geteborgas, yra ___.",
+      "prompt": "Aukščiausias Alpių kalnas Monblanas yra apie ___ metrų aukščio.",
       "answers": [
-        "Švedija"
+        "4808",
+        "4809",
+        "keturi tūkstančiai aštuoni šimtai aštuoni"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Enciklopedija Britannica, Mont Blanc"
       }
     },
     {
@@ -9438,12 +9485,14 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šalis, kurioje yra Bergenas, yra ___.",
+      "prompt": "Aukščiausias pasaulio krioklys Angeli yra apie ___ metrų aukščio.",
       "answers": [
-        "Norvegija"
+        "979",
+        "devyni šimtai septyniasdešimt devyni",
+        "beveik tūkstantis"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Enciklopedija Britannica, Angel Falls"
       }
     },
     {
@@ -9451,12 +9500,14 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šalis, kurioje yra Sevilija, yra ___.",
+      "prompt": "Vezuvijaus ugnikalnio aukštis yra apie ___ metrų.",
       "answers": [
-        "Ispanija"
+        "1281",
+        "1280",
+        "tūkstantis du šimtai aštuoniasdešimt vienas"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Italijos vulkanų observatorija, Vezuvijus"
       }
     },
     {
@@ -9464,12 +9515,14 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šalis, kurioje yra Portas, yra ___.",
+      "prompt": "Doverio sąsiauris tarp Didžiosios Britanijos ir Prancūzijos siauriausioje vietoje yra apie ___ kilometrus pločio.",
       "answers": [
-        "Portugalija"
+        "33",
+        "trisdešimt tris",
+        "trisdešimt trys"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Enciklopedija Britannica, Strait of Dover"
       }
     },
     {
@@ -9477,12 +9530,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Brazilija yra prie ___ vandenyno.",
+      "prompt": "Gibraltaro sąsiauris tarp Europos ir Afrikos siauriausioje vietoje yra apie ___ kilometrus pločio.",
       "answers": [
-        "Atlanto"
+        "14",
+        "keturiolika"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Enciklopedija Britannica, Strait of Gibraltar"
       }
     },
     {
@@ -9490,12 +9544,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Japonija yra prie ___ vandenyno.",
+      "prompt": "Vienintelė pasaulio valstybė, turinti daugiau ežerų negu visas likęs pasaulis kartu sudėjus, yra ___.",
       "answers": [
-        "Ramiojo"
+        "Kanada",
+        "Kanados"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "Kanados gamtos išteklių tarnybos duomenys apie ežerus"
       }
     },
     {
@@ -9503,12 +9558,13 @@
       "category": "geografija",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Dykuma Gobi yra ___ žemyne.",
+      "prompt": "Sacharos dulkių debesys kasmet per Atlanto vandenyną nukeliauja ir patręšia ___ atogrąžų miškus.",
       "answers": [
-        "Azijoje"
+        "Amazonės",
+        "Amazonę"
       ],
       "source": {
-        "text": "CIA World Factbook"
+        "text": "NASA ir JAV atmosferos bei vandenynų tyrimų tarnybos duomenys apie Sacharos dulkes"
       }
     },
     {

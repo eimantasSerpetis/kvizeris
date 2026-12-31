@@ -546,6 +546,7 @@ describe('image question assembly', () => {
     expect(classic.system).toContain('must match the picture and the question');
     expect(classic.system).toContain('exactly 4 choices');
     expect(classic.system).toContain('Lithuanian tone and style rules');
+    expect(classic.system).not.toContain('Fibbage tone and content rules (D044 / S23)');
     expect(classic.user).toContain('Type: image');
 
     const fibbage = buildImagePrompt({
@@ -556,6 +557,7 @@ describe('image question assembly', () => {
     });
     expect(fibbage.system).toContain('Commons description: Vilnius Old Town seen from Gediminas Hill');
     expect(fibbage.system).toContain('exactly one ___');
+    expect(fibbage.system).toContain('Fibbage tone and content rules (D044 / S23)');
     expect(fibbage.user).toContain('Type: fibbage');
   });
 

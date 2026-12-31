@@ -8890,12 +8890,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pirmoji vaivorykštės spalva yra ___.",
+      "prompt": "1911 metais iš Luvro pavogtą „Mona Lisa“ vagis dvejus metus laikė paslėpęs savo ___.",
       "answers": [
-        "raudona"
+        "bute",
+        "kambaryje"
       ],
       "source": {
-        "text": "Enciklopedija Britannica: vaivorykštės spektras"
+        "text": "Luvro muziejus, „Mona Lisa“ vagystės istorija"
       }
     },
     {
@@ -8903,12 +8904,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paskutinė vaivorykštės spalva yra ___.",
+      "prompt": "Kompozitoriaus Frederiko Šopeno kūnas palaidotas Paryžiuje, o jo širdis, kaip ir prašė, parvežta į ___.",
       "answers": [
-        "violetinė"
+        "Varšuvą",
+        "Lenkiją"
       ],
       "source": {
-        "text": "Enciklopedija Britannica: vaivorykštės spektras"
+        "text": "Šopeno instituto Varšuvoje biografija: kompozitoriaus širdis įmūryta Šventojo Kryžiaus bažnyčioje"
       }
     },
     {
@@ -8916,12 +8918,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Akvarelės dažai skiedžiami ___.",
+      "prompt": "1991 metais Florencijoje skulptūrą „David“ išprotėjęs vyras trenkė ___.",
       "answers": [
-        "vandeniu"
+        "plaktuku",
+        "kūju"
       ],
       "source": {
-        "text": "Dailės vadovėlis: tapybos medžiagos ir technikos"
+        "text": "Florencijos muziejų informacija apie Mikelandželo „David“"
       }
     },
     {
@@ -8929,12 +8932,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvių liaudies instrumentas kanklės yra ___ instrumentas.",
+      "prompt": "Vienas garsiausių XX amžiaus meno kūrinių, Marcelio Duchampo „Fountain“, iš tikrųjų yra paprastas ___.",
       "answers": [
-        "styginis"
+        "pisoaras",
+        "tualeto dubuo"
       ],
       "source": {
-        "text": "Lietuvių liaudies instrumentų aprašai"
+        "text": "Tate Modern, Marcelio Duchampo „Fountain“ aprašymas"
       }
     },
     {
@@ -8942,12 +8946,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvių liaudies instrumentas birbynė yra ___ instrumentas.",
+      "prompt": "Paveikslas „The Scream“ nėra vienintelis: Edvardas Munchas sukūrė net ___ jo versijas.",
       "answers": [
-        "pučiamasis"
+        "keturias",
+        "4"
       ],
       "source": {
-        "text": "Lietuvių liaudies instrumentų aprašai"
+        "text": "Muncho muziejus, „The Scream“ versijų aprašymas"
       }
     },
     {
@@ -8955,12 +8960,14 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "MoMA muziejus yra ___ mieste.",
+      "prompt": "Paveikslus „La maja desnuda“ ir „La maja vestida“ Ispanijos inkvizicija konfiskavo, o dailininką Fransiską Goją išsikvietė į ___.",
       "answers": [
-        "Niujorke"
+        "tardymą",
+        "apklausą",
+        "teismą"
       ],
       "source": {
-        "text": "MoMA oficiali svetainė"
+        "text": "Ispanijos inkvizicijos byla (1815 m.): Goya apklaustas dėl paveikslo „La maja desnuda“"
       }
     },
     {
@@ -8968,12 +8975,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Tate Modern galerija yra ___ mieste.",
+      "prompt": "Salvadora Dali paveikslas „The Persistence of Memory“ pirmą kartą parduotas už vos ___ dolerių.",
       "answers": [
-        "Londone"
+        "250",
+        "du šimtus penkiasdešimt"
       ],
       "source": {
-        "text": "Tate oficiali svetainė"
+        "text": "MoMA, „The Persistence of Memory“ kūrinio istorija"
       }
     },
     {
@@ -8981,12 +8989,14 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos himno „Tautiška giesmė“ muzikos autorius yra ___.",
+      "prompt": "Pizos bokštą statė beveik ___ metų, kol galiausiai jis buvo baigtas.",
       "answers": [
-        "Vincas Kudirka"
+        "200",
+        "du šimtus",
+        "šimtą devyniasdešimt devynis"
       ],
       "source": {
-        "text": "Lietuvos Respublikos įstatymas dėl valstybės himno"
+        "text": "Pizos katedros statybų archyvas, Pizos bokšto statybų istorija"
       }
     },
     {
@@ -8994,12 +9004,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Berlyno kino festivalio pagrindinis prizas vadinamas Auksiniu ___.",
+      "prompt": "Niujorko Laisvės statula avi net ___ dydžio sandalus.",
       "answers": [
-        "lokiu"
+        "879",
+        "aštuonį šimtus septyniasdešimt devynis"
       ],
       "source": {
-        "text": "Berlinalės oficiali svetainė"
+        "text": "JAV nacionalinė parkų tarnyba, Laisvės statulos faktai"
       }
     },
     {
@@ -9007,12 +9018,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Venecijos kino festivalio pagrindinis prizas vadinamas Auksiniu ___.",
+      "prompt": "Mikelandželas Siksto koplyčios lubas dažė ne gulėdamas, o ___.",
       "answers": [
-        "liūtu"
+        "stovėdamas",
+        "stovėdamas ant pastolių"
       ],
       "source": {
-        "text": "Venecijos kino festivalio oficiali svetainė"
+        "text": "Vatikano muziejai, Siksto koplyčios istorija"
       }
     },
     {
@@ -9020,13 +9032,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Operos „Carmen“ veiksmas vyksta ___.",
+      "prompt": "Vincentas van Gogas dalį nusipjautos ausies nunešė į vietinį ___.",
       "answers": [
-        "Ispanijoje",
-        "Sevilijoje"
+        "viešnamį",
+        "bordelį"
       ],
       "source": {
-        "text": "Operos „Carmen“ siužeto aprašas"
+        "text": "Van Gogo laiškai ir biografija: nupjauta ausies dalis nuvežta į viešnamį"
       }
     },
     {
@@ -9034,12 +9046,14 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Operos „Aida“ veiksmas vyksta ___.",
+      "prompt": "Edvardo Munko „The Scream“ 2012 metais aukcione parduotas už beveik ___ milijonų dolerių.",
       "answers": [
-        "Egipte"
+        "120",
+        "119,9",
+        "šimtą dvidešimt"
       ],
       "source": {
-        "text": "Operos „Aida“ siužeto aprašas"
+        "text": "Sotheby's, 2012 metų aukcionas"
       }
     },
     {
@@ -9047,13 +9061,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pirmąjį viešą kino seansą surengė broliai ___.",
+      "prompt": "Mikelandželas savo skulptūrą „Pietà“ pasirašė ne ant piedestalo, o ant ___ skersinio.",
       "answers": [
-        "Liumjerai",
-        "Liumjerų"
+        "Marijos"
       ],
       "source": {
-        "text": "Kino istorijos apžvalga: broliai Liumjerai"
+        "text": "Vatikano bazilika, Mikelandželo „Pietà“"
       }
     },
     {
@@ -9061,12 +9074,14 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Garsusis Šekspyro teatras Globe buvo pastatytas ___ mieste.",
+      "prompt": "Skulptūra „The Thinker“ iš pradžių buvo sumanyta kaip ___ figūra ant garsiųjų Rodeno durų „The Gates of Hell“.",
       "answers": [
-        "Londone"
+        "Dantės",
+        "Dantė",
+        "poeto"
       ],
       "source": {
-        "text": "Shakespeare's Globe oficiali svetainė"
+        "text": "Musée Rodin: „The Thinker“ sumanyta kaip Dantė, vainikuojantis „The Gates of Hell“"
       }
     },
     {
@@ -9074,12 +9089,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Dailininkas Salvadoras Dali gimė ___ šalyje.",
+      "prompt": "Napoleonas Bonapartas „Mona Lisa“ buvo liepęs pakabinti savo ___.",
       "answers": [
-        "Ispanijoje"
+        "miegamajame"
       ],
       "source": {
-        "text": "Dali teatro ir muziejaus biografinė medžiaga"
+        "text": "Luvro muziejaus informacija apie paveikslą „Mona Lisa“."
       }
     },
     {
@@ -9087,12 +9102,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Dailininkas Rembrandtas didžiąją dalį kūrybos praleido ___ mieste.",
+      "prompt": "Gustavo Klimto paveiksle „The Kiss“ poros drabužiai ir fonas padengti tikru ___.",
       "answers": [
-        "Amsterdame"
+        "auksu"
       ],
       "source": {
-        "text": "Rijksmuseum: Rembrandto biografija"
+        "text": "Belvederio galerijos informacija apie paveikslą „The Kiss“."
       }
     },
     {
@@ -9100,12 +9115,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Renesanso dailininkas Rafaelis daugiausia kūrė ___ mieste.",
+      "prompt": "Renė Magrito paveiksle „The Son of Man“ vyro veidą dengia žalias ___.",
       "answers": [
-        "Romoje"
+        "obuolys"
       ],
       "source": {
-        "text": "Vatikano muziejai: Rafaelio biografija"
+        "text": "Magrito muziejaus informacija apie paveikslą „The Son of Man“."
       }
     },
     {
@@ -9113,12 +9128,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Dailininkas ir kompozitorius Mikalojus Konstantinas Čiurlionis gimė ___ mieste.",
+      "prompt": "Paveikslą „Girl with a Pearl Earring“ 1881 metais aukcione nupirko vos už ___ guldynų.",
       "answers": [
-        "Varėnoje"
+        "dviejų",
+        "2"
       ],
       "source": {
-        "text": "Čiurlionio dailės muziejaus biografinė medžiaga"
+        "text": "Mauritshuis muziejus: paveikslas 1881 m. aukcione parduotas už 2 guldenus ir 30 centų"
       }
     },
     {
@@ -9126,12 +9142,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Skulptūra „Discobolus“ vaizduoja sportininką, metantį ___.",
+      "prompt": "Tadž Mahalo minaretai pastatyti kiek palinkę į šoną, kad per žemės drebėjimą ___.",
       "answers": [
-        "diską"
+        "nugriūtų",
+        "nukristų"
       ],
       "source": {
-        "text": "Britannicos skulptūros aprašas: „Discobolus“"
+        "text": "UNESCO informacija apie Tadž Mahalą."
       }
     },
     {
@@ -9139,12 +9156,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „The Scream“ vaizduoja išsigandusį žmogų ant ___.",
+      "prompt": "Laisvės statula Niujorke po kojomis guli nutraukta ___.",
       "answers": [
-        "tilto"
+        "grandinė"
       ],
       "source": {
-        "text": "Nacionalinės galerijos Oslo aprašas: „The Scream“"
+        "text": "Jungtinių Amerikos Valstijų nacionalinės parkų tarnybos informacija apie Laisvės statulą."
       }
     },
     {
@@ -9152,12 +9169,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kompozitorius Liudvigas van Bethovenas daugiausia kūrė ___ mieste.",
+      "prompt": "Pikaso paveikslas „Guernica“ nutapytas tik juodais, baltais ir ___ atspalviais.",
       "answers": [
-        "Vienoje"
+        "pilkais"
       ],
       "source": {
-        "text": "Beethoven-Haus biografinė medžiaga"
+        "text": "Museo Reina Sofía informacija apie paveikslą „Guernica“."
       }
     },
     {
@@ -9165,12 +9182,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kompozitorius Frederikas Šopenas gyveno ir kūrė ___ mieste.",
+      "prompt": "Rembrandto „The Night Watch“ vaizduoja dieną, o naktinį įspūdį sukūrė patamsėjęs ___.",
       "answers": [
-        "Paryžiuje"
+        "varnyšas"
       ],
       "source": {
-        "text": "Fryderyko Chopino muziejaus biografinė medžiaga"
+        "text": "Rijksmuseum informacija apie paveikslą „The Night Watch“."
       }
     },
     {
@@ -9178,13 +9195,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Garsusis Tadž Mahalas yra ___ mieste.",
+      "prompt": "Garsiajame paveiksle „American Gothic“ pavaizduoti vyras ir moteris iš tikrųjų yra ___.",
       "answers": [
-        "Agroje",
-        "Agra"
+        "tėvas ir duktė",
+        "tėvas ir dukra"
       ],
       "source": {
-        "text": "UNESCO pasaulio paveldo aprašas: Tadž Mahalas"
+        "text": "Grant Wood paveikslas „American Gothic“ (1930), Čikagos meno instituto aprašymas."
       }
     },
     {
@@ -9192,12 +9209,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Garsusis dangoraižis Burj Khalifa yra ___ mieste.",
+      "prompt": "Salvadoras Dali pasakojo, kad tirpstančius laikrodžius paveiksle „The Persistence of Memory“ jam įkvėpė minkštas ___.",
       "answers": [
-        "Dubajuje"
+        "sūris",
+        "sūrio"
       ],
       "source": {
-        "text": "Burj Khalifa oficiali statinio medžiaga"
+        "text": "Salvadoro Dali kūrinio „The Persistence of Memory“ aprašymas, Niujorko modernaus meno muziejus."
       }
     },
     {
@@ -9205,12 +9223,14 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Garsusis operos teatras La Scala yra ___ mieste.",
+      "prompt": "Vincentas van Gogas „The Starry Night“ nutapė sanatorijoje, o kaimelį su bažnyčios smaile nutapė ne iš natūros, o iš ___.",
       "answers": [
-        "Milane"
+        "atminties",
+        "vaizduotės",
+        "galvos"
       ],
       "source": {
-        "text": "Teatro La Scala oficiali svetainė"
+        "text": "Vincento van Gogo „The Starry Night“ aprašymas, Niujorko modernaus meno muziejus."
       }
     },
     {
@@ -9218,13 +9238,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Dailininko dirbtuvė, kurioje jis tapo paveikslus, vadinama ___.",
+      "prompt": "Mikelandželo skulptūra „David“ iš pradžių buvo skirta Florencijos katedros ___.",
       "answers": [
-        "ateljė",
-        "studija"
+        "stogui",
+        "stogo"
       ],
       "source": {
-        "text": "Dailės terminų žodynas"
+        "text": "Florencijos meno galerijos „Galleria dell’Accademia“ skulptūros „David“ aprašymas."
       }
     },
     {
@@ -9232,12 +9252,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Baleto „Petrushka“ veiksmas vyksta ___ mieste.",
+      "prompt": "Romos Koliziejus savo vardą gavo nuo šalia stovėjusios milžiniškos ___ statulos.",
       "answers": [
-        "Sankt Peterburge"
+        "Nerono",
+        "Neronas"
       ],
       "source": {
-        "text": "Baleto „Petrushka“ siužeto aprašas"
+        "text": "Romos Koliziejaus istorijos aprašymas, Italijos kultūros paveldo institucijų medžiaga."
       }
     },
     {
@@ -9245,12 +9266,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Baleto „Romeo and Juliet“ veiksmas vyksta ___ mieste.",
+      "prompt": "Laisvės statula Niujorke buvo sukurta taip, kad jos deglė galėtų veikti kaip ___.",
       "answers": [
-        "Veronoje"
+        "švyturys",
+        "švyturio"
       ],
       "source": {
-        "text": "Baleto „Romeo and Juliet“ siužeto aprašas"
+        "text": "JAV Nacionalinės parkų tarnybos Laisvės statulos aprašymas."
       }
     },
     {
@@ -9258,12 +9280,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Viljamo Šekspyro tragedijoje „Hamlet“ beveik visi veikėjai baigia gyvenimą ___.",
+      "prompt": "Renė Magrito paveiksle „The Treachery of Images“ po pypkės atvaizdu prancūziškai parašyta, kad tai ne ___.",
       "answers": [
-        "mirtimi"
+        "pypkė",
+        "pypkės"
       ],
       "source": {
-        "text": "Viljamo Šekspyro tragedijos „Hamlet“ tekstas"
+        "text": "Renė Magrito paveikslo „The Treachery of Images“ aprašymas, Los Andželo apygardos meno muziejus."
       }
     },
     {
@@ -9271,12 +9294,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Meno kryptis, kurioje dailininkai stengėsi užfiksuoti akimirkos įspūdį ir šviesą, vadinama ___.",
+      "prompt": "Vienas garsiojo Gento altoriaus skydelių buvo pavogtas 1934 metais ir iki šiol ___.",
       "answers": [
-        "impresionizmu"
+        "nerastas",
+        "nerastas iki šiol"
       ],
       "source": {
-        "text": "Dailės istorijos apžvalga: impresionizmas"
+        "text": "Gento altoriaus istorija: skydelis „Teisingieji teisėjai“ pavogtas 1934 m. ir nerastas"
       }
     },
     {
@@ -9284,12 +9308,14 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Meno kryptis, kurioje daiktai skaidomi į geometrines formas, vadinama ___.",
+      "prompt": "Dailininkas Karavadžas 1606 metais per gatvės muštynes ___ ir turėjo bėgti iš Romos.",
       "answers": [
-        "kubizmu"
+        "nužudė žmogų",
+        "nužudė",
+        "nudūrė varžovą"
       ],
       "source": {
-        "text": "Dailės istorijos apžvalga: kubizmas"
+        "text": "Metropolitan Museum of Art: Caravaggio 1606 m. per kivirčą nužudė varžovą ir pasitraukė iš Romos"
       }
     },
     {
@@ -9297,12 +9323,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Meno kryptis, kurioje susipina sapnai ir pasąmonė, vadinama ___.",
+      "prompt": "Kompozitorius Mocartas per trumpą gyvenimą spėjo sukurti daugiau nei ___ muzikos kūrinių.",
       "answers": [
-        "siurrealizmu"
+        "600"
       ],
       "source": {
-        "text": "Dailės istorijos apžvalga: siurrealizmas"
+        "text": "Köchelio kūrinių katalogas: Mocarto darbai numeruoti iki K. 626"
       }
     },
     {
@@ -9310,12 +9336,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Dailininkas, kuris dažniausiai tapo jūrą ir laivus, vadinamas ___.",
+      "prompt": "Po sunkios avarijos lovoje prikaustyta Frida Kalo tapė save žvelgdama į virš lovos įrengtą ___.",
       "answers": [
-        "marinistu"
+        "veidrodį",
+        "veidrodėlį"
       ],
       "source": {
-        "text": "Dailės terminų žodynas: marinistas"
+        "text": "Frida Kahlo biografija: virš lovos įrengtas molbertas su veidrodžiu"
       }
     },
     {
@@ -9323,12 +9350,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „Mona Lisa“ dar vadinamas „La ___“.",
+      "prompt": "Rafaelis mirė būdamas vos ___ metų.",
       "answers": [
-        "Gioconda"
+        "37"
       ],
       "source": {
-        "text": "Luvro muziejaus aprašas: „Mona Lisa“"
+        "text": "Enciklopedija Britannica: dailininkas Rafaelis (1483–1520)"
       }
     },
     {
@@ -9336,12 +9363,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „The Last Supper“ vaizduoja Jėzų su ___ apaštalais.",
+      "prompt": "Leonardas da Vinčis mirė būdamas ___ metų.",
       "answers": [
-        "dvylika"
+        "67"
       ],
       "source": {
-        "text": "Naujasis Testamentas ir Leonardo freskos aprašas"
+        "text": "Enciklopedija Britannica: Leonardas da Vinčis (1452–1519)"
       }
     },
     {
@@ -9349,12 +9376,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Mikelandželo skulptūra „Pietà“ vaizduoja Mariją, laikančią ___.",
+      "prompt": "Mikelandželas mirė būdamas ___ metų.",
       "answers": [
-        "Jėzų"
+        "88"
       ],
       "source": {
-        "text": "Šventojo Petro bazilikos skulptūros aprašas: „Pietà“"
+        "text": "Enciklopedija Britannica: Mikelandželas (1475–1564)"
       }
     },
     {
@@ -9362,12 +9389,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Laisvės statula vienoje rankoje laiko ___.",
+      "prompt": "Mikalojus Konstantinas Čiurlionis paliko apie ___ paveikslų.",
       "answers": [
-        "deglą"
+        "400"
       ],
       "source": {
-        "text": "JAV Nacionalinės parkų tarnybos aprašas: Laisvės statula"
+        "text": "Mikalojaus Konstantino Čiurlionio dailės muziejus: dailininko palikimas (apie 400 paveikslų)"
       }
     },
     {
@@ -9375,12 +9402,14 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Laisvės statulą Jungtinėms Amerikos Valstijoms dovanojo ___.",
+      "prompt": "Paryžiaus Luvro muziejus kasmet sulaukia apie ___ milijonų lankytojų.",
       "answers": [
-        "Prancūzija"
+        "devynis",
+        "9",
+        "apie devynis"
       ],
       "source": {
-        "text": "JAV Nacionalinės parkų tarnybos aprašas: Laisvės statula"
+        "text": "Luvro muziejaus metinės lankomumo ataskaitos: apie 8,9 mln. lankytojų"
       }
     },
     {
@@ -9388,12 +9417,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Versalio rūmai yra ___ mieste.",
+      "prompt": "Paveikslą „Mona Lisa“ 1911 metais iš Luvro pavogė ne profesionalus vagis, o buvęs muziejaus ___.",
       "answers": [
-        "Versalyje"
+        "darbuotojas",
+        "darbininkas"
       ],
       "source": {
-        "text": "Versalio rūmų oficiali svetainė"
+        "text": "Luvro muziejaus istorija, 1911 metų vagystės byla"
       }
     },
     {
@@ -9401,12 +9431,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Sidnėjaus operos namai yra ___ šalyje.",
+      "prompt": "Luvro muziejuje garsusis paveikslas „Mona Lisa“ eksponuojamas po neperšaunamu ___.",
       "answers": [
-        "Australijoje"
+        "stiklu"
       ],
       "source": {
-        "text": "Sidnėjaus operos namų oficiali svetainė"
+        "text": "Luvro muziejaus ekspozicijos aprašymas"
       }
     },
     {
@@ -9414,12 +9444,14 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Guggenheimo muziejus Bilbao yra ___ šalyje.",
+      "prompt": "Garsiųjų saldumynų „Chupa Chups“ logotipą 1969 metais nupiešė ne dizaineris, o siurrealistas ___.",
       "answers": [
-        "Ispanijoje"
+        "Salvadoras Dalis",
+        "Dalis",
+        "Salvadoras Dalí"
       ],
       "source": {
-        "text": "Guggenheimo muziejaus Bilbao oficiali svetainė"
+        "text": "Chupa Chups kompanijos istorija: logotipą 1969 m. sukūrė Salvadoras Dalí"
       }
     },
     {
@@ -9427,12 +9459,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Akropolis yra ___ mieste.",
+      "prompt": "Garsusis kompozitorius Johanas Sebastianas Bachas su dviem žmonomis susilaukė net ___ vaikų.",
       "answers": [
-        "Atėnuose"
+        "dvidešimt",
+        "20"
       ],
       "source": {
-        "text": "UNESCO pasaulio paveldo aprašas: Atėnų Akropolis"
+        "text": "Bacho giminės genealogija ir biografiniai šaltiniai"
       }
     },
     {
@@ -9440,12 +9473,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Garsusis Reina Sofijos muziejus yra ___ mieste.",
+      "prompt": "Leonardo da Vinčio paveikslas „Salvator Mundi“ aukcione parduotas už beveik ___ milijonų dolerių.",
       "answers": [
-        "Madride"
+        "450",
+        "keturis šimtus penkiasdešimt"
       ],
       "source": {
-        "text": "Museo Reina Sofía oficiali svetainė"
+        "text": "Christie's aukciono 2017 metų rezultatas"
       }
     },
     {
@@ -9453,12 +9487,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pjesę „Romeo and Juliet“ parašė ___.",
+      "prompt": "Vincentas van Gogas per visą gyvenimą broliui Teo parašė daugiau nei ___ laiškų.",
       "answers": [
-        "Viljamas Šekspyras"
+        "600",
+        "šešis šimtus"
       ],
       "source": {
-        "text": "Viljamo Šekspyro pjesių leidimų bibliografija"
+        "text": "Van Gogo laiškų rinkinys ir biografija"
       }
     },
     {
@@ -9466,12 +9501,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kompozitorius Georgas Frydrichas Hendelis didžiąją gyvenimo dalį praleido ___ mieste.",
+      "prompt": "Vienas didžiausių pasaulio muziejų Ermitažas nuo seno savo rūsiuose laiko specialų pulką ___.",
       "answers": [
-        "Londone"
+        "kačių"
       ],
       "source": {
-        "text": "Enciklopedija Britannica, straipsnis apie Georgą Frydrichą Hendelį"
+        "text": "Ermitažo muziejaus istorija: rūsiuose gyvenančios katės saugo eksponatus nuo graužikų"
       }
     },
     {
@@ -9479,12 +9514,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paryžiaus Dievo Motinos katedra pradėta statyti ___ amžiuje.",
+      "prompt": "Renesanso dailininkų naudotas mėlynas ultramarino pigmentas kainavo beveik tiek pat, kiek ___.",
       "answers": [
-        "dvyliktame"
+        "auksas",
+        "aukso"
       ],
       "source": {
-        "text": "Paryžiaus Dievo Motinos katedros istorijos aprašas"
+        "text": "Ultramarino pigmento istorija: natūralus pigmentas vertintas kaip auksas"
       }
     },
     {
@@ -9492,13 +9528,13 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filmas „The Godfather“ paremtas rašytojo ___ romanu.",
+      "prompt": "Kompozitoriaus Jozefo Haidno galva po mirties buvo pavogta, o į karstą sugrįžo tik ___ metais.",
       "answers": [
-        "Mariaus Pjuzo",
-        "Mario Pjuzo"
+        "1954",
+        "tūkstantis devyni šimtai penkiasdešimt ketvirtaisiais"
       ],
       "source": {
-        "text": "Filmo „The Godfather“ kūrimo istorijos aprašas"
+        "text": "Vienos Esterhazių archyvas: Haidno kaukolė su kūnu sujungta 1954 m."
       }
     },
     {
@@ -9506,13 +9542,12 @@
       "category": "menas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Garsioji opera „Carmen“ sukurta pagal Prospero Merimė ___.",
+      "prompt": "1956 metais į „Mona Lisa“ sviestas akmuo paveiksle apgadino tik nedidelį plotą prie moters ___.",
       "answers": [
-        "apysaką",
-        "novelę"
+        "alkūnės"
       ],
       "source": {
-        "text": "Operos „Carmen“ literatūrinio šaltinio aprašas"
+        "text": "Luvro muziejaus istorija, 1956 metų incidentas"
       }
     },
     {

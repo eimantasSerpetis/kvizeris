@@ -119,7 +119,9 @@ their traditional Lithuanian form (Džeimsas Kameronas, Haris Poteris); foreign 
 country names stay Lithuanian (Vokietija, Lenkija); Lithuanian names stay Lithuanian. A
 foreign work title stays uninflected in Lithuanian quotes and the sentence around it carries
 the case; foreign person, character and place names in their Lithuanian form take ordinary
-Lithuanian case endings. The prompt carries one correct example
+Lithuanian case endings. When `--type fibbage` is used, the prompt appends the D044/S23 fibbage
+tone block (`FIBBAGE_TONE`); `questions:image --mode fibbage` appends the image counterpart
+(`FIBBAGE_IMAGE_TONE`). The prompt carries one correct example
 (Kas režisavo filmą „Titanic“?) and one wrong example (Kas režisavo filmą „Titanikas“?). The reply may be bare JSON or a fenced ```json block; an object with a
 `questions` array is accepted too. Each candidate is validated on its own, then dropped if its
 id is taken or its prompt duplicates one already in the pack or one already kept earlier in the

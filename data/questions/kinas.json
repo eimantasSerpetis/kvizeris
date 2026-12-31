@@ -8890,12 +8890,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Titanic“ laivas plaukia į ___.",
+      "prompt": "Filme „Back to the Future“ laiko mašina suveikia tik tada, kai automobilis įsibėgėja iki ___ mylių per valandą.",
       "answers": [
-        "Niujorką"
+        "aštuoniasdešimt aštuonių",
+        "88"
       ],
       "source": {
-        "text": "IMDb filmo „Titanic“ įrašas"
+        "text": "Filmas „Back to the Future“ (1985), DeLorean laiko mašinos greičio sąlyga."
       }
     },
     {
@@ -8903,13 +8904,14 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Titanic“ Rouz sužadėtinis vardu ___.",
+      "prompt": "Garsioji dušo scena filme „Psycho“ nufilmuota per ___ dienas.",
       "answers": [
-        "Kalas",
-        "Kalas Hoklis"
+        "septynias",
+        "septynias dienas",
+        "7"
       ],
       "source": {
-        "text": "IMDb filmo „Titanic“ įrašas"
+        "text": "Filmas „Psycho“ (1960), dušo scenos filmavimo trukmė."
       }
     },
     {
@@ -8917,13 +8919,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Shrek“ Šreko žmona yra ___.",
+      "prompt": "Filme „The Godfather“ Marlonas Brando į skruostus susikišo ___.",
       "answers": [
-        "Fiona",
-        "princesė Fiona"
+        "vatos",
+        "vatos gumulėlių"
       ],
       "source": {
-        "text": "IMDb filmo „Shrek“ įrašas"
+        "text": "Filmas „The Godfather“ (1972), Marlono Brando grimas."
       }
     },
     {
@@ -8931,12 +8933,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Shrek 2“ Fionos tėvas karalius vardu ___.",
+      "prompt": "Filme „Singin' in the Rain“ garsioji scena po lietumi nufilmuota naudojant vandenį, sumaišytą su ___.",
       "answers": [
-        "Haroldas"
+        "pienu",
+        "pieno"
       ],
       "source": {
-        "text": "IMDb filmo „Shrek 2“ įrašas"
+        "text": "Filmas „Singin' in the Rain“ (1952), lietaus scenos filmavimas."
       }
     },
     {
@@ -8944,12 +8947,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Toy Story“ berniukas, kuriam priklauso žaislai, vardu ___.",
+      "prompt": "Filme „The Matrix“ garsioji kulkų scena nufilmuota naudojant apie ___ kamerų.",
       "answers": [
-        "Endis"
+        "šimtą dvidešimt",
+        "120"
       ],
       "source": {
-        "text": "IMDb filmo „Toy Story“ įrašas"
+        "text": "Filmas „The Matrix“ (1999), kulkų laiko efekto filmavimas."
       }
     },
     {
@@ -8957,13 +8961,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Toy Story“ yra kiaulė taupyklė, vardu ___.",
+      "prompt": "Visos trys „The Lord of the Rings“ dalys nufilmuotos per ___ dienų trukusį filmavimą.",
       "answers": [
-        "Hamas",
-        "Hamu"
+        "438",
+        "keturių šimtų trisdešimt aštuonių"
       ],
       "source": {
-        "text": "IMDb filmo „Toy Story“ įrašas"
+        "text": "„The Lord of the Rings“ trilogijos filmavimas, 1999–2000 metai."
       }
     },
     {
@@ -8971,12 +8975,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Finding Nemo“ Nemo tėvas vardu ___.",
+      "prompt": "Filme „The Shining“ Stenlis Kubrikas vieną aktorės sceną privertė filmuoti net ___ kartus.",
       "answers": [
-        "Marlinas"
+        "127",
+        "šimtą dvidešimt septynis"
       ],
       "source": {
-        "text": "IMDb filmo „Finding Nemo“ įrašas"
+        "text": "Filmas „The Shining“ (1980), Šelės Duval scenos filmavimas."
       }
     },
     {
@@ -8984,13 +8989,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Finding Nemo“ Nemo gyvena Didžiajame ___.",
+      "prompt": "Knygoje Dorotės batai buvo sidabriniai, o filme „The Wizard of Oz“ jie tapo ___ spalvos.",
       "answers": [
-        "barjeriniame rife",
-        "Barjeriniame rife"
+        "raudonos",
+        "raudonos spalvos"
       ],
       "source": {
-        "text": "IMDb filmo „Finding Nemo“ įrašas"
+        "text": "Filmas „The Wizard of Oz“ (1939), Dorotės batų spalva."
       }
     },
     {
@@ -8998,12 +9003,12 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „The Lion King“ Simbos tėvas yra ___.",
+      "prompt": "Filmas „The Lion King“ iš pradžių turėjo vadintis „King of the ___“, bet pavadinimą pakeitė.",
       "answers": [
-        "Mufasa"
+        "Jungle"
       ],
       "source": {
-        "text": "IMDb filmo „The Lion King“ įrašas"
+        "text": "Filmo „The Lion King“ kūrimo istorija"
       }
     },
     {
@@ -9011,12 +9016,12 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „The Lion King“ Simbos vaikystės draugė vardu ___.",
+      "prompt": "Filme „The Wizard of Oz“ dirbtinis sniegas aguonų lauke buvo pagamintas iš ___.",
       "answers": [
-        "Nala"
+        "asbesto"
       ],
       "source": {
-        "text": "IMDb filmo „The Lion King“ įrašas"
+        "text": "Filmo „The Wizard of Oz“ kūrimo faktai"
       }
     },
     {
@@ -9024,12 +9029,12 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Frozen“ Elzos sesuo vardu ___.",
+      "prompt": "Tiranozauro riaumojimą filme „Jurassic Park“ sukūrė maišant dramblio, tigro ir ___ garsus.",
       "answers": [
-        "Ana"
+        "aligatoriaus"
       ],
       "source": {
-        "text": "IMDb filmo „Frozen“ įrašas"
+        "text": "Filmo „Jurassic Park“ garso kūrimo faktai"
       }
     },
     {
@@ -9037,12 +9042,12 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Harry Potter“ Haris gyvena pas dėdę Vernoną ir tetą ___.",
+      "prompt": "Žali skaitmenys filme „The Matrix“ iš tikrųjų sudaryti iš ___ receptų.",
       "answers": [
-        "Petuniją"
+        "sušių"
       ],
       "source": {
-        "text": "IMDb filmo „Harry Potter and the Philosopher's Stone“ įrašas"
+        "text": "Filmo „The Matrix“ vizualinių efektų faktai"
       }
     },
     {
@@ -9050,13 +9055,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Harry Potter“ Haris žaidžia burtininkų sportą, vadinamą ___.",
+      "prompt": "Hogvartso mokykloje, kurioje mokosi Haris Poteris, yra net ___ laiptai.",
       "answers": [
-        "kvidiču",
-        "kvidičas"
+        "142",
+        "šimtas keturiasdešimt du"
       ],
       "source": {
-        "text": "IMDb filmo „Harry Potter and the Philosopher's Stone“ įrašas"
+        "text": "Hario Poterio pasaulio Hogvartso aprašymas"
       }
     },
     {
@@ -9064,12 +9069,12 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Harry Potter“ Harį globoja milžinas vardu ___.",
+      "prompt": "Filme „The Godfather“ garsioji arklio galva lovoje buvo tikra, o filmavimo grupei ją teko gauti iš ___.",
       "answers": [
-        "Hagridas"
+        "skerdyklos"
       ],
       "source": {
-        "text": "IMDb filmo „Harry Potter and the Philosopher's Stone“ įrašas"
+        "text": "Filmo „The Godfather“ kūrimo faktai"
       }
     },
     {
@@ -9077,12 +9082,12 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „The Lord of the Rings“ hobitas, kuris neša žiedą, vardu ___.",
+      "prompt": "Juodai baltame filme „Psycho“ kraują imitavo ___ sirupas.",
       "answers": [
-        "Frodo"
+        "šokolado"
       ],
       "source": {
-        "text": "IMDb filmo „The Lord of the Rings: The Fellowship of the Ring“ įrašas"
+        "text": "Filmo „Psycho“ kūrimo faktai"
       }
     },
     {
@@ -9090,12 +9095,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „The Lord of the Rings“ Frodo ištikimas draugas hobitas vardu ___.",
+      "prompt": "Elza filme „Frozen“ iš pradžių buvo sumanyta kaip ___.",
       "answers": [
-        "Samas"
+        "piktadarė",
+        "blogiukė"
       ],
       "source": {
-        "text": "IMDb filmo „The Lord of the Rings: The Fellowship of the Ring“ įrašas"
+        "text": "Filmo „Frozen“ kūrimo istorija"
       }
     },
     {
@@ -9103,13 +9109,12 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Star Wars“ Darto Veiderio tikrasis vardas ___.",
+      "prompt": "Filme „Halloween“ žudiko kaukė buvo perdaryta iš ___ kaukės.",
       "answers": [
-        "Anakinas Skajvolkeris",
-        "Anakinas"
+        "Kapitono Kirko"
       ],
       "source": {
-        "text": "IMDb filmo „Star Wars“ įrašas"
+        "text": "Filmo „Halloween“ kūrimo faktai"
       }
     },
     {
@@ -9117,12 +9122,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Star Wars“ Luko dvynė sesuo vardu ___.",
+      "prompt": "Filme „The Gold Rush“ Čarlis Čaplinas valgo batą, pagamintą iš ___.",
       "answers": [
-        "Lėja"
+        "lakricos",
+        "lakricinio saldainio"
       ],
       "source": {
-        "text": "IMDb filmo „Star Wars“ įrašas"
+        "text": "Filmo „The Gold Rush“ kūrimo faktai"
       }
     },
     {
@@ -9130,12 +9136,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Star Wars“ Luko mokytojas džedajus vardu ___.",
+      "prompt": "Filmas „Rocky“ buvo nufilmuotas per ___ dienas.",
       "answers": [
-        "Obi-Vanas"
+        "dvidešimt aštuonias",
+        "28"
       ],
       "source": {
-        "text": "IMDb filmo „Star Wars“ įrašas"
+        "text": "Filmo „Rocky“ kūrimo faktai"
       }
     },
     {
@@ -9143,12 +9150,14 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „The Godfather“ Dono Vito pavardė ___.",
+      "prompt": "Filmas „The Blair Witch Project“ sukurtas už maždaug šešiasdešimt tūkstančių dolerių, o kino teatruose uždirbo beveik ___ milijonų dolerių.",
       "answers": [
-        "Korleonas"
+        "du šimtus penkiasdešimt",
+        "250",
+        "du šimtus keturiasdešimt aštuonis"
       ],
       "source": {
-        "text": "IMDb filmo „The Godfather“ įrašas"
+        "text": "Filmo „The Blair Witch Project“ biudžeto ir pajamų duomenys"
       }
     },
     {
@@ -9156,12 +9165,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „The Godfather“ Dono Vito įpėdinis sūnus vardu ___.",
+      "prompt": "Filme „The Exorcist“ garsiajai vėmimo scenai panaudota ___ sriuba.",
       "answers": [
-        "Maiklas"
+        "žirnių",
+        "žirnių sriuba"
       ],
       "source": {
-        "text": "IMDb filmo „The Godfather“ įrašas"
+        "text": "Filmo „The Exorcist“ kūrimo faktai"
       }
     },
     {
@@ -9169,12 +9179,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „The Dark Knight“ Betmeno tikrasis vardas ___.",
+      "prompt": "Filmas „Cleopatra“ kainavo apie ___ milijonus dolerių ir beveik nuskandino studiją.",
       "answers": [
-        "Brūsas Veinas"
+        "keturiasdešimt keturis",
+        "44"
       ],
       "source": {
-        "text": "IMDb filmo „The Dark Knight“ įrašas"
+        "text": "Filmo „Cleopatra“ (1963) biudžeto duomenys"
       }
     },
     {
@@ -9182,12 +9193,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Inception“ svajonių komandos vadovas vardu ___.",
+      "prompt": "Filme „The Sixth Sense“ raudona spalva ekrane atsiranda tik tose scenose, kuriose yra ___.",
       "answers": [
-        "Kobas"
+        "mirusieji",
+        "mirę žmonės"
       ],
       "source": {
-        "text": "IMDb filmo „Inception“ įrašas"
+        "text": "Filmo „The Sixth Sense“ kūrimo faktai"
       }
     },
     {
@@ -9195,12 +9207,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Jurassic Park“ parką įkūrė ___.",
+      "prompt": "Filme „The Shawshank Redemption“ pagrindinis herojus pabėga tuneliu, kurį kasė beveik ___ metus.",
       "answers": [
-        "Džonas Hammondas"
+        "devyniolika",
+        "19"
       ],
       "source": {
-        "text": "IMDb filmo „Jurassic Park“ įrašas"
+        "text": "Filmo „The Shawshank Redemption“ siužeto ir kūrimo faktai"
       }
     },
     {
@@ -9208,12 +9221,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Die Hard“ veiksmas vyksta ___.",
+      "prompt": "Filmavimo aikštelėje filme „The Blues Brothers“ buvo sudaužyta net ___ automobilių.",
       "answers": [
-        "Los Andžele"
+        "103",
+        "šimtas trys"
       ],
       "source": {
-        "text": "IMDb filmo „Die Hard“ įrašas"
+        "text": "Filmo „The Blues Brothers“ kūrimo faktai (1980)"
       }
     },
     {
@@ -9221,12 +9235,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „The Terminator“ Saros sūnus vardu ___.",
+      "prompt": "Nors Arnoldas Švarcenegeris filme „The Terminator“ vaidina pagrindinį blogiuką, jis ištaria tik apie ___ eilučių dialogo.",
       "answers": [
-        "Džonas"
+        "58",
+        "penkiasdešimt aštuonių"
       ],
       "source": {
-        "text": "IMDb filmo „The Terminator“ įrašas"
+        "text": "Filmo „The Terminator“ kūrimo faktai (1984)"
       }
     },
     {
@@ -9234,12 +9249,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Forrest Gump“ Foresto mylimoji vardu ___.",
+      "prompt": "Filmas „Toy Story“ buvo kuriamas apie ___ tūkstančių kompiuterio darbo valandų.",
       "answers": [
-        "Dženė"
+        "800",
+        "aštuonis šimtus"
       ],
       "source": {
-        "text": "IMDb filmo „Forrest Gump“ įrašas"
+        "text": "Pixar studijos filmo „Toy Story“ kūrimo duomenys (1995)"
       }
     },
     {
@@ -9247,12 +9263,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Psycho“ pagrindinė veikėja pavarde ___.",
+      "prompt": "Oskaro statulėlė yra apie ___ centimetrų aukščio, o sveria beveik keturis kilogramus.",
       "answers": [
-        "Krein"
+        "34",
+        "trisdešimt keturių"
       ],
       "source": {
-        "text": "IMDb filmo „Psycho“ įrašas"
+        "text": "Amerikos kino akademijos duomenys apie Oskaro statulėlę"
       }
     },
     {
@@ -9260,12 +9277,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „The Birds“ pagrindinė veikėja vardu ___.",
+      "prompt": "Filme „Titanic“ pastatytas laivo modelis buvo beveik tikras – apie ___ procentų tikrojo laivo dydžio.",
       "answers": [
-        "Melani"
+        "90",
+        "devyniasdešimt"
       ],
       "source": {
-        "text": "IMDb filmo „The Birds“ įrašas"
+        "text": "Filmo „Titanic“ kūrimo faktai (1997)"
       }
     },
     {
@@ -9273,12 +9291,14 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „The Matrix“ pagrindinis herojus vardu ___.",
+      "prompt": "Į Skarlet O'Hara vaidmenį filme „Gone with the Wind“ buvo perklausyta daugiau nei ___ pretendenčių.",
       "answers": [
-        "Neo"
+        "1400",
+        "tūkstantis keturi šimtai",
+        "1 400"
       ],
       "source": {
-        "text": "IMDb filmo „The Matrix“ įrašas"
+        "text": "Filmo „Gone with the Wind“ aktorių atrankos duomenys (1939)"
       }
     },
     {
@@ -9286,13 +9306,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Solaris“ pagrindinis herojus vardu ___.",
+      "prompt": "Už pirmąjį filmą „Home Alone“ pagrindinis vaikas aktorius gavo tik apie ___ tūkstančių dolerių, o už antrąjį – jau milijonus.",
       "answers": [
-        "Krisas",
-        "Krisas Kelvinas"
+        "100",
+        "šimtą"
       ],
       "source": {
-        "text": "IMDb filmo „Solaris“ įrašas"
+        "text": "Filmo „Home Alone“ aktorių honorarai (1990)"
       }
     },
     {
@@ -9300,13 +9320,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „The Hunger Games“ Katniss gyvena ___.",
+      "prompt": "Nors filme „Jurassic Park“ dinozaurai atrodo visur, iš tikrųjų jie ekrane matomi tik apie ___ minučių.",
       "answers": [
-        "Dvyliktajame rajone",
-        "dvyliktame rajone"
+        "15",
+        "penkiolika"
       ],
       "source": {
-        "text": "IMDb filmo „The Hunger Games“ įrašas"
+        "text": "Filmo „Jurassic Park“ kūrimo faktai (1993)"
       }
     },
     {
@@ -9314,12 +9334,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „The Hobbit“ Bilbo draugas nykštukas vardu ___.",
+      "prompt": "Velociraptorų balsus filme „Jurassic Park“ garso meistrai sukūrė pasitelkę ___ poravimosi garsus.",
       "answers": [
-        "Torinas"
+        "vėžlių",
+        "vėžlių poravimosi"
       ],
       "source": {
-        "text": "IMDb filmo „The Hobbit“ įrašas"
+        "text": "Filmo „Jurassic Park“ garso dizainerio Gary Rydstrom interviu apie raptorų balsus"
       }
     },
     {
@@ -9327,12 +9348,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Gravity“ astronautė vardu ___.",
+      "prompt": "Filme „The Shining“ baisusis kambarys pažymėtas skaičiumi du šimtai trisdešimt septyni, o Stiveno Kingo romane jis buvo skaičiumi ___.",
       "answers": [
-        "Rajana"
+        "du šimtai septyniolika",
+        "217"
       ],
       "source": {
-        "text": "IMDb filmo „Gravity“ įrašas"
+        "text": "„The Shining“ ir Timberline Lodge viešbučio istorija"
       }
     },
     {
@@ -9340,12 +9362,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Gladiator“ Maksimas kilęs iš ___.",
+      "prompt": "Filme „Alien“ scena, kurioje ateivis išsiveržia iš astronauto krūtinės, nufilmuota panaudojus tikrus ___.",
       "answers": [
-        "Ispanijos"
+        "gyvūnų vidurius",
+        "vidurius"
       ],
       "source": {
-        "text": "IMDb filmo „Gladiator“ įrašas"
+        "text": "Filmo „Alien“ specialiųjų efektų kūrimo istorija"
       }
     },
     {
@@ -9353,12 +9376,14 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „The Da Vinci Code“ pagrindinis herojus vardu ___.",
+      "prompt": "Rašydamas filmo „Rocky“ scenarijų Silvesteris Stalonė neteko mylimo šuns, nes buvo priverstas jį parduoti už ___ dolerių.",
       "answers": [
-        "Robertas Lengdonas"
+        "penkiolika",
+        "15",
+        "penkiolikos"
       ],
       "source": {
-        "text": "IMDb filmo „The Da Vinci Code“ įrašas"
+        "text": "Silvesterio Stallone’o interviu apie šunį Butkus ir filmą „Rocky“"
       }
     },
     {
@@ -9366,12 +9391,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Memento“ herojus kenčia nuo trumpalaikės atminties ___.",
+      "prompt": "Filme „Back to the Future“ laiko mašina iš pradžių turėjo būti ne automobilis, o ___.",
       "answers": [
-        "praradimo"
+        "šaldytuvas",
+        "šaldytuvas su durimis"
       ],
       "source": {
-        "text": "IMDb filmo „Memento“ įrašas"
+        "text": "„Back to the Future“ scenarijaus kūrimo istorija"
       }
     },
     {
@@ -9379,12 +9405,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „The Silence of the Lambs“ kanibalas vardu ___.",
+      "prompt": "Naikintuvų TIE kauksmą filmuose „Star Wars“ garso meistrai sukūrė sulėtinę ___ riksmą.",
       "answers": [
-        "Hanibalas Lekteris"
+        "dramblio",
+        "dramblio riksmą"
       ],
       "source": {
-        "text": "IMDb filmo „The Silence of the Lambs“ įrašas"
+        "text": "„Star Wars“ garso dizainerio Beno Burto įrašai"
       }
     },
     {
@@ -9392,12 +9419,14 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Seven“ detektyvas vardu ___.",
+      "prompt": "Režisierius Džeimsas Kameronas Arnoldą Švarcenegerį filme „The Terminator“ iš pradžių matė ne terminatoriaus, o ___ vaidmenyje.",
       "answers": [
-        "Milsas"
+        "herojaus",
+        "Kailo Riso",
+        "teigiamojo herojaus"
       ],
       "source": {
-        "text": "IMDb filmo „Seven“ įrašas"
+        "text": "Filmo „The Terminator“ vaidmenų atrankos istorija"
       }
     },
     {
@@ -9405,12 +9434,14 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „La La Land“ veiksmas vyksta ___.",
+      "prompt": "Filme „Basic Instinct“ garsi tardymo scena su Šeron Stoun nufilmuota taip, kad po suknele aktorė neturėjo ___.",
       "answers": [
-        "Los Andžele"
+        "nieko",
+        "kelnaičių",
+        "jokių kelnaičių"
       ],
       "source": {
-        "text": "IMDb filmo „La La Land“ įrašas"
+        "text": "Filmo „Basic Instinct“ gamybos istorija ir garsi tardymo scena"
       }
     },
     {
@@ -9418,12 +9449,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Gone with the Wind“ veiksmas vyksta JAV ___.",
+      "prompt": "Filme „Cars“ pagrindinio herojaus Žaibo Makvyno lenktynių numeris yra ___.",
       "answers": [
-        "pietuose"
+        "95",
+        "devyniasdešimt penki"
       ],
       "source": {
-        "text": "IMDb filmo „Gone with the Wind“ įrašas"
+        "text": "Animacinis filmas „Cars“ ir jo veikėjo Žaibo Makvyno numeris"
       }
     },
     {
@@ -9431,12 +9463,14 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „The Wizard of Oz“ mergaitė vardu ___.",
+      "prompt": "Darto Veiderio kvėpavimo garsas filmuose „Star Wars“ sukurtas įrašius ___ kvėpavimą.",
       "answers": [
-        "Dorotė"
+        "narų",
+        "naro",
+        "akvalango"
       ],
       "source": {
-        "text": "IMDb filmo „The Wizard of Oz“ įrašas"
+        "text": "Garso dizainerio Beno Burto darbo istorija filmuose „Star Wars“"
       }
     },
     {
@@ -9444,12 +9478,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Kung Fu Panda“ Po svajonė tapti ___.",
+      "prompt": "Filme „Django Unchained“ Leonardas Di Kaprio susižeidė ranką stiklu, tačiau nesisakė sustabdyti filmavimo, todėl kadre liko jo ___.",
       "answers": [
-        "kung fu meistru"
+        "kraujas",
+        "tikras kraujas"
       ],
       "source": {
-        "text": "IMDb filmo „Kung Fu Panda“ įrašas"
+        "text": "Filmo „Django Unchained“ filmavimo užkulisių istorija"
       }
     },
     {
@@ -9457,12 +9492,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Madagascar“ pingvinų vadas vardu ___.",
+      "prompt": "Filme „E.T.“ ateivis mėgsta saldainius Reese's Pieces, o po filmo jų pardavimai išaugo net ___ procentais.",
       "answers": [
-        "Skiperis"
+        "65",
+        "šešiasdešimt penkiais"
       ],
       "source": {
-        "text": "IMDb filmo „Madagascar“ įrašas"
+        "text": "Filmo „E.T.“ produkto endorsemento istorija ir saldainių Reese's Pieces pardavimai"
       }
     },
     {
@@ -9470,12 +9506,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Cars“ rūdijantis vilkikas vardas ___.",
+      "prompt": "Filme „The Big Lebowski“ pagrindinis herojus nuolat geria kokteilį, vadinamą ___.",
       "answers": [
-        "Materis"
+        "White Russian",
+        "Baltasis rusiškas"
       ],
       "source": {
-        "text": "IMDb filmo „Cars“ įrašas"
+        "text": "Filmas „The Big Lebowski“ ir pagrindinio herojaus mėgstamas kokteilis"
       }
     },
     {
@@ -9483,12 +9520,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Interstellar“ pagrindinis herojus vardu ___.",
+      "prompt": "Filmas „Boyhood“ buvo filmuojamas net ___ metų, o tie patys aktoriai palaipsniui seno kadruose.",
       "answers": [
-        "Kūperis"
+        "12",
+        "dvylika"
       ],
       "source": {
-        "text": "IMDb filmo „Interstellar“ įrašas"
+        "text": "Filmo „Boyhood“ gamybos istorija ir filmavimo trukmė"
       }
     },
     {
@@ -9496,12 +9534,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Schindler's List“ pagrindinis herojus vardas ___.",
+      "prompt": "Robertas De Niro, filmuodamas „Raging Bull“, vaidmeniui priaugo net ___ kilogramus.",
       "answers": [
-        "Oskaras"
+        "27",
+        "dvidešimt septynis"
       ],
       "source": {
-        "text": "IMDb filmo „Schindler's List“ įrašas"
+        "text": "Roberto De Niro pasiruošimas vaidmeniui filme „Raging Bull“"
       }
     },
     {
@@ -9509,12 +9548,13 @@
       "category": "kinas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Filme „Parasite“ neturtingoji šeima pavarde ___.",
+      "prompt": "Filme „Titanic“ garsųjį Rouz portretą iš tikrųjų nupiešė ___ ranka.",
       "answers": [
-        "Kimai"
+        "Džeimso Kamerono",
+        "Kamerono"
       ],
       "source": {
-        "text": "IMDb filmo „Parasite“ įrašas"
+        "text": "Filmo „Titanic“ kūrimo medžiaga ir interviu: portretą piešė pats režisierius Džeimsas Kameronas, jo rankos matomos ir pačiame piešinyje."
       }
     },
     {

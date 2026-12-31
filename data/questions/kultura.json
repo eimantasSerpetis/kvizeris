@@ -8890,12 +8890,14 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos himnas pirmą kartą išspausdintas laikraštyje ___.",
+      "prompt": "Garsiausias pasaulio paveikslas „Mona Lisa“ toks nedidelis, kad tesiekia apie ___ centimetrų aukščio.",
       "answers": [
-        "Varpas"
+        "77",
+        "septyniasdešimt septynis",
+        "septyniasdešimt septynių"
       ],
       "source": {
-        "text": "Lietuvos himno istorija, laikraštis Varpas"
+        "text": "Luvro muziejaus informacija apie paveikslą „Mona Lisa“"
       }
     },
     {
@@ -8903,12 +8905,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos himno tekstas parašytas ___ amžiuje.",
+      "prompt": "Siurrealistas Salvadoras Dalis, norėdamas pagauti įkvėpimą tarp miego ir budrumo, snūduriuodavo rankoje laikydamas ___.",
       "answers": [
-        "devynioliktame"
+        "raktą"
       ],
       "source": {
-        "text": "Vinco Kudirkos Tautiška giesmė"
+        "text": "Salvadoro Dalio biografijos aprašymai"
       }
     },
     {
@@ -8916,12 +8918,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuviškos spaudos draudimo laikotarpiu knygas platino ___.",
+      "prompt": "Pasakojama, kad rašytojas Onorė de Balzakas per dieną išgerdavo daugiau nei ___ puodelių kavos.",
       "answers": [
-        "knygnešiai"
+        "penkiasdešimt",
+        "50"
       ],
       "source": {
-        "text": "Lietuvos knygnešių istorija"
+        "text": "Onorė de Balzako biografija, pasakojimai apie jo kavos įpročius"
       }
     },
     {
@@ -8929,12 +8932,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuviškos spaudos draudimas galiojo apie ___ metus.",
+      "prompt": "Viljamas Šekspyras testamentu savo žmonai paliko vos vieną daiktą – savo antrąją geriausią ___.",
       "answers": [
-        "keturiasdešimt"
+        "lovą"
       ],
       "source": {
-        "text": "Lietuvos spaudos draudimo istorija"
+        "text": "Viljamo Šekspyro testamentas"
       }
     },
     {
@@ -8942,12 +8945,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos valstybės vėliava yra ___ spalvų.",
+      "prompt": "Rašytojo Ernesto Hemingvėjaus namuose Floridoje gyvenusios katės buvo neįprastos – jos turėjo po ___ pirštų.",
       "answers": [
-        "trijų"
+        "šešis",
+        "6"
       ],
       "source": {
-        "text": "Lietuvos Respublikos valstybės vėliavos įstatymas"
+        "text": "Hemingvėjaus namų-muziejaus informacija apie kates"
       }
     },
     {
@@ -8955,12 +8959,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Per Užgavėnes tradiciškai valgomi ___.",
+      "prompt": "Dailininkas ir kompozitorius Mikalojus Konstantinas Čiurlionis mirė būdamas tik ___ metų.",
       "answers": [
-        "blynai"
+        "35",
+        "trisdešimt penkerių"
       ],
       "source": {
-        "text": "Lietuvių etnografija, Užgavėnės"
+        "text": "Lietuvos nacionalinė enciklopedija"
       }
     },
     {
@@ -8968,13 +8973,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Per Jonines tradiciškai ieškoma ___.",
+      "prompt": "Didžiausias pasaulio muziejus Luvras iš pradžių buvo pastatytas ne meno eksponatams, o kaip ___.",
       "answers": [
-        "paparčio žiedo",
-        "žiedo"
+        "tvirtovė"
       ],
       "source": {
-        "text": "Lietuvių papročiai, Joninės"
+        "text": "Luvro muziejaus istorijos apžvalga"
       }
     },
     {
@@ -8982,12 +8986,14 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Per Jonines tradiciškai šokinėjama per ___.",
+      "prompt": "Paryžiaus Eifelio bokštą surinko iš daugiau nei ___ tūkstančių atskirų metalinių detalių.",
       "answers": [
-        "laužą"
+        "18",
+        "aštuoniolikos",
+        "aštuoniolika"
       ],
       "source": {
-        "text": "Lietuvių papročiai, Joninės"
+        "text": "Eifelio bokšto oficiali informacija"
       }
     },
     {
@@ -8995,12 +9001,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Per Jonines tradiciškai pinamas ___.",
+      "prompt": "Paveikslas „Mona Lisa“ buvo pavogtas iš Luvro muziejaus ___ metais.",
       "answers": [
-        "vainikas"
+        "1911"
       ],
       "source": {
-        "text": "Lietuvių papročiai, Joninės"
+        "text": "Luvro muziejaus istorijos archyvas"
       }
     },
     {
@@ -9008,12 +9014,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Per Vėlines tradiciškai uždegamos ___.",
+      "prompt": "Pirmoji impresionistų paroda Paryžiuje įvyko ___ metais.",
       "answers": [
-        "žvakės"
+        "1874"
       ],
       "source": {
-        "text": "Lietuvių papročiai, Vėlinės"
+        "text": "Prancūzijos nacionalinės bibliotekos meno archyvas"
       }
     },
     {
@@ -9021,12 +9027,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Per Vėlines tradiciškai lankomi ___.",
+      "prompt": "Pirmoji lietuviška grožinės literatūros knyga „Metai“ išspausdinta ___ metais.",
       "answers": [
-        "kapai"
+        "1818"
       ],
       "source": {
-        "text": "Lietuvių papročiai, Vėlinės"
+        "text": "Lietuvių literatūros enciklopedija"
       }
     },
     {
@@ -9034,12 +9040,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Per Kalėdas tradiciškai puošiama ___.",
+      "prompt": "Brolių Grimų pasakų rinkinys pirmą kartą išleistas ___ metais.",
       "answers": [
-        "eglutė"
+        "1812"
       ],
       "source": {
-        "text": "Lietuvių papročiai, Kalėdos"
+        "text": "Britų bibliotekos katalogas"
       }
     },
     {
@@ -9047,12 +9053,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Per Kalėdas tradiciškai statoma ___.",
+      "prompt": "Nobelio literatūros premija pirmą kartą įteikta ___ metais.",
       "answers": [
-        "prakartėlė"
+        "1901"
       ],
       "source": {
-        "text": "Lietuvių papročiai, Kalėdos"
+        "text": "Nobelio premijos oficialus archyvas"
       }
     },
     {
@@ -9060,12 +9066,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Tradicinis lietuviškas rūkytas mėsos gaminys vadinamas ___.",
+      "prompt": "Lietuvos himno autorius Vincas Kudirka mirė būdamas tik ___ metų.",
       "answers": [
-        "skilandis"
+        "40",
+        "keturiasdešimties"
       ],
       "source": {
-        "text": "Lietuvos kulinarinis paveldas"
+        "text": "Lietuvių literatūros enciklopedija"
       }
     },
     {
@@ -9073,12 +9080,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Tradicinė lietuviška duona dažniausiai kepama iš ___ miltų.",
+      "prompt": "Pirmasis lietuviškas laikraštis „Aušra“ pradėjo eiti ___ metais.",
       "answers": [
-        "ruginių"
+        "1883"
       ],
       "source": {
-        "text": "Lietuvių virtuvė, duona"
+        "text": "Lietuvos nacionalinė Martyno Mažvydo biblioteka"
       }
     },
     {
@@ -9086,12 +9093,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvoje Velykų margučiai dažnai dažomi ___ lukštais.",
+      "prompt": "Garsusis romanas „Robinson Crusoe“ pirmą kartą išleistas ___ metais.",
       "answers": [
-        "svogūnų"
+        "1719"
       ],
       "source": {
-        "text": "Lietuvių tradicinių švenčių aprašas"
+        "text": "Britų bibliotekos katalogas"
       }
     },
     {
@@ -9099,12 +9106,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „The Last Supper“ yra ___ mieste.",
+      "prompt": "Garsusis dramaturgas Viljamas Šekspyras ant savo antkapio liepė iškalti prakeiksmą tam, kuris išdrįs pajudinti jo ___.",
       "answers": [
-        "Milane"
+        "kaulus",
+        "kaulų"
       ],
       "source": {
-        "text": "Santa Maria delle Grazie, Milanas"
+        "text": "Viljamo Šekspyro antkapio įrašas Šventosios Trejybės bažnyčioje Stratforde prie Eivono"
       }
     },
     {
@@ -9112,12 +9120,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Siksto koplyčios lubos nutapytos ___.",
+      "prompt": "Leonardo da Vinčio užrašus lengviausia perskaityti pasitelkus ___.",
       "answers": [
-        "Vatikane"
+        "veidrodį",
+        "veidrodėlį"
       ],
       "source": {
-        "text": "Vatikano muziejai"
+        "text": "Leonardo da Vinčio rankraščiai, veidrodinis raštas"
       }
     },
     {
@@ -9125,12 +9134,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Skulptūra „Pietà“ yra ___ bazilikoje.",
+      "prompt": "Renesanso dailininkai dažus maišydavo su ___ ir vandeniu, nes aliejiniai dažai dar nebuvo paplitę.",
       "answers": [
-        "Šventojo Petro"
+        "kiaušinio tryniu",
+        "tryniu"
       ],
       "source": {
-        "text": "Šventojo Petro bazilika, Vatikanas"
+        "text": "Temperos tapybos technika, kurioje pigmentai maišomi su kiaušinio tryniu"
       }
     },
     {
@@ -9138,12 +9148,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Skulptūra „The Thinker“ yra ___ skulptūra.",
+      "prompt": "Gutenbergo Biblijos, pirmosios spausdintos knygos Europoje, tiražas siekė apie ___ egzempliorių.",
       "answers": [
-        "bronzos"
+        "šimtą aštuoniasdešimt",
+        "180"
       ],
       "source": {
-        "text": "Rodino muziejus, Paryžius"
+        "text": "Britų bibliotekos duomenys apie Gutenbergo Bibliją"
       }
     },
     {
@@ -9151,12 +9162,14 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Skulptūra „David“ yra ___ skulptūra.",
+      "prompt": "Baroko laikais operos scenose moterų vaidmenis dažnai atlikdavo kastratai, nes moterims pasirodyti scenoje buvo ___.",
       "answers": [
-        "marmuro"
+        "draudžiama",
+        "uždrausta",
+        "neleidžiama"
       ],
       "source": {
-        "text": "Florencijos Akademijos galerija"
+        "text": "Bažnyčios draudimas moterims pasirodyti scenoje ir kastratų dainavimas baroko operoje"
       }
     },
     {
@@ -9164,12 +9177,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „Guernica“ nutapytas ___ mieste.",
+      "prompt": "Didysis vokiečių rašytojas Johanas Volfgangas Gėtė savo tragediją „Faust“ rašė beveik ___ metų.",
       "answers": [
-        "Paryžiuje"
+        "šešiasdešimt",
+        "šešiasdešimties"
       ],
       "source": {
-        "text": "Pablo Picasso, „Guernica“"
+        "text": "Gėtė pradėjo rašyti „Faust“ apie 1772 metus, o kūrinį pabaigė 1832 metais"
       }
     },
     {
@@ -9177,12 +9191,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „The Night Café“ nutapytas ___ mieste.",
+      "prompt": "Per Kūčias lietuviai po staltiese tradiciškai padeda ___.",
       "answers": [
-        "Arlyje"
+        "šieno",
+        "šieną"
       ],
       "source": {
-        "text": "Van Gogh muziejus, Amsterdamas"
+        "text": "Lietuvių Kūčių vakarienės paprotys po staltiese padėti šieno"
       }
     },
     {
@@ -9190,12 +9205,14 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „Sunflowers“ nutapytas ___ mieste.",
+      "prompt": "Mikelandželas Siksto koplyčios lubų freskas tapė apie ___ metus.",
       "answers": [
-        "Arlyje"
+        "ketverius",
+        "keturis",
+        "4"
       ],
       "source": {
-        "text": "Van Gogh muziejus"
+        "text": "Vatikano muziejų duomenys, Siksto koplyčios lubos, 1508–1512 metai"
       }
     },
     {
@@ -9203,12 +9220,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „Girl with a Pearl Earring“ nutapytas ___ mieste.",
+      "prompt": "Pizos bokštas nuo vertikalės pasviręs apie ___ laipsnius.",
       "answers": [
-        "Delfto"
+        "keturis",
+        "4"
       ],
       "source": {
-        "text": "Mauritshuis muziejus"
+        "text": "Pizos katedros fondas, bokšto pasvirimo duomenys"
       }
     },
     {
@@ -9216,12 +9234,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „The Night Watch“ nutapytas ___ mieste.",
+      "prompt": "Pirmąja leidėjams mašinėle atspausdinta knyga laikoma Marko Tveno ___.",
       "answers": [
-        "Amsterdame"
+        "Life on the Mississippi"
       ],
       "source": {
-        "text": "Rijksmuseum, Amsterdamas"
+        "text": "Rašomosios mašinėlės istorija, Marko Tveno „Life on the Mississippi“, 1883 metai"
       }
     },
     {
@@ -9229,12 +9247,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „The Milkmaid“ nutapytas ___ mieste.",
+      "prompt": "Pablas Pikasas savo paveikslą „Guernica“ nutapė per ___ dienas.",
       "answers": [
-        "Delfto"
+        "trisdešimt penkias",
+        "35"
       ],
       "source": {
-        "text": "Rijksmuseum, Amsterdamas"
+        "text": "Museo Reina Sofía, „Guernica“ kūrimo istorija"
       }
     },
     {
@@ -9242,12 +9261,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „The Birth of Venus“ nutapytas ___ mieste.",
+      "prompt": "Pirmasis lietuviškas laikraštis „Aušra“ ėjo tik apie ___ metus.",
       "answers": [
-        "Florencijoje"
+        "trejus",
+        "3"
       ],
       "source": {
-        "text": "Uficių galerija, Florencija"
+        "text": "Lietuvių literatūros ir tautosakos enciklopedija, „Aušra“"
       }
     },
     {
@@ -9255,12 +9275,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „The Kiss“ nutapytas ___ mieste.",
+      "prompt": "Paryžiaus Luvro kieme stovinčią stiklinę piramidę sudaro ___ stiklo skydelių.",
       "answers": [
-        "Vienoje"
+        "šešis šimtus septyniasdešimt tris",
+        "673"
       ],
       "source": {
-        "text": "Belvederio galerija, Viena"
+        "text": "Luvro muziejaus svetainė, stiklinės piramidės aprašymas"
       }
     },
     {
@@ -9268,12 +9289,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „Las Meninas“ nutapytas ___ mieste.",
+      "prompt": "Kompozitorių Antoniją Vivaldį Venecijoje pravardžiavo Raudonuoju ___.",
       "answers": [
-        "Madride"
+        "kunigu",
+        "kunigas"
       ],
       "source": {
-        "text": "Prado muziejus, Madridas"
+        "text": "Vivaldžio biografija, Venecijos kunigų ir kompozitorių istorija"
       }
     },
     {
@@ -9281,12 +9303,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „The School of Athens“ nutapytas ___.",
+      "prompt": "Vincentas van Gogas per savo trumpą gyvenimą nutapė apie ___ paveikslų.",
       "answers": [
-        "Vatikane"
+        "devynis šimtus",
+        "900"
       ],
       "source": {
-        "text": "Vatikano muziejai"
+        "text": "Van Gogho muziejus, dailininko kūrybos apžvalga"
       }
     },
     {
@@ -9294,12 +9317,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „Liberty Leading the People“ nutapytas ___ mieste.",
+      "prompt": "Velykų saloje iškaltų moai statulų yra apie ___.",
       "answers": [
-        "Paryžiuje"
+        "devynis šimtus",
+        "900"
       ],
       "source": {
-        "text": "Luvras, Paryžius"
+        "text": "Velykų salos statulų inventorius, Easter Island Statue Project"
       }
     },
     {
@@ -9307,12 +9331,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „Primavera“ nutapytas ___ mieste.",
+      "prompt": "Lietuvių abėcėlėje yra trisdešimt dvi raidės, o balsių tarp jų yra ___.",
       "answers": [
-        "Florencijoje"
+        "12",
+        "dvylika"
       ],
       "source": {
-        "text": "Uficių galerija, Florencija"
+        "text": "Lietuvių kalbos abėcėlė, Valstybinė lietuvių kalbos komisija"
       }
     },
     {
@@ -9320,12 +9345,14 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „Le Déjeuner sur l'herbe“ nutapytas ___ mieste.",
+      "prompt": "Dantės poemą „Divine Comedy“ sudaro lygiai ___ giesmių.",
       "answers": [
-        "Paryžiuje"
+        "100",
+        "šimtą",
+        "šimtas"
       ],
       "source": {
-        "text": "Orsė muziejus, Paryžius"
+        "text": "Dantės „Divine Comedy“ struktūra: 100 giesmių"
       }
     },
     {
@@ -9333,12 +9360,14 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paveikslas „Impression, Sunrise“ nutapytas ___ mieste.",
+      "prompt": "Pirmąjį romaną apie Harį Poterį atmetė net ___ leidyklų, kol galiausiai jį išleido.",
       "answers": [
-        "Havre"
+        "12",
+        "dvylika",
+        "dvylikos"
       ],
       "source": {
-        "text": "Marmottan Monet muziejus"
+        "text": "Rašytojos Džoanos Rouling interviu apie pirmojo romano rankraščio istoriją"
       }
     },
     {
@@ -9346,12 +9375,14 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kompozitorius Volfgangas Amadėjus Mocartas gimė ___ mieste.",
+      "prompt": "Vilniaus universitetas buvo uždarytas caro valdžios ir vėl atidarytas tik po ___ metų.",
       "answers": [
-        "Zalcburge"
+        "87",
+        "aštuoniasdešimties septynerių",
+        "aštuoniasdešimt septynerių"
       ],
       "source": {
-        "text": "Mocarto biografija"
+        "text": "Vilniaus universiteto istorija: uždarytas 1832 m., atkurtas 1919 m."
       }
     },
     {
@@ -9359,12 +9390,14 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kompozitorius Liudvigas van Bethovenas gimė ___ mieste.",
+      "prompt": "Operos „Carmen“ premjera Paryžiuje nesulaukė sėkmės, o jos autorius Žoržas Bizė mirė vos po ___ mėnesių.",
       "answers": [
-        "Bonoje"
+        "3",
+        "trijų",
+        "trejų"
       ],
       "source": {
-        "text": "Bethoveno biografija"
+        "text": "Žoržo Bizė biografija: „Carmen“ premjera 1875 m. kovo 3 d., kompozitoriaus mirtis birželio 3 d."
       }
     },
     {
@@ -9372,12 +9405,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kompozitorius Volfgangas Amadėjus Mocartas mirė ___ mieste.",
+      "prompt": "Volfgango Amadėjaus Mocarto palaikai atgulė ne šeimos kape, o ___.",
       "answers": [
-        "Vienoje"
+        "bendrame kape",
+        "bendroje kapavietėje"
       ],
       "source": {
-        "text": "Mocarto biografija"
+        "text": "Mocarto biografija: palaidotas Vienoje bendroje kapavietėje 1791 m."
       }
     },
     {
@@ -9385,12 +9419,14 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kompozitorius Liudvigas van Bethovenas mirė ___ mieste.",
+      "prompt": "Paveikslą „The Scream“ kartą pavogę vagys ant sienos paliko ___ su padėka už prastą apsaugą.",
       "answers": [
-        "Vienoje"
+        "raštelį",
+        "laiškelį",
+        "padėkos raštelį"
       ],
       "source": {
-        "text": "Bethoveno biografija"
+        "text": "Norvegijos nacionalinės galerijos vagystės ataskaita, 1994 m."
       }
     },
     {
@@ -9398,12 +9434,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kompozitorius Frydrikas Šopenas mirė ___ mieste.",
+      "prompt": "Pirmąjį Viljamo Šekspyro kūrinių rinkinį sudarė ___ pjesės.",
       "answers": [
-        "Paryžiuje"
+        "trisdešimt šešios"
       ],
       "source": {
-        "text": "Šopeno biografija"
+        "text": "Britų bibliotekos duomenys apie First Folio"
       }
     },
     {
@@ -9411,12 +9447,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Operos „Carmen“ veiksmas vyksta ___ mieste.",
+      "prompt": "Lietuvių liaudies pasakoje „Eglė žalčių karalienė“ Eglė turi ___ vaikus.",
       "answers": [
-        "Sevilijoje"
+        "keturis"
       ],
       "source": {
-        "text": "Žoržo Bizė opera „Carmen“"
+        "text": "Lietuvių liaudies pasakų rinkiniai"
       }
     },
     {
@@ -9424,13 +9460,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvių kompozitorius, sukūręs simfoninę poemą Miške, yra ___.",
+      "prompt": "Vincentas van Gogas nusikirpo sau ausį po ginčo su ___.",
       "answers": [
-        "Mikalojus Konstantinas Čiurlionis",
-        "Čiurlionis"
+        "Poliu Gogenu"
       ],
       "source": {
-        "text": "Mikalojaus Konstantino Čiurlionio kūryba"
+        "text": "Vincento van Gogo biografija"
       }
     },
     {
@@ -9438,12 +9473,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Eifelio bokštas pastatytas ___ amžiuje.",
+      "prompt": "Pirmasis viešas kino seansas Paryžiuje žiūrovams kainavo ___ franką.",
       "answers": [
-        "devynioliktame"
+        "vieną"
       ],
       "source": {
-        "text": "Eifelio bokšto istorija"
+        "text": "Kino istorijos šaltiniai apie brolių Liumjerų seansą"
       }
     },
     {
@@ -9451,12 +9486,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Brandenburgo vartai pastatyti ___ amžiuje.",
+      "prompt": "Pirmoji moteris, gavusi Nobelio literatūros premiją, buvo ___.",
       "answers": [
-        "aštuonioliktame"
+        "Selma Lagerlöf"
       ],
       "source": {
-        "text": "Berlyno architektūros istorija"
+        "text": "Nobelio premijos archyvas"
       }
     },
     {
@@ -9464,12 +9499,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Koliziejus pastatytas ___ amžiuje.",
+      "prompt": "Džordžas Orvelas romaną „1984“ parašė ___ saloje.",
       "answers": [
-        "pirmame"
+        "Džuros"
       ],
       "source": {
-        "text": "Romos architektūros istorija"
+        "text": "Džordžo Orvelo biografija"
       }
     },
     {
@@ -9477,12 +9512,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Partenonas pastatytas ___ amžiuje prieš Kristų.",
+      "prompt": "Lietuvos valstybiniame herbe pavaizduotas raitelis, laikantis rankoje ___.",
       "answers": [
-        "penktame"
+        "kalaviją"
       ],
       "source": {
-        "text": "Atėnų akropolio istorija"
+        "text": "Lietuvos valstybės herbo aprašymas"
       }
     },
     {
@@ -9490,12 +9525,12 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Tadž Mahalas pastatytas ___ amžiuje.",
+      "prompt": "Volfgangas Amadėjus Mocartas su žmona Konstancija susilaukė ___ vaikų.",
       "answers": [
-        "septynioliktame"
+        "šešių"
       ],
       "source": {
-        "text": "Tadž Mahalo istorija"
+        "text": "Volfgango Amadėjaus Mocarto biografija"
       }
     },
     {
@@ -9503,12 +9538,13 @@
       "category": "kultura",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Angkor Vatas pastatytas ___ amžiuje.",
+      "prompt": "Endžio Varholo paveikslas su Merilina Monro aukcione parduotas už beveik ___ milijonus dolerių.",
       "answers": [
-        "dvyliktame"
+        "195",
+        "šimtą devyniasdešimt penkis"
       ],
       "source": {
-        "text": "Angkor Vato istorija"
+        "text": "Christie's aukcionas, 2022 m. gegužę parduotas Andy Warhol kūrinys „Shot Sage Blue Marilyn“."
       }
     },
     {

@@ -233,6 +233,14 @@ describe('buildPrompt', () => {
     expect(system).toContain('fibbage: prompt contains ___');
     expect(system).toContain('The validator does not enforce the two Tiesa/Netiesa strings');
   });
+
+  it('appends the D044/S23 fibbage tone block only for fibbage prompts', () => {
+    const fibbage = buildPrompt({ schema, category: 'geografija', count: 1, type: 'fibbage' });
+    expect(fibbage.system).toContain('Fibbage tone and content rules (D044 / S23)');
+
+    const classic = buildPrompt({ schema, category: 'geografija', count: 1 });
+    expect(classic.system).not.toContain('Fibbage tone and content rules (D044 / S23)');
+  });
 });
 
 describe('parseResponse', () => {

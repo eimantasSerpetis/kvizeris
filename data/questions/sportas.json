@@ -8890,12 +8890,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Olimpinėje vėliavoje pavaizduoti ___ žiedai.",
+      "prompt": "Sent Luiso olimpinėse žaidynėse maratono bėgikas dalį trasos įveikė ___.",
       "answers": [
-        "penki"
+        "automobiliu",
+        "mašina"
       ],
       "source": {
-        "text": "Tarptautinė olimpinė komisija, olimpinė chartija"
+        "text": "Tarptautinio olimpinio komiteto istorinė medžiaga apie 1904 metų žaidynes"
       }
     },
     {
@@ -8903,12 +8904,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šachmatų lentoje yra ___ langelių.",
+      "prompt": "Pirmosiose šiuolaikinėse olimpinėse žaidynėse nugalėtojui įteiktas ___ medalis.",
       "answers": [
-        "šešiasdešimt keturi"
+        "sidabro",
+        "sidabrinis"
       ],
       "source": {
-        "text": "Tarptautinė šachmatų federacija, žaidimo taisyklės"
+        "text": "Tarptautinio olimpinio komiteto medalių istorija"
       }
     },
     {
@@ -8916,12 +8918,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Maratono distancija yra apie ___ kilometrų.",
+      "prompt": "Pirmieji krepšinio krepšiai buvo ___ pintinės.",
       "answers": [
-        "keturiasdešimt du"
+        "persikų"
       ],
       "source": {
-        "text": "Pasaulio lengvosios atletikos federacija, rungčių aprašai"
+        "text": "Naismith Memorial Basketball Hall of Fame krepšinio istorija"
       }
     },
     {
@@ -8929,12 +8931,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vienas futbolo kėlinys trunka ___ minučių.",
+      "prompt": "Vimbldono teniso kamuoliukai prieš varžybas laikomi ___.",
       "answers": [
-        "keturiasdešimt penkias"
+        "šaldytuve"
       ],
       "source": {
-        "text": "Tarptautinė futbolo asociacijų federacija, žaidimo taisyklės"
+        "text": "Vimbldono turnyro organizatorių informacija apie kamuoliukus"
       }
     },
     {
@@ -8942,12 +8944,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vienas profesionalaus bokso raundas trunka ___ minutes.",
+      "prompt": "Olimpinių žaidynių atidarymo parade pirmoji visada žygiuoja ___ rinktinė.",
       "answers": [
-        "tris"
+        "Graikijos"
       ],
       "source": {
-        "text": "Pasaulio bokso organizacijų varžybų nuostatai"
+        "text": "Tarptautinio olimpinio komiteto atidarymo ceremonijos protokolas"
       }
     },
     {
@@ -8955,12 +8957,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Krepšinyje metimas iš už trijų taškų linijos vertas ___ taškų.",
+      "prompt": "Manoma, kad tenise nulinį rezultatą reiškiantis angliškas žodis kilęs iš prancūzų kalbos žodžio, reiškiančio ___.",
       "answers": [
-        "trijų"
+        "kiaušinį",
+        "kiaušinis"
       ],
       "source": {
-        "text": "Tarptautinė krepšinio federacija, oficialios taisyklės"
+        "text": "Tarptautinės teniso federacijos terminų istorija: „love“ siejamas su prancūzų „l’œuf“"
       }
     },
     {
@@ -8968,12 +8971,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Baudžiamasis metimas krepšinyje vertas ___ taško.",
+      "prompt": "Garsiausias pasaulio dviračių lenktynes „Tour de France“ 1903 metais sugalvojo laikraštis, norėdamas padidinti savo ___.",
       "answers": [
-        "vieno"
+        "tiražą",
+        "pardavimus"
       ],
       "source": {
-        "text": "Tarptautinė krepšinio federacija, oficialios taisyklės"
+        "text": "UCI ir „L’Auto“ istorija: lenktynės sumanytos siekiant padidinti laikraščio tiražą"
       }
     },
     {
@@ -8981,12 +8985,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pirmosios šiuolaikinės olimpinės žaidynės vyko ___.",
+      "prompt": "Londono olimpinėse žaidynėse maratono trasa prailginta, kad finišas būtų priešais ___ ložę.",
       "answers": [
-        "Atėnuose"
+        "karališkąją",
+        "karaliaus"
       ],
       "source": {
-        "text": "Tarptautinė olimpinė komisija, žaidynių archyvas"
+        "text": "Tarptautinio olimpinio komiteto maratono distancijos istorija"
       }
     },
     {
@@ -8994,12 +8999,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vimbldono teniso turnyras žaidžiamas ant ___ kortų.",
+      "prompt": "Pirmosios krepšinio rungtynės 1891 metais buvo žaidžiamos ___ kamuoliu, nes specialaus krepšinio kamuolio dar nebuvo.",
       "answers": [
-        "žolės"
+        "futbolo",
+        "futbolo kamuoliu"
       ],
       "source": {
-        "text": "Vimbldono turnyro organizatorių informacija"
+        "text": "Krepšinio istorija: pirmosios rungtynės žaistos futbolo kamuoliu (Springfield College, 1891)."
       }
     },
     {
@@ -9007,12 +9013,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Už šiurkštų pražangą futbolo teisėjas parodo ___ kortelę.",
+      "prompt": "Vimbldono teniso turnyre kamuoliukai iki 1986 metų buvo ___ spalvos, o vėliau tapo geltoni.",
       "answers": [
-        "raudoną"
+        "baltos",
+        "baltos spalvos"
       ],
       "source": {
-        "text": "Tarptautinė futbolo asociacijų federacija, žaidimo taisyklės"
+        "text": "Vimbldono turnyro istorija: iki 1986 metų naudoti balti teniso kamuoliukai."
       }
     },
     {
@@ -9020,12 +9027,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Tinklinio komanda kamuolį per tinklą grąžina po ne daugiau kaip ___ lietimų.",
+      "prompt": "Šiandien olimpinis aukso medalis yra sidabrinis ir tik padengtas auksu, kurio jame yra apie ___ gramus.",
       "answers": [
-        "trijų"
+        "šešis",
+        "6"
       ],
       "source": {
-        "text": "Tarptautinė tinklinio federacija, oficialios taisyklės"
+        "text": "Tarptautinės olimpinės komisijos medalių gamybos reikalavimai: aukso medalyje ne mažiau kaip 6 gramai aukso."
       }
     },
     {
@@ -9033,12 +9041,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Krepšininkai kamuolį į varžovų pusę turi pervesti per ___ sekundžių.",
+      "prompt": "Senovės Graikijos olimpinėse žaidynėse susituokusioms moterims buvo uždrausta ne tik varžytis, bet ir ___.",
       "answers": [
-        "aštuonių"
+        "žiūrėti",
+        "stebėti"
       ],
       "source": {
-        "text": "Tarptautinė krepšinio federacija, oficialios taisyklės"
+        "text": "Antikos olimpinių žaidynių istorija: vedusioms moterims drausta stebėti varžybas"
       }
     },
     {
@@ -9046,12 +9055,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Krepšininkas varžovų baudos aikštelėje gali būti ne ilgiau kaip ___ sekundžių.",
+      "prompt": "Šuolis į tolį iš vietos buvo oficiali olimpinė rungtis net iki ___ metų.",
       "answers": [
-        "trijų"
+        "1912",
+        "tūkstantis devyni šimtai dvyliktų"
       ],
       "source": {
-        "text": "Tarptautinė krepšinio federacija, oficialios taisyklės"
+        "text": "Olimpinių žaidynių statistika: šuolis į tolį iš vietos iš olimpinės programos pašalintas po 1912 metų žaidynių."
       }
     },
     {
@@ -9059,12 +9069,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Standartiniame golfo aikštyne yra ___ duobučių.",
+      "prompt": "Berlyno olimpinės žaidynės 1936 metais pirmosios istorijoje buvo transliuojamos per ___.",
       "answers": [
-        "aštuoniolika"
+        "televiziją"
       ],
       "source": {
-        "text": "Tarptautinė golfo federacija, aikštyno standartai"
+        "text": "Olimpinių transliacijų istorija: 1936 metų Berlyno žaidynės – pirmosios transliuotos per televiziją."
       }
     },
     {
@@ -9072,12 +9082,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Stipriausia šachmatų figūra yra ___.",
+      "prompt": "Futbolo taisyklė, uždraudusi vartininkui imti kamuolį rankomis po savo komandos atspyrimo, įvesta ___ metais.",
       "answers": [
-        "karalienė"
+        "1992",
+        "tūkstantis devyni šimtai devyniasdešimt antrų"
       ],
       "source": {
-        "text": "Tarptautinė šachmatų federacija, žaidimo taisyklės"
+        "text": "Futbolo taisyklių istorija: draudimas vartininkui rankomis imti kamuolį po komandos draugo atspyrimo įvestas 1992 metais."
       }
     },
     {
@@ -9085,12 +9096,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Raidės L forma šachmatuose juda ___.",
+      "prompt": "Vienintelis sportininkas, laimėjęs auksą ir vasaros, ir žiemos olimpinėse žaidynėse, žiemą varžėsi ___.",
       "answers": [
-        "žirgas"
+        "bobslėjuje",
+        "bobslėjaus"
       ],
       "source": {
-        "text": "Tarptautinė šachmatų federacija, žaidimo taisyklės"
+        "text": "Olimpinių žaidynių istorija: Edis Eganas auksą iškovojo bokse 1920 metais ir bobslėjuje 1932 metais."
       }
     },
     {
@@ -9098,12 +9110,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kiekvienas šachmatų žaidėjas partijos pradžioje turi ___ figūrų.",
+      "prompt": "Beisbolo kamuolys yra susiuvamas ___ siūlėmis.",
       "answers": [
-        "šešiolika"
+        "108",
+        "šimtu aštuoniomis"
       ],
       "source": {
-        "text": "Tarptautinė šachmatų federacija, žaidimo taisyklės"
+        "text": "Beisbolo taisyklių rinkinys"
       }
     },
     {
@@ -9111,12 +9124,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Olimpinė ugnis uždegama ___.",
+      "prompt": "Badmintono plunksninukas tradiciškai turi ___ plunksnų.",
       "answers": [
-        "Olimpijoje"
+        "16",
+        "šešiolika"
       ],
       "source": {
-        "text": "Tarptautinė olimpinė komisija, olimpinės ugnies ceremonija"
+        "text": "Tarptautinė badmintono federacija"
       }
     },
     {
@@ -9124,12 +9138,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Teniso didįjį kirtį sudaro ___ turnyrų.",
+      "prompt": "Sumo imtynininkas prieš kovą ant kilimo pabarsto ___.",
       "answers": [
-        "keturių"
+        "druskos",
+        "druska"
       ],
       "source": {
-        "text": "Tarptautinė teniso federacija, didžiojo kirčio turnyrų apžvalga"
+        "text": "Sumo tradicijos aprašas"
       }
     },
     {
@@ -9137,12 +9152,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Seniausias teniso didžiojo kirčio turnyras yra ___.",
+      "prompt": "Pirmajame pasaulio futbolo čempionate dalyvavo ___ komandų.",
       "answers": [
-        "Vimbldonas"
+        "13",
+        "trylika"
       ],
       "source": {
-        "text": "Vimbldono turnyro organizatorių informacija"
+        "text": "Tarptautinė futbolo federacija"
       }
     },
     {
@@ -9150,12 +9166,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vienas ledo ritulio kėlinys trunka ___ minučių.",
+      "prompt": "Boulingo partijoje surinkus ___ taškų pasiekiamas tobulas rezultatas.",
       "answers": [
-        "dvidešimt"
+        "300",
+        "trijų šimtų"
       ],
       "source": {
-        "text": "Tarptautinė ledo ritulio federacija, žaidimo taisyklės"
+        "text": "Boulingo taisyklių santrauka"
       }
     },
     {
@@ -9163,12 +9180,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Krepšinio komanda atakai turi ___ sekundžių.",
+      "prompt": "Ledo ritulio ritulys sveria apie ___ gramų.",
       "answers": [
-        "dvidešimt keturias"
+        "170",
+        "šimtas septyniasdešimt"
       ],
       "source": {
-        "text": "Tarptautinė krepšinio federacija, oficialios taisyklės"
+        "text": "Tarptautinė ledo ritulio federacija"
       }
     },
     {
@@ -9176,12 +9194,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Tinklinio rungtynėse komandai pergalei reikia laimėti ___ setus.",
+      "prompt": "Pirmasis pasaulio regbio čempionatas įvyko ___ metais.",
       "answers": [
-        "tris"
+        "1987",
+        "tūkstantis devyni šimtai aštuoniasdešimt septintaisiais"
       ],
       "source": {
-        "text": "Tarptautinė tinklinio federacija, oficialios taisyklės"
+        "text": "World Rugby: pirmasis pasaulio čempionatas surengtas 1987 m. Naujojoje Zelandijoje ir Australijoje"
       }
     },
     {
@@ -9189,12 +9208,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Stalo teniso geimą laimi tas, kas pirmas surenka ___ taškų.",
+      "prompt": "Tinklinio kamuolys tradiciškai yra sudarytas iš ___ skiaučių.",
       "answers": [
-        "vienuolika"
+        "18",
+        "aštuoniolika"
       ],
       "source": {
-        "text": "Tarptautinė stalo teniso federacija, varžybų taisyklės"
+        "text": "Tarptautinė tinklinio federacija"
       }
     },
     {
@@ -9202,12 +9222,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Badmintono geimą laimi tas, kas pirmas surenka ___ taškų.",
+      "prompt": "Kriketo rungtynės tarp stipriausių komandų gali trukti net ___ dienas.",
       "answers": [
-        "dvidešimt vieną"
+        "penkias"
       ],
       "source": {
-        "text": "Pasaulio badmintono federacija, varžybų taisyklės"
+        "text": "Tarptautinė kriketo taryba, Testinio kriketo taisyklės"
       }
     },
     {
@@ -9215,12 +9235,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Futbolo baudinys mušamas iš ___ metrų atstumo.",
+      "prompt": "Golfo žaidėjas vieno raundo metu krepšyje gali turėti ne daugiau kaip ___ lazdų.",
       "answers": [
-        "vienuolikos"
+        "keturiolika",
+        "14"
       ],
       "source": {
-        "text": "Tarptautinė futbolo asociacijų federacija, žaidimo taisyklės"
+        "text": "Golfo taisyklės, R&A ir PGA Tour"
       }
     },
     {
@@ -9228,12 +9249,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Futbolo rungtynės trunka ___ minučių plius pridėtinį laiką.",
+      "prompt": "Vimbldono teniso turnyre sportininkai privalo vilkėti tik ___ spalvos aprangą.",
       "answers": [
-        "devyniasdešimt"
+        "baltos",
+        "baltą"
       ],
       "source": {
-        "text": "Tarptautinė futbolo asociacijų federacija, žaidimo taisyklės"
+        "text": "Vimbldono turnyro organizatorių aprangos reikalavimai"
       }
     },
     {
@@ -9241,12 +9263,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vienas futbolo pratęsimo kėlinys trunka ___ minučių.",
+      "prompt": "Pasaulio futbolo čempionato trofėjus, vadinamas Auksine deive, sveria apie ___ kilogramus.",
       "answers": [
-        "penkiolika"
+        "šešis",
+        "6"
       ],
       "source": {
-        "text": "Tarptautinė futbolo asociacijų federacija, varžybų nuostatai"
+        "text": "Tarptautinė futbolo federacija, pasaulio čempionato trofėjaus aprašymas"
       }
     },
     {
@@ -9254,12 +9277,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pasaulio futbolo čempionatą Katare laimėjo ___ rinktinė.",
+      "prompt": "Pirmosios olimpinės plaukimo varžybos 1896 metais vyko atviroje ___.",
       "answers": [
-        "Argentinos"
+        "jūroje",
+        "jūros įlankoje"
       ],
       "source": {
-        "text": "Tarptautinė futbolo asociacijų federacija, čempionato rezultatai"
+        "text": "Tarptautinis olimpinis komitetas, Atėnų 1896 metų žaidynių aprašymas"
       }
     },
     {
@@ -9267,12 +9291,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vasaros olimpinės žaidynės Prancūzijoje vyko ___ mieste.",
+      "prompt": "Pirmosiose šiuolaikinėse olimpinėse žaidynėse dalyvavo sportininkai iš tik ___ šalių.",
       "answers": [
-        "Paryžiuje"
+        "keturiolikos",
+        "14"
       ],
       "source": {
-        "text": "Tarptautinė olimpinė komisija, žaidynių archyvas"
+        "text": "Tarptautinis olimpinis komitetas, Atėnų 1896 metų žaidynių statistika"
       }
     },
     {
@@ -9280,12 +9305,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kitos vasaros olimpinės žaidynės vyks ___ mieste.",
+      "prompt": "Lietuvos vyrų krepšinio rinktinė 2010 metų pasaulio čempionate iškovojo ___ vietą.",
       "answers": [
-        "Los Andžele"
+        "trečią",
+        "3"
       ],
       "source": {
-        "text": "Tarptautinė olimpinė komisija, žaidynių organizatorių skelbimai"
+        "text": "Tarptautinė krepšinio federacija, 2010 metų pasaulio krepšinio čempionato rezultatai"
       }
     },
     {
@@ -9293,12 +9319,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Olimpinis plaukimo baseinas yra ___ metrų ilgio.",
+      "prompt": "1939 metų Europos krepšinio čempionato finale Lietuva vienu tašku įveikė ___ rinktinę.",
       "answers": [
-        "penkiasdešimties"
+        "Latvijos"
       ],
       "source": {
-        "text": "Pasaulio plaukimo federacija, varžybų taisyklės"
+        "text": "Tarptautinė krepšinio federacija, 1939 metų Europos krepšinio čempionato archyvas"
       }
     },
     {
@@ -9306,12 +9332,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Dviračių lenktynės Tur de Fransas vyksta ___ šalyje.",
+      "prompt": "Stalo teniso raketės viena pusė yra raudona, o kita paprastai būna ___.",
       "answers": [
-        "Prancūzijoje"
+        "juoda"
       ],
       "source": {
-        "text": "Tur de Franso lenktynių organizatorių informacija"
+        "text": "Tarptautinės stalo teniso federacijos taisyklės"
       }
     },
     {
@@ -9319,12 +9345,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Tur de Franso lyderis vilki ___ marškinėlius.",
+      "prompt": "Snukerio žaidėjai prieš smūgį lazdos galiuką patepa ___.",
       "answers": [
-        "geltonus"
+        "kreida"
       ],
       "source": {
-        "text": "Tur de Franso lenktynių organizatorių informacija"
+        "text": "Pasaulio profesionalių bilijardo ir snukerio asociacijos taisyklės"
       }
     },
     {
@@ -9332,12 +9358,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Olimpinių žaidynių šūkis yra ___.",
+      "prompt": "Vimbldono teniso turnyro metu žiūrovai tradiciškai valgo braškes su ___.",
       "answers": [
-        "greičiau, aukščiau, stipriau"
+        "grietinėle"
       ],
       "source": {
-        "text": "Tarptautinė olimpinė komisija, olimpinė chartija"
+        "text": "Vimbldono teniso turnyro tradicijos"
       }
     },
     {
@@ -9345,12 +9371,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Futbolo rungtynėse kamuolį rankomis savo baudos aikštelėje gali liesti tik ___.",
+      "prompt": "Tarp profesionalaus bokso raundų sportininkas ilsisi ___.",
       "answers": [
-        "vartininkas"
+        "vieną minutę"
       ],
       "source": {
-        "text": "Tarptautinė futbolo asociacijų federacija, žaidimo taisyklės"
+        "text": "Profesionalaus bokso taisyklės"
       }
     },
     {
@@ -9358,12 +9384,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Krepšinio komanda dvitaškio zonoje pataikiusi metimą pelno ___ taškus.",
+      "prompt": "Boulingo kamuolys turi ___ skylutes pirštams.",
       "answers": [
-        "du"
+        "tris"
       ],
       "source": {
-        "text": "Tarptautinė krepšinio federacija, oficialios taisyklės"
+        "text": "Boulingo kamuolių standartas"
       }
     },
     {
@@ -9371,12 +9397,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Olimpinėse žaidynėse pirmąją vietą užėmęs sportininkas gauna ___ medalį.",
+      "prompt": "Pasaulio futbolo čempionatą laimėjusi komanda po ketverių metų vietoj trofėjaus originalo gauna jo ___.",
       "answers": [
-        "aukso"
+        "kopiją"
       ],
       "source": {
-        "text": "Tarptautinė olimpinė komisija, apdovanojimų tvarka"
+        "text": "FIFA trofėjaus taisyklės: originalas lieka FIFA, laimėtojui įteikiama paauksuota kopija"
       }
     },
     {
@@ -9384,12 +9410,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Olimpinėse žaidynėse trečiąją vietą užėmęs sportininkas gauna ___ medalį.",
+      "prompt": "Krepšinio rungtynėse, pasibaigus lygiosiomis, žaidžiamas papildomas ___ minučių kėlinys.",
       "answers": [
-        "bronzos"
+        "penkių"
       ],
       "source": {
-        "text": "Tarptautinė olimpinė komisija, apdovanojimų tvarka"
+        "text": "Tarptautinės krepšinio federacijos taisyklės"
       }
     },
     {
@@ -9397,12 +9423,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietuvos vyrų krepšinio rinktinė Europos čempionatą yra laimėjusi ___ kartus.",
+      "prompt": "Tinklinio rungtynėse lemiamas penktasis setas žaidžiamas iki ___ taškų.",
       "answers": [
-        "tris"
+        "penkiolikos"
       ],
       "source": {
-        "text": "Tarptautinė krepšinio federacija, Europos čempionatų archyvas"
+        "text": "Tarptautinės tinklinio federacijos taisyklės"
       }
     },
     {
@@ -9410,12 +9436,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kauno Žalgiris Eurolygą yra laimėjęs ___ kartą.",
+      "prompt": "Žodis „gimnazija“ kilo iš graikų kalbos žodžio, reiškiančio ___.",
       "answers": [
-        "vieną"
+        "nuogą",
+        "nuogą žmogų"
       ],
       "source": {
-        "text": "Eurolygos varžybų archyvas"
+        "text": "Graikų kalbos žodynas: gymnós – nuogas; gimnazija nuo sportui skirtos nuogų atletų aikštės"
       }
     },
     {
@@ -9423,12 +9450,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pelė su Brazilijos rinktine pasaulio čempionatą laimėjo ___ kartus.",
+      "prompt": "Pasaulio žmonų nešimo čempionate nugalėtojui įteikiama tiek kilogramų ___, kiek sveria jo nešta žmona.",
       "answers": [
-        "tris"
+        "alaus",
+        "alus"
       ],
       "source": {
-        "text": "Tarptautinė futbolo asociacijų federacija, čempionatų archyvas"
+        "text": "Suomijoje rengiamas pasaulio žmonų nešimo čempionatas, kurio prizas – alus pagal neštos žmonos svorį"
       }
     },
     {
@@ -9436,12 +9464,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Usainas Boltas olimpinėse žaidynėse iškovojo ___ aukso medalių.",
+      "prompt": "Standartinis golfo kamuoliukas turi ___ įdubimų.",
       "answers": [
-        "aštuonis"
+        "336",
+        "tris šimtus trisdešimt šešis"
       ],
       "source": {
-        "text": "Tarptautinė olimpinė komisija, sportininkų rezultatų archyvas"
+        "text": "Golfo taisyklės numato, kad kamuoliuko paviršiuje gali būti ne daugiau kaip 336 įdubimai"
       }
     },
     {
@@ -9449,12 +9478,13 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Maiklas Džordanas su Čikagos komanda laimėjo ___ čempiono titulus.",
+      "prompt": "Viduramžių Anglijoje futbolo kamuolį dažnai atstodavo pripūsta gyvulio ___, kurią minios spardė gatvėse.",
       "answers": [
-        "šešis"
+        "pūslė",
+        "pūslę"
       ],
       "source": {
-        "text": "Nacionalinės krepšinio asociacijos čempionatų archyvas"
+        "text": "Viduramžių futbolo kamuoliai būdavo gaminami iš pripūstos kiaulės pūslės"
       }
     },
     {
@@ -9462,12 +9492,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Bokso kova vyksta ant ___.",
+      "prompt": "Ledo ritulys olimpinėse žaidynėse debiutavo ne žiemos, o ___ žaidynėse.",
       "answers": [
-        "ringo"
+        "vasaros"
       ],
       "source": {
-        "text": "Tarptautinės bokso federacijos varžybų nuostatai"
+        "text": "Ledo ritulio turnyras pirmą kartą olimpinėse žaidynėse vyko 1920 metais Antverpene, vasaros žaidynėse"
       }
     },
     {
@@ -9475,12 +9505,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Dziudo sportininkai dėvi ___.",
+      "prompt": "Moterų maratonas olimpinėse žaidynėse pirmą kartą įvyko ___ metais.",
       "answers": [
-        "kimono"
+        "1984"
       ],
       "source": {
-        "text": "Tarptautinė dziudo federacija, varžybų taisyklės"
+        "text": "Moterų maratono rungtis pirmą kartą įtraukta į 1984 metų Los Andželo olimpines žaidynes"
       }
     },
     {
@@ -9488,12 +9518,12 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Futbolo kamuolys yra ___ formos.",
+      "prompt": "Pirmojo pasaulio futbolo čempionato laimėtojos Urugvajaus rinktinės žaidėjas Hektoras Kastras visą turnyrą žaidė turėdamas tik vieną ___.",
       "answers": [
-        "apvalios"
+        "ranką"
       ],
       "source": {
-        "text": "Tarptautinė futbolo asociacijų federacija, žaidimo taisyklės"
+        "text": "Urugvajaus puolėjas Héctor Castro 1930 metų pasaulio čempionate žaidė netekęs vienos plaštakos"
       }
     },
     {
@@ -9501,12 +9531,14 @@
       "category": "sportas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Krepšinio kamuolys yra ___ spalvos.",
+      "prompt": "Tarptautinėse šaškėse žaidžiama lentoje, kuri turi ___ langelių.",
       "answers": [
-        "oranžinis"
+        "100",
+        "šimto",
+        "šimtą"
       ],
       "source": {
-        "text": "Tarptautinė krepšinio federacija, įrangos reikalavimai"
+        "text": "Tarptautinės šaškės žaidžiamos 10 kartų 10 langelių lentoje"
       }
     },
     {

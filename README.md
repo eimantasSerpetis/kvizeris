@@ -41,26 +41,35 @@ Join URL: http://192.168.0.24:3000/
    kambario kodą ir QR kodą.
 2. Žaidėjai telefonais nuskenuoja QR kodą iš ekrano (arba telefone atsidaro parodytą nuorodą
    ir suveda kambario kodą) ir įrašo savo slapyvardį.
-3. Šeimininkas ekrane pasirenka žaidimo režimą, klausimo laiką ir kategorijas, tada spaudžia
-   „Pradėti žaidimą“.
+3. Šeimininkas ekrane pasirenka žaidimo režimą, klausimų laiką, sunkumą, klausimų skaičių ir
+   kategorijas, tada spaudžia „Pradėti žaidimą“. Vietoje šeimininko tuos pačius nustatymus gali
+   keisti ir iš telefono paskirtas pagalbininkas (bendrasis šeimininkas).
 4. Ekrane rodomi klausimai, o telefone spaudžiate atsakymą. Greitesnis teisingas atsakymas
    duoda daugiau taškų.
 5. Po kiekvieno klausimo rodomi rezultatai, o pabaigoje – nugalėtojas ir podiumas. Tame
-   pačiame kambaryje galima žaisti dar kartą.
+   pačiame kambaryje galima žaisti dar kartą; vykstantį žaidimą galima sustabdyti ir grįžti į
+   laukimo ekraną (žaidėjai lieka kambaryje).
 
 ## Ką gali žaidimas
 
 - **Dvi žaidimo rūšys:**
-  - **Klasika** – klausimai su 4 atsakymų variantais arba „Tiesa / Netiesa“.
-  - **Fibbage** – visi sugalvoja įtikinamą melą, paskui balsuojama, kuris atsakymas tikras.
+  - **Klasika** – klausimai su 4 atsakymų variantais, „Tiesa / Netiesa“ arba nuotrauka.
+  - **Fibbage** – visi sugalvoja įtikinamą melą, paskui balsuojama, kuris atsakymas tikras;
+    klausimai netikėti ir sunkūs atspėti, su kandžiu, kartais aštresniu suaugusiųjų humoru, o
+    dalis jų – su nuotraukomis.
 - **10 kategorijų** – Geografija, Istorija, Gamta, Mokslas, Kultūra, Lietuva, Sportas,
-  Menas, Kinas, Pasaulis. Iš viso apie 6000 klausimų lietuvių kalba.
+  Menas, Kinas, Pasaulis. Iš viso apie 6100 klausimų lietuvių kalba.
+- **Lankstūs nustatymai** – prieš žaidimą renkamasi režimas, klausimų laikas (10–45 s),
+  sunkumas (visi / lengvi / vidutiniai / sunki), klausimų skaičius (5–20) ir kategorijos.
 - **Klausimai su nuotraukomis** – ekrane parodoma nuotrauka, o laikas pradeda eiti tik tada,
   kai ji pasirodo.
+- **Pagalbininkas telefone** – vieną žaidėją galima paskirti bendruoju šeimininku; jo telefone
+  rodomi tie patys laukimo ekrano nustatymai ir valdymas kaip per televizorių.
 - **Iki 15 žaidėjų** viename kambaryje.
 - **Garsai ir animacija** – šventiniai efektai, muzika ir signalai (nereikia jokių garso
   failų), garsą galima išjungti.
-- **Veikia be interneto** – nereikia jokios paskyros ar registracijos.
+- **Veikia be interneto** – nereikia jokios paskyros ar registracijos (nuotraukų klausimams
+  reikia interneto ekraną rodančiame kompiuteryje).
 
 ## Nuotraukų klausimai
 
@@ -80,6 +89,8 @@ tiek tęsiasi. Telefonuose nuotrauka niekada nerodoma – ją mato tik ekranas.
   adresą.
 - **Pametėte slapyvardį** – tiesiog įrašykite jį iš naujo tame pačiame telefone; prisijungimas
   išsaugomas naršyklėje.
+- **Kas nors užstrigo** – laukimo ekrane yra patvirtinamas mygtukas „Perkrauti serverį“: jis
+  išvalo kambarius ir paleidžia serverį iš naujo (telefonus teks prijungti iš naujo).
 
 ## Kas žaidimo viduje (techninė informacija)
 

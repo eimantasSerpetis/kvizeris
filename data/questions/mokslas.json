@@ -8890,12 +8890,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vandens molekulę sudaro du vandenilio ir vienas ___ atomas.",
+      "prompt": "Mėnulio dulkės, kaip pasakojo „Apollo“ astronautai, kvepėjo ___.",
       "answers": [
-        "deguonies"
+        "paraku",
+        "parako dūmais"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Water“"
+        "text": "BBC Science Focus: Mėnulio dulkės astronautams kvepėjo padegtu paraku"
       }
     },
     {
@@ -8903,13 +8904,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Mėnulyje nėra ___, todėl astronautai ten negali kvėpuoti.",
+      "prompt": "Žirafa per parą miega apie ___ valandas.",
       "answers": [
-        "atmosferos",
-        "oro"
+        "dvi",
+        "2"
       ],
       "source": {
-        "text": "NASA, Mėnulio tyrimų apžvalga"
+        "text": "Zoologijos šaltiniai: suaugusi žirafa per parą paprastai miega apie dvi valandas."
       }
     },
     {
@@ -8917,12 +8918,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Tarp Marso ir Jupiterio orbitų skrieja daugybė ___.",
+      "prompt": "Dramblys per parą išgeria apie ___ litrų vandens.",
       "answers": [
-        "asteroidų"
+        "šimtą penkiasdešimt",
+        "150"
       ],
       "source": {
-        "text": "NASA, Saulės sistemos apžvalga"
+        "text": "Gamtos enciklopedijos: suaugęs dramblys per parą išgeria apie 150 litrų vandens."
       }
     },
     {
@@ -8930,12 +8932,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Praskriejusi arti Saulės kometa įgyja šviesią ___.",
+      "prompt": "Vienintelis žinomas gyvūnas, kurio išmatos yra taisyklingo kubo formos, yra ___.",
       "answers": [
-        "uodegą"
+        "vombatas",
+        "vombatai"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Comet“"
+        "text": "Žurnalas Science (2021): vombatas – vienintelis žinomas gyvūnas, išskiriantis kubo formos išmatas"
       }
     },
     {
@@ -8943,13 +8946,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Jogurtą raugina pieno rūgšties ___.",
+      "prompt": "Astronautas Mėnulyje gali pašokti apie ___ kartų aukščiau negu Žemėje.",
       "answers": [
-        "bakterijos",
-        "bakterijų"
+        "šešis",
+        "6"
       ],
       "source": {
-        "text": "Maisto technologijų vadovėlis, skyrius apie rauginimą"
+        "text": "NASA mokomoji medžiaga: Mėnulio trauka apie šešis kartus silpnesnė už Žemės."
       }
     },
     {
@@ -8957,14 +8960,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kvėpavimui reikalingą deguonį iš plaučių į ląsteles neša ___.",
+      "prompt": "Žmogaus skrandis per parą pagamina apie ___ litrus skrandžio sulčių.",
       "answers": [
-        "kraujas",
-        "raudonieji kraujo kūneliai",
-        "eritrocitai"
+        "du",
+        "2"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Blood“"
+        "text": "Fiziologijos vadovėliai: žmogaus skrandis per parą pagamina apie du litrus skrandžio sulčių."
       }
     },
     {
@@ -8972,12 +8974,14 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Žmogaus kūno masę daugiausia sudaro ___.",
+      "prompt": "Miegodamos jūros ūdros dažnai susikimba ___ ir taip laikosi krūvoje, kad nenutoltų viena nuo kitos.",
       "answers": [
-        "vanduo"
+        "letenomis",
+        "rankomis",
+        "už letenų"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Human body“"
+        "text": "NOAA Ocean Today: jūrų ūdros miegodamos laikosi viena kitos letenomis arba jūros dumblių"
       }
     },
     {
@@ -8985,12 +8989,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Odos spalvą lemia pigmentas ___.",
+      "prompt": "Žmogaus kūne yra apie ___ trilijonų ląstelių.",
       "answers": [
-        "melaninas"
+        "trisdešimt",
+        "30"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Melanin“"
+        "text": "Biologijos apžvalgos: suaugusio žmogaus organizme yra apie 30 trilijonų ląstelių."
       }
     },
     {
@@ -8998,12 +9003,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Dantų emalį daugiausia sudaro kalcis ir ___.",
+      "prompt": "Aštuonkojo kraujas yra ___ spalvos, nes jame vietoj geležies yra varis.",
       "answers": [
-        "fosforas"
+        "mėlynos",
+        "mėlyna"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Tooth enamel“"
+        "text": "Aštuonkojų kraujyje yra hemocianinas, kurio spalva mėlyna."
       }
     },
     {
@@ -9011,12 +9017,14 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šviesai jautri akies vidinė dalis vadinama ___.",
+      "prompt": "Everesto viršūnėje vanduo jau verda vos prie ___ laipsnių, todėl arbata ten užplikoma greičiau.",
       "answers": [
-        "tinklainė"
+        "septyniasdešimties",
+        "70",
+        "71"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Retina“"
+        "text": "Fizikos vadovai: esant Everesto viršūnės slėgiui, vanduo verda apie 71 laipsnį"
       }
     },
     {
@@ -9024,13 +9032,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Drugelio vystymasis vyksta keturiomis stadijomis: kiaušinėlis, vikšras, lėliukė ir ___.",
+      "prompt": "Dramblys sveria kelias tonas, bet nemoka ___.",
       "answers": [
-        "suaugėlis",
-        "drugelis"
+        "šokinėti",
+        "šokti"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Butterfly“"
+        "text": "Dramblių pėdų ir kojų sandara neleidžia jiems atsiplėšti nuo žemės šuoliui."
       }
     },
     {
@@ -9038,12 +9046,12 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Grybai dauginasi ___.",
+      "prompt": "Vienintelis žinomas gyvūnas, kuris, suaugęs, vėl grįžta į jaunystės stadiją ir praktiškai nemiršta, yra ___.",
       "answers": [
-        "sporomis"
+        "medūza"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Fungus“"
+        "text": "Amerikos gamtos istorijos muziejus: Turritopsis dohrnii – „nemirtingoji“ medūza"
       }
     },
     {
@@ -9051,12 +9059,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Medžio amžių galima nustatyti skaičiuojant ___.",
+      "prompt": "Žmogaus smegenys sveria apie pusantro kilogramo, bet sunaudoja maždaug ___ procentus viso kūno energijos.",
       "answers": [
-        "rieves"
+        "dvidešimt",
+        "20"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Tree ring“"
+        "text": "Ramybės būsenoje smegenys ima apie penktadalį organizmo suvartojamos energijos."
       }
     },
     {
@@ -9064,12 +9073,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vandens kietoji būsena vadinama ___.",
+      "prompt": "Žiogas girdi ne galva, o ___ — ten įsikūrę jo klausos organai.",
       "answers": [
-        "ledu"
+        "pilvu",
+        "ant pilvo"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Ice“"
+        "text": "Daugelio žiogų būrio vabzdžių klausos organai yra ant pilvo."
       }
     },
     {
@@ -9077,12 +9087,12 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Valgomąją druską sudaro natris ir ___.",
+      "prompt": "Bitės gali atpažinti ir įsiminti žmogaus ___ net po kelių dienų.",
       "answers": [
-        "chloras"
+        "veidą"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Sodium chloride“"
+        "text": "Tyrimai rodo, kad bitės išmoksta atskirti ir įsiminti žmonių veidus."
       }
     },
     {
@@ -9090,12 +9100,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Magnetas turi šiaurės ir ___ polius.",
+      "prompt": "Per vieną parą žmogaus inkstai išfiltruoja apie ___ litrų skysčio, nors šlapimo susidaro kur kas mažiau.",
       "answers": [
-        "pietų"
+        "šimtą aštuoniasdešimt",
+        "180"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Magnetism“"
+        "text": "Inkstai per parą išfiltruoja apie 180 litrų pirminio šlapimo, o galutinio lieka apie pusantro litro."
       }
     },
     {
@@ -9103,13 +9114,14 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Elektros srovė grandinėje teka tik tada, kai grandinė yra ___.",
+      "prompt": "Tikroji Žemės para, matuojama pagal tolimas žvaigždes, yra ne 24, o apie 23 valandos ir ___ minučių.",
       "answers": [
-        "uždara",
-        "uždaryta"
+        "penkiasdešimt šešios",
+        "56",
+        "penkiasdešimt šešių"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Electric circuit“"
+        "text": "Astronomijos žinynai: žvaigždinė para trunka 23 val. 56 min. 4 s."
       }
     },
     {
@@ -9117,12 +9129,12 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kaitinamoji lemputė elektros energiją paverčia šviesa ir ___.",
+      "prompt": "Vienintelis paukštis, kuris sugeba skraidyti atbulomis, yra ___.",
       "answers": [
-        "šiluma"
+        "kolibris"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Incandescent lamp“"
+        "text": "Pasaulio paukščių enciklopedija"
       }
     },
     {
@@ -9130,12 +9142,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vanduo užšąla nuliniuose laipsniuose ___ skalėje.",
+      "prompt": "Žirafa be vandens išgyvena kelias savaites, nes vandenį daugiausia gauna iš ___.",
       "answers": [
-        "Celsijaus"
+        "lapų",
+        "lapų ir žolės"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Celsius scale“"
+        "text": "Pasaulio gamtos enciklopedija: žirafa drėgmę gauna daugiausia iš akacijų lapų"
       }
     },
     {
@@ -9143,12 +9156,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kūno masė matuojama ___.",
+      "prompt": "Bitės mato ne vien tas pačias spalvas kaip žmogus – jos regi ir ___ spindulius.",
       "answers": [
-        "kilogramais"
+        "ultravioletinius",
+        "ultravioletą"
       ],
       "source": {
-        "text": "Tarptautinė vienetų sistema, masės vienetas"
+        "text": "Entomologijos tyrimai: bitės mato ultravioletinę šviesą"
       }
     },
     {
@@ -9156,12 +9170,12 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Ilgis matuojamas metrais, o laikas ___.",
+      "prompt": "Vienintelis vidaus organas, kuris gali ataugti net praradęs didžiąją dalį savo masės, yra ___.",
       "answers": [
-        "sekundėmis"
+        "kepenys"
       ],
       "source": {
-        "text": "Tarptautinė vienetų sistema, laiko vienetas"
+        "text": "Žmogaus anatomijos vadovas"
       }
     },
     {
@@ -9169,12 +9183,12 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Garsas ore sklinda kaip ___.",
+      "prompt": "Katės murkia ne tik iš malonumo, bet ir tada, kai jaučia ___.",
       "answers": [
-        "banga"
+        "skausmą"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Sound“"
+        "text": "Veterinarijos žinynas"
       }
     },
     {
@@ -9182,13 +9196,14 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Elektronas turi ___ krūvį.",
+      "prompt": "Imperatoriškasis pingvinas kiaušinį ant letenų saugo beveik ___ dienų ir visą tą laiką nevalgo.",
       "answers": [
-        "neigiamą",
-        "neigiamąjį"
+        "šešiasdešimt penkias",
+        "65",
+        "šešiasdešimt penkių"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Electron“"
+        "text": "Ornitologijos šaltiniai: imperatoriškojo pingvino patinas kiaušinį ant letenų neša apie 65 dienas"
       }
     },
     {
@@ -9196,12 +9211,12 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Garso greitis ore yra apie tris šimtus keturiasdešimt metrų per ___.",
+      "prompt": "Koalos pirštų atspaudai tokie panašūs į žmogaus, kad net specialistai juos gali supainioti su ___.",
       "answers": [
-        "sekundę"
+        "žmogaus"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Speed of sound“"
+        "text": "Pasaulio gamtos enciklopedija"
       }
     },
     {
@@ -9209,12 +9224,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Periodinėje elementų lentelėje elementai išdėstyti pagal protonų ___.",
+      "prompt": "Vienos žmogaus ląstelės branduolyje sukaupta deoksiribonukleorūgštis, ištiesus ją į vieną giją, būtų apie ___ metrų ilgio.",
       "answers": [
-        "skaičių"
+        "du",
+        "2"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Periodic table“"
+        "text": "National Human Genome Research Institute, „DNA“"
       }
     },
     {
@@ -9222,12 +9238,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vandens molekulėje vandenilio ir deguonies atomus sieja ___ ryšys.",
+      "prompt": "Nors dramblys sveria kelias tonas, jo smegenys sveria apie ___ kilogramus.",
       "answers": [
-        "kovalentinis"
+        "penkis",
+        "5"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Covalent bond“"
+        "text": "Britannica, „Elephant“"
       }
     },
     {
@@ -9235,12 +9252,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Degimui būtinas deguonis ir ___.",
+      "prompt": "Vidutinis didelis kupinas debesis ore sveria apie ___ tonų.",
       "answers": [
-        "kuras"
+        "penkis šimtus",
+        "500"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Combustion“"
+        "text": "USGS, „How much does a cloud weigh?“"
       }
     },
     {
@@ -9248,13 +9266,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Rūgštus maisto skonis rodo, kad jame yra ___.",
+      "prompt": "Suaugusio žmogaus oda, ištiesus ją plokščiai, užimtų apie ___ kvadratinius metrus.",
       "answers": [
-        "rūgšties",
-        "rūgščių"
+        "du",
+        "2"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Acid“"
+        "text": "Britannica, „Human skin“"
       }
     },
     {
@@ -9262,13 +9280,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Muilo tirpalas turi ___ terpę.",
+      "prompt": "Viename litre jūros vandens yra maždaug ___ gramų druskos.",
       "answers": [
-        "šarminę",
-        "bazinę"
+        "35",
+        "trisdešimt penki"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Soap“"
+        "text": "NOAA, „Why is the ocean salty?“"
       }
     },
     {
@@ -9276,12 +9294,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Žemės centre esanti ___ yra labai karšta.",
+      "prompt": "Žmogaus kūne esančio geležies kiekio pakaktų nukalti vinį, sveriančią apie ___ gramus.",
       "answers": [
-        "šerdis"
+        "tris",
+        "3"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Earth's core“"
+        "text": "National Institutes of Health, „Iron“"
       }
     },
     {
@@ -9289,13 +9308,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Lietus iškrinta, kai debesų lašeliai tampa per sunkūs ir ___.",
+      "prompt": "Kiekvieną sekundę žmogaus kaulų čiulpuose susidaro apie ___ raudonųjų kraujo kūnelių.",
       "answers": [
-        "krinta",
-        "krenta"
+        "du milijonus",
+        "2 milijonus"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Rain“"
+        "text": "National Cancer Institute, „Blood“"
       }
     },
     {
@@ -9303,13 +9322,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Dirvožemio derlingumą lemia jame esantis ___.",
+      "prompt": "Saulėje tilptų apie ___ Žemės planetų.",
       "answers": [
-        "humusas",
-        "puvėsiai"
+        "milijoną",
+        "1,3 milijono"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Humus“"
+        "text": "NASA, „Sun“"
       }
     },
     {
@@ -9317,12 +9336,14 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Dieną žvaigždžių nematome, nes jas užstoja ___ šviesa.",
+      "prompt": "Naujagimio širdis per minutę plaka apie ___ kartų, maždaug du kartus greičiau negu suaugusiojo.",
       "answers": [
-        "Saulės"
+        "130",
+        "apie 130",
+        "140"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Sun“"
+        "text": "Vaikų ligų vadovai: naujagimio širdies susitraukimų dažnis 120–140 kartų per minutę."
       }
     },
     {
@@ -9330,13 +9351,14 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pirmasis žmogus, skridęs į kosmosą, buvo ___.",
+      "prompt": "Suaugusio žmogaus virškinamasis traktas, jei jį ištiesintume į vieną liniją, siektų apie ___ metrų.",
       "answers": [
-        "Jurijus Gagarinas",
-        "Gagarinas"
+        "9",
+        "apie 9",
+        "9 metrus"
       ],
       "source": {
-        "text": "NASA, kosmoso tyrimų istorija: Jurijus Gagarinas"
+        "text": "Žmogaus anatomijos vadovėliai: viso virškinamojo trakto ilgis apie 9 metrus."
       }
     },
     {
@@ -9344,13 +9366,14 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pirmasis žmogus, žengęs ant Mėnulio, buvo ___.",
+      "prompt": "Žmogaus plaučių alveolių paviršius, ištiesus jį plokščiai, užimtų apie ___ kvadratinių metrų.",
       "answers": [
-        "Nilas Armstrongas",
-        "Armstrongas"
+        "70",
+        "apie 70",
+        "70 kvadratinių metrų"
       ],
       "source": {
-        "text": "NASA, Apollo 11 misijos aprašymas"
+        "text": "Fiziologijos vadovėliai: bendras alveolių paviršiaus plotas apie 70 kvadratinių metrų."
       }
     },
     {
@@ -9358,13 +9381,14 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Periodinę cheminių elementų lentelę sudarė ___.",
+      "prompt": "Aštuonkojis turi ne vieną, o net ___ smegenų, nes kiekvienas čiuopiklis turi savo nervinį centrą.",
       "answers": [
-        "Dmitrijus Mendelejevas",
-        "Mendelejevas"
+        "9",
+        "devynias",
+        "devynis"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Dmitri Mendeleev“"
+        "text": "Jūrų biologijos šaltiniai: aštuonkojis turi vienas centrines ir aštuonias čiuopiklių smegenis."
       }
     },
     {
@@ -9372,13 +9396,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Elektros lemputę patobulino ir išpopuliarino ___.",
+      "prompt": "Viena vieta žmogaus kūne, kurioje nėra kraujagyslių, yra ___ — todėl ji gauna deguonį tiesiai iš oro.",
       "answers": [
-        "Tomas Edisonas",
-        "Edisonas"
+        "ragena",
+        "akies ragena"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Thomas Edison“"
+        "text": "Oftalmologijos vadovėliai: ragena neturi kraujagyslių, deguonį ji gauna iš ašarų ir oro."
       }
     },
     {
@@ -9386,12 +9410,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kūdikis motinos organizme vystosi ___.",
+      "prompt": "Vidutinė karvė per parą išskiria apie ___ litrų metano, kuris prisideda prie šiltnamio efekto.",
       "answers": [
-        "gimdoje"
+        "300",
+        "tris šimtus"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Uterus“"
+        "text": "Gyvulininkystės mokslinių tyrimų apžvalgos"
       }
     },
     {
@@ -9399,12 +9424,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kiaušialąstę apvaisina vyriškoji lytinė ląstelė, vadinama ___.",
+      "prompt": "Žmogaus akis gali atskirti apie ___ milijonų skirtingų spalvų atspalvių.",
       "answers": [
-        "spermatozoidu"
+        "dešimt",
+        "10"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Spermatozoon“"
+        "text": "Fiziologijos ir regos mokslų vadovai"
       }
     },
     {
@@ -9412,13 +9438,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Žmogaus ląstelės branduolyje saugoma ___ informacija.",
+      "prompt": "Vidutinis suaugęs žmogus per visą gyvenimą nusijuokia apie ___ tūkstančių kartų.",
       "answers": [
-        "paveldimoji",
-        "genetinė"
+        "400",
+        "keturis šimtus"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Cell nucleus“"
+        "text": "Psichologijos populiariosios literatūros apžvalgos"
       }
     },
     {
@@ -9426,12 +9452,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Varlės lerva vadinama ___.",
+      "prompt": "Žmogaus žarnyne per parą susidaro apie ___ litro dujų, kurios kartais prasiveržia garsiai.",
       "answers": [
-        "buožgalviu"
+        "vieną",
+        "1"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Tadpole“"
+        "text": "Virškinimo fiziologijos vadovai"
       }
     },
     {
@@ -9439,13 +9466,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Bitės, skruzdėlės ir termitai gyvena ___.",
+      "prompt": "Suaugęs žmogus per parą iškvepia apie ___ kilogramo anglies dioksido.",
       "answers": [
-        "kolonijomis",
-        "bendruomenėmis"
+        "vieną",
+        "1"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Social insect“"
+        "text": "Žmogaus fiziologijos ir ekologijos mokymo medžiaga"
       }
     },
     {
@@ -9453,12 +9480,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vandenyje ištirpęs anglies dioksidas sudaro ___ rūgštį.",
+      "prompt": "Temperatūra Žemės centre siekia apie ___ tūkstančių laipsnių.",
       "answers": [
-        "anglies"
+        "šešis",
+        "6"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Carbonic acid“"
+        "text": "Geofizikos vadovai"
       }
     },
     {
@@ -9466,12 +9494,14 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kvarcinis smėlis daugiausia sudarytas iš ___ dioksido.",
+      "prompt": "Saulė kiekvieną sekundę netenka apie ___ milijonų tonų masės, kuri virsta energija.",
       "answers": [
-        "silicio"
+        "keturis",
+        "4",
+        "keturių"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Silicon dioxide“"
+        "text": "Astrofizikos mokymo medžiaga"
       }
     },
     {
@@ -9479,12 +9509,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Gryno vandens rūgštingumo rodiklis yra apie ___.",
+      "prompt": "Beveik pusė žmogaus kūno ląstelių priklauso ne pačiam žmogui, o ___.",
       "answers": [
-        "septynis"
+        "bakterijoms",
+        "mikrobams"
       ],
       "source": {
-        "text": "Britannica, straipsnis „PH“"
+        "text": "Mikrobiomo tyrimų apžvalgos"
       }
     },
     {
@@ -9492,12 +9523,13 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Rūgštis lakmuso popierėlį dažo ___ spalva.",
+      "prompt": "Braškių sėklytės, kurių vienoje uogoje būna apie du šimtus, yra ne uogos viduje, o ___.",
       "answers": [
-        "raudona"
+        "išorėje",
+        "ant paviršiaus"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Litmus“"
+        "text": "Botanikos vadovai: braškė yra netikrasis vaisius, o tikrieji vaisiai – smulkios sėklos ant paviršiaus."
       }
     },
     {
@@ -9505,12 +9537,12 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šarmas lakmuso popierėlį dažo ___ spalva.",
+      "prompt": "Flamingų jauniklius tėvai maitina skysčiu, kuris susidaro jų virškinamajame trakte ir vadinamas paukščių ___.",
       "answers": [
-        "mėlyna"
+        "pienu"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Litmus“"
+        "text": "Ornitologijos šaltiniai: flamingai ir kai kurie kiti paukščiai jauniklius maitina virškinamojo trakto sekretu, vadinamu paukščių pienu."
       }
     },
     {
@@ -9518,12 +9550,14 @@
       "category": "mokslas",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vandens garai virsta skysčiu vykstant ___.",
+      "prompt": "Senovės Egipto kapuose rastas medus po tūkstančių metų vis dar buvo ___.",
       "answers": [
-        "kondensacijai"
+        "valgomas",
+        "tinkamas valgyti",
+        "nesugedęs"
       ],
       "source": {
-        "text": "Britannica, straipsnis „Condensation“"
+        "text": "Egiptologijos radiniai: kapuose rastas medus išliko tinkamas vartoti"
       }
     },
     {

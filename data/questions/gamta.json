@@ -8890,12 +8890,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Arklių jauniklis vadinamas ___.",
+      "prompt": "Pelėda gali pasukti galvą beveik ___ laipsnių kampu.",
       "answers": [
-        "kumeliukas"
+        "dviejų šimtų septyniasdešimties"
       ],
       "source": {
-        "text": "Lietuvių kalbos žodynas"
+        "text": "Paukščių anatomijos enciklopedija"
       }
     },
     {
@@ -8903,12 +8903,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kiaulės jauniklis vadinamas ___.",
+      "prompt": "Sraigė burnoje turi apie ___ smulkių dantukų.",
       "answers": [
-        "paršiukas"
+        "dešimt tūkstančių"
       ],
       "source": {
-        "text": "Lietuvių kalbos žodynas"
+        "text": "National Geographic"
       }
     },
     {
@@ -8916,12 +8916,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Ožkos jauniklis vadinamas ___.",
+      "prompt": "Bambukas per parą gali paaugti beveik ___ centimetrų.",
       "answers": [
-        "ožiukas"
+        "devyniasdešimt"
       ],
       "source": {
-        "text": "Lietuvių kalbos žodynas"
+        "text": "Smithsonian Magazine"
       }
     },
     {
@@ -8929,12 +8929,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Elnio patelė vadinama ___.",
+      "prompt": "Didžiausias pasaulio žolinis augalas, užaugantis iki dešimties metrų, yra ___.",
       "answers": [
-        "elnė"
+        "bananas"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Botanikos vadovas"
       }
     },
     {
@@ -8942,12 +8942,13 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Avies patinas vadinamas ___.",
+      "prompt": "Viduržemio orchidėja, kurios žiedas primena nuogą vyrą, botanikų vadinama ___ orchidėja.",
       "answers": [
-        "avinas"
+        "nuogo vyro",
+        "nuogo vyro orchidėja"
       ],
       "source": {
-        "text": "Lietuvių kalbos žodynas"
+        "text": "Orchis italica (nuogo vyro orchidėja) aprašymas, botanikos vadovai"
       }
     },
     {
@@ -8955,12 +8956,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paukščių kūną dengia ___.",
+      "prompt": "Dramblio patelė jauniklį nešioja apie ___ mėnesius.",
       "answers": [
-        "plunksnos"
+        "dvidešimt du"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Pasaulio gyvūnų enciklopedija"
       }
     },
     {
@@ -8968,12 +8969,14 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Žinduolių kūną dengia ___.",
+      "prompt": "Žirafos liežuvis dažnai būna beveik ___ spalvos.",
       "answers": [
-        "kailis"
+        "mėlynos",
+        "tamsiai mėlynos",
+        "juodos"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "San Diego Zoo"
       }
     },
     {
@@ -8981,12 +8984,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Mėnulis yra Žemės ___.",
+      "prompt": "Žirafa vienu kartu miegodama dažniausiai užtrunka tik apie ___ minutes.",
       "answers": [
-        "palydovas"
+        "penkias"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Gyvūnų elgesio tyrimai"
       }
     },
     {
@@ -8994,12 +8997,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vaivorykštė paprastai turi ___ spalvas.",
+      "prompt": "Jūrų arkliuko jauniklius išnešioja ___.",
       "answers": [
-        "septynias"
+        "patinas"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Jūrų biologijos vadovas"
       }
     },
     {
@@ -9007,12 +9010,13 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Ąžuolo vaisius vadinamas ___.",
+      "prompt": "Avilyje beveik visos bitės yra ___.",
       "answers": [
-        "gile"
+        "darbininkės",
+        "patelės"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Bičių šeimos enciklopedija"
       }
     },
     {
@@ -9020,12 +9024,13 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pušies vaisius vadinamas ___.",
+      "prompt": "Termitų karalienė per dieną padeda apie ___ kiaušinių.",
       "answers": [
-        "kankorėžiu"
+        "trisdešimt tūkstančių",
+        "30 000"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Termitų biologijos tyrimai, pasaulio gyvūnų enciklopedija"
       }
     },
     {
@@ -9033,12 +9038,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Beržo sultys dažniausiai teka ___.",
+      "prompt": "Kai kurios juostinės kirmėlės žmogaus žarnyne užauga iki ___ metrų.",
       "answers": [
-        "pavasarį"
+        "dešimties"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Parazitologijos vadovas"
       }
     },
     {
@@ -9046,12 +9051,13 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Paukštis, kuris kukuoja, yra ___.",
+      "prompt": "Per visą gyvenimą ryklys pakeičia apie ___ tūkstančių dantų.",
       "answers": [
-        "gegutė"
+        "trisdešimt",
+        "30"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Jūrų gyvūnų anatomija, ryklio dantų kaita"
       }
     },
     {
@@ -9059,12 +9065,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Pelėda naktį medžioja naudodama aštrią ___.",
+      "prompt": "Delfinai vienas kitą atpažįsta pagal savitą ___.",
       "answers": [
-        "klausą"
+        "švilpimą"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Delfinų komunikacijos tyrimai"
       }
     },
     {
@@ -9072,12 +9078,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Dažnas mažas pilkas paukštis prie lesyklėlės yra ___.",
+      "prompt": "Varnos ilgai prisimena žmogaus ___.",
       "answers": [
-        "žvirblis"
+        "veidą"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Paukščių intelekto tyrimai"
       }
     },
     {
@@ -9085,12 +9091,14 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Sniegena turi raudoną ___.",
+      "prompt": "Marso para, palyginti su Žemės para, yra ilgesnė tik apie ___ minučių.",
       "answers": [
-        "krūtinę"
+        "keturiasdešimt",
+        "40",
+        "trisdešimt devynias"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "NASA planetų duomenys, Marsas"
       }
     },
     {
@@ -9098,12 +9106,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Zylė turi geltoną ___.",
+      "prompt": "Ąžuolas gali išgyventi net apie ___ metų.",
       "answers": [
-        "pilvuką"
+        "tūkstantį"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Medžių amžiaus tyrimai"
       }
     },
     {
@@ -9111,12 +9119,14 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Genys snapu beldžia ___.",
+      "prompt": "Vienas grybas Jungtinėse Valstijose išaugino grybieną, užimančią beveik ___ hektarų ir laikomą didžiausiu gyvu organizmu.",
       "answers": [
-        "medį"
+        "devynis šimtus",
+        "900",
+        "devynių šimtų"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Miško grybų tyrimai, Armillaria ostoyae grybienos matavimai"
       }
     },
     {
@@ -9124,13 +9134,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Marsas turi ___ palydovus.",
+      "prompt": "Perkūnijos metu žaibo kanalas gali įkaisti iki ___ laipsnių.",
       "answers": [
-        "du",
-        "2"
+        "trisdešimties tūkstančių"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Meteorologijos vadovas"
       }
     },
     {
@@ -9138,12 +9147,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiąją raudonąją dėmę turi ___.",
+      "prompt": "Vieno žaibo iškrovos įtampa gali siekti apie ___ milijonų voltų.",
       "answers": [
-        "Jupiteris"
+        "šimtą"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Fizikos enciklopedija"
       }
     },
     {
@@ -9151,13 +9160,13 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Dauguma vorų turi ___ akių.",
+      "prompt": "Krintantis lietaus lašas dažniausiai būna ne ašaros, o beveik ___ formos.",
       "answers": [
-        "aštuonias",
-        "8"
+        "rutulio",
+        "apvalaus"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Meteorologijos vadovas"
       }
     },
     {
@@ -9165,12 +9174,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Šiuolaikiniai paukščiai neturi ___.",
+      "prompt": "Vienas kubinis metras šviežio sniego sveria apie ___ kilogramų.",
       "answers": [
-        "dantų"
+        "penkiasdešimt"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Sniego hidrologijos vadovas"
       }
     },
     {
@@ -9178,13 +9187,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Iš varlės ikrų išsirita ___.",
+      "prompt": "Antarktidos lede sukaupta apie septyniasdešimt procentų viso Žemės ___.",
       "answers": [
-        "buvos",
-        "buožgalviai"
+        "gėlo vandens"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Pasaulio vandens išteklių ataskaita"
       }
     },
     {
@@ -9192,12 +9200,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Ilgiausia metų diena būna ___ mėnesį.",
+      "prompt": "Saturnas yra lengvesnis už vandenį, todėl didžiuliame baseine jis ___.",
       "answers": [
-        "birželį"
+        "plūduriuotų"
       ],
       "source": {
-        "text": "Lietuvos hidrometeorologijos tarnyba"
+        "text": "NASA planetų duomenys"
       }
     },
     {
@@ -9205,13 +9213,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kubą, Jamaiką ir Haitį skalauja ___ jūra.",
+      "prompt": "Venera apie savo ašį apsisuka lėčiau negu apskrieja Saulę, todėl jos diena ilgesnė už ___.",
       "answers": [
-        "Karibų",
-        "Karibų jūra"
+        "metus"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "NASA planetų duomenys"
       }
     },
     {
@@ -9219,13 +9226,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Aukščiausias Australijos kalnas yra ___.",
+      "prompt": "Mėnulis nuo Žemės tolsta apie ___ centimetrus per metus.",
       "answers": [
-        "Kosciuškos kalnas",
-        "Kosciuška"
+        "keturis"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "NASA Mėnulio tyrimai"
       }
     },
     {
@@ -9233,12 +9239,14 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Europos valstybė, vadinama tūkstančio ežerų šalimi, yra ___.",
+      "prompt": "Saulė apie savo ašį pusiaujyje apsisuka maždaug per ___ parų.",
       "answers": [
-        "Suomija"
+        "dvidešimt penkias",
+        "25",
+        "dvidešimt penkių"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "NASA Saulės tyrimų duomenys, Saulės sukimasis"
       }
     },
     {
@@ -9246,13 +9254,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiausias Žemės vandenynas yra ___.",
+      "prompt": "Jupiteris sunkesnis už visas kitas Saulės sistemos planetas kartu sudėjus apie ___ kartus.",
       "answers": [
-        "Ramusis",
-        "Ramusis vandenynas"
+        "du su puse"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "NASA planetų duomenys"
       }
     },
     {
@@ -9260,13 +9267,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Suaugusio žmogaus skelete yra ___ kaulų.",
+      "prompt": "Žemės magnetinis laukas nukreipia į šonus saulės ___.",
       "answers": [
-        "du šimtai šeši",
-        "206"
+        "vėją"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Geofizikos vadovas"
       }
     },
     {
@@ -9274,13 +9280,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Aukščiausia Alpių viršukalnė yra ___.",
+      "prompt": "Šiaurės pašvaistė dažniausiai matoma netoli ___.",
       "answers": [
-        "Monblanas",
-        "Monblano kalnas"
+        "ašigalių"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Geofizikos vadovas"
       }
     },
     {
@@ -9288,14 +9293,13 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Perkūnijos metu žaibą pamatome anksčiau negu išgirstame ___.",
+      "prompt": "Žmogaus širdis per dieną išpumpuoja apie ___ litrų kraujo.",
       "answers": [
-        "griaustį",
-        "griaustinį",
-        "griaudimą"
+        "septynis tūkstančius penkis šimtus",
+        "septynis tūkstančius"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Žmogaus fiziologijos vadovas"
       }
     },
     {
@@ -9303,12 +9307,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Rytą ant žolės susidaro ___.",
+      "prompt": "Žmogaus širdis per parą susitraukia apie ___ kartų.",
       "answers": [
-        "rasa"
+        "šimtą tūkstančių"
       ],
       "source": {
-        "text": "Lietuvos hidrometeorologijos tarnyba"
+        "text": "Žmogaus fiziologijos vadovas"
       }
     },
     {
@@ -9316,12 +9320,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiausia Afrikos sala yra ___.",
+      "prompt": "Žmogaus burnos liaukos per dieną pagamina apie ___ litrą seilių.",
       "answers": [
-        "Madagaskaras"
+        "vieną"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Žmogaus anatomijos vadovas"
       }
     },
     {
@@ -9329,12 +9333,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Niagaros krioklys yra tarp Jungtinių Amerikos Valstijų ir ___.",
+      "prompt": "Kai kurie kolibriai per sekundę sparnus sumoja apie ___ kartų.",
       "answers": [
-        "Kanados"
+        "aštuoniasdešimt"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Paukščių biomechanikos tyrimai"
       }
     },
     {
@@ -9342,12 +9346,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Vezuvijus yra prie ___ miesto.",
+      "prompt": "Strutis bėgdamas gali pasiekti apie ___ kilometrų per valandą greitį.",
       "answers": [
-        "Neapolio"
+        "septyniasdešimt"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Gyvūnų judėjimo tyrimai"
       }
     },
     {
@@ -9355,12 +9359,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Kilimandžaras yra ___ šalyje.",
+      "prompt": "Gepardas greitį nuo nulio iki šimto kilometrų per valandą pasiekia per apie ___ sekundes.",
       "answers": [
-        "Tanzanijoje"
+        "tris"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Gyvūnų judėjimo tyrimai"
       }
     },
     {
@@ -9368,12 +9372,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Baikalas yra ___ šalyje.",
+      "prompt": "Mėlynasis banginis per dieną suėda apie ___ tonas planktono.",
       "answers": [
-        "Rusijoje"
+        "keturias"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Jūrų biologijos vadovas"
       }
     },
     {
@@ -9381,12 +9385,13 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Elbrusas yra ___ kalnuose.",
+      "prompt": "Kolibrio širdis plaka apie ___ kartų per minutę.",
       "answers": [
-        "Kaukazo"
+        "tūkstantį du šimtus",
+        "dvylika šimtų"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Paukščių fiziologijos tyrimai"
       }
     },
     {
@@ -9394,12 +9399,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Fudžijamos kalnas yra ___ saloje.",
+      "prompt": "Krokodilų širdis turi ___ skilčių.",
       "answers": [
-        "Honšiu"
+        "keturias"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Roplių anatomijos vadovas"
       }
     },
     {
@@ -9407,12 +9412,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Etnos ugnikalnis yra ___ saloje.",
+      "prompt": "Drugiai skonį junta ___.",
       "answers": [
-        "Sicilijos"
+        "kojomis"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Vabzdžių fiziologijos vadovas"
       }
     },
     {
@@ -9420,12 +9425,13 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Marianų įduba yra ___ vandenyne.",
+      "prompt": "Skruzdėlės kelią į namus randa pagal savo paliktus ___.",
       "answers": [
-        "Ramiajame"
+        "kvapus",
+        "feromonus"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Vabzdžių elgesio tyrimai"
       }
     },
     {
@@ -9433,12 +9439,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Trakų pilis ir ežerai priklauso ___ nacionaliniam parkui.",
+      "prompt": "Bitė per visą gyvenimą pagamina tik apie ___ arbatinio šaukštelio medaus.",
       "answers": [
-        "Trakų"
+        "dvyliktąją dalį"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Bitininkystės enciklopedija"
       }
     },
     {
@@ -9446,12 +9452,13 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Platelių ežeras yra ___ nacionaliniame parke.",
+      "prompt": "Koralų rifas per metus paauga tik apie ___ centimetrus.",
       "answers": [
-        "Žemaitijos"
+        "du",
+        "tris"
       ],
       "source": {
-        "text": "Visuotinė lietuvių enciklopedija"
+        "text": "Jūrų ekologijos vadovas"
       }
     },
     {
@@ -9459,12 +9466,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiausias Žemės žemynas yra ___.",
+      "prompt": "Klevo sėklos skrieja naudodamos savo ___.",
       "answers": [
-        "Azija"
+        "sparnelius"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Botanikos vadovas"
       }
     },
     {
@@ -9472,13 +9479,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Didžiausias pasaulio pusiasalis yra ___.",
+      "prompt": "Didžiausias medyje augantis vaisius gali sverti apie ___ kilogramų.",
       "answers": [
-        "Arabijos",
-        "Arabijos pusiasalis"
+        "penkiasdešimt"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Botanikos enciklopedija"
       }
     },
     {
@@ -9486,13 +9492,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Ryto žvaigžde dažnai vadinama ___.",
+      "prompt": "Krokodilas negali iškišti ___.",
       "answers": [
-        "Venera",
-        "Aušrinė"
+        "liežuvio"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Roplių anatomijos vadovas"
       }
     },
     {
@@ -9500,13 +9505,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Žemiausia sausumos vieta pasaulyje yra ___.",
+      "prompt": "Gyvatė orą uodžia ne nosimi, o ___.",
       "answers": [
-        "Negyvosios jūros pakrantė",
-        "Negyvosios jūros krantas"
+        "liežuviu"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Roplių fiziologijos vadovas"
       }
     },
     {
@@ -9514,13 +9518,12 @@
       "category": "gamta",
       "difficulty": "easy",
       "type": "fibbage",
-      "prompt": "Žemė apie savo ašį apsisuka per ___ valandas.",
+      "prompt": "Dauguma gyvačių turi tik vieną ___.",
       "answers": [
-        "dvidešimt keturias",
-        "24"
+        "plautį"
       ],
       "source": {
-        "text": "Enciklopedija Britannica"
+        "text": "Roplių anatomijos vadovas"
       }
     },
     {
