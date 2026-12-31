@@ -2,18 +2,27 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { WebSocket } from 'ws';
 import {
   DEFAULT_LOBBY_OPTIONS,
+  DIFFICULTY_CHOICES,
   MAX_PLAYERS,
+  QUESTION_COUNTS,
+  QUESTION_DURATIONS_MS,
   type CategoryOption,
+  type DifficultyChoice,
   type ErrorCode,
   type FibRevealMessage,
+  type GameMode,
   type JoinedMessage,
   type LieMessage,
+  type LobbyOptionsMessage,
+  type LobbySelection,
   type PhoneFibRevealMessage,
   type PhoneQuestionMessage,
   type PhoneRevealMessage,
   type PhoneRoomMessage,
   type PlayerShape,
   type PlayerView,
+  type QuestionCount,
+  type QuestionDurationMs,
   type QuestionMessage,
   type QuestionReadyMessage,
   type ScoreboardMessage,
@@ -75,6 +84,15 @@ interface Room {
   hosts: Set<WebSocket>;
   idleTimer: NodeJS.Timeout | null;
   game: Game;
+  /** S31: the room's lobby selection, reset to the defaults on return to `lobby`. */
+  lobbyOptions: LobbySelection;
+  /**
+   * S31: true once `setLobbyOptions` set the selection. Until then an absent `durationMs`
+   * in `startGame` keeps the game's configured default (a test server may inject a short
+   * duration that is not one of QUESTION_DURATIONS_MS); after it the lobby state applies.
+   * On the default server both are 20000 ms.
+   */
+  lobbyDurationChosen: boolean;
 }
 
 interface PlayerBinding {
@@ -99,6 +117,43 @@ function normalizeRoomCode(raw: unknown): string | null {
     if (!ROOM_CODE_ALPHABET.includes(character)) return null;
   }
   return code;
+}
+
+/**
+ * Validates a `setLobbyOptions` frame (S31, D049). Every field is required and validated
+ * under the same rules as `startGame`: mode, duration, difficulty, question count and
+ * pack category slugs. Returns null to drop the frame and keep the previous selection;
+ * the result lists the categories once each, in pack order.
+ */
+function parseLobbySelection(
+  raw: Record<string, unknown>,
+  packSlugs: readonly string[],
+): LobbySelection | null {
+  let mode: GameMode;
+  if (raw.mode === 'classic' || raw.mode === 'fibbage') mode = raw.mode;
+  else return null;
+
+  if (typeof raw.durationMs !== 'number') return null;
+  if (!(QUESTION_DURATIONS_MS as readonly number[]).includes(raw.durationMs)) return null;
+
+  if (!(DIFFICULTY_CHOICES as readonly unknown[]).includes(raw.difficulty)) return null;
+  if (!(QUESTION_COUNTS as readonly unknown[]).includes(raw.questionCount)) return null;
+
+  if (!Array.isArray(raw.categories)) return null;
+  const chosen = new Set<string>();
+  for (const slug of raw.categories) {
+    if (typeof slug !== 'string') return null;
+    if (!packSlugs.includes(slug)) return null;
+    chosen.add(slug);
+  }
+
+  return {
+    mode,
+    durationMs: raw.durationMs as QuestionDurationMs,
+    difficulty: raw.difficulty as DifficultyChoice,
+    questionCount: raw.questionCount as QuestionCount,
+    categories: packSlugs.filter((slug) => chosen.has(slug)),
+  };
 }
 
 /**
@@ -186,6 +241,41 @@ export class RoomRegistry {
   activeRoomCode(): string | null {
     const codes = [...this.rooms.keys()];
     return codes.length > 0 ? codes[codes.length - 1] : null;
+  }
+
+  /**
+   * S33/D051: true only for a TV/host socket of a live room. Phones (including the
+   * co-host's phone) and unbound sockets are never hosts.
+   */
+  isHost(socket: WebSocket): boolean {
+    const room = this.socketRoom.get(socket);
+    return room !== undefined && room.hosts.has(socket);
+  }
+
+  /**
+   * S33/D051: a hard restart clears every room, its players and the sockets attached to
+   * them, so the replacement process starts with no rooms and a fresh room code (D039).
+   * Connected clients see their socket close; the TV reconnects on its own and hosts a
+   * new room, while phones must join the new room with its new code.
+   */
+  clearRooms(): void {
+    const sockets = new Set<WebSocket>();
+    for (const room of this.rooms.values()) {
+      for (const socket of room.hosts) sockets.add(socket);
+      for (const player of room.players) {
+        for (const socket of player.sockets) sockets.add(socket);
+      }
+    }
+    this.socketRoom.clear();
+    this.socketPlayer.clear();
+    for (const room of [...this.rooms.values()]) this.deleteRoom(room);
+    for (const socket of sockets) {
+      try {
+        socket.close();
+      } catch {
+        // The socket is already gone.
+      }
+    }
   }
 
   /** A TV socket asks for a room. One host socket owns at most one room. */
@@ -379,17 +469,47 @@ export class RoomRegistry {
   }
 
   /**
+   * TV or co-host -> server in `lobby` (S31, D049): stores the full lobby selection and
+   * broadcasts `lobbyOptions` to the TV and the co-host's phone only. Ignored from any
+   * other socket and outside `lobby`; an invalid value drops the frame and the previous
+   * selection stays.
+   */
+  setLobbyOptions(socket: WebSocket, fields: Record<string, unknown>): void {
+    const room = this.socketRoom.get(socket);
+    if (room === undefined || !this.mayControlRoom(room, socket)) return;
+    if (room.game.phase !== 'lobby') return;
+    const selection = parseLobbySelection(
+      fields,
+      this.categories.map((option) => option.slug),
+    );
+    if (selection === null) return;
+    room.lobbyOptions = selection;
+    room.lobbyDurationChosen = true;
+    this.sendLobbyOptions(room);
+  }
+
+  /**
    * TV -> server: start the run in this host's room with the lobby's options (S07, S16).
    * S18: the co-host's socket is accepted too. Ignored unless the frame comes from the
    * host or co-host in `lobby`; a frame with an invalid option (mode, duration,
    * difficulty, question count, categories) is dropped, and an empty filtered pool
-   * answers `no_questions`.
+   * answers `no_questions`. S31: a missing field takes the room's lobby selection.
    */
   startGame(socket: WebSocket, fields: Record<string, unknown> = {}): void {
     const room = this.socketRoom.get(socket);
     if (room === undefined || !this.mayControlRoom(room, socket)) return;
     if (room.game.phase !== 'lobby') return;
-    const options = parseStartGameOptions(fields);
+    const lobby = room.lobbyOptions;
+    const options = parseStartGameOptions({
+      mode: fields.mode ?? lobby.mode,
+      // S31: before the lobby selection was set, a missing duration keeps the game's
+      // configured default (equal to the lobby default outside test-tuned servers).
+      durationMs:
+        fields.durationMs ?? (room.lobbyDurationChosen ? lobby.durationMs : undefined),
+      difficulty: fields.difficulty ?? lobby.difficulty,
+      questionCount: fields.questionCount ?? lobby.questionCount,
+      categories: fields.categories ?? lobby.categories,
+    });
     if (options === null) return;
     this.syncGame(room);
     if (!room.game.start(options)) {
@@ -399,14 +519,34 @@ export class RoomRegistry {
 
   /**
    * TV -> server in `finished`: host socket or the co-host's socket (S18): zeroes scores
-   * and returns to `lobby`.
+   * and returns to `lobby`. S31: the room's lobby selection resets to the defaults too.
    */
   playAgain(socket: WebSocket): void {
     const room = this.socketRoom.get(socket);
     if (room === undefined || !this.mayControlRoom(room, socket)) return;
     if (room.game.phase !== 'finished') return;
     this.syncGame(room);
+    room.lobbyOptions = this.defaultLobbySelection();
+    room.lobbyDurationChosen = false;
     room.game.playAgain();
+  }
+
+  /**
+   * TV or co-host -> server (S32, D050): stop the running game at once and return the
+   * room to `lobby` with the same code and players. Ignored from any socket that is not
+   * a host of the room or its connected co-host; in `lobby` it is a no-op. The lobby
+   * selection resets to the defaults (D049) and the recent-questions memory stays
+   * (D039).
+   */
+  stopGame(socket: WebSocket): void {
+    const room = this.socketRoom.get(socket);
+    if (room === undefined || !this.mayControlRoom(room, socket)) return;
+    if (room.game.phase === 'lobby') return;
+    this.syncGame(room);
+    room.lobbyOptions = this.defaultLobbySelection();
+    room.lobbyDurationChosen = false;
+    this.clearIdleTimer(room);
+    room.game.stop();
   }
 
   /**
@@ -466,9 +606,39 @@ export class RoomRegistry {
         if (room !== undefined) this.handleGameEvent(room, event);
       },
     });
-    const room: Room = { code, players: [], hosts: new Set(), idleTimer: null, game };
+    const room: Room = {
+      code,
+      players: [],
+      hosts: new Set(),
+      idleTimer: null,
+      game,
+      lobbyOptions: this.defaultLobbySelection(),
+      lobbyDurationChosen: false,
+    };
     this.rooms.set(code, room);
     return room;
+  }
+
+  /** S31: the defaults a room starts with and resets to on return to `lobby`. */
+  private defaultLobbySelection(): LobbySelection {
+    return {
+      ...DEFAULT_LOBBY_OPTIONS,
+      categories: this.categories.map((option) => option.slug),
+    };
+  }
+
+  /** S31: `lobbyOptions` goes to the TV sockets and the co-host's phone only. */
+  private sendLobbyOptions(room: Room): void {
+    const message: LobbyOptionsMessage = {
+      type: 'lobbyOptions',
+      ...room.lobbyOptions,
+      categories: [...room.lobbyOptions.categories],
+    };
+    for (const socket of room.hosts) sendJson(socket, message);
+    for (const player of room.players) {
+      if (!player.cohost) continue;
+      for (const socket of player.sockets) sendJson(socket, message);
+    }
   }
 
   private latestRoom(): Room | undefined {
@@ -756,6 +926,8 @@ export class RoomRegistry {
         sendJson(socket, phoneMessage);
       }
     }
+    // S31: the TV and the co-host phone render the lobby controls from the room state.
+    if (phase === 'lobby') this.sendLobbyOptions(room);
   }
 
   private sendError(socket: WebSocket, code: ErrorCode): void {

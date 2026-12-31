@@ -1,20 +1,18 @@
 import encodeQR from 'qr';
 import {
-  DEFAULT_QUESTION_COUNT,
+  DEFAULT_LOBBY_OPTIONS,
   FIBREVEAL_DURATION_MS,
   QUESTION_COUNTS,
   QUESTION_DURATIONS_MS,
-  QUESTION_DURATION_MS,
   type CategoryOption,
   type DifficultyChoice,
   type FibRevealMessage,
-  type GameMode,
   type GamePhase,
   type LieMessage,
+  type LobbyOptionsMessage,
+  type LobbySelection,
   type PlayerView,
   type ProgressMessage,
-  type QuestionCount,
-  type QuestionDurationMs,
   type QuestionMessage,
   type QuestionReadyMessage,
   type RevealMessage,
@@ -93,9 +91,17 @@ export function mountTvView(root: HTMLElement): void {
   soundButton.type = 'button';
   soundButton.className = 'sound-button';
 
+  // S32/D050: stops the running game and returns the room to the lobby. Hidden in the
+  // lobby and at `finished`, where the host already has `Pradėti žaidimą` / `Dar kartą?`.
+  const stopButton = document.createElement('button');
+  stopButton.type = 'button';
+  stopButton.className = 'stop-button';
+  stopButton.textContent = 'Sustabdyti žaidimą';
+  stopButton.hidden = true;
+
   const topbarControls = document.createElement('div');
   topbarControls.className = 'tv-controls';
-  topbarControls.append(soundButton, fullscreenButton);
+  topbarControls.append(stopButton, soundButton, fullscreenButton);
 
   const topbar = document.createElement('div');
   topbar.className = 'tv-topbar';
@@ -119,7 +125,8 @@ export function mountTvView(root: HTMLElement): void {
   const playerList = document.createElement('ul');
   playerList.className = 'player-list';
 
-  // Lobby settings (S07, S09): mode, round duration and categories, read at start.
+  // Lobby settings (S07, S09, S16, S31): the selection lives on the server. The TV sends
+  // `setLobbyOptions` on every change and renders the controls from `lobbyOptions`.
   const modeLabel = document.createElement('p');
   modeLabel.className = 'label';
   modeLabel.textContent = 'Žaidimo režimas';
@@ -127,26 +134,20 @@ export function mountTvView(root: HTMLElement): void {
   const modeRow = document.createElement('div');
   modeRow.className = 'mode-row';
 
-  let selectedMode: GameMode = 'classic';
+  /** The last selection shown; null until the server's `lobbyOptions` frame lands. */
+  let lobbySelection: LobbySelection | null = null;
+
   const modeButtons = (['classic', 'fibbage'] as const).map((mode) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'mode-button';
     button.textContent = mode === 'classic' ? 'Klasika' : 'Fibbage';
-    button.classList.toggle('selected', mode === selectedMode);
-    button.setAttribute('aria-pressed', String(mode === selectedMode));
-    button.addEventListener('click', () => setSelectedMode(mode));
+    button.addEventListener('click', () =>
+      chooseLobbySelection({ ...currentSelection(), mode }),
+    );
     modeRow.append(button);
     return { mode, button };
   });
-
-  function setSelectedMode(mode: GameMode): void {
-    selectedMode = mode;
-    for (const entry of modeButtons) {
-      entry.button.classList.toggle('selected', entry.mode === mode);
-      entry.button.setAttribute('aria-pressed', String(entry.mode === mode));
-    }
-  }
 
   const modeGroup = document.createElement('div');
   modeGroup.className = 'setting-group';
@@ -159,23 +160,16 @@ export function mountTvView(root: HTMLElement): void {
   const durationRow = document.createElement('div');
   durationRow.className = 'duration-row';
 
-  let selectedDurationMs: QuestionDurationMs = QUESTION_DURATION_MS;
-  const durationButtons = QUESTION_DURATIONS_MS.map((durationMs): HTMLButtonElement => {
+  const durationButtons = QUESTION_DURATIONS_MS.map((durationMs) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'duration-button';
     button.textContent = `${durationMs / 1000} s`;
-    button.classList.toggle('selected', durationMs === selectedDurationMs);
-    button.setAttribute('aria-pressed', String(durationMs === selectedDurationMs));
-    button.addEventListener('click', () => {
-      selectedDurationMs = durationMs;
-      for (const other of durationButtons) {
-        other.classList.toggle('selected', other === button);
-        other.setAttribute('aria-pressed', String(other === button));
-      }
-    });
+    button.addEventListener('click', () =>
+      chooseLobbySelection({ ...currentSelection(), durationMs }),
+    );
     durationRow.append(button);
-    return button;
+    return { durationMs, button };
   });
 
   const durationGroup = document.createElement('div');
@@ -197,26 +191,17 @@ export function mountTvView(root: HTMLElement): void {
     { value: 'hard', label: 'Sunki' },
   ];
 
-  let selectedDifficulty: DifficultyChoice = 'mixed';
   const difficultyButtons = difficultyOptions.map((option) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'difficulty-button';
     button.textContent = option.label;
-    button.classList.toggle('selected', option.value === selectedDifficulty);
-    button.setAttribute('aria-pressed', String(option.value === selectedDifficulty));
-    button.addEventListener('click', () => setSelectedDifficulty(option.value));
+    button.addEventListener('click', () =>
+      chooseLobbySelection({ ...currentSelection(), difficulty: option.value }),
+    );
     difficultyRow.append(button);
     return { value: option.value, button };
   });
-
-  function setSelectedDifficulty(difficulty: DifficultyChoice): void {
-    selectedDifficulty = difficulty;
-    for (const entry of difficultyButtons) {
-      entry.button.classList.toggle('selected', entry.value === difficulty);
-      entry.button.setAttribute('aria-pressed', String(entry.value === difficulty));
-    }
-  }
 
   const difficultyGroup = document.createElement('div');
   difficultyGroup.className = 'setting-group';
@@ -230,25 +215,58 @@ export function mountTvView(root: HTMLElement): void {
   const countRow = document.createElement('div');
   countRow.className = 'count-row';
 
-  let selectedQuestionCount: QuestionCount = DEFAULT_QUESTION_COUNT;
-  const countButtons = QUESTION_COUNTS.map((questionCount): HTMLButtonElement => {
+  const countButtons = QUESTION_COUNTS.map((questionCount) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'count-button';
     button.textContent = String(questionCount);
-    button.classList.toggle('selected', questionCount === selectedQuestionCount);
-    button.setAttribute('aria-pressed', String(questionCount === selectedQuestionCount));
-    button.addEventListener('click', () => setSelectedQuestionCount(questionCount));
+    button.addEventListener('click', () =>
+      chooseLobbySelection({ ...currentSelection(), questionCount }),
+    );
     countRow.append(button);
-    return button;
+    return { questionCount, button };
   });
 
-  function setSelectedQuestionCount(questionCount: QuestionCount): void {
-    selectedQuestionCount = questionCount;
-    for (const [index, button] of countButtons.entries()) {
-      const selected = QUESTION_COUNTS[index] === questionCount;
-      button.classList.toggle('selected', selected);
-      button.setAttribute('aria-pressed', String(selected));
+  /** The selection to build the next `setLobbyOptions` frame from. */
+  function currentSelection(): LobbySelection {
+    if (lobbySelection !== null) return lobbySelection;
+    return {
+      ...DEFAULT_LOBBY_OPTIONS,
+      categories: categoryBoxes.map((entry) => entry.slug),
+    };
+  }
+
+  /** Optimistic paint; the server's `lobbyOptions` frame reconciles it (S31). */
+  function chooseLobbySelection(next: LobbySelection): void {
+    lobbySelection = next;
+    renderLobbySelection(next);
+    socket?.send({ type: 'setLobbyOptions', ...next, categories: [...next.categories] });
+  }
+
+  /** Paints every lobby control from one room selection (S31, D049). */
+  function renderLobbySelection(selection: LobbySelection): void {
+    for (const entry of modeButtons) {
+      const selected = entry.mode === selection.mode;
+      entry.button.classList.toggle('selected', selected);
+      entry.button.setAttribute('aria-pressed', String(selected));
+    }
+    for (const entry of durationButtons) {
+      const selected = entry.durationMs === selection.durationMs;
+      entry.button.classList.toggle('selected', selected);
+      entry.button.setAttribute('aria-pressed', String(selected));
+    }
+    for (const entry of difficultyButtons) {
+      const selected = entry.value === selection.difficulty;
+      entry.button.classList.toggle('selected', selected);
+      entry.button.setAttribute('aria-pressed', String(selected));
+    }
+    for (const entry of countButtons) {
+      const selected = entry.questionCount === selection.questionCount;
+      entry.button.classList.toggle('selected', selected);
+      entry.button.setAttribute('aria-pressed', String(selected));
+    }
+    for (const entry of categoryBoxes) {
+      entry.box.checked = selection.categories.includes(entry.slug);
     }
   }
 
@@ -287,7 +305,43 @@ export function mountTvView(root: HTMLElement): void {
   const codeLabel = document.createElement('p');
   codeLabel.className = 'label';
   codeLabel.textContent = 'Kambario kodas';
-  joinPanel.append(codeLabel, codeText, qrBox, joinUrlText);
+
+  // S33/D051: error-recovery control on the lobby only. The server clears every room and
+  // re-executes itself; the socket then drops and connect() brings the TV back into a
+  // fresh room on the new process. A confirmation step guards against a misclick.
+  const restartButton = document.createElement('button');
+  restartButton.type = 'button';
+  restartButton.className = 'restart-button';
+  restartButton.textContent = 'Perkrauti serverį';
+
+  const restartConfirmText = document.createElement('p');
+  restartConfirmText.className = 'restart-confirm-text';
+  restartConfirmText.textContent = 'Tikrai perkrauti serverį?';
+
+  const restartConfirmYes = document.createElement('button');
+  restartConfirmYes.type = 'button';
+  restartConfirmYes.className = 'restart-confirm-yes';
+  restartConfirmYes.textContent = 'Taip, perkrauti';
+
+  const restartConfirmNo = document.createElement('button');
+  restartConfirmNo.type = 'button';
+  restartConfirmNo.className = 'restart-confirm-no';
+  restartConfirmNo.textContent = 'Atšaukti';
+
+  const restartConfirmButtons = document.createElement('div');
+  restartConfirmButtons.className = 'restart-confirm-buttons';
+  restartConfirmButtons.append(restartConfirmYes, restartConfirmNo);
+
+  const restartConfirm = document.createElement('div');
+  restartConfirm.className = 'restart-confirm';
+  restartConfirm.hidden = true;
+  restartConfirm.append(restartConfirmText, restartConfirmButtons);
+
+  const restartBox = document.createElement('div');
+  restartBox.className = 'tv-restart';
+  restartBox.append(restartButton, restartConfirm);
+
+  joinPanel.append(codeLabel, codeText, qrBox, joinUrlText, restartBox);
 
   const playersPanel = document.createElement('section');
   playersPanel.className = 'panel players-panel';
@@ -564,13 +618,26 @@ export function mountTvView(root: HTMLElement): void {
   /** S13: the question index whose `imageReady` this TV still owes the server. */
   let awaitingImageIndex: number | null = null;
   let revealImageToken = 0;
+  /** S33: true while the restart confirmation is open (lobby only). */
+  let restartConfirming = false;
   /** The score each player showed last, so the next scoreboard counts up from it (S10). */
   const shownScores = new Map<string, number>();
+
+  /** S33: the lobby shows the button or the confirmation, never both. */
+  function renderRestartConfirm(): void {
+    restartButton.hidden = restartConfirming;
+    restartConfirm.hidden = !restartConfirming;
+  }
 
   function showScreen(next: Screen): void {
     const changed = screen !== next;
     screen = next;
     title.hidden = next !== 'lobby';
+    stopButton.hidden = next === 'lobby' || next === 'finished';
+    if (next !== 'lobby' && restartConfirming) {
+      restartConfirming = false;
+      renderRestartConfirm();
+    }
     for (const [name, element] of Object.entries(screenElements)) {
       element.hidden = name !== next;
     }
@@ -624,8 +691,8 @@ export function mountTvView(root: HTMLElement): void {
   }
 
   /**
-   * One checkbox per pack category, all ticked by default. Rebuilt only when the pack's
-   * category list changes, so the host's ticks survive a roster change.
+   * One checkbox per pack category. Rebuilt only when the pack's category list changes;
+   * the ticks themselves come from the room's lobby selection (S31).
    */
   function renderCategoryOptions(categories: CategoryOption[]): void {
     const key = categories.map((option) => option.slug).join('|');
@@ -641,7 +708,16 @@ export function mountTvView(root: HTMLElement): void {
       box.type = 'checkbox';
       box.className = 'category-checkbox';
       box.value = option.slug;
-      box.checked = true;
+      // Before the first `lobbyOptions` frame every pack category is ticked.
+      box.checked =
+        lobbySelection === null || lobbySelection.categories.includes(option.slug);
+      box.addEventListener('change', () => {
+        const base = currentSelection();
+        const categories = box.checked
+          ? [...base.categories.filter((slug) => slug !== option.slug), option.slug]
+          : base.categories.filter((slug) => slug !== option.slug);
+        chooseLobbySelection({ ...base, categories });
+      });
 
       const name = document.createElement('span');
       name.className = 'category-name';
@@ -653,11 +729,6 @@ export function mountTvView(root: HTMLElement): void {
       categoryBoxes.push({ slug: option.slug, box });
     }
     categoriesGroup.hidden = categories.length === 0;
-  }
-
-  /** The checked category slugs; an empty list means every category to the server. */
-  function selectedCategories(): string[] {
-    return categoryBoxes.filter((entry) => entry.box.checked).map((entry) => entry.slug);
   }
 
   function updateProgressCount(): void {
@@ -695,7 +766,6 @@ export function mountTvView(root: HTMLElement): void {
   }
 
   function applyRoom(message: TvRoomMessage): void {
-    const previousPhase = currentPhase;
     room = message;
     currentPhase = message.phase;
     const connected = message.players.filter((player) => player.connected);
@@ -718,12 +788,8 @@ export function mountTvView(root: HTMLElement): void {
     }
 
     if (message.phase === 'lobby') {
-      // Returning to the lobby after a game resets the options to their defaults (S09, S16).
-      if (previousPhase !== 'lobby') {
-        setSelectedMode('classic');
-        setSelectedDifficulty('mixed');
-        setSelectedQuestionCount(DEFAULT_QUESTION_COUNT);
-      }
+      // S31: the server resets the lobby selection on return to `lobby` and broadcasts
+      // it in `lobbyOptions`; the TV no longer resets any control locally.
       stopCountdown();
       stopScoreboardCountdown();
       stopScoreCount();
@@ -1266,11 +1332,27 @@ export function mountTvView(root: HTMLElement): void {
     scoreboardFrame = 0;
   }
 
+  function handleLobbyOptions(message: LobbyOptionsMessage): void {
+    const selection: LobbySelection = {
+      mode: message.mode,
+      durationMs: message.durationMs,
+      difficulty: message.difficulty,
+      questionCount: message.questionCount,
+      categories: [...message.categories],
+    };
+    lobbySelection = selection;
+    renderLobbySelection(selection);
+  }
+
   function handleMessage(message: ServerMessage): void {
     switch (message.type) {
       case 'room':
         // Only the TV's room frame lacks `youAreCohost` and carries the pack catalog.
         if (!('youAreCohost' in message)) applyRoom(message);
+        return;
+      case 'lobbyOptions':
+        // S31: the room's lobby selection; the TV and the co-host phone receive it only.
+        handleLobbyOptions(message);
         return;
       case 'question':
         handleQuestion(message);
@@ -1372,18 +1454,43 @@ export function mountTvView(root: HTMLElement): void {
     // The first host gesture creates and resumes the shared AudioContext (S08).
     unlock();
     lobbyError.hidden = true;
+    const selection = currentSelection();
     socket?.send({
       type: 'startGame',
-      mode: selectedMode,
-      durationMs: selectedDurationMs,
-      difficulty: selectedDifficulty,
-      questionCount: selectedQuestionCount,
-      categories: selectedCategories(),
+      mode: selection.mode,
+      durationMs: selection.durationMs,
+      difficulty: selection.difficulty,
+      questionCount: selection.questionCount,
+      categories: selection.categories,
     });
   });
 
   playAgainButton.addEventListener('click', () => {
     socket?.send({ type: 'playAgain' });
+  });
+
+  stopButton.addEventListener('click', () => {
+    // Stops the running game on the server; the lobby room frame repaints this TV (S32).
+    socket?.send({ type: 'stopGame' });
+  });
+
+  restartButton.addEventListener('click', () => {
+    // S33/D051: ask first; the confirmation replaces the button until answered.
+    restartConfirming = true;
+    renderRestartConfirm();
+  });
+
+  restartConfirmNo.addEventListener('click', () => {
+    restartConfirming = false;
+    renderRestartConfirm();
+  });
+
+  restartConfirmYes.addEventListener('click', () => {
+    restartConfirming = false;
+    renderRestartConfirm();
+    // The server clears every room and re-executes itself; the socket drops and
+    // connect() brings this TV back to a fresh room on the restarted server.
+    socket?.send({ type: 'restartServer' });
   });
 
   function connect(): void {
@@ -1394,6 +1501,10 @@ export function mountTvView(root: HTMLElement): void {
         socket = null;
         stopCountdown();
         stopScoreboardCountdown();
+        if (restartConfirming) {
+          restartConfirming = false;
+          renderRestartConfirm();
+        }
         window.setTimeout(connect, RECONNECT_DELAY_MS);
       },
     });
@@ -1413,6 +1524,8 @@ export function mountTvView(root: HTMLElement): void {
   })();
 
   showScreen('lobby');
+  // Initial paint before the first `lobbyOptions` frame: the shared defaults.
+  renderLobbySelection({ ...DEFAULT_LOBBY_OPTIONS, categories: [] });
   // S10 review must-fix 1: this first call is not a screen change and returns before
   // the effects block, so start the lobby ambient shapes here. They still stop on any
   // screen change because showScreen calls particles.clear().

@@ -11,12 +11,25 @@ function sendError(socket: WebSocket, code: ErrorCode): void {
   }
 }
 
+export interface SocketHubHandlers {
+  /**
+   * S33/D051: a host socket asked for a hard restart; the registry has already cleared
+   * every room. The server spawns the replacement and exits, or logs the error and keeps
+   * running.
+   */
+  restartServer?: () => void;
+}
+
 /**
  * Routes one socket's frames to the room registry. Every frame is validated here:
  * bad JSON, a binary frame or an unknown type answers with an error on that socket
  * only, never a crash and never a broadcast.
  */
-export function handleSocket(socket: WebSocket, registry: RoomRegistry): void {
+export function handleSocket(
+  socket: WebSocket,
+  registry: RoomRegistry,
+  handlers: SocketHubHandlers = {},
+): void {
   socket.on('message', (data, isBinary) => {
     if (isBinary) {
       sendError(socket, 'bad_message');
@@ -58,8 +71,23 @@ export function handleSocket(socket: WebSocket, registry: RoomRegistry): void {
         // S07: the lobby's duration and category choices travel with the start frame.
         registry.startGame(socket, message);
         break;
+      case 'setLobbyOptions':
+        // S31, D049: the TV or co-host phone sets the room's lobby selection.
+        registry.setLobbyOptions(socket, message);
+        break;
       case 'playAgain':
         registry.playAgain(socket);
+        break;
+      case 'stopGame':
+        // S32, D050: the TV or co-host phone stops the running game back to the lobby.
+        registry.stopGame(socket);
+        break;
+      case 'restartServer':
+        // S33, D051: hard server restart from the TV's host socket only; frames from
+        // phones, the co-host's phone and unbound sockets are ignored silently.
+        if (handlers.restartServer === undefined || !registry.isHost(socket)) break;
+        registry.clearRooms();
+        handlers.restartServer();
         break;
       case 'setCohost':
         // S18, D040: the TV promotes one player to co-host, or clears it with null.

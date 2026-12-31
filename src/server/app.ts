@@ -1,3 +1,4 @@
+import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import http, { type ServerResponse } from 'node:http';
 import path from 'node:path';
@@ -42,6 +43,66 @@ export interface KvizerisServerOptions {
   clock?: GameClock;
   /** Test hook: the random source the games shuffle with (S16, S25); defaults to Math.random. */
   random?: () => number;
+  /**
+   * S33/D051: the restart action triggered by the TV's `restartServer`. Defaults to a hard
+   * restart (`restartProcess`). Tests inject a seam so they never spawn or exit.
+   */
+  restart?: () => void | Promise<void>;
+}
+
+export interface RestartProcessDeps {
+  /** Defaults to `child_process.spawn`. */
+  spawn?: typeof spawn;
+  /** Defaults to `process.exit`. */
+  exit?: (code: number) => void;
+  execPath?: string;
+  argv?: readonly string[];
+  env?: NodeJS.ProcessEnv;
+}
+
+/**
+ * S33/D051: hard server restart. Spawns a detached copy of this process with the same
+ * Node binary, script arguments, environment and inherited stdio, so the replacement
+ * reads `PORT` again and binds the same port once this process exits. A failed spawn
+ * (a synchronous throw or an async `error` event) logs the error and keeps the current
+ * process running. Resolves true when the replacement spawned and `exit` was called.
+ */
+export function restartProcess(deps: RestartProcessDeps = {}): Promise<boolean> {
+  const spawnFn = deps.spawn ?? spawn;
+  const exit = deps.exit ?? ((code: number) => process.exit(code));
+  const execPath = deps.execPath ?? process.execPath;
+  const argv = deps.argv ?? process.argv.slice(1);
+  const env = deps.env ?? process.env;
+
+  return new Promise<boolean>((resolve) => {
+    let settled = false;
+    const fail = (error: unknown): void => {
+      if (settled) return;
+      settled = true;
+      console.error(
+        'Kvizeris: failed to respawn the server; keeping the current process running.',
+        error,
+      );
+      resolve(false);
+    };
+
+    let child: ReturnType<typeof spawn>;
+    try {
+      child = spawnFn(execPath, [...argv], { detached: true, stdio: 'inherit', env });
+    } catch (error) {
+      fail(error);
+      return;
+    }
+    child.once('error', fail);
+    child.once('spawn', () => {
+      if (settled) return;
+      settled = true;
+      // The replacement is alive: let it outlive this process and take over the port.
+      child.unref();
+      exit(0);
+      resolve(true);
+    });
+  });
 }
 
 export interface KvizerisServer {
@@ -75,6 +136,10 @@ export function createKvizerisServer(options: KvizerisServerOptions): KvizerisSe
     imageReadyTimeoutMs: options.imageReadyTimeoutMs,
     clock: options.clock,
     random: options.random,
+  });
+  // S33/D051: the hard restart the TV lobby can request; a test injects its own seam.
+  const restart = options.restart ?? ((): void => {
+    void restartProcess();
   });
   // Resolved once: the interface of the default route, then RFC 1918, never link-local.
   const lanAddress = pickBestLanAddress();
@@ -142,7 +207,7 @@ export function createKvizerisServer(options: KvizerisServerOptions): KvizerisSe
   const heartbeatIntervalMs = options.heartbeatIntervalMs ?? HEARTBEAT_INTERVAL_MS;
   const heartbeatTimeoutMs = options.heartbeatTimeoutMs ?? HEARTBEAT_TIMEOUT_MS;
   wss.on('connection', (socket) => {
-    handleSocket(socket, registry);
+    handleSocket(socket, registry, { restartServer: restart });
     startHeartbeat(socket, heartbeatIntervalMs, heartbeatTimeoutMs);
   });
   server.on('upgrade', (request, socket, head) => {

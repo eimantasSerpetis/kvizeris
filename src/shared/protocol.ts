@@ -71,6 +71,17 @@ export const DEFAULT_LOBBY_OPTIONS: LobbyOptions = {
 };
 
 /**
+ * The room's full lobby selection (S31, D049): the four lobby option values plus the
+ * selected pack category slugs. The server stores it as room state, resets it to the
+ * defaults (classic, 20000, mixed, 10, every pack category) on return to `lobby` and
+ * broadcasts it in `lobbyOptions` to the TV and the co-host phone only.
+ */
+export interface LobbySelection extends LobbyOptions {
+  /** Selected pack category slugs; every category of the pack after a reset. */
+  categories: string[];
+}
+
+/**
  * Question types in a pack (D016). Classic plays multiple_choice, true_false and image
  * (S13); fibbage plays the fibbage type only.
  */
@@ -146,11 +157,11 @@ export interface HostRequest {
 
 /**
  * Host (or the co-host's socket, S18) -> server in `lobby` (S07, S09). `durationMs` must
- * be one of QUESTION_DURATIONS_MS
- * (missing -> 20000); `categories` are pack category slugs (missing or empty = all);
- * `mode` is `classic` (missing) or `fibbage`; `difficulty` is `mixed` (missing) or one of
- * the three difficulties (S16, D038); `questionCount` is one of QUESTION_COUNTS (missing ->
- * 10). The server drops the frame on any other value.
+ * be one of QUESTION_DURATIONS_MS; `categories` are pack category slugs (empty = all);
+ * `mode` is `classic` or `fibbage`; `difficulty` is `mixed` or one of the three
+ * difficulties (S16, D038); `questionCount` is one of QUESTION_COUNTS. A missing field
+ * takes the room's lobby selection (S31, D049), whose defaults are classic, 20000,
+ * mixed, 10 and every pack category. The server drops the frame on any other value.
  */
 export interface StartGameRequest {
   type: 'startGame';
@@ -164,6 +175,37 @@ export interface StartGameRequest {
 /** Valid from a host socket or the co-host's socket in `finished` (S18); ignored otherwise. */
 export interface PlayAgainRequest {
   type: 'playAgain';
+}
+
+/**
+ * TV or co-host phone -> server (S32, D050): stop the running game immediately and return
+ * the room to `lobby` with the same room code and the same players. No payload. Accepted
+ * in any non-lobby phase from a host socket or the connected co-host's socket; in `lobby`
+ * it is a no-op and from any other socket it is ignored.
+ */
+export interface StopGameRequest {
+  type: 'stopGame';
+}
+
+/**
+ * TV -> server (S33, D051): hard server restart for error recovery. Accepted only from a
+ * host socket (the TV); frames from phones, the co-host's phone and unbound sockets are
+ * ignored. The server clears every room, spawns a detached replacement of itself with the
+ * same arguments and environment and exits; if the spawn fails it logs the error and
+ * keeps the current process running. No payload.
+ */
+export interface RestartServerRequest {
+  type: 'restartServer';
+}
+
+/**
+ * TV or co-host phone -> server in `lobby` (S31, D049): the full lobby selection. Every
+ * field is required and validated like `startGame`; an unknown value or a category slug
+ * not in the pack drops the frame and the previous selection stays. Only a host socket
+ * or the connected co-host's socket counts; every other socket is ignored.
+ */
+export interface SetLobbyOptionsRequest extends LobbySelection {
+  type: 'setLobbyOptions';
 }
 
 /**
@@ -197,6 +239,9 @@ export type ClientMessage =
   | HostRequest
   | StartGameRequest
   | PlayAgainRequest
+  | StopGameRequest
+  | RestartServerRequest
+  | SetLobbyOptionsRequest
   | SetCohostRequest
   | ImageReadyRequest;
 
@@ -224,6 +269,15 @@ export interface PhoneRoomMessage {
   categories?: CategoryOption[];
   /** Co-host only: the lobby's starting option values (S18). */
   lobbyDefaults?: LobbyOptions;
+}
+
+/**
+ * Sent to the TV socket and the co-host's phone only (S31, D049): the room's current
+ * lobby selection, so both views render the same controls and send the same `startGame`
+ * payload. Never sent to any other phone.
+ */
+export interface LobbyOptionsMessage extends LobbySelection {
+  type: 'lobbyOptions';
 }
 
 /**
@@ -418,6 +472,7 @@ export type ServerMessage =
   | JoinedMessage
   | PhoneRoomMessage
   | TvRoomMessage
+  | LobbyOptionsMessage
   | PhoneRevealMessage
   | QuestionMessage
   | QuestionReadyMessage

@@ -738,26 +738,20 @@ export class Game {
    */
   playAgain(): boolean {
     if (this.phaseValue !== 'finished') return false;
-    this.clearTimer();
-    this.phaseValue = 'lobby';
-    this.mode = 'classic';
-    this.questionIndex = -1;
-    this.openQuestion = null;
-    this.reveal = null;
-    this.openLie = null;
-    this.openVote = null;
-    this.fibReveal = null;
-    this.lastScoreboard = null;
-    this.previousRanks = null;
-    this.participants.clear();
-    this.scores.clear();
-    this.connected.clear();
-    for (const [playerId, entry] of this.roster) {
-      this.participants.add(playerId);
-      this.scores.set(playerId, 0);
-      if (entry.connected) this.connected.add(playerId);
-    }
-    this.emit({ type: 'phase' });
+    this.resetToLobby();
+    return true;
+  }
+
+  /**
+   * Host action in any running phase (S32, D050): ends the game at once with no scoring
+   * and no reveal, drops every open frame and pending timer, and returns the room to
+   * `lobby`. Players and their identities stay; spectators of the stopped game become
+   * lobby players again. The recent-questions memory is kept (D039). Returns false in
+   * `lobby`.
+   */
+  stop(): boolean {
+    if (this.phaseValue === 'lobby') return false;
+    this.resetToLobby();
     return true;
   }
 
@@ -898,6 +892,34 @@ export class Game {
   }
 
   // Internals -------------------------------------------------------------
+
+  /**
+   * Shared reset of `playAgain` and `stop` (S32): cancels the pending timer, drops every
+   * open question/lie/vote/reveal frame, zeroes the scores and lets every player on the
+   * roster (spectators included) into the next game. The recent-questions memory stays.
+   */
+  private resetToLobby(): void {
+    this.clearTimer();
+    this.phaseValue = 'lobby';
+    this.mode = 'classic';
+    this.questionIndex = -1;
+    this.openQuestion = null;
+    this.reveal = null;
+    this.openLie = null;
+    this.openVote = null;
+    this.fibReveal = null;
+    this.lastScoreboard = null;
+    this.previousRanks = null;
+    this.participants.clear();
+    this.scores.clear();
+    this.connected.clear();
+    for (const [playerId, entry] of this.roster) {
+      this.participants.add(playerId);
+      this.scores.set(playerId, 0);
+      if (entry.connected) this.connected.add(playerId);
+    }
+    this.emit({ type: 'phase' });
+  }
 
   /**
    * Draws the game's questions (S16, S17): the filtered pool without the recent ids,

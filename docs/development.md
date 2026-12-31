@@ -33,6 +33,8 @@ picture is loaded on demand from its source URL by the TV (see [Image questions]
   chat API (`npm run questions:check`, `npm run questions:ai`), with token/cost logging.
 - **Hardening** — server authority (scoring, timing, correct answers and game state never
   live on the phones), input validation, 10 s WebSocket heartbeat that drops silent sockets.
+- **Server restart from the TV** — a small `Perkrauti serverį` control with a confirmation
+  step on the TV lobby only; the server clears every room and re-executes itself (D051).
 
 ## Requirements
 
@@ -65,6 +67,50 @@ Join URL: http://192.168.0.24:3000/
 - **Phones:** scan the QR code on the TV, or open `http://<lan-ip>:3000/j/<CODE>`
 
 `npm run dev` builds and starts the server in one step. The default port is 3000.
+
+### Restarting the server from the TV
+
+The TV lobby carries a small `Perkrauti serverį` button for error recovery (S33, D051).
+It is only on the lobby screen, not on gameplay screens, and it asks for confirmation first
+(`Tikrai perkrauti serverį?` with `Taip, perkrauti` / `Atšaukti`). The server accepts the
+`restartServer` frame from a TV/host socket only; the same frame from a phone (including
+the co-host's phone) is ignored silently.
+
+On confirmation the server performs a hard restart:
+
+1. clears every room, its players and the sockets attached to them;
+2. spawns a detached copy of itself — the same Node binary, the same script arguments, the
+   same environment and inherited stdio — so the new process reads `PORT` again and binds
+   the same port once the old process exits;
+3. exits the current process. Nothing is written to disk, there is no process manager
+   (D051: no pm2/nodemon), and the room code is fresh (D039: no persistence).
+
+If the spawn fails (a synchronous error or an async spawn `error` event), the server logs
+the error and keeps the current process running with its rooms already cleared.
+
+What connected clients see:
+
+- **TV** — its socket drops with the old process; the TV reconnects by itself (it retries
+every 1.5 s), sends `host` again and lands on the home/lobby screen of the new process with
+a new room code and QR. No reload is needed; any running game is gone.
+- **Phones** — their socket drops too; a phone tries to rejoin the old room code, the new
+process answers `room_not_found`, and the phone shows `Kambarys nerastas` on the join
+form. Players must scan the new QR code or open the new room code URL to join the fresh
+room.
+
+### Manual check (restart from the TV)
+
+The hard restart was verified end to end on Windows with the built server on a spare port
+(`PORT=3999 node dist/server/main.js`): a `host` socket sent `restartServer`, the old
+process exited, the detached child printed a second `Kvizeris server listening on port 3999`
+and `/api/info` answered again with `"roomCode": null`. To repeat by hand:
+
+1. Start the server (`npm run dev`) on the host and open the TV view from a second device;
+   note the room code.
+2. Click `Perkrauti serverį`, then `Taip, perkrauti`.
+3. The terminal prints a new `Kvizeris server listening on port ...` line, the TV comes
+   back on a different 4-character room code, `http://<lan-ip>:3000/api/info` answers
+   `"roomCode": null`, and a phone from the old room shows `Kambarys nerastas`.
 
 ## Scripts
 
@@ -164,9 +210,9 @@ receive the image or its URL.
 
 ```
 src/server/        HTTP + WebSocket server (node:http + ws)
-  app.ts           HTTP routes, static files, WebSocket upgrade, heartbeat
+  app.ts           HTTP routes, static files, WebSocket upgrade, heartbeat, respawn
   game.ts          Pure game state machine (classic + fibbage), injected clock and random
-  rooms.ts         Room registry: players, host sockets, frame dispatch
+  rooms.ts         Room registry: players, host sockets, frame dispatch, clearRooms
   questions.ts     Pack loader for the server
   socketHub.ts     Per-socket frame routing and validation
   lan.ts, paths.ts, roomCode.ts, nickname.ts, identity.ts

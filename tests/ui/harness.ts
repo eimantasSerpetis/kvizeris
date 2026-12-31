@@ -105,6 +105,11 @@ export const SCOREBOARD_MS = 6_000;
 export interface FixtureServerOptions {
   /** Defaults to the S25 pack; the S26 audit uses the long-text pack. */
   questionsDir?: string;
+  /**
+   * S33/D051: the UI suite must never spawn a process or exit the runner, so the server's
+   * restart seam is a no-op unless a test supplies its own recorder.
+   */
+  restart?: () => void | Promise<void>;
 }
 
 /** S26: a pack with a 39-character category name, a long classic prompt and a long fibbage prompt. */
@@ -130,6 +135,7 @@ export async function startFixtureServer(options: FixtureServerOptions = {}): Pr
     scoreboardDurationMs: SCOREBOARD_MS,
     heartbeatIntervalMs: 60_000,
     heartbeatTimeoutMs: 60_000,
+    restart: options.restart ?? (() => {}),
   });
   // Track raw TCP connections so teardown can close upgraded WebSocket sockets too;
   // `server.close()` alone waits on them until the browser page fixture closes.

@@ -8,6 +8,9 @@ slice, or when the user asks. Move an item to "Done" with the slice that fixed i
 
 ## Open
 
+- [ ] B095 | S31 review | an empty `categories` list means "all" to the game but renders as "nothing ticked" in both TV and co-host phone | treat empty as all in validation or block unticking the last category
+- [ ] B096 | S32 review | phone stop control / confirm state gaps noted in S32 review (test gaps, ordering nit) | see `docs/reviews/S32-stop-game.md` nice-to-have
+- [ ] B097 | S33 review | S33 nice-to-haves: default restart seam can kill a test runner, silent confirm while socket is down, no success log, Windows EADDRINUSE risk, single-screen UI coverage | see `docs/reviews/S33-server-restart.md`
 - [ ] B089 | S29 review | `kultura.json`: already-original titles left unquoted (Aida, Turandot, Carmina Burana, Requiem, Don Carlo, Orfeo ed Euridice) while menas quotes them | add „…“ around them for internal consistency (D047 already satisfied)
 - [ ] B090 | S29 review | cross-pack quoting of standalone titles in `choices`/`answers` differs (kinas quotes some, menas/kultura bare) | pick one convention in a later content pass
 - [ ] B091 | S29 review | `menas-281` „Žalgirio mūšis“ (Matejko, Polish painting) kept Lithuanian while the analogous Shishkin painting became „Morning in a Pine Forest“ | record the call or align both in a later pass

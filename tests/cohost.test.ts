@@ -646,21 +646,20 @@ describe('co-host view wiring (S18)', () => {
     expect(phoneSource).toContain("if (message.code === 'no_questions' && youAreCohost) {");
   });
 
-  it('resets the same lobby fields on the TV and the co-host phone after a game (B069)', () => {
-    for (const reset of [
-      "setSelectedMode('classic');",
-      "setSelectedDifficulty('mixed');",
-      'setSelectedQuestionCount(DEFAULT_QUESTION_COUNT);',
-    ]) {
-      expect(tvSource).toContain(reset);
-    }
-    // The phone mirrors that reset: mode, difficulty and count only. Duration and the
-    // category ticks stay local choices on both sides.
-    expect(phoneSource).toContain('setCohostMode(defaults.mode);');
-    expect(phoneSource).toContain('setCohostDifficulty(defaults.difficulty);');
-    expect(phoneSource).toContain('setCohostQuestionCount(defaults.questionCount);');
-    expect(phoneSource).not.toContain('setCohostDuration(defaults.durationMs)');
-    expect(phoneSource).not.toContain('entry.box.checked = true');
+  it('renders the lobby controls from the server selection on the TV and co-host phone (S31)', () => {
+    // D049/S31 supersede the B069 local reset: both views send `setLobbyOptions` and
+    // paint every control (including duration and category ticks) from `lobbyOptions`.
+    expect(tvSource).toContain("case 'lobbyOptions':");
+    expect(tvSource).toContain(
+      "type: 'setLobbyOptions', ...next, categories: [...next.categories]",
+    );
+    expect(tvSource).not.toContain("setSelectedMode('classic');");
+    expect(phoneSource).toContain("case 'lobbyOptions':");
+    expect(phoneSource).toContain(
+      "type: 'setLobbyOptions', ...next, categories: [...next.categories]",
+    );
+    expect(phoneSource).toContain('entry.box.checked = selection.categories.includes(entry.slug);');
+    expect(phoneSource).not.toContain('applyCohostDefaults');
   });
 
   it('drives startGame and playAgain from the co-host phone with the TV lobby strings', () => {

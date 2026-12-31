@@ -171,6 +171,20 @@ body {
   color: var(--muted-text);
 }
 
+/* S32/D050: the stop control reads as a separate, destructive action, not a play action. */
+.stop-button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.2rem;
+  border: 2px solid var(--wrong);
+  border-radius: 999px;
+  background: rgba(228, 87, 46, 0.14);
+  color: var(--wrong-text);
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .fullscreen-button:hover,
 .fullscreen-button:focus-visible,
 .sound-button:hover,
@@ -179,8 +193,101 @@ body {
   color: var(--accent);
 }
 
+.stop-button:hover,
+.stop-button:focus-visible {
+  background: rgba(228, 87, 46, 0.26);
+}
+
+/* S33/D051: the restart control on the TV lobby only. It stays small, and its confirmation
+   pops above the button so it never reflows the 15-player lobby. */
+.tv-restart {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: auto;
+}
+
+.restart-button {
+  min-height: 2.25rem;
+  padding: 0.35rem 1.1rem;
+  border: 2px solid var(--wrong);
+  border-radius: 999px;
+  background: rgba(228, 87, 46, 0.12);
+  color: var(--wrong-text);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.restart-button:hover,
+.restart-button:focus-visible {
+  background: rgba(228, 87, 46, 0.24);
+}
+
+.restart-confirm {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 2px solid var(--wrong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: 0 12px 30px rgba(6, 13, 23, 0.55);
+}
+
+.restart-confirm-text {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.restart-confirm-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.restart-confirm-yes,
+.restart-confirm-no {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.restart-confirm-yes {
+  border: 0;
+  background: var(--wrong);
+  color: var(--ink);
+}
+
+.restart-confirm-no {
+  border: 2px solid rgba(245, 247, 250, 0.25);
+  background: rgba(245, 247, 250, 0.06);
+  color: var(--paper);
+}
+
 .fullscreen-button:focus-visible,
 .sound-button:focus-visible,
+.stop-button:focus-visible,
+.restart-button:focus-visible,
+.restart-confirm-yes:focus-visible,
+.restart-confirm-no:focus-visible,
+.stop-confirm-yes:focus-visible,
+.stop-confirm-no:focus-visible,
 .start-button:focus-visible,
 .play-again-button:focus-visible,
 .join-button:focus-visible,
@@ -1428,6 +1535,62 @@ body {
   min-height: 60vh;
 }
 
+/* S32/D050: co-host stop control and its confirmation, above the player identity. */
+.cohost-stop {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.phone-stop-button {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  font-size: 1.125rem;
+}
+
+.stop-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid var(--wrong);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.stop-confirm-text {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.stop-confirm-yes,
+.stop-confirm-no {
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stop-confirm-yes {
+  border: 0;
+  background: var(--wrong);
+  color: var(--ink);
+}
+
+.stop-confirm-no {
+  border: 2px solid rgba(245, 247, 250, 0.25);
+  background: rgba(245, 247, 250, 0.06);
+  color: var(--paper);
+}
+
 /* Seconds left, read by the phone from `endsAt`; the server never ticks it.
    S08: accent at the start, amber at half time, red in the last 5 s, like the TV ring. */
 .phone-time {
@@ -2163,6 +2326,14 @@ body {
 
   .phone-game {
     gap: 0.5rem;
+  }
+
+  .phone-stop-button,
+  .stop-confirm-yes,
+  .stop-confirm-no {
+    min-height: 2.5rem;
+    padding: 0.4rem 0.75rem;
+    font-size: 1rem;
   }
 
   .phone-time {
