@@ -681,6 +681,26 @@ body {
   text-align: center;
 }
 
+/* S20: an image fibbage question keeps its picture on the lie, vote and fibreveal
+   screens inside the same solid --panel frame. It stays smaller than the classic
+   question image so the timer bar, options and reveal list still fit the screen. */
+.lie-screen.has-image,
+.vote-screen.has-image,
+.fibreveal-screen.has-image {
+  gap: 0.85rem;
+}
+
+.lie-screen .question-image {
+  max-width: min(64vw, 1000px);
+  max-height: 22vh;
+}
+
+.vote-screen .question-image,
+.fibreveal-screen .question-image {
+  max-width: min(56vw, 860px);
+  max-height: 20vh;
+}
+
 /* S26/D048 (B073): one full-width horizontal timer bar for the classic question, the
    fibbage lie, vote and reveal screens. The bar spans the game area (`width: 100%`).
    Contrast arithmetic (checked in tests/uiPolish.test.ts): the fill sits on an opaque

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "pack": "fibbage-image",
+  "categories": {
+    "geografija": "Geografija"
+  },
+  "questions": [
+    {
+      "id": "fibbage-image-001",
+      "category": "geografija",
+      "difficulty": "medium",
+      "type": "fibbage",
+      "prompt": "Šioje saloje telpa net ___ valstybės.",
+      "answers": ["3", "trys", "3 valstybės"],
+      "media": {
+        "image": "https://example.invalid/fibbage-image.webp",
+        "alt": "Kinabalu kalnas ir atogrąžų miškas Borneo saloje"
+      },
+      "source": { "text": "S20 fibbage image fixture" }
+    }
+  ]
+}

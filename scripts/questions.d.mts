@@ -144,6 +144,10 @@ export const logsDir: string;
 export const defaultLogPath: string;
 export const DEFAULT_BASE_URL: string;
 export const DEFAULT_MODEL: string;
+export const COMMONS_API_URL: string;
+export const COMMONS_USER_AGENT: string;
+export const COMMONS_THUMB_WIDTH: number;
+export const DEFAULT_BUDGET_USD: number;
 export const TONE_RULES: string[];
 export const USAGE: string;
 
@@ -189,6 +193,114 @@ export function readCumulativeCost(logPath?: string): number;
  */
 export function generateAndAppend(options: GenerateOptions): Promise<GenerateResult>;
 export function runAi(argv: string[], options?: RunAiOptions): Promise<number>;
+
+export interface CommonsImageEntry {
+  title: string;
+  image: string;
+  descriptionUrl: string;
+  artist: string;
+  license: string;
+}
+
+export interface ImageDroppedQuestion {
+  index: number;
+  id: string | null;
+  title: string | null;
+  reason: string;
+}
+
+export interface ImagePromptInput {
+  schema: unknown;
+  existingIds?: string[];
+  existingPrompts?: string[];
+  category: string;
+  categoryLabel?: string | null;
+  mode?: 'classic' | 'fibbage';
+  difficulty?: string | null;
+  image: CommonsImageEntry;
+  pack?: string | null;
+}
+
+export interface ImageAssembleOptions {
+  image: CommonsImageEntry;
+  category: string;
+  difficulty?: string | null;
+  mode?: 'classic' | 'fibbage';
+}
+
+export interface BudgetGateResult {
+  allowed: boolean;
+  remaining: number;
+  message: string | null;
+}
+
+export interface BudgetGateInput {
+  cumulativeCost?: number;
+  budget?: number;
+  reserve?: number;
+}
+
+export interface ImageGenerateOptions {
+  packSlug: string;
+  category: string;
+  categoryLabel?: string | null;
+  count: number;
+  mode?: 'classic' | 'fibbage';
+  difficulty?: string | null;
+  budget?: number;
+  packPath?: string | null;
+  schema?: unknown;
+  apiKey: string;
+  baseUrl?: string;
+  model?: string;
+  fetchImpl?: typeof fetch;
+  logPath?: string | null;
+  sleepImpl?: (ms: number) => Promise<void>;
+}
+
+export interface ImageGenerateResult {
+  kept: number;
+  dropped: ImageDroppedQuestion[];
+  packPath: string;
+  packQuestionCount: number | null;
+  calls: Array<{ title: string | null; usage: UsageInfo | null }>;
+  usage: UsageInfo | null;
+  budgetMessage: string | null;
+  logPath: string;
+}
+
+export interface RunImageOptions {
+  fetchImpl?: typeof fetch;
+  logPath?: string | null;
+  env?: Record<string, string | undefined> | null;
+  packPath?: string | null;
+  sleepImpl?: (ms: number) => Promise<void>;
+}
+
+export function stripHtml(value: unknown): string;
+export function isAllowedImageUrl(value: unknown): boolean;
+export function buildCommonsSearchUrl(
+  query: string,
+  options?: { limit?: number; width?: number },
+): string;
+export function parseCommonsImage(page: unknown): CommonsImageEntry;
+export function parseCommonsSearch(payload: unknown): CommonsImageEntry[];
+export function imageCandidateProblems(entry: unknown): string[];
+export function parseRetryAfter(value: unknown, now?: number): number;
+export function checkBudget(input?: BudgetGateInput): BudgetGateResult;
+export function buildImagePrompt(input: ImagePromptInput): PromptMessages;
+export function assembleImageQuestion(
+  candidate: unknown,
+  options: ImageAssembleOptions,
+): QuestionRecord;
+export function imageQuestionProblems(
+  question: unknown,
+  options?: { mode?: 'classic' | 'fibbage'; categories?: Record<string, string> | null },
+): string[];
+export function generateImageQuestions(
+  options: ImageGenerateOptions,
+): Promise<ImageGenerateResult>;
+export function runImage(argv: string[], options?: RunImageOptions): Promise<number>;
 export function parseArgs(argv: string[]): {
   flags: Record<string, string | true>;
   positionals: string[];

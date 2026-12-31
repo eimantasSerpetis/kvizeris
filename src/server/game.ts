@@ -95,6 +95,9 @@ export interface FibbageQuestion {
   prompt: string;
   /** Every accepted truth; `answers[0]` is the option shown and scored as truth. */
   answers: string[];
+  /** Image fibbage question only (S20): absolute https URL and Lithuanian alt text. */
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 /** The host's `startGame` options (S07, S09). */
@@ -226,7 +229,11 @@ interface OpenLie {
   prompt: string;
   /** Every accepted truth of this question; a lie equal to any of them is rejected. */
   answers: string[];
-  endsAt: number;
+  /** Null while an image fibbage question waits for the TV to report the image (S20). */
+  endsAt: number | null;
+  /** The image of an image fibbage question (S20); shown in lie, vote and fibreveal. */
+  imageUrl?: string;
+  imageAlt?: string;
   message: LieMessage;
   /** First accepted lie per player, normalised; insertion order drives option order. */
   lies: Map<string, string>;
@@ -246,6 +253,9 @@ interface OpenVote {
   endsAt: number;
   options: VoteOption[];
   truthText: string;
+  /** The image of an image fibbage question (S20); carried on to the fibreveal. */
+  imageUrl?: string;
+  imageAlt?: string;
   message: VoteMessage;
   votes: Map<string, number>;
 }
@@ -412,6 +422,9 @@ function parseFibbageQuestion(
   }
   const answers = question.answers as string[];
   if (answers.length === 0) return null;
+  // S20: a fibbage question may carry an image. A malformed media block keeps the
+  // question playing without an image instead of dropping it.
+  const media = parseImageMedia(question.media);
   return {
     id: question.id,
     category: question.category,
@@ -420,6 +433,7 @@ function parseFibbageQuestion(
     type: 'fibbage',
     prompt: question.prompt,
     answers,
+    ...(media === null ? {} : { imageUrl: media.imageUrl, imageAlt: media.imageAlt }),
   };
 }
 
@@ -787,19 +801,35 @@ export class Game {
   }
 
   /**
-   * TV -> game (S13, D033): the image of the open question is painted. Starts the round
-   * timer and answers `true`; a wrong or non-integer index, a question that is not waiting
-   * for an image, a second frame and any other phase are ignored silently.
+   * TV -> game (S13, D033, S20): the image of the open classic question or of the open
+   * fibbage `lie` phase is painted, or the TV reported a failed load (`failed: true`).
+   * Starts the round timer and answers `true`; a wrong or non-integer index, a question
+   * that is not waiting for an image, a second frame, a non-boolean `failed` and any
+   * other phase are ignored silently.
    */
-  imageReady(index: unknown): boolean {
-    const open = this.openQuestion;
-    if (this.phaseValue !== 'question' || open === null) return false;
-    if (typeof index !== 'number' || !Number.isInteger(index) || index !== open.index) {
-      return false;
+  imageReady(index: unknown, failed?: unknown): boolean {
+    if (failed !== undefined && typeof failed !== 'boolean') return false;
+    if (this.phaseValue === 'question') {
+      const open = this.openQuestion;
+      if (open === null) return false;
+      if (typeof index !== 'number' || !Number.isInteger(index) || index !== open.index) {
+        return false;
+      }
+      if (open.endsAt !== null) return false;
+      this.startQuestionTimer(open, true);
+      return true;
     }
-    if (open.endsAt !== null) return false;
-    this.startQuestionTimer(open, true);
-    return true;
+    if (this.phaseValue === 'lie') {
+      const open = this.openLie;
+      if (open === null) return false;
+      if (typeof index !== 'number' || !Number.isInteger(index) || index !== open.index) {
+        return false;
+      }
+      if (open.endsAt !== null) return false;
+      this.startLieTimer(open, true);
+      return true;
+    }
+    return false;
   }
 
   /**
@@ -835,6 +865,8 @@ export class Game {
       return 'ignored';
     }
     if (open.lies.has(playerId)) return 'ignored';
+    // S20: an image fibbage question accepts no lie before its timer started.
+    if (open.endsAt === null) return 'ignored';
     if (this.clock.now() > open.endsAt) return 'ignored';
 
     const normalized = normalizeLieText(text);
@@ -1165,36 +1197,79 @@ export class Game {
 
     this.rememberQuestion(source.id);
     this.clearTimer();
-    const endsAt = this.clock.now() + this.questionDurationMs;
+    // S20: an image fibbage question waits for the TV's `imageReady`; the timer is not
+    // running yet. A malformed media block never reaches here (parseFibbageQuestion).
+    const imageUrl = source.imageUrl;
+    const awaitingImage = imageUrl !== undefined;
+    const imageFields =
+      imageUrl === undefined
+        ? {}
+        : {
+            imageUrl,
+            ...(source.imageAlt === undefined ? {} : { imageAlt: source.imageAlt }),
+          };
+    const endsAt = awaitingImage ? null : this.clock.now() + this.questionDurationMs;
     const message: LieMessage = {
       type: 'lie',
       index,
       total: this.playFibbageQuestions.length,
       prompt: source.prompt,
       endsAt,
+      ...imageFields,
     };
     this.questionIndex = index;
-    this.openLie = {
+    const open: OpenLie = {
       index,
       prompt: source.prompt,
       answers: [...source.answers],
       endsAt,
+      ...imageFields,
       message,
       lies: new Map(),
     };
+    this.openLie = open;
     this.openQuestion = null;
     this.reveal = null;
     this.openVote = null;
     this.fibReveal = null;
     this.phaseValue = 'lie';
+    if (awaitingImage) {
+      // Fallback (S20): start the lie timer when no `imageReady` arrives in time.
+      this.timer = this.clock.setTimer(() => {
+        this.timer = null;
+        if (this.disposed) return;
+        const current = this.openLie;
+        if (this.phaseValue !== 'lie' || current === null) return;
+        if (current.index !== index || current.endsAt !== null) return;
+        this.startLieTimer(current, true);
+      }, this.imageReadyTimeoutMs);
+    } else {
+      this.startLieTimer(open, false);
+    }
+
+    this.emit({ type: 'lie', message });
+    this.emit({ type: 'phase' });
+  }
+
+  /**
+   * Starts the lie window of the open fibbage question (S20): `endsAt = now + durationMs`
+   * and one deadline timer. `announce` adds the `questionReady` frame of image questions.
+   */
+  private startLieTimer(open: OpenLie, announce: boolean): void {
+    this.clearTimer();
+    const index = open.index;
+    const endsAt = this.clock.now() + this.questionDurationMs;
+    open.endsAt = endsAt;
+    // A TV that reconnects during the lie reads the running deadline off the same frame.
+    open.message.endsAt = endsAt;
     this.timer = this.clock.setTimer(() => {
       this.timer = null;
       if (this.disposed) return;
       if (this.phaseValue === 'lie' && this.openLie?.index === index) this.endLie();
     }, this.questionDurationMs);
-
-    this.emit({ type: 'lie', message });
-    this.emit({ type: 'phase' });
+    if (!announce) return;
+    const ready: QuestionReadyMessage = { type: 'questionReady', index, endsAt };
+    this.emit({ type: 'questionReady', message: ready });
   }
 
   /** Builds the shuffled, anonymous vote options from the truth plus every submitted lie. */
@@ -1235,6 +1310,9 @@ export class Game {
       prompt: open.prompt,
       options: options.map((option) => option.text),
       endsAt,
+      // S20: the TV keeps showing the image during the vote.
+      ...(open.imageUrl === undefined ? {} : { imageUrl: open.imageUrl }),
+      ...(open.imageAlt === undefined ? {} : { imageAlt: open.imageAlt }),
     };
     this.openVote = {
       index: open.index,
@@ -1242,6 +1320,8 @@ export class Game {
       endsAt,
       options,
       truthText: open.answers[0] ?? '',
+      ...(open.imageUrl === undefined ? {} : { imageUrl: open.imageUrl }),
+      ...(open.imageAlt === undefined ? {} : { imageAlt: open.imageAlt }),
       message,
       votes: new Map(),
     };
@@ -1319,6 +1399,9 @@ export class Game {
       prompt: open.prompt,
       options,
       points,
+      // S20: the TV keeps showing the image during the fibreveal.
+      ...(open.imageUrl === undefined ? {} : { imageUrl: open.imageUrl }),
+      ...(open.imageAlt === undefined ? {} : { imageAlt: open.imageAlt }),
     };
     this.fibReveal = {
       message,

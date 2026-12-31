@@ -219,9 +219,10 @@ export interface SetCohostRequest {
 }
 
 /**
- * TV -> server (S13, D033): the image of the open question `index` is loaded and painted,
- * so the round timer may start. `failed: true` means the image could not be loaded; the
- * server starts the timer anyway. Only a host socket counts, and only for the open index.
+ * TV -> server (S13, D033, S20): the image of the open question `index` (classic question
+ * or fibbage lie phase) is loaded and painted, so the round timer may start. `failed: true`
+ * means the image could not be loaded; the server starts the timer anyway. Only a host
+ * socket counts, and only for the open index.
  */
 export interface ImageReadyRequest {
   type: 'imageReady';
@@ -354,8 +355,8 @@ export interface PhoneQuestionMessage {
 
 /**
  * Sent to the TV and to every participant phone when the round timer of an image question
- * starts (S13): the image arrived on the TV or the server's fallback fired. Phones enable
- * their answer buttons on this frame; the TV starts its ring.
+ * starts (S13, S20): the image arrived on the TV or the server's fallback fired. Phones
+ * enable their answer buttons (or lie form) on this frame; the TV starts its ring.
  */
 export interface QuestionReadyMessage {
   type: 'questionReady';
@@ -385,21 +386,32 @@ export interface RevealMessage {
   imageAlt?: string;
 }
 
-/** Sent to the TV and to every participant phone when a fibbage `lie` phase opens. */
+/**
+ * Sent to the TV and to every participant phone when a fibbage `lie` phase opens. The TV
+ * frame of an image fibbage question carries `imageUrl`/`imageAlt` (S20); the phone frame
+ * never does and gets `hasImage` instead.
+ */
 export interface LieMessage {
   type: 'lie';
   index: number;
   total: number;
   /** The prompt with the `___` blank; phones need it to fill the blank (S09). */
   prompt: string;
-  endsAt: number;
-  /** True when the question has an image on the TV (S19/S20); the phone shows a hint. */
+  /** Numeric once the lie timer runs; null while an image question waits for the TV (S20). */
+  endsAt: number | null;
+  /** TV only (S20): the absolute https URL of the image; missing on every other question. */
+  imageUrl?: string;
+  /** TV only (S20): Lithuanian alt text from the pack's `media.alt`. */
+  imageAlt?: string;
+  /** Phone only (S19, S20): true when the question has an image; the phone shows a hint. */
   hasImage?: boolean;
 }
 
 /**
  * Sent to the TV and to every participant phone when a fibbage `vote` phase opens.
- * `options` are plain texts with no author names, shuffled server-side (S09).
+ * `options` are plain texts with no author names, shuffled server-side (S09). The TV
+ * frame of an image fibbage question carries `imageUrl`/`imageAlt` (S20); the phone
+ * frame never does and gets `hasImage` instead.
  */
 export interface VoteMessage {
   type: 'vote';
@@ -408,7 +420,11 @@ export interface VoteMessage {
   prompt: string;
   options: string[];
   endsAt: number;
-  /** True when the question has an image on the TV (S19/S20); the phone shows a hint. */
+  /** TV only (S20): the absolute https URL of the image; missing on every other question. */
+  imageUrl?: string;
+  /** TV only (S20): Lithuanian alt text from the pack's `media.alt`. */
+  imageAlt?: string;
+  /** Phone only (S19, S20): true when the question has an image; the phone shows a hint. */
   hasImage?: boolean;
 }
 
@@ -427,6 +443,9 @@ export interface FibRevealMessage {
   prompt: string;
   options: FibRevealOption[];
   points: Record<string, number>;
+  /** TV only (S20): the image stays on screen during the fibreveal. */
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 /**

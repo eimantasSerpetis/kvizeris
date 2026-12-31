@@ -108,6 +108,36 @@ describe('validatePack cross-field rules', () => {
     expect(problems).toContain('questions[6].source');
   });
 
+  it('accepts a fibbage question with a media block and no choices (S20)', () => {
+    const pack = structuredClone(seedPack);
+    pack.questions.push({
+      id: 'geografija-604',
+      category: 'geografija',
+      difficulty: 'medium',
+      type: 'fibbage',
+      prompt: 'Šioje saloje telpa net ___ valstybės.',
+      answers: ['3', 'trys'],
+      media: {
+        image:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Example.jpg/1280px-Example.jpg',
+        alt: 'Kinabalu kalnas ir atogrąžų miškas Borneo saloje',
+      },
+      source: {
+        text: 'kallerna (Wikimedia Commons)',
+        url: 'https://commons.wikimedia.org/wiki/File:Example.jpg',
+        license: 'CC BY-SA 4.0',
+      },
+    });
+
+    const result = validatePack(pack);
+    expect(result.problems).toEqual([]);
+    expect(result.ok).toBe(true);
+    // The cross-field validator neither demands choices nor rejects the media block.
+    expect(validateQuestion(pack.questions[pack.questions.length - 1], pack.categories)).toEqual(
+      [],
+    );
+  });
+
   it('reports the category "constructor" as unknown (prototype keys do not count)', () => {
     const broken = structuredClone(seedPack);
     broken.questions[0]!.category = 'constructor';

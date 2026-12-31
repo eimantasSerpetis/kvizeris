@@ -23,6 +23,53 @@ internet (D002). Node 20+; built-in `fetch` and the existing `ajv` devDependency
   derived from the slug (`gamta` -> `Gamta`, only the first character is capitalised) — pass
   `--label` for anything but a single-word slug.
   `--help` prints the same usage and exits 0.
+- `npm run questions:image -- --pack <pack> --category <slug> --count <n> [--mode
+  classic|fibbage] [--difficulty <level>] [--budget <usd>] [--label <label>] [--help]` —
+  same `npm run questions:image` script, `image` subcommand of `scripts/questions.mjs`. See
+  the image section below.
+
+## Image questions (S21)
+
+One run searches Wikimedia Commons for the category (the `--label`, or the slug with spaces)
+and asks the chat API for one Lithuanian question per image, up to `--count` images.
+
+- Commons request: `action=query&generator=search&gsrsearch=filetype:bitmap <topic>&gsrnamespace=6`
+  (namespace 6, bitmap files only) with `prop=imageinfo`, `iiprop=url|extmetadata`,
+  `iiurlwidth=1280` and `formatversion=2`. A descriptive `User-Agent`
+  (`KvizerisAuthoringCli/0.1 (dev-time question authoring CLI)`) is sent, requests are serial,
+  and a `429` waits out `Retry-After` (capped to 30 s, two retries). Responses are read in
+  both formatversion=1 (pages object) and formatversion=2 (pages array) shapes.
+- Attribution mapping (R4): `extmetadata.LicenseShortName` -> `source.license`, HTML-stripped
+  `extmetadata.Artist` (falling back to `Credit`) -> `source.text`, `descriptionurl` ->
+  `source.url`, and the 1280 px `thumburl` -> `media.image`. Image bytes are never downloaded
+  and no image file is stored (D033). An entry is dropped before any chat call when it lacks
+  a thumbnail, licence or author, or when either URL is not https on
+  `commons.wikimedia.org`/`upload.wikimedia.org`.
+- The model writes the id, prompt, `answers`, classic `choices` and `media.alt`. The CLI
+  overwrites `category`, `difficulty` (from the flags), `type`, `media.image` and the whole
+  `source` block with the fixed values, so the attribution can never be hallucinated.
+  `--mode classic` (default) asks for `type: image`, 4 choices with `answers[0]` among them;
+  `--mode fibbage` asks for `type: fibbage`, exactly one `___`, 1-3 answers and no choices
+  (any choices the model adds are stripped). Both modes require a non-empty Lithuanian
+  `media.alt`.
+- Validation adds those image rules on top of `validateQuestion`; duplicates are dropped with
+  the same reasons as `questions:ai` (duplicate id, duplicate prompt, case-insensitive,
+  against the pack and earlier images in the run). The pack is written once at the end via
+  `.tmp` + rename, so a failed Commons or chat response exits 1 and writes nothing.
+- Each chat call appends one JSONL line to `logs/questions-ai.jsonl` (same record shape,
+  `requested: { count: 1, type: image|fibbage, difficulty }`), and the run prints the
+  per-call usage line, kept/dropped counts with a reason per drop, the log path and the
+  cumulative cost.
+
+### Budget cap (D043)
+
+`--budget <usd>` (default `2.00`, must be a positive number) is checked before every chat
+call against the cumulative cost in `logs/questions-ai.jsonl`. Once the logged total is at
+or over the cap the run sends no further chat call, prints
+`budget cap reached (D043): logged $<spent> of $<budget>; remaining $<x>. Raise --budget to
+continue.`, still appends the questions already kept and exits 0. Because a call's own cost
+is only known after it returns, the cap can be overshot by at most the cost of the last call
+that started under it.
 
 ## Environment
 
@@ -58,7 +105,7 @@ appear in the diff of that commit.
 
 ## Call log and cost
 
-Every `npm run questions:ai` chat call appends one JSON line to `logs/questions-ai.jsonl`
+Every `npm run questions:ai` and `npm run questions:image` chat call appends one JSON line to `logs/questions-ai.jsonl`
 (relative to the project root; the folder is created on demand and ignored via `logs/` in
 `.gitignore`). The API key and the `Authorization` header are never written to the log.
 Each line has:

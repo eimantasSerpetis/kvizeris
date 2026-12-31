@@ -853,14 +853,22 @@ export function mountPhoneView(root: HTMLElement): void {
     fibHeading.hidden = false;
     fibHeading.textContent = 'Sugalvok įtikinamą melą';
     lieForm.hidden = false;
-    lieInput.disabled = lieSubmitted;
-    lieSubmit.disabled = lieSubmitted;
+    // S20: an image fibbage question's lie timer waits for the TV's `questionReady`.
+    const endsAt = lie.endsAt;
+    const waiting = endsAt === null;
+    lieInput.disabled = lieSubmitted || waiting;
+    lieSubmit.disabled = lieSubmitted || waiting;
     answerGrid.hidden = true;
     answerGrid.replaceChildren();
     revealBox.hidden = true;
-    phoneTime.hidden = false;
+    phoneTime.hidden = waiting;
+    if (waiting) {
+      stopTimeDisplay();
+      statusText.textContent = 'Laukiama nuotraukos';
+      return;
+    }
     statusText.textContent = lieSubmitted ? 'Atsakymas priimtas' : '';
-    startTimeDisplay(lie.endsAt);
+    startTimeDisplay(endsAt);
   }
 
   function renderVote(vote: VoteMessage): void {
@@ -1153,7 +1161,13 @@ export function mountPhoneView(root: HTMLElement): void {
         renderGame();
         return;
       case 'questionReady':
-        // S13: an image question's timer starts here; the buttons unlock on this frame.
+        // S13/S20: an image question's or image lie phase's timer starts here.
+        if (phase === 'lie' && fibLie !== null && message.index === fibLie.index) {
+          fibLie = { ...fibLie, endsAt: message.endsAt };
+          timeDurationMs = 0;
+          renderFibFrame();
+          return;
+        }
         if (question === null || message.index !== question.index) return;
         question = { ...question, endsAt: message.endsAt };
         timeDurationMs = 0;
@@ -1213,7 +1227,8 @@ export function mountPhoneView(root: HTMLElement): void {
   lieForm.addEventListener('submit', (event) => {
     event.preventDefault();
     if (fibLie === null || phase !== 'lie' || lieSubmitted) return;
-    if (Date.now() >= fibLie.endsAt) return;
+    // S20: no lie before the image fibbage question's timer started.
+    if (fibLie.endsAt === null || Date.now() >= fibLie.endsAt) return;
     const normalized = lieInput.value.trim().replace(/\s+/g, ' ');
     if (normalized === '' || [...normalized].length > 80) return;
     lieSubmitted = true;

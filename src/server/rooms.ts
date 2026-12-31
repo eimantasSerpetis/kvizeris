@@ -173,6 +173,38 @@ function phoneQuestion(message: QuestionMessage): PhoneQuestionMessage {
   };
 }
 
+/**
+ * The fibbage `lie` frame as a phone receives it (S20, S19): the prompt and, for an image
+ * fibbage question, the boolean `hasImage` hint. The image URL and alt text never travel
+ * in a phone frame.
+ */
+function phoneLie(message: LieMessage): LieMessage {
+  return {
+    type: 'lie',
+    index: message.index,
+    total: message.total,
+    prompt: message.prompt,
+    endsAt: message.endsAt,
+    ...(message.imageUrl === undefined ? {} : { hasImage: true }),
+  };
+}
+
+/**
+ * The fibbage `vote` frame as a phone receives it (S20, S19): the prompt, the anonymous
+ * options and the boolean `hasImage` hint, never the image URL or its alt text.
+ */
+function phoneVote(message: VoteMessage): VoteMessage {
+  return {
+    type: 'vote',
+    index: message.index,
+    total: message.total,
+    prompt: message.prompt,
+    options: message.options,
+    endsAt: message.endsAt,
+    ...(message.imageUrl === undefined ? {} : { hasImage: true }),
+  };
+}
+
 function playersView(room: Room): PlayerView[] {
   return [...room.players]
     .sort((left, right) => left.number - right.number)
@@ -390,9 +422,13 @@ export class RoomRegistry {
       }
       // A phone that reloads mid-fibbage gets the open prompt (S09) unless it acted.
       const lie = room.game.currentLie;
-      if (lie !== null && !room.game.hasSubmittedLie(player.playerId)) sendJson(socket, lie);
+      if (lie !== null && !room.game.hasSubmittedLie(player.playerId)) {
+        sendJson(socket, phoneLie(lie));
+      }
       const vote = room.game.currentVote;
-      if (vote !== null && !room.game.hasVoted(player.playerId)) sendJson(socket, vote);
+      if (vote !== null && !room.game.hasVoted(player.playerId)) {
+        sendJson(socket, phoneVote(vote));
+      }
       const fibReveal = room.game.phoneFibRevealFor(player.playerId);
       if (fibReveal !== null) sendJson(socket, fibReveal);
     }
@@ -550,16 +586,16 @@ export class RoomRegistry {
   }
 
   /**
-   * TV -> server (S13, D033): the image of the open question is painted (or failed), so
-   * the round timer may start. Only a host socket of the room counts and only for the
-   * open index; `failed` is an optional boolean (B041) and any other frame is ignored
-   * silently, with no error back. The timer starts either way.
+   * TV -> server (S13, D033, S20): the image of the open question or of the open fibbage
+   * lie phase is painted (or failed), so the round timer may start. Only a host socket of
+   * the room counts and only for the open index; `failed` is an optional boolean (B041)
+   * and any other frame is ignored silently, with no error back. The timer starts either way.
    */
   imageReady(socket: WebSocket, index: unknown, failed?: unknown): void {
     const room = this.socketRoom.get(socket);
     if (room === undefined || !room.hosts.has(socket)) return;
     if (failed !== undefined && typeof failed !== 'boolean') return;
-    room.game.imageReady(index);
+    room.game.imageReady(index, failed);
   }
 
   /** Phone -> server: an answer is validated and scored in the game; bad ones are ignored. */
@@ -787,10 +823,10 @@ export class RoomRegistry {
         break;
       }
       case 'lie':
-        this.sendToParticipants(room, event.message);
+        this.sendFibbageFrames(room, event.message, phoneLie(event.message));
         break;
       case 'vote':
-        this.sendToParticipants(room, event.message);
+        this.sendFibbageFrames(room, event.message, phoneVote(event.message));
         break;
       case 'fibreveal': {
         for (const socket of room.hosts) sendJson(socket, event.message);
@@ -813,15 +849,28 @@ export class RoomRegistry {
     }
   }
 
-  /** Sends a frame to the TV and to every participant phone, not to spectators. */
-  private sendToParticipants(
-    room: Room,
-    message: LieMessage | VoteMessage | QuestionReadyMessage,
-  ): void {
+  /** Sends `questionReady` to the TV and to every participant phone, not to spectators. */
+  private sendToParticipants(room: Room, message: QuestionReadyMessage): void {
     for (const socket of room.hosts) sendJson(socket, message);
     for (const player of room.players) {
       if (!room.game.isParticipant(player.playerId)) continue;
       for (const socket of player.sockets) sendJson(socket, message);
+    }
+  }
+
+  /**
+   * S20: fibbage `lie` and `vote` go to the TV with the TV-only image fields and to every
+   * participant phone as the phone projection, which never carries the image.
+   */
+  private sendFibbageFrames(
+    room: Room,
+    tvMessage: LieMessage | VoteMessage,
+    phoneMessage: LieMessage | VoteMessage,
+  ): void {
+    for (const socket of room.hosts) sendJson(socket, tvMessage);
+    for (const player of room.players) {
+      if (!room.game.isParticipant(player.playerId)) continue;
+      for (const socket of player.sockets) sendJson(socket, phoneMessage);
     }
   }
 

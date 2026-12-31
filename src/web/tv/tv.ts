@@ -426,10 +426,27 @@ export function mountTvView(root: HTMLElement): void {
   const fibLiePrompt = document.createElement('h2');
   fibLiePrompt.className = 'question-prompt';
 
+  // S20: the image of a fibbage image question sits in the same solid panel as the
+  // classic question image; the label shows when it could not be loaded.
+  const fibLieImage = document.createElement('img');
+  fibLieImage.className = 'question-image';
+  fibLieImage.alt = '';
+  fibLieImage.hidden = true;
+
+  const fibLieImageError = document.createElement('p');
+  fibLieImageError.className = 'question-image-error';
+  fibLieImageError.textContent = 'Nuotrauka neįkelta';
+  fibLieImageError.hidden = true;
+
+  const fibLieMedia = document.createElement('figure');
+  fibLieMedia.className = 'question-media';
+  fibLieMedia.hidden = true;
+  fibLieMedia.append(fibLieImage, fibLieImageError);
+
   const fibLieScreen = document.createElement('section');
   fibLieScreen.className = 'screen lie-screen';
   fibLieScreen.dataset.screen = 'lie';
-  fibLieScreen.append(fibLieTop, fibLieTimer.box, fibLiePrompt);
+  fibLieScreen.append(fibLieTop, fibLieTimer.box, fibLiePrompt, fibLieMedia);
 
   // Fibbage vote screen (S09): anonymous options plus the truth question. ----
 
@@ -447,13 +464,31 @@ export function mountTvView(root: HTMLElement): void {
   const fibVotePrompt = document.createElement('p');
   fibVotePrompt.className = 'fib-prompt';
 
+  // S20: the image stays on screen during the vote phase.
+  const fibVoteImage = document.createElement('img');
+  fibVoteImage.className = 'question-image';
+  fibVoteImage.alt = '';
+  fibVoteImage.hidden = true;
+
+  const fibVoteMedia = document.createElement('figure');
+  fibVoteMedia.className = 'question-media';
+  fibVoteMedia.hidden = true;
+  fibVoteMedia.append(fibVoteImage);
+
   const fibVoteOptions = document.createElement('div');
   fibVoteOptions.className = 'answer-grid tv-answers';
 
   const fibVoteScreen = document.createElement('section');
   fibVoteScreen.className = 'screen vote-screen';
   fibVoteScreen.dataset.screen = 'vote';
-  fibVoteScreen.append(fibVoteTop, fibVoteTimer.box, fibVoteHeading, fibVotePrompt, fibVoteOptions);
+  fibVoteScreen.append(
+    fibVoteTop,
+    fibVoteTimer.box,
+    fibVoteHeading,
+    fibVotePrompt,
+    fibVoteMedia,
+    fibVoteOptions,
+  );
 
   // Fibbage reveal screen (S09): truth in green, lies with authors and votes. -
 
@@ -466,6 +501,17 @@ export function mountTvView(root: HTMLElement): void {
 
   const fibRevealPrompt = document.createElement('p');
   fibRevealPrompt.className = 'fib-prompt';
+
+  // S20: the image stays on screen during the fibreveal.
+  const fibRevealImage = document.createElement('img');
+  fibRevealImage.className = 'question-image';
+  fibRevealImage.alt = '';
+  fibRevealImage.hidden = true;
+
+  const fibRevealMedia = document.createElement('figure');
+  fibRevealMedia.className = 'question-media';
+  fibRevealMedia.hidden = true;
+  fibRevealMedia.append(fibRevealImage);
 
   const fibRevealOptions = document.createElement('ul');
   fibRevealOptions.className = 'fib-options';
@@ -480,6 +526,7 @@ export function mountTvView(root: HTMLElement): void {
     fibRevealTimer.box,
     fibRevealHeading,
     fibRevealPrompt,
+    fibRevealMedia,
     fibRevealOptions,
     fibRevealPoints,
   );
@@ -617,11 +664,17 @@ export function mountTvView(root: HTMLElement): void {
   let imageToken = 0;
   /** S13: the question index whose `imageReady` this TV still owes the server. */
   let awaitingImageIndex: number | null = null;
+  /** S20: the same guard for the lie phase's image of an image fibbage question. */
+  let fibLieImageToken = 0;
+  let awaitingLieImageIndex: number | null = null;
   let revealImageToken = 0;
   /** S33: true while the restart confirmation is open (lobby only). */
   let restartConfirming = false;
   /** The score each player showed last, so the next scoreboard counts up from it (S10). */
   const shownScores = new Map<string, number>();
+  /** S20: the still image slots of the vote and fibreveal screens. */
+  const fibVoteSlot = createFibImageSlot(fibVoteImage, fibVoteMedia);
+  const fibRevealSlot = createFibImageSlot(fibRevealImage, fibRevealMedia);
 
   /** S33: the lobby shows the button or the confirmation, never both. */
   function renderRestartConfirm(): void {
@@ -647,7 +700,9 @@ export function mountTvView(root: HTMLElement): void {
     particles.clear();
     if (next === 'lobby') particles.startAmbient();
     // B040: an image question waits for `questionReady`; its round-start cue plays there.
-    if (next === 'lie' || (next === 'question' && !questionAwaitsReady(question))) roundStart();
+    if (next === 'question' && !questionAwaitsReady(question)) roundStart();
+    // S20: the same holds for the lie phase of an image fibbage question.
+    if (next === 'lie' && !lieAwaitsReady(fibLie)) roundStart();
     if (next === 'scoreboard') scoreboardWhoosh();
     if (next === 'fibreveal') fibRevealChord();
     enterScreen(screenElements[next]);
@@ -801,6 +856,7 @@ export function mountTvView(root: HTMLElement): void {
       fibVote = null;
       fibReveal = null;
       clearQuestionImage();
+      clearFibImages();
       showScreen('lobby');
       return;
     }
@@ -886,6 +942,15 @@ export function mountTvView(root: HTMLElement): void {
 
   /** S13: the server started the timer of an image question; the bar and cue start now. */
   function handleQuestionReady(message: QuestionReadyMessage): void {
+    // S20: an image fibbage question starts its lie timer on this frame too.
+    if (screen === 'lie' && fibLie !== null && fibLie.index === message.index) {
+      if (awaitingLieImageIndex === message.index) awaitingLieImageIndex = null;
+      const waitedForImage = lieAwaitsReady(fibLie);
+      fibLie = { ...fibLie, endsAt: message.endsAt };
+      if (waitedForImage) roundStart();
+      startCountdown(message.endsAt, durationEstimateMs(message.endsAt), fibLieTimer);
+      return;
+    }
     if (question === null || question.index !== message.index) return;
     if (awaitingImageIndex === message.index) awaitingImageIndex = null;
     const waitedForImage = questionAwaitsReady(question);
@@ -906,13 +971,95 @@ export function mountTvView(root: HTMLElement): void {
     questionScreen.classList.remove('has-image');
   }
 
+  /** S20: drops the pending lie image load and hides the fibbage images on return to lobby. */
+  function clearFibImages(): void {
+    fibLieImageToken += 1;
+    awaitingLieImageIndex = null;
+    fibLieImage.hidden = true;
+    fibLieImageError.hidden = true;
+    fibLieImage.removeAttribute('src');
+    fibLieMedia.hidden = true;
+    fibLieScreen.classList.remove('has-image');
+    fibVoteSlot.render(undefined, '');
+    fibVoteScreen.classList.remove('has-image');
+    fibRevealSlot.render(undefined, '');
+    fibRevealScreen.classList.remove('has-image');
+  }
+
+  /**
+   * S20: loads the image of an image fibbage question into the lie screen and reports it
+   * painted (or failed) when the lie timer is still waiting for `questionReady`.
+   */
+  function loadLieImage(message: LieMessage): void {
+    const token = ++fibLieImageToken;
+    awaitingLieImageIndex = null;
+    fibLieImage.hidden = true;
+    fibLieImageError.hidden = true;
+    fibLieImage.removeAttribute('src');
+    fibLieMedia.hidden = message.imageUrl === undefined;
+    fibLieScreen.classList.toggle('has-image', message.imageUrl !== undefined);
+    const url = message.imageUrl;
+    if (url === undefined) return;
+
+    const expectIndex = message.index;
+    // A TV that reconnected mid-lie gets the running deadline in `endsAt`: no report.
+    const report = message.endsAt === null;
+    if (report) awaitingLieImageIndex = expectIndex;
+    fibLieImage.alt = message.imageAlt ?? message.prompt;
+    void waitForPaintedImage(fibLieImage, url).then((ok) => {
+      if (token !== fibLieImageToken) return;
+      fibLieImage.hidden = !ok;
+      if (!ok) fibLieImage.removeAttribute('src');
+      fibLieImageError.hidden = ok;
+      if (!report || awaitingLieImageIndex !== expectIndex) return;
+      awaitingLieImageIndex = null;
+      socket?.send(
+        ok
+          ? { type: 'imageReady', index: expectIndex }
+          : { type: 'imageReady', index: expectIndex, failed: true },
+      );
+    });
+  }
+
+  /** S20: one still image slot (vote, fibreveal) with its own load token. */
+  function createFibImageSlot(
+    img: HTMLImageElement,
+    media: HTMLElement,
+  ): { render(url: string | undefined, alt: string): void } {
+    const slot = {
+      token: 0,
+      render(url: string | undefined, alt: string): void {
+        const token = ++slot.token;
+        img.hidden = true;
+        media.hidden = url === undefined;
+        if (url === undefined) {
+          img.removeAttribute('src');
+          return;
+        }
+        img.alt = alt;
+        const sameUrl = img.getAttribute('src') === url;
+        if (sameUrl && img.complete && img.naturalWidth > 0) {
+          img.hidden = false;
+          return;
+        }
+        void waitForPaintedImage(img, url).then((ok) => {
+          if (token !== slot.token) return;
+          img.hidden = !ok;
+          media.hidden = !ok;
+          if (!ok) img.removeAttribute('src');
+        });
+      },
+    };
+    return slot;
+  }
+
   /** S26: bar state before the timer runs: empty track, a dash instead of a number. */
-  function resetTimerIdle(waiting: boolean): void {
+  function resetTimerIdle(waiting: boolean, target: TimerBox = timer): void {
     if (!waiting) return;
-    timer.progress.style.width = '0%';
-    timer.value.textContent = '–';
-    delete timer.box.dataset.level;
-    timer.box.classList.remove('timer-pulse');
+    target.progress.style.width = '0%';
+    target.value.textContent = '–';
+    delete target.box.dataset.level;
+    target.box.classList.remove('timer-pulse');
   }
 
   /** S13: the reveal keeps the picture of an image question next to the correct tile. */
@@ -969,7 +1116,13 @@ export function mountTvView(root: HTMLElement): void {
     showScreen('lie');
     fibLieCounter.textContent = `Klausimas ${message.index + 1} iš ${message.total}`;
     fibLiePrompt.textContent = message.prompt;
-    startCountdown(message.endsAt, durationEstimateMs(message.endsAt), fibLieTimer);
+    loadLieImage(message);
+    // S20: an image fibbage question waits for `questionReady` before the lie timer runs.
+    if (message.endsAt === null) {
+      resetTimerIdle(true, fibLieTimer);
+    } else {
+      startCountdown(message.endsAt, durationEstimateMs(message.endsAt), fibLieTimer);
+    }
   }
 
   function handleVote(message: VoteMessage): void {
@@ -980,6 +1133,8 @@ export function mountTvView(root: HTMLElement): void {
     showScreen('vote');
     fibVoteCounter.textContent = `Klausimas ${message.index + 1} iš ${message.total}`;
     fibVotePrompt.textContent = message.prompt;
+    fibVoteSlot.render(message.imageUrl, message.imageAlt ?? message.prompt);
+    fibVoteScreen.classList.toggle('has-image', message.imageUrl !== undefined);
     fibVoteOptions.className = voteGridClass(message.options.length);
     fibVoteOptions.replaceChildren(
       ...message.options.map((option, index) => createTile(option, index, 'neutral')),
@@ -994,6 +1149,8 @@ export function mountTvView(root: HTMLElement): void {
     fibVote = null;
     showScreen('fibreveal');
     fibRevealPrompt.textContent = message.prompt;
+    fibRevealSlot.render(message.imageUrl, message.imageAlt ?? message.prompt);
+    fibRevealScreen.classList.toggle('has-image', message.imageUrl !== undefined);
     renderFibReveal();
     startFibRevealCountdown();
   }
@@ -1539,6 +1696,14 @@ export function mountTvView(root: HTMLElement): void {
  */
 export function questionAwaitsReady(question: QuestionMessage | null): boolean {
   return question !== null && question.imageUrl !== undefined && question.endsAt === null;
+}
+
+/**
+ * S20: an image fibbage question opens its lie phase with `endsAt: null` and waits for
+ * `questionReady`; its round-start cue belongs to that frame too.
+ */
+export function lieAwaitsReady(lie: LieMessage | null): boolean {
+  return lie !== null && lie.imageUrl !== undefined && lie.endsAt === null;
 }
 
 /**

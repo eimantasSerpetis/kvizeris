@@ -4,6 +4,7 @@
 //
 //   npm run questions:check -- <path>
 //   npm run questions:ai -- --pack <pack> --category <slug> --count <n> [options]
+//   npm run questions:image -- --pack <pack> --category <slug> --count <n> [options]
 
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -861,6 +862,593 @@ export async function generateAndAppend({
 }
 
 // ---------------------------------------------------------------------------
+// Image questions from Wikimedia Commons (S21)
+// ---------------------------------------------------------------------------
+
+export const COMMONS_API_URL = 'https://commons.wikimedia.org/w/api.php';
+/** R4: Wikimedia rejects generic agents; always send a descriptive User-Agent. */
+export const COMMONS_USER_AGENT = 'KvizerisAuthoringCli/0.1 (dev-time question authoring CLI)';
+/** D033: the TV loads a 1280 px wide image on demand; the CLI never downloads bytes. */
+export const COMMONS_THUMB_WIDTH = 1280;
+/** D043: hard USD cap for one generation run, checked against the cumulative log cost. */
+export const DEFAULT_BUDGET_USD = 2.0;
+
+const COMMONS_TIMEOUT_MS = 30_000;
+const COMMONS_ALLOWED_HOSTS = ['commons.wikimedia.org', 'upload.wikimedia.org'];
+const MAX_RETRY_WAIT_MS = 30_000;
+const IMAGE_MODES = ['classic', 'fibbage'];
+
+const defaultSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function safeCodePoint(code) {
+  try {
+    return String.fromCodePoint(code);
+  } catch {
+    return '';
+  }
+}
+
+function decodeHtmlEntities(text) {
+  return String(text)
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => safeCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => safeCodePoint(Number(dec)))
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;|&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
+/** Strip HTML tags and entities from an `extmetadata` value (`Artist` is often a link). */
+export function stripHtml(value) {
+  if (typeof value !== 'string') return '';
+  return decodeHtmlEntities(value.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+}
+
+function extmetadataValue(metadata, key) {
+  const raw = metadata?.[key];
+  if (typeof raw === 'string') return raw;
+  if (raw && typeof raw === 'object' && typeof raw.value === 'string') return raw.value;
+  return '';
+}
+
+/** True only for an absolute https URL on Wikimedia Commons or its upload host. */
+export function isAllowedImageUrl(value) {
+  if (typeof value !== 'string' || value.length === 0) return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && COMMONS_ALLOWED_HOSTS.includes(url.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Build the Commons `generator=search` + `imageinfo` URL (R4): bitmap files in namespace 6,
+ * `iiprop=url|extmetadata` and a 1280 px `thumburl` via `iiurlwidth`.
+ */
+export function buildCommonsSearchUrl(query, { limit = 10, width = COMMONS_THUMB_WIDTH } = {}) {
+  const params = new URLSearchParams({
+    action: 'query',
+    generator: 'search',
+    gsrsearch: `filetype:bitmap ${query}`,
+    gsrnamespace: '6',
+    gsrlimit: String(limit),
+    prop: 'imageinfo',
+    iiprop: 'url|extmetadata',
+    iiurlwidth: String(width),
+    format: 'json',
+    formatversion: '2',
+  });
+  return `${COMMONS_API_URL}?${params.toString()}`;
+}
+
+/** Normalise one Commons page into the fields the question needs. */
+export function parseCommonsImage(page) {
+  const info = Array.isArray(page?.imageinfo) ? page.imageinfo[0] : page?.imageinfo;
+  const metadata = info?.extmetadata && typeof info.extmetadata === 'object' ? info.extmetadata : {};
+  const artist = stripHtml(extmetadataValue(metadata, 'Artist'));
+  const credit = stripHtml(extmetadataValue(metadata, 'Credit'));
+  return {
+    title: typeof page?.title === 'string' ? page.title : '',
+    image: typeof info?.thumburl === 'string' ? info.thumburl : '',
+    descriptionUrl: typeof info?.descriptionurl === 'string' ? info.descriptionurl : '',
+    artist: artist || credit,
+    license: stripHtml(extmetadataValue(metadata, 'LicenseShortName')),
+  };
+}
+
+/** Accept both the formatversion=1 object map and the formatversion=2 array of pages. */
+export function parseCommonsSearch(payload) {
+  const pages = payload?.query?.pages;
+  const raw = Array.isArray(pages)
+    ? pages
+    : pages && typeof pages === 'object'
+      ? Object.values(pages)
+      : [];
+  const ordered = raw
+    .filter((page) => page && typeof page === 'object')
+    .map((page, position) => ({
+      page,
+      position,
+      index: typeof page.index === 'number' ? page.index : null,
+    }));
+  if (ordered.length > 0 && ordered.every((item) => item.index !== null)) {
+    ordered.sort((a, b) => a.index - b.index || a.position - b.position);
+  }
+  return ordered.map((item) => parseCommonsImage(item.page));
+}
+
+/** Reasons an image cannot become a question; empty when it is usable. */
+export function imageCandidateProblems(entry) {
+  if (!entry || typeof entry !== 'object') return ['(image): entry must be an object'];
+  const problems = [];
+  if (!entry.image) {
+    problems.push('media.image: missing 1280 px thumburl');
+  } else if (!isAllowedImageUrl(entry.image)) {
+    problems.push(
+      `media.image: URL must be https on commons.wikimedia.org or upload.wikimedia.org, got "${entry.image}"`,
+    );
+  }
+  if (!entry.descriptionUrl) {
+    problems.push('source.url: missing Commons descriptionurl');
+  } else if (!isAllowedImageUrl(entry.descriptionUrl)) {
+    problems.push(
+      `source.url: URL must be https on commons.wikimedia.org or upload.wikimedia.org, got "${entry.descriptionUrl}"`,
+    );
+  }
+  if (!entry.license) problems.push('source.license: missing LicenseShortName');
+  if (!entry.artist) problems.push('source.text: missing Artist');
+  return problems;
+}
+
+/** Honour `Retry-After` on 429: delta seconds or an HTTP date, capped to 30 s. */
+export function parseRetryAfter(value, now = Date.now()) {
+  if (value === null || value === undefined || String(value).trim() === '') return 1000;
+  const seconds = Number(value);
+  if (Number.isFinite(seconds)) return Math.min(MAX_RETRY_WAIT_MS, Math.max(0, seconds * 1000));
+  const at = Date.parse(String(value));
+  if (Number.isFinite(at)) return Math.min(MAX_RETRY_WAIT_MS, Math.max(0, at - now));
+  return 1000;
+}
+
+/** Serial Commons search request with a descriptive User-Agent and Retry-After handling. */
+async function fetchCommonsImages({ query, limit, fetchImpl, sleepImpl }) {
+  const url = buildCommonsSearchUrl(query, { limit });
+  for (let attempt = 0; ; attempt += 1) {
+    const response = await fetchImpl(url, {
+      method: 'GET',
+      headers: { 'user-agent': COMMONS_USER_AGENT, accept: 'application/json' },
+      signal: AbortSignal.timeout(COMMONS_TIMEOUT_MS),
+    });
+    if (response.status === 429 && attempt < 2) {
+      await sleepImpl(parseRetryAfter(response.headers?.get?.('retry-after')));
+      continue;
+    }
+    if (!response.ok) {
+      const detail = typeof response.text === 'function' ? await response.text().catch(() => '') : '';
+      throw new Error(
+        `Commons API returned HTTP ${response.status} ${response.statusText ?? ''}${detail ? `: ${detail.slice(0, 300)}` : ''}`.trim(),
+      );
+    }
+    return parseCommonsSearch(await response.json());
+  }
+}
+
+/**
+ * D043 budget gate: allowed only while the logged cumulative cost leaves room under the cap.
+ * Called before every chat request, so the call that would start at or past the cap is never
+ * sent.
+ */
+export function checkBudget({ cumulativeCost = 0, budget = DEFAULT_BUDGET_USD, reserve = 0 } = {}) {
+  const spent = Number.isFinite(cumulativeCost) ? cumulativeCost : 0;
+  const projected = spent + (Number.isFinite(reserve) ? reserve : 0);
+  const remaining = Math.max(0, budget - spent);
+  if (projected >= budget) {
+    return {
+      allowed: false,
+      remaining,
+      message: `budget cap reached (D043): logged $${spent.toFixed(4)} of $${budget.toFixed(2)}; remaining $${remaining.toFixed(4)}. Raise --budget to continue.`,
+    };
+  }
+  return { allowed: true, remaining, message: null };
+}
+
+/** System and user messages for the one-question image request. */
+export function buildImagePrompt({
+  schema,
+  existingIds = [],
+  existingPrompts = [],
+  category,
+  categoryLabel = null,
+  mode = 'classic',
+  difficulty = null,
+  image,
+  pack = null,
+}) {
+  const schemaText = JSON.stringify(schema, null, 2);
+  const ids = existingIds.length > 0 ? existingIds.join(', ') : '(none yet)';
+  const fibbage = mode === 'fibbage';
+
+  const system = [
+    'You write Lithuanian quiz questions for Kvizeris, a local-network party quiz game.',
+    'Reply with a JSON array of exactly one question object and nothing else (no prose, no markdown).',
+    '',
+    'The pack must satisfy this JSON Schema (draft 2020-12). Each object in the array is one',
+    'entry of the "questions" array, so it must match the "#/$defs/question" definition:',
+    schemaText,
+    '',
+    'Rules the schema cannot express:',
+    '- category must be a key of the pack categories map; use the category given below.',
+    '- id must be unique in the pack and a slug: lowercase latin letters, digits and dashes.',
+    '- Always fill in source.text: it names where the fact comes from.',
+    '',
+    'The image is already chosen and must stay exactly as given:',
+    `- media.image: ${image.image}`,
+    `- source.text: ${image.artist}`,
+    `- source.url: ${image.descriptionUrl}`,
+    `- source.license: ${image.license}`,
+    `- Commons file: ${image.title}`,
+    '',
+    fibbage
+      ? '- This is a fibbage question: type "fibbage", the prompt contains exactly one ___ and no choices, answers lists 1 to 3 accepted truth spellings.'
+      : '- This is a classic image question: type "image", exactly 4 choices, and answers[0] is the correct choice and one of the choices.',
+    '- media.alt is a short Lithuanian description of what the picture shows, without a trailing full stop.',
+    '- The prompt must work when read aloud and be answerable by looking at the picture.',
+    '',
+    'Ids already used in this pack — never reuse one:',
+    ids,
+    '',
+    'Existing prompts — never repeat the same question:',
+    existingPrompts.length > 0 ? existingPrompts.map((prompt) => `- ${prompt}`).join('\n') : '(none yet)',
+    '',
+    'Lithuanian tone and style rules (R5 section 4):',
+    ...TONE_RULES.map((rule) => `- ${rule}`),
+    '',
+    'Answers and choices stay short, in Lithuanian, and factually correct.',
+  ].join('\n');
+
+  const request = [
+    `One ${fibbage ? 'fibbage' : 'image'} question in Lithuanian about the image above for the category "${category}"${categoryLabel ? ` (label: "${categoryLabel}")` : ''}${pack ? ` in pack "${pack}"` : ''}.`,
+    `Type: ${fibbage ? 'fibbage' : 'image'}.`,
+    difficulty ? `Difficulty: ${difficulty}.` : 'Difficulty: easy or medium.',
+    'Return only the JSON array with one question object.',
+  ].join(' ');
+
+  return { system, user: request };
+}
+
+/**
+ * Put the fixed image, attribution and flag values onto the model's question. Classic keeps
+ * the four choices; fibbage strips any choices the model added.
+ */
+export function assembleImageQuestion(candidate, { image, category, difficulty = null, mode = 'classic' }) {
+  const base = candidate && typeof candidate === 'object' && !Array.isArray(candidate) ? candidate : {};
+  const fibbage = mode === 'fibbage';
+  const alt = typeof base.media?.alt === 'string' && base.media.alt.trim()
+    ? base.media.alt.trim()
+    : typeof base.alt === 'string'
+      ? base.alt.trim()
+      : '';
+  const question = {
+    id: base.id,
+    category,
+    difficulty: difficulty ?? base.difficulty,
+    type: fibbage ? 'fibbage' : 'image',
+    prompt: base.prompt,
+    answers: Array.isArray(base.answers) ? base.answers : [],
+  };
+  if (!fibbage && Array.isArray(base.choices)) question.choices = base.choices;
+  question.media = { image: image.image, alt };
+  question.source = {
+    text: image.artist,
+    url: image.descriptionUrl,
+    license: image.license,
+  };
+  return question;
+}
+
+/**
+ * Image-specific rules on top of the schema and the shared cross-field checks: classic needs
+ * exactly 4 choices with answers[0] among them; fibbage needs exactly one blank and 1-3
+ * answers; both need a Lithuanian alt text and https Commons/upload URLs.
+ */
+export function imageQuestionProblems(question, { mode = 'classic', categories = null } = {}) {
+  const problems = [];
+  const alt = question?.media?.alt;
+  if (typeof alt !== 'string' || alt.trim() === '') {
+    problems.push('media.alt: image questions need a Lithuanian alt text');
+  }
+  if (mode === 'fibbage') {
+    const blankCount = typeof question?.prompt === 'string' ? question.prompt.split('___').length - 1 : 0;
+    if (blankCount !== 1) {
+      problems.push(`prompt: fibbage prompt must contain exactly one "___", found ${blankCount}`);
+    }
+    const answers = Array.isArray(question?.answers) ? question.answers : [];
+    if (answers.length < 1 || answers.length > 3) {
+      problems.push(`answers: fibbage questions need 1 to 3 accepted answers, got ${answers.length}`);
+    }
+    if (question && 'choices' in question) {
+      problems.push('choices: fibbage questions must not have choices');
+    }
+  } else {
+    const choices = Array.isArray(question?.choices) ? question.choices : [];
+    if (choices.length !== 4) {
+      problems.push(`choices: image questions need exactly 4 choices, got ${choices.length}`);
+    }
+    const answer = Array.isArray(question?.answers) ? question.answers[0] : undefined;
+    if (answer !== undefined && !choices.includes(answer)) {
+      problems.push(`answers[0]: "${answer}" is not one of the choices`);
+    }
+  }
+  for (const [field, value] of [
+    ['media.image', question?.media?.image],
+    ['source.url', question?.source?.url],
+  ]) {
+    if (typeof value === 'string' && value.length > 0 && !isAllowedImageUrl(value)) {
+      problems.push(
+        `${field}: URL must be https on commons.wikimedia.org or upload.wikimedia.org, got "${value}"`,
+      );
+    }
+  }
+  return uniqueByField([...problems, ...validateQuestion(question, categories)]);
+}
+
+/**
+ * Search Commons, ask the model for one question per image and append the kept ones to the
+ * pack. `fetchImpl` and `sleepImpl` are injected so tests never touch the network.
+ * @returns {Promise<{ kept: number, dropped: Array<object>, packPath: string, packQuestionCount: number | null, calls: Array<{ title: string, usage: object | null }>, usage: object | null, budgetMessage: string | null, logPath: string }>}
+ */
+export async function generateImageQuestions({
+  packSlug,
+  category,
+  categoryLabel = null,
+  count,
+  mode = 'classic',
+  difficulty = null,
+  budget = DEFAULT_BUDGET_USD,
+  packPath: targetPath = null,
+  schema = null,
+  apiKey,
+  baseUrl = DEFAULT_BASE_URL,
+  model = DEFAULT_MODEL,
+  fetchImpl = globalThis.fetch,
+  logPath = null,
+  sleepImpl = defaultSleep,
+}) {
+  if (!apiKey) throw new Error('missing API key: set LLM_API_KEY (or OPENROUTER_API_KEY)');
+  if (typeof fetchImpl !== 'function') throw new Error('fetch is not available (Node 20+ required)');
+
+  const problem = requestProblem({ count, difficulty });
+  if (problem !== null) throw new Error(problem);
+  if (!IMAGE_MODES.includes(mode)) {
+    throw new Error(`--mode must be one of: ${IMAGE_MODES.join(', ')}, got "${mode}"`);
+  }
+  if (typeof budget !== 'number' || !Number.isFinite(budget) || budget <= 0) {
+    throw new Error(`--budget must be a positive USD amount, got "${budget}"`);
+  }
+
+  assertSlug(packSlug, '--pack');
+  assertSlug(category, '--category');
+
+  const resolvedPath = targetPath ?? path.join(questionsDir, `${packSlug}.json`);
+  if (!targetPath && !isInsideQuestionsDir(resolvedPath)) {
+    throw new Error(`refusing to write outside data/questions/: ${resolvedPath}`);
+  }
+
+  const packSchema = schema ?? JSON.parse(readFileSync(schemaPath, 'utf8'));
+  const existingPack = existsSync(resolvedPath) ? JSON.parse(readFileSync(resolvedPath, 'utf8')) : null;
+  const existingQuestions = Array.isArray(existingPack?.questions) ? existingPack.questions : [];
+  const existingIds = existingQuestions.map((question) => question?.id).filter((id) => typeof id === 'string');
+  const existingPrompts = existingQuestions
+    .map((question) => question?.prompt)
+    .filter((prompt) => typeof prompt === 'string');
+  const knownCategories =
+    existingPack?.categories && typeof existingPack.categories === 'object' && !Array.isArray(existingPack.categories)
+      ? { ...existingPack.categories, [category]: categoryLabel || deriveLabel(category) }
+      : { [category]: categoryLabel || deriveLabel(category) };
+
+  const logFile = logPath ?? defaultLogPath;
+  const query = categoryLabel || category.replace(/-/g, ' ');
+  const limit = Math.min(50, Math.max(10, count * 2));
+
+  const entries = await fetchCommonsImages({ query, limit, fetchImpl, sleepImpl });
+
+  const usable = [];
+  const dropped = [];
+  for (const entry of entries) {
+    const problems = imageCandidateProblems(entry);
+    if (problems.length > 0) {
+      dropped.push({
+        index: dropped.length,
+        id: null,
+        title: entry.title || null,
+        reason: problems.join('; '),
+      });
+      continue;
+    }
+    usable.push(entry);
+  }
+
+  const kept = [];
+  const calls = [];
+  const allIds = [...existingIds];
+  const allPrompts = [...existingPrompts];
+  let budgetMessage = null;
+  let lastUsage = null;
+
+  for (const entry of usable.slice(0, count)) {
+    // D043: check the running total before each chat call; never send the call past the cap.
+    const gate = checkBudget({ cumulativeCost: readCumulativeCost(logFile), budget });
+    if (!gate.allowed) {
+      budgetMessage = gate.message;
+      break;
+    }
+
+    const promptType = mode === 'fibbage' ? 'fibbage' : 'image';
+    const { system, user } = buildImagePrompt({
+      schema: packSchema,
+      existingIds: allIds,
+      existingPrompts: allPrompts,
+      category,
+      categoryLabel,
+      mode,
+      difficulty,
+      image: entry,
+      pack: packSlug,
+    });
+    const messages = { system, user };
+
+    const requestUrl = `${baseUrl.replace(/\/+$/, '')}/chat/completions`;
+    const requestBody = {
+      model,
+      messages: [
+        { role: 'system', content: system },
+        { role: 'user', content: user },
+      ],
+    };
+    if (isOpenRouterBaseUrl(baseUrl)) requestBody.usage = { include: true };
+
+    const startedAt = Date.now();
+    let content = null;
+    let usage = null;
+    let candidates = null;
+    try {
+      const response = await fetchImpl(requestUrl, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify(requestBody),
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
+      if (!response.ok) {
+        const detail = typeof response.text === 'function' ? await response.text().catch(() => '') : '';
+        throw new Error(
+          `chat API returned HTTP ${response.status} ${response.statusText ?? ''}${detail ? `: ${detail.slice(0, 500)}` : ''}`.trim(),
+        );
+      }
+      const payload = await response.json();
+      usage = normaliseUsage(payload?.usage);
+      const reply = payload?.choices?.[0]?.message?.content;
+      if (typeof reply !== 'string') throw new Error('chat API reply has no choices[0].message.content');
+      content = reply;
+      candidates = parseResponse(reply);
+      lastUsage = usage;
+    } catch (error) {
+      try {
+        appendLog(
+          buildLogRecord({
+            baseUrl,
+            model,
+            pack: packSlug,
+            category,
+            requested: { count: 1, type: promptType, difficulty },
+            durationMs: Date.now() - startedAt,
+            messages,
+            replyText: content,
+            usage,
+            kept: 0,
+            dropped: [],
+            packQuestionCount: null,
+            error: redactSecret(error && typeof error.message === 'string' ? error.message : String(error), apiKey),
+          }),
+          logFile,
+        );
+      } catch {
+        // Never mask the original failure with a logging failure.
+      }
+      throw error;
+    }
+
+    calls.push({ title: entry.title || null, usage });
+
+    let keptQuestion = null;
+    let dropReason = null;
+    const raw = candidates?.[0];
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      dropReason = 'model reply contained no question';
+    } else {
+      const question = assembleImageQuestion(raw, { image: entry, category, difficulty, mode });
+      const problems = imageQuestionProblems(question, { mode, categories: knownCategories });
+      if (problems.length > 0) {
+        dropReason = problems.join('; ');
+      } else {
+        const filtered = filterAndDedupe([question], {
+          existingIds: allIds,
+          existingPrompts: allPrompts,
+          categories: knownCategories,
+        });
+        if (filtered.kept.length === 0) {
+          dropReason = filtered.dropped[0]?.reason ?? 'dropped';
+        } else {
+          keptQuestion = filtered.kept[0];
+          kept.push(keptQuestion);
+          allIds.push(keptQuestion.id);
+          allPrompts.push(keptQuestion.prompt);
+        }
+      }
+    }
+
+    if (dropReason !== null) {
+      dropped.push({
+        index: dropped.length,
+        id: typeof candidates?.[0]?.id === 'string' ? candidates[0].id : null,
+        title: entry.title || null,
+        reason: dropReason,
+      });
+    }
+
+    appendLog(
+      buildLogRecord({
+        baseUrl,
+        model,
+        pack: packSlug,
+        category,
+        requested: { count: 1, type: promptType, difficulty },
+        durationMs: Date.now() - startedAt,
+        messages,
+        replyText: content,
+        usage,
+        kept: keptQuestion ? 1 : 0,
+        dropped: dropReason === null ? [] : [{ index: 0, reason: dropReason }],
+        packQuestionCount: null,
+        error: null,
+      }),
+      logFile,
+    );
+  }
+
+  let packQuestionCount = null;
+  if (kept.length > 0) {
+    const merged = mergePack(existingPack, {
+      slug: packSlug,
+      category,
+      label: categoryLabel,
+      questions: kept,
+    });
+    const check = validatePack(merged, packSchema);
+    if (!check.ok) throw new Error(`merged pack is invalid: ${check.problems.join('; ')}`);
+    mkdirSync(path.dirname(resolvedPath), { recursive: true });
+    writePackAtomic(resolvedPath, `${JSON.stringify(merged, null, 2)}\n`);
+    packQuestionCount = merged.questions.length;
+  }
+
+  return {
+    kept: kept.length,
+    dropped,
+    packPath: resolvedPath,
+    packQuestionCount,
+    calls,
+    usage: lastUsage,
+    budgetMessage,
+    logPath: logFile,
+  };
+}
+
+// ---------------------------------------------------------------------------
 // CLI
 // ---------------------------------------------------------------------------
 
@@ -885,6 +1473,26 @@ Options for questions:ai:
   --label <label>        Lithuanian label for the category when the pack is created
                          or the category is new (optional, derived from the slug;
                          pass --label for anything but a single-word slug)
+  --help                 Print this usage and exit 0
+
+  npm run questions:image -- --pack <pack> --category <slug> --count <n> [options]
+      Pick Wikimedia Commons bitmap images for the category, ask the chat API
+      for one Lithuanian question about each image (with attribution) and
+      append the kept ones to data/questions/<pack>.json. The image is used
+      through its 1280 px https thumbnail; image bytes are never downloaded.
+
+Options for questions:image:
+  --pack <pack>          Pack file name without .json (data/questions/<pack>.json)
+  --category <slug>      Category slug; also the Commons search topic
+  --count <n>            How many image questions to generate (1-50)
+  --mode <mode>          classic (type image, 4 choices) | fibbage (type fibbage,
+                         one ___ blank, 1-3 answers, no choices); default classic
+  --difficulty <level>   easy | medium | hard (optional)
+  --budget <usd>         Hard USD cap checked against the cumulative cost in
+                         logs/questions-ai.jsonl before each chat call
+                         (default ${DEFAULT_BUDGET_USD.toFixed(2)}); the run stops at the cap
+  --label <label>        Lithuanian label for the category when the pack is created
+                         or the category is new (optional, derived from the slug)
   --help                 Print this usage and exit 0
 
 Logging:
@@ -1055,6 +1663,105 @@ export async function runAi(argv, options = {}) {
   }
 }
 
+/**
+ * Run the `image` subcommand. Options let tests inject a fake fetch, a temp pack and log
+ * path and a controlled environment without touching the network or `data/questions/`.
+ * @returns {Promise<number>} process exit code
+ */
+export async function runImage(argv, options = {}) {
+  const { fetchImpl = globalThis.fetch, logPath = null, env = null, packPath = null, sleepImpl } =
+    options ?? {};
+  const { flags } = parseArgs(argv);
+  if (flags.help || flags.h) {
+    console.log(USAGE);
+    return 0;
+  }
+
+  const missing = ['pack', 'category', 'count'].filter(
+    (name) => typeof flags[name] !== 'string' || flags[name] === '',
+  );
+  if (missing.length > 0) {
+    console.error(
+      `questions:image needs a value for: ${missing.map((name) => `--${name}`).join(', ')}\n`,
+    );
+    console.error(USAGE);
+    return 1;
+  }
+
+  const count = Number(flags.count);
+  const difficulty = typeof flags.difficulty === 'string' ? flags.difficulty : null;
+  const mode = typeof flags.mode === 'string' ? flags.mode : 'classic';
+  const budget = flags.budget === undefined ? DEFAULT_BUDGET_USD : Number(flags.budget);
+
+  const problem = requestProblem({ count, rawCount: flags.count, difficulty });
+  if (problem !== null) {
+    console.error(problem);
+    return 1;
+  }
+  if (!IMAGE_MODES.includes(mode)) {
+    console.error(`--mode must be one of: ${IMAGE_MODES.join(', ')}, got "${mode}"`);
+    return 1;
+  }
+  if (!Number.isFinite(budget) || budget <= 0) {
+    console.error(`--budget must be a positive USD amount, got "${flags.budget}"`);
+    return 1;
+  }
+
+  let resolvedEnv = env;
+  if (resolvedEnv === null || resolvedEnv === undefined) {
+    loadEnvFile();
+    resolvedEnv = process.env;
+  }
+  const { apiKey, baseUrl, model } = resolveLlmConfig(resolvedEnv);
+  if (!apiKey) {
+    console.error(
+      'questions:image needs an API key: set LLM_API_KEY (or OPENROUTER_API_KEY) in the environment or in .env',
+    );
+    return 1;
+  }
+
+  const logTarget = logPath ?? defaultLogPath;
+
+  try {
+    const result = await generateImageQuestions({
+      packSlug: String(flags.pack),
+      category: String(flags.category),
+      categoryLabel: typeof flags.label === 'string' ? flags.label : null,
+      count,
+      mode,
+      difficulty,
+      budget,
+      packPath,
+      apiKey,
+      baseUrl,
+      model,
+      fetchImpl,
+      logPath: logTarget,
+      sleepImpl,
+    });
+
+    result.calls.forEach((call, index) => {
+      console.log(`call ${index + 1} (${call.title || 'image'}): ${formatUsageSummary(call.usage)}`);
+    });
+    // B023: a zero-kept run writes nothing, so do not print a path as if it did.
+    const target =
+      result.kept === 0 ? ' (nothing written)' : ` -> ${path.relative(projectRoot, result.packPath)}`;
+    console.log(`kept ${result.kept}, dropped ${result.dropped.length}${target}`);
+    for (const item of result.dropped) {
+      const label = [item.id ? `(${item.id})` : '', item.title ? `[${item.title}]` : '']
+        .filter(Boolean)
+        .join(' ');
+      console.log(`  dropped #${item.index + 1}${label ? ` ${label}` : ''}: ${item.reason}`);
+    }
+    if (result.budgetMessage) console.log(result.budgetMessage);
+    printUsageReport(result.usage, result.logPath ?? logTarget);
+    return 0;
+  } catch (error) {
+    console.error(`questions:image failed: ${error.message}`);
+    return 1;
+  }
+}
+
 async function main(argv) {
   const [command, ...rest] = argv;
   if (!command || command === '--help' || command === '-h' || command === 'help') {
@@ -1063,6 +1770,7 @@ async function main(argv) {
   }
   if (command === 'check') return runCheck(rest);
   if (command === 'ai') return runAi(rest);
+  if (command === 'image') return runImage(rest);
   console.error(`unknown command "${command}"\n`);
   console.error(USAGE);
   return 1;

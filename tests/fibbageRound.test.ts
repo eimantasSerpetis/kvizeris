@@ -182,18 +182,21 @@ describe('fibbage mode over WebSocket (S09)', () => {
       const sourceOne = fibbageByPrompt.get(tvLie.prompt);
       expect(sourceOne).toBeDefined();
       expect(tvLie.prompt).toContain('___');
+      // A non-image fibbage question starts its timer on the frame itself (S20).
+      const lieEndsAt = tvLie.endsAt;
+      expect(lieEndsAt).not.toBeNull();
+      // 50 ms of wall-clock slack: the server stamps `endsAt` just after `startedAt`.
+      expect((lieEndsAt as number) - startedAt).toBeLessThanOrEqual(10_050);
+      expect((lieEndsAt as number) - startedAt).toBeGreaterThan(0);
       // Phones get the prompt so the blank can be filled.
       expect(lieA).toEqual({
         type: 'lie',
         index: 0,
         total: 2,
         prompt: tvLie.prompt,
-        endsAt: tvLie.endsAt,
+        endsAt: lieEndsAt,
       });
       expect(lieB).toEqual(lieA);
-      // 50 ms of wall-clock slack: the server stamps `endsAt` just after `startedAt`.
-      expect(tvLie.endsAt - startedAt).toBeLessThanOrEqual(10_050);
-      expect(tvLie.endsAt - startedAt).toBeGreaterThan(0);
 
       // The truth as a lie is rejected with the dedicated error, and the room stays in `lie`.
       playerA.phone.send({ type: 'lie', index: 0, text: sourceOne!.answers[0] });

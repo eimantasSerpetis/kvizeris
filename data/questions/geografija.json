@@ -10543,6 +10543,69 @@
         "url": "https://commons.wikimedia.org/wiki/File:Burgansicht_mit_Br%C3%BCckenzugang_Trakai.jpg",
         "license": "CC BY-SA 4.0"
       }
+    },
+    {
+      "id": "geografija-604",
+      "category": "geografija",
+      "difficulty": "medium",
+      "type": "fibbage",
+      "prompt": "Šioje saloje telpa net ___ valstybės.",
+      "answers": [
+        "3",
+        "trys",
+        "3 valstybės"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Rainforest_cloud_forming_Kinabalu_Sabah_Borneo_Kampong_Kundasang_1.jpg/1280px-Rainforest_cloud_forming_Kinabalu_Sabah_Borneo_Kampong_Kundasang_1.jpg",
+        "alt": "Kinabalu kalnas ir atogrąžų miškas Borneo saloje"
+      },
+      "source": {
+        "text": "kallerna (Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/File:Rainforest_cloud_forming_Kinabalu_Sabah_Borneo_Kampong_Kundasang_1.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "geografija-605",
+      "category": "geografija",
+      "difficulty": "medium",
+      "type": "fibbage",
+      "prompt": "Vezuvijus paskutinį kartą išsiveržė ___ metais.",
+      "answers": [
+        "1944",
+        "1944 m",
+        "1944 metais"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Aerial_image_of_Pompeii_and_Mount_Vesuvius_%28view_from_the_southeast%29.jpg/1280px-Aerial_image_of_Pompeii_and_Mount_Vesuvius_%28view_from_the_southeast%29.jpg",
+        "alt": "Vezuvijaus ugnikalnis ir Pompėjos griuvėsiai iš oro"
+      },
+      "source": {
+        "text": "Carsten Steger (Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Pompeii_and_Mount_Vesuvius_(view_from_the_southeast).jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "geografija-606",
+      "category": "geografija",
+      "difficulty": "easy",
+      "type": "fibbage",
+      "prompt": "Aukščiausias pasaulio pastatas Burj Khalifa yra ___ metrų aukščio.",
+      "answers": [
+        "828",
+        "828 m",
+        "828 metrų"
+      ],
+      "media": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Burj_Khalifa%2C_Dubai%2C_United_Arab_Emirates_%28Unsplash_FUWG3qZjQbI%29.jpg/1280px-Burj_Khalifa%2C_Dubai%2C_United_Arab_Emirates_%28Unsplash_FUWG3qZjQbI%29.jpg",
+        "alt": "Burj Khalifa dangoraižis Dubajuje"
+      },
+      "source": {
+        "text": "Roman Logov (Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa,_Dubai,_United_Arab_Emirates_(Unsplash_FUWG3qZjQbI).jpg",
+        "license": "CC0"
+      }
     }
   ]
 }

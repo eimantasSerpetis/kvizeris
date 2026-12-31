@@ -264,9 +264,13 @@ describe('S26 full-width timer bar and shared name rule (D048)', () => {
   });
 
   it('renders the timer bar on every timed TV screen and keeps the image idle state', () => {
-    expect(tvSource).toContain("fibLieScreen.append(fibLieTop, fibLieTimer.box, fibLiePrompt);");
+    // S20: the lie and vote screens also carry the fibbage image figure between the
+    // prompt and the options; the timer bar stays on every timed TV screen.
     expect(tvSource).toContain(
-      'fibVoteScreen.append(fibVoteTop, fibVoteTimer.box, fibVoteHeading, fibVotePrompt, fibVoteOptions);',
+      'fibLieScreen.append(fibLieTop, fibLieTimer.box, fibLiePrompt, fibLieMedia);',
+    );
+    expect(tvSource).toContain(
+      '    fibVoteTimer.box,\n    fibVoteHeading,\n    fibVotePrompt,\n    fibVoteMedia,\n    fibVoteOptions,',
     );
     expect(tvSource).toContain('fibRevealTimer.box,');
     expect(tvSource).toContain('startFibRevealCountdown();');
@@ -275,8 +279,9 @@ describe('S26 full-width timer bar and shared name rule (D048)', () => {
     expect(tvSource).toMatch(/^ {2}FIBREVEAL_DURATION_MS,$/m);
     expect(tvSource).not.toContain('FIB_REVEAL_DISPLAY_MS');
     expect(tvSource).toContain("target.progress.style.width = `${fraction * 100}%`;");
-    expect(tvSource).toContain("timer.progress.style.width = '0%';");
-    expect(tvSource).toContain("timer.value.textContent = '–';");
+    // S20: `resetTimerIdle` takes the target bar, so the lie timer has the same idle state.
+    expect(tvSource).toContain("target.progress.style.width = '0%';");
+    expect(tvSource).toContain("target.value.textContent = '–';");
     expect(tvSource).not.toContain('timer-ring');
     expect(tvSource).not.toContain('strokeDashoffset');
   });
